@@ -483,7 +483,7 @@ function Fish.others(fen, alive)
 	end
 end
 
-local LEVELS = { { "Beginner bot", noise = 170, deep = 1 }, { "Casual bot", noise = 70, deep = 2 }, { "Club bot", noise = 12, deep = 3 }, { "Stockfish, easy", fish = 6 }, { "Stockfish, hard", fish = 10 }, { "Stockfish, full power", fish = 15 } }
+local LEVELS = { { "Beginner bot", noise = 170, deep = 1 }, { "Casual bot", noise = 70, deep = 2 }, { "Club bot", noise = 12, deep = 3 }, { "Stockfish, full power", fish = 15 } }
 local G = { base = START, moves = {}, sans = {}, fens = { START }, ply = 0, side = 1, flip = false, level = 4, past = false, arrows = true, free = false, coach = true, bar = true, tab = "Play", gen = 0 }
 local function here()
 	return G.fens[G.ply + 1]
@@ -1005,7 +1005,7 @@ sync = function()
 		local fen = here()
 		local helped = G.arrows or G.bar or G.coach or G.hint == fen
 		if helped then
-			Fish.ask(fen, G.busy and 8 or 12)
+			Fish.ask(fen, 15)
 			if gen ~= G.gen then
 				return
 			end
@@ -1024,8 +1024,8 @@ sync = function()
 		end
 		local l = LEVELS[G.level]
 		local t0 = os.clock()
-		local r = l.fish and Fish.ask(fen, l.fish, true) or Mini.think(fen, 2, l.deep, l.noise)
-		if os.clock() - t0 < 0.4 then
+		local r = l.fish and Fish.ask(fen, l.fish) or Mini.think(fen, 2, l.deep, l.noise)
+		if not l.fish and os.clock() - t0 < 0.4 then
 			task.wait(0.4)
 		end
 		if gen ~= G.gen then
