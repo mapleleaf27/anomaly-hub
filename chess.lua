@@ -423,7 +423,7 @@ function Fish.ask(fen, depth, raw)
 		return old
 	end
 	local got
-	if os.clock() >= Fish.wait then
+	for try = 1, os.clock() >= Fish.wait and 2 or 0 do
 		local ok, body = pcall(function()
 			return game:HttpGet("https://stockfish.online/api/s/v2.php?fen=" .. Http:UrlEncode(fen) .. "&depth=" .. math.clamp(depth, 6, 15))
 		end)
@@ -436,9 +436,12 @@ function Fish.ask(fen, depth, raw)
 			local cp = mate and mate ~= 0 and (mate > 0 and 10000 or -10000) - mate or (tonumber(d.evaluation) or 0) * 100
 			got = { best = best, cp = cp, depth = depth, by = "stockfish" }
 			Fish.online = true
+			break
+		elseif try == 1 then
+			task.wait(0.6)
 		else
 			Fish.online = false
-			Fish.wait = os.clock() + 15
+			Fish.wait = os.clock() + 8
 		end
 	end
 	got = got or Mini.think(fen, 1.5, 6)
@@ -481,7 +484,7 @@ function Fish.others(fen, alive)
 end
 
 local LEVELS = { { "Beginner bot", noise = 170, deep = 1 }, { "Casual bot", noise = 70, deep = 2 }, { "Club bot", noise = 12, deep = 3 }, { "Stockfish, easy", fish = 6 }, { "Stockfish, hard", fish = 10 }, { "Stockfish, full power", fish = 15 } }
-local G = { base = START, moves = {}, sans = {}, fens = { START }, ply = 0, side = 1, flip = false, level = 4, past = false, arrows = true, coach = true, bar = true, tab = "Play", gen = 0 }
+local G = { base = START, moves = {}, sans = {}, fens = { START }, ply = 0, side = 1, flip = false, level = 4, past = false, arrows = true, free = false, coach = true, bar = true, tab = "Play", gen = 0 }
 local function here()
 	return G.fens[G.ply + 1]
 end
@@ -568,7 +571,7 @@ end
 local gui = new("ScreenGui", { Name = "ChessHub", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 50, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, host)
 local win = round(new("Frame", { BackgroundColor3 = C.bg, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Active = true, ClipsDescendants = true }, gui), 12)
 new("UIStroke", { Color = C.line }, win)
-local top = new("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 38), Active = true }, win)
+local top = new("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 38), Active = true, ZIndex = 3 }, win)
 local function label(parent, text, size, props)
 	local o = new("TextLabel", { BackgroundTransparency = 1, Text = text, TextSize = size, TextColor3 = C.ink, Font = Enum.Font.GothamMedium, TextXAlignment = Enum.TextXAlignment.Left, TextWrapped = true, Size = UDim2.new(1, 0, 0, size + 8) }, parent)
 	for k, v in pairs(props or {}) do
@@ -585,8 +588,7 @@ local function button(parent, text, fn, props)
 	return o
 end
 label(top, "Chess hub", 18, { Font = Enum.Font.GothamBlack, Position = UDim2.fromOffset(14, 6), Size = UDim2.fromOffset(110, 26) })
-local state = label(top, "", 12, { TextColor3 = C.dim, Position = UDim2.fromOffset(126, 6), Size = UDim2.new(1, -220, 0, 26), TextWrapped = false, TextTruncate = Enum.TextTruncate.AtEnd })
-local body = new("Frame", { BackgroundTransparency = 1, Position = UDim2.fromOffset(0, 38), Size = UDim2.new(1, 0, 1, -38) }, win)
+local body = new("Frame", { BackgroundTransparency = 1, Size = UDim2.fromScale(1, 1) }, win)
 local bar = round(new("Frame", { BackgroundColor3 = Color3.fromRGB(23, 9, 12), BorderSizePixel = 0, ClipsDescendants = true }, body), 3)
 local fill = new("Frame", { BackgroundColor3 = C.lt, BorderSizePixel = 0 }, bar)
 local board = new("Frame", { BorderSizePixel = 0, BackgroundColor3 = C.dk }, body)
@@ -652,6 +654,7 @@ for i, name in ipairs({ "Play", "Helper", "Review" }) do
 	new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, page)
 	pages[name] = page
 end
+local state
 local order = 0
 local function put(o)
 	order = order + 1
@@ -668,24 +671,42 @@ local function fresh(color)
 	sync()
 end
 local says = flow(pages.Play)
+local rival = put(button(pages.Play, "", function()
+	G.free = not G.free
+	G.level = G.free and #LEVELS or 4
+	if G.past then
+		draw()
+	else
+		sync()
+	end
+end))
 local level = put(button(pages.Play, "", function()
 	G.level = G.level % #LEVELS + 1
 	draw()
 end))
+put(button(pages.Play, "Switch sides", function()
+	G.side = -G.side
+	G.flip = G.side == -1
+	if G.past then
+		draw()
+	else
+		sync()
+	end
+end))
 put(button(pages.Play, "New game: I start", function()
 	fresh(1)
 end, { BackgroundColor3 = C.acc, TextColor3 = C.dark }))
-put(button(pages.Play, "New game: Stockfish starts", function()
+local second = put(button(pages.Play, "New game: Stockfish starts", function()
 	fresh(-1)
 end))
-put(button(pages.Play, "Take back my move", function()
+put(button(pages.Play, "Take back", function()
 	if G.past or #G.moves == 0 then
 		return
 	end
 	local n = #G.moves
 	repeat
 		n = n - 1
-	until n <= 0 or Chess.read(G.fens[n + 1]).turn == G.side
+	until n <= 0 or Chess.read(G.fens[n + 1]).turn == (G.free and -G.side or G.side)
 	n = math.max(n, 0)
 	while #G.moves > n do
 		table.remove(G.moves)
@@ -703,6 +724,8 @@ put(button(pages.Helper, "Hint", function()
 	G.hint = here()
 	sync()
 end, { BackgroundColor3 = C.acc, TextColor3 = C.dark }))
+state = flow(pages.Play)
+state.TextSize, state.TextColor3 = 12, C.dim
 local toggles = {}
 for _, t in ipairs({ { "arrows", "Best-move arrows" }, { "bar", "Show who is winning" }, { "coach", "Tell me my mistakes" } }) do
 	toggles[t[1]] = { put(button(pages.Helper, t[2], function()
@@ -792,8 +815,14 @@ box = function(color)
 		end)
 	end
 end
+local function human()
+	return G.free and -G.side or G.side
+end
 local function mine()
-	return not G.past and not G.over and not G.busy and G.ply == #G.moves and Chess.read(here()).turn == G.side
+	return not G.past and not G.over and not G.busy and G.ply == #G.moves
+end
+local function myturn()
+	return mine() and Chess.read(here()).turn == G.side
 end
 local function play(m)
 	push(m)
@@ -821,12 +850,12 @@ tap = function(q)
 					end
 				end
 			end
-			return box(G.side)
+			return box(s.turn)
 		elseif hits[1] then
 			return play(hits[1])
 		end
 	end
-	G.sel = s[q] * G.side > 0 and G.sel ~= q and q or nil
+	G.sel = s[q] ~= 7 and s[q] * s.turn > 0 and G.sel ~= q and q or nil
 	draw()
 end
 local function arrow(uci, n)
@@ -891,17 +920,19 @@ draw = function()
 	end
 	local best = v and v.best
 	over:ClearAllChildren()
-	if best and (mine() and (G.arrows or G.hint == fen) or G.past and G.done) then
-		for i, u in ipairs(mine() and G.arrows and Fish.more[fen] or {}) do
+	if best and (myturn() and (G.arrows or G.hint == fen) or G.past and G.done) then
+		for i, u in ipairs(myturn() and G.arrows and Fish.more[fen] or {}) do
 			arrow(u, i + 1)
 		end
 		arrow(best, 1)
+	elseif G.free and last and mine() then
+		arrow(Chess.uci(last), 1)
 	end
 	bar.Visible = G.bar
 	local w = v and chance(v.cp) / 100 or 0.5
 	fill.Size = UDim2.fromScale(1, w)
 	fill.Position = UDim2.fromScale(0, G.flip and 0 or 1 - w)
-	local text = G.over or G.past and "Looking at a finished game." or G.busy and "Stockfish is thinking..." or "Your move."
+	local text = G.over or G.past and "Looking at a finished game." or G.busy and "Stockfish is thinking..." or not G.free and "Your move." or (#G.moves > 0 and "Play " .. G.sans[#G.sans] .. " in your game.\n" or "") .. (#G.moves > 0 and "Then" or "Friend starts:") .. " tap in your friend's move here."
 	if G.level <= 3 and G.busy then
 		text = "The bot is thinking..."
 	end
@@ -914,13 +945,13 @@ draw = function()
 		if G.bar then
 			help = a > 9000 and who .. " can force checkmate." or a < 40 and "The game is level." or a < 120 and who .. " is slightly better." or a < 300 and who .. " is better." or who .. " is winning."
 		end
-		if mine() and (G.arrows or G.hint == fen) then
+		if myturn() and (G.arrows or G.hint == fen) then
 			help = help .. "\nBest move: " .. Chess.san(s, Chess.find(s, v.best))
 		end
 	elseif mine() and G.hint == fen then
 		help = "Thinking..."
 	end
-	if G.coach and not G.past then
+	if G.coach and not G.past and not G.free then
 		for i = #G.moves, math.max(1, #G.moves - 1), -1 do
 			local j = judge(i)
 			if j and j.side == G.side and j.kind > 0 then
@@ -931,8 +962,10 @@ draw = function()
 	end
 	says.Text = text .. (help ~= "" and "\n" .. help or "")
 	told.Text = help
+	rival.Text = G.free and "Mode: Stockfish plays for me" or "Mode: I play Stockfish"
+	second.Text = G.free and "New game: my friend starts" or "New game: Stockfish starts"
 	level.Text = "Strength: " .. LEVELS[G.level][1]
-	state.Text = Fish.online == nil and "" or Fish.online and "Stockfish online" or "Stockfish not reachable, using backup"
+	state.Text = Fish.online == nil and "" or Fish.online and "Stockfish online" or "Stockfish not reachable, using a weaker backup"
 	for k, t in pairs(toggles) do
 		t[1].Text = t[2] .. (G[k] and ": on" or ": off")
 		t[1].BackgroundColor3 = G[k] and C.arrow or C.up
@@ -963,7 +996,7 @@ sync = function()
 	if not G.past then
 		G.over, G.done = ending(), nil
 	end
-	G.busy = not G.past and not G.over and Chess.read(here()).turn ~= G.side
+	G.busy = not G.past and not G.over and Chess.read(here()).turn ~= human()
 	draw()
 	if G.over or G.past then
 		return
@@ -979,7 +1012,7 @@ sync = function()
 			draw()
 		end
 		if not G.busy then
-			if G.arrows then
+			if G.arrows and myturn() then
 				Fish.others(fen, function()
 					return gen == G.gen
 				end)
@@ -1013,6 +1046,7 @@ local function review()
 		found.Text = G.note
 		if not ending(i) then
 			Fish.ask(G.fens[i], 12)
+			task.wait(0.35)
 		end
 		if gen ~= G.gen then
 			G.reading = false
@@ -1044,37 +1078,45 @@ go.Activated:Connect(function()
 	task.spawn(review)
 end)
 
-local small, closed = false, false
+local closed = false
 local cam = workspace.CurrentCamera
 local function layout()
 	local v = cam.ViewportSize
-	local tall = v.Y > v.X
+	local touch = Input.TouchEnabled
 	local size
-	if tall then
-		size = math.floor(math.min(v.X - 50, v.Y * 0.5, 520))
-		win.Size = UDim2.fromOffset(size + 34, math.min(size + 58 + 230, v.Y - 60))
-		side.Position, side.Size = UDim2.fromOffset(10, size + 10), UDim2.new(1, -20, 1, -size - 20)
+	if v.Y > v.X then
+		size = math.floor(math.min(v.X * 0.96 - 34, v.Y * 0.55, 620))
+		win.Size = UDim2.fromOffset(size + 34, math.floor(math.min(size + 330, v.Y * 0.88)))
+		top.Position, top.Size = UDim2.new(), UDim2.new(1, 0, 0, 38)
+		board.Position = UDim2.fromOffset(24, 40)
+		side.Position, side.Size = UDim2.fromOffset(8, size + 48), UDim2.new(1, -16, 1, -size - 56)
 	else
-		size = math.floor(math.min(v.Y - 70, v.X * 0.55, 520))
-		local wide = math.clamp(v.X - size - 70, 200, 270)
-		win.Size = UDim2.fromOffset(size + wide + 44, size + 48)
-		side.Position, side.Size = UDim2.fromOffset(size + 34, 0), UDim2.fromOffset(wide, size)
+		size = math.floor(math.min(v.Y * (touch and 0.94 or 0.8) - 16, v.X * 0.6, touch and 620 or 520))
+		local wide = math.floor(math.clamp(v.X * 0.9 - size - 42, 200, touch and 340 or 280))
+		win.Size = UDim2.fromOffset(size + wide + 42, size + 16)
+		top.Position, top.Size = UDim2.fromOffset(size + 32, 2), UDim2.fromOffset(wide + 8, 38)
+		board.Position = UDim2.fromOffset(24, 8)
+		side.Position, side.Size = UDim2.fromOffset(size + 34, 42), UDim2.fromOffset(wide, size - 34)
 	end
-	bar.Position, bar.Size = UDim2.fromOffset(10, 0), UDim2.fromOffset(10, size)
-	board.Position, board.Size = UDim2.fromOffset(24, 0), UDim2.fromOffset(size, size)
-	if small then
-		win.Size = UDim2.fromOffset(230, 38)
-	end
-	body.Visible = not small
+	board.Size = UDim2.fromOffset(size, size)
+	bar.Position, bar.Size = board.Position - UDim2.fromOffset(16, 0), UDim2.fromOffset(10, size)
 end
 local cut
 local links = {}
-local fold = button(top, "-", function() end, { Size = UDim2.fromOffset(34, 28), Position = UDim2.new(1, -78, 0, 5) })
-fold.Activated:Connect(function()
-	small = not small
-	fold.Text = small and "+" or "-"
-	state.Visible = not small
-	layout()
+local ball = new("TextButton", { Text = "\240\159\144\159", TextSize = 30, Font = Enum.Font.GothamBold, TextColor3 = C.ink, BackgroundColor3 = C.arrow, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 60, 0.4, 0), Size = UDim2.fromOffset(56, 56), Visible = false }, gui)
+new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, ball)
+new("UIStroke", { Color = C.ink, Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, ball)
+local moved = false
+local function show(open)
+	win.Visible, ball.Visible = open, not open
+end
+button(top, "-", function()
+	show(false)
+end, { Size = UDim2.fromOffset(34, 28), Position = UDim2.new(1, -78, 0, 5) })
+ball.Activated:Connect(function()
+	if not moved then
+		show(true)
+	end
 end)
 button(top, "X", function()
 	cut()
@@ -1091,15 +1133,21 @@ cut = function()
 	gui:Destroy()
 end
 local hold
-top.InputBegan:Connect(function(i)
-	if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
-		hold = { i.Position, win.Position, i }
-	end
-end)
+for _, o in ipairs({ top, ball }) do
+	o.InputBegan:Connect(function(i)
+		if i.UserInputType == Enum.UserInputType.MouseButton1 or i.UserInputType == Enum.UserInputType.Touch then
+			moved = false
+			hold = { i.Position, o == top and win.Position or ball.Position, i, o == top and win or ball }
+		end
+	end)
+end
 links[1] = Input.InputChanged:Connect(function(i)
 	if hold and (i.UserInputType == Enum.UserInputType.MouseMovement or i == hold[3]) then
 		local d, p = i.Position - hold[1], hold[2]
-		win.Position = UDim2.new(p.X.Scale, p.X.Offset + d.X, p.Y.Scale, p.Y.Offset + d.Y)
+		moved = moved or math.abs(d.X) + math.abs(d.Y) > 10
+		if moved then
+			hold[4].Position = UDim2.new(p.X.Scale, p.X.Offset + d.X, p.Y.Scale, p.Y.Offset + d.Y)
+		end
 	end
 end)
 links[2] = Input.InputEnded:Connect(function(i)
