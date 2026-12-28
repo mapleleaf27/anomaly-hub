@@ -1,12 +1,12 @@
 -- Find the Anomaly Hub v5.45
 -- Run it with your executor in Find The Anomaly. RightShift shows or hides the hub.
 -- Layout: changelog, then 1 executor functions, 2 UI library, 3 knowledge base, 4 rig analysis, 5 registries,
-local U,_a,_b,_c,_d,_e,_f,_g,_h,_i,_j,_k,_l,_m,_o,_p,_q,_r,_s,_t,_u,_v,_w,_x,_y,_z,_A,_B,_C,_D,_E,_F,_H,_I,_J,_K,_L,_M,_N,_O,_P,_Q,_R,_S=ipairs,table.insert,string.find,string.format,tostring,math.max,pairs,os.clock,table.concat,string.match,pcall,math.abs,math.min,string.lower,string.gsub,math.floor,string.sub,setmetatable,tonumber,table.sort,table.remove,workspace,UDim2.fromOffset,Vector3.new,UDim2.new,type,math.huge,math.clamp,math.deg,string.split,Color3.fromRGB,string.gmatch,task.delay,Vector2.new,typeof,table.clone,task.spawn,math.atan2,math.ceil,UDim2.fromScale,string.upper,math.sqrt,Instance.new,task.wait
+local U,_a,_b,_c,_d,_e,_f,_g,_h,_i,_j,_k,_l,_m,_o,_p,_q,_r,_s,_t,_u,_v,_w,_x,_y,_z,_A,_B,_C,_D,_E,_F,_H,_I,_J,_K,_L,_M,_N,_O,_P,_Q,_R,_S=ipairs,table.insert,string.find,string.format,tostring,math.max,pairs,os.clock,table.concat,string.match,pcall,math.abs,math.min,string.lower,string.gsub,math.floor,setmetatable,string.sub,tonumber,table.sort,table.remove,workspace,UDim2.fromOffset,Vector3.new,UDim2.new,type,math.huge,math.clamp,math.deg,string.split,Color3.fromRGB,string.gmatch,task.delay,Vector2.new,typeof,table.clone,task.spawn,math.atan2,math.ceil,UDim2.fromScale,string.upper,math.sqrt,Instance.new,task.wait
 local _T,_U,_V,_W,_X,_Y,_Z,_0,_1,_2,_3,_4="BasePart","HumanoidRootPart","table","UpperTorso","Instance","Model","string","Head","FindTheAnomalyHub","ParticleEmitter","Idle","SpecialMesh"
 ;(function()
 local hQ={}
 do
-local Jc,o0=_j(function()
+local Jc,o1=_j(function()
 local cm=game:GetService("Players")
 local lp=cm.LocalPlayer
 local t0=_g()
@@ -38,16 +38,16 @@ c.Parent=l
 g.Parent=lp:WaitForChild("PlayerGui")
 return g
 end)
-hQ.gui=Jc and o0 or nil
-function hQ.say(ax,gj,nu)
+hQ.gui=Jc and o1 or nil
+function hQ.say(ax,fW,nv)
 _j(function()
 local l=hQ.gui.Msg
 l.Text=ax
-l.TextColor3=gj and _E(255,120,120)or _E(235,235,240)
-l.Size=_w(_l(560,360+#ax),gj and 120 or 30)
+l.TextColor3=fW and _E(255,120,120)or _E(235,235,240)
+l.Size=_w(_l(560,360+#ax),fW and 120 or 30)
 end)
-if not nu then
-_H(gj and 30 or 8,function()
+if not nv then
+_H(fW and 30 or 8,function()
 _j(function()
 hQ.gui:Destroy()
 end)
@@ -55,7 +55,7 @@ end)
 end
 end
 end
-local Kr,qU=xpcall(function()
+local Kr,qV=xpcall(function()
 local d0={
 {"v5.45","Faster: when the game starts a tell, it now wakes every engine at once instead of waiting for the next check. Signals listens deeper: the train, the world, players and stored values, and learns if any of them give the anomaly away. My films and short report now show this too."},
 {"v5.44","Auto turn is now off unless I switch it on in the Auto tab, because it moved my camera while I played. Normal passengers looking at the ceiling are no longer marked for Look Up: my report showed how far they really tip their head. The Owl Neck, Lucky Shot and card vote fixes stay."},
@@ -76,7 +76,7 @@ _a(CI,getgenv())
 end
 end)
 _a(CI,_G)
-local KJ=_r({},{__index=function(_,k)
+local KJ=_q({},{__index=function(_,k)
 for _,e in U(CI)do
 local ok,v=_j(function()
 return e[k]
@@ -168,10 +168,10 @@ if wv~=nil and wv~=0 and wv~=10774254581 and wv~=10779792441 and not G.FTAHubAny
 warn("[Find the Anomaly Hub] This doesn't look like Find The Anomaly (game id ".._d(wv).."). Loading anyway.")
 hQ.say("This doesn't look like Find The Anomaly (game id ".._d(wv).."). Loading anyway.",false,true)
 end
-local K5,nc=_j(function()
+local K5,ne=_j(function()
 return game:IsLoaded()
 end)
-if K5 and not nc then
+if K5 and not ne then
 game.Loaded:Wait()
 end
 end
@@ -180,21 +180,21 @@ local G=X.genv()
 local dH=G.FTAHubLive
 G.FTAHubLive=nil
 if _z(dH)==_V and dH.close then
-local f7=false
+local f8=false
 _L(function()
 _j(dH.close)
-f7=true
+f8=true
 end)
 local t0=_g()
-while not f7 and _g()-t0<3 do
+while not f8 and _g()-t0<3 do
 _S(.1)
 end
 end
 _j(function()
 for _,bF in U({game:GetService("Players").LocalPlayer:FindFirstChildOfClass("PlayerGui"),game:GetService("CoreGui")})do
-for _,e2 in U(bF:GetChildren())do
-if e2:IsA("ScreenGui")and(e2.Name==_1 or(_q(e2.Name,1,7)=="FTAHub_"and e2.Name~="FTAHub_Boot"))then
-e2:Destroy()
+for _,e3 in U(bF:GetChildren())do
+if e3:IsA("ScreenGui")and(e3.Name==_1 or(_r(e3.Name,1,7)=="FTAHub_"and e3.Name~="FTAHub_Boot"))then
+e3:Destroy()
 end
 end
 end
@@ -214,7 +214,7 @@ local cm=game:GetService("Players")
 local gP=game:GetService("TweenService")
 local a7=game:GetService("UserInputService")
 local aF=game:GetService("RunService")
-local eZ=game:GetService("Lighting")
+local e1=game:GetService("Lighting")
 local bS=game:GetService("TeleportService")
 local af=cm.LocalPlayer
 while not af do
@@ -229,12 +229,12 @@ FontFamily="Gotham",
 local function kw(c)
 return .299*c.R+.587*c.G+.114*c.B
 end
-local function u6(c,xH)
-local mW=kw(c)>.5 and-1 or 1
+local function u7(c,xH)
+local mX=kw(c)>.5 and-1 or 1
 return Color3.new(
-_B(c.R+xH*mW,0,1),
-_B(c.G+xH*mW,0,1),
-_B(c.B+xH*mW,0,1)
+_B(c.R+xH*mX,0,1),
+_B(c.G+xH*mX,0,1),
+_B(c.B+xH*mX,0,1)
 )
 end
 local gQ={
@@ -264,7 +264,7 @@ local T=aT.Theme
 local function cL(r,g,b)
 return _E(r,g,b)
 end
-local v8={
+local v9={
 {Name="Anomaly",Background=cL(16,16,22),Accent=cL(235,64,90)},
 {Name="Midnight",Background=cL(12,15,26),Accent=cL(88,132,255)},
 {Name="Amethyst",Background=cL(20,15,28),Accent=cL(168,104,255)},
@@ -307,31 +307,31 @@ local v8={
 {Name="Latte (Light)",Background=cL(244,236,226),Accent=cL(150,90,50)},
 }
 aT.Presets={}
-for _,Bh in U(v8)do
+for _,Bh in U(v9)do
 local bg=Bh.Background
 local kN=kw(bg)>.5
 _a(aT.Presets,{
 Name=Bh.Name,
 Background=bg,
-Topbar=u6(bg,.025),
-Sidebar=u6(bg,.012),
-Element=u6(bg,.05),
-Stroke=u6(bg,.11),
+Topbar=u7(bg,.025),
+Sidebar=u7(bg,.012),
+Element=u7(bg,.05),
+Stroke=u7(bg,.11),
 Accent=Bh.Accent,
 Text=Bh.Text or(kN and cL(28,28,36)or cL(236,236,245)),
 SubText=Bh.SubText or(kN and cL(100,100,115)or cL(148,148,168)),
 })
 end
-local qQ={}
+local qR={}
 local xU={}
-local qT={}
-local uo={}
+local qU={}
+local uq={}
 local lI={}
 local aj={}
 local function F4(aP)
 return aP~=nil and aP:IsDescendantOf(game)
 end
-local function uY(ac,Ey)
+local function uZ(ac,Ey)
 for i=#ac,1,-1 do
 if not F4(Ey(ac[i]))then
 _u(ac,i)
@@ -339,26 +339,26 @@ end
 end
 end
 function aT:ApplyTheme()
-T.ElementHover=u6(T.Element,.035)
+T.ElementHover=u7(T.Element,.035)
 T.AccentDark=T.Accent:Lerp(T.Background,.55)
 T.Fonts=gQ[aT.FontFamily]or gQ["Gotham"]
-uY(qQ,function(e)return e.inst end)
-for _,e in U(qQ)do
+uZ(qR,function(e)return e.inst end)
+for _,e in U(qR)do
 e.inst[e.prop]=T[e.key]
 end
-uY(xU,function(i)return i end)
+uZ(xU,function(i)return i end)
 for _,aP in U(xU)do
 aP.BackgroundTransparency=aT.Transparency
 end
-uY(qT,function(e)return e.inst end)
-for _,e in U(qT)do
+uZ(qU,function(e)return e.inst end)
+for _,e in U(qU)do
 e.inst.Font=T.Fonts[e.weight]
 end
-uY(uo,function(e)return e.inst end)
-for _,e in U(uo)do
+uZ(uq,function(e)return e.inst end)
+for _,e in U(uq)do
 e.inst.CornerRadius=UDim.new(0,_p(e.base*aT.Rounding+.5))
 end
-uY(lI,function(e)return e.inst end)
+uZ(lI,function(e)return e.inst end)
 for _,e in U(lI)do
 _j(e.fn)
 end
@@ -386,11 +386,11 @@ eB=v
 elseif k=="Theme"then
 for dS,au in _f(v)do
 aP[dS]=T[au]
-_a(qQ,{inst=aP,prop=dS,key=au})
+_a(qR,{inst=aP,prop=dS,key=au})
 end
 elseif k=="Weight"then
 aP.Font=T.Fonts[v]
-_a(qT,{inst=aP,weight=v})
+_a(qU,{inst=aP,weight=v})
 elseif k=="Fade"then
 JI=v
 else
@@ -421,7 +421,7 @@ end
 local function cG(hW)
 hW=hW or 6
 local c=aJ("UICorner",{CornerRadius=UDim.new(0,_p(hW*aT.Rounding+.5))})
-_a(uo,{inst=c,base=hW})
+_a(uq,{inst=c,base=hW})
 return c
 end
 local function hU(au)
@@ -431,11 +431,11 @@ Thickness=1,
 ApplyStrokeMode=Enum.ApplyStrokeMode.Border,
 })
 end
-local function GO(aM,bC,t6,d5)
+local function GO(aM,bC,t7,d5)
 return aJ("UIPadding",{
 PaddingTop=UDim.new(0,aM or 0),
 PaddingRight=UDim.new(0,bC or aM or 0),
-PaddingBottom=UDim.new(0,t6 or aM or 0),
+PaddingBottom=UDim.new(0,t7 or aM or 0),
 PaddingLeft=UDim.new(0,d5 or bC or aM or 0),
 })
 end
@@ -451,7 +451,7 @@ if not ok then
 warn("[Find the Anomaly Hub] Callback error: ".._d(ht))
 end
 end
-local function nv(ce)
+local function nw(ce)
 return ce.UserInputType==Enum.UserInputType.MouseButton1
 or ce.UserInputType==Enum.UserInputType.Touch
 end
@@ -459,12 +459,12 @@ local function Hl(ce)
 return ce.UserInputType==Enum.UserInputType.MouseMovement
 or ce.UserInputType==Enum.UserInputType.Touch
 end
-local function yF(CW,sF)
+local function yF(CW,sG)
 CW.MouseEnter:Connect(function()
-cB(sF,{BackgroundColor3=T.ElementHover},.15)
+cB(sG,{BackgroundColor3=T.ElementHover},.15)
 end)
 CW.MouseLeave:Connect(function()
-cB(sF,{BackgroundColor3=T.Element},.15)
+cB(sG,{BackgroundColor3=T.Element},.15)
 end)
 end
 local function bE(bQ)
@@ -493,7 +493,7 @@ ZIndex=2,
 Parent=eB,
 })
 end
-function aT.ClampOnScreen(aU,dN,nu)
+function aT.ClampOnScreen(aU,dN,nv)
 local ok,aw=_j(function()
 local eB=aU.Parent
 local ps=eB and eB.AbsoluteSize
@@ -504,26 +504,26 @@ end
 local ap=aU.AnchorPoint or _I(0,0)
 local x=ps.X*dN.X.Scale+dN.X.Offset-ap.X*sz.X
 local y=ps.Y*dN.Y.Scale+dN.Y.Offset-ap.Y*sz.Y
-local kx,ky=_l(nu or sz.X,sz.X),_l(nu or sz.Y,sz.Y)
+local kx,ky=_l(nv or sz.X,sz.X),_l(nv or sz.Y,sz.Y)
 x=_B(x,_l(0,kx-sz.X),_e(0,ps.X-kx))
 y=_B(y,0,_e(0,ps.Y-ky))
 return _y(dN.X.Scale,x+ap.X*sz.X-ps.X*dN.X.Scale,dN.Y.Scale,y+ap.Y*sz.Y-ps.Y*dN.Y.Scale)
 end)
 return ok and aw or dN
 end
-local function gh(oZ,aU,fP)
+local function gi(o0,aU,fP)
 fP=fP or{}
-if _J(oZ)==_X then
-oZ={oZ}
+if _J(o0)==_X then
+o0={o0}
 end
-local eK,rZ,jH,be=nil,nil,nil,false
-local function tE(i)
+local eK,r0,jH,a8=nil,nil,nil,false
+local function tF(i)
 return i.UserInputType==Enum.UserInputType.MouseButton1
 end
-for _,Ht in U(oZ)do
+for _,Ht in U(o0)do
 _a(aj,Ht.InputBegan:Connect(function(ce)
-if nv(ce)and not eK then
-eK,rZ,jH,be=ce,ce.Position,aU.Position,false
+if nw(ce)and not eK then
+eK,r0,jH,a8=ce,ce.Position,aU.Position,false
 end
 end))
 end
@@ -531,13 +531,13 @@ _a(aj,a7.InputChanged:Connect(function(ce)
 if not eK then
 return
 end
-local aN=(tE(eK)and ce.UserInputType==Enum.UserInputType.MouseMovement)or ce==eK
+local aN=(tF(eK)and ce.UserInputType==Enum.UserInputType.MouseMovement)or ce==eK
 if aN then
-local yT=ce.Position-rZ
-if not be and _I(yT.X,yT.Y).Magnitude<6 then
+local yT=ce.Position-r0
+if not a8 and _I(yT.X,yT.Y).Magnitude<6 then
 return
 end
-be=true
+a8=true
 aU.Position=aT.ClampOnScreen(aU,_y(
 jH.X.Scale,jH.X.Offset+yT.X,
 jH.Y.Scale,jH.Y.Offset+yT.Y
@@ -545,32 +545,32 @@ jH.Y.Scale,jH.Y.Offset+yT.Y
 end
 end))
 _a(aj,a7.InputEnded:Connect(function(ce)
-if eK and(ce==eK or(tE(eK)and tE(ce)))then
-local uA=be
-eK,be=nil,false
+if eK and(ce==eK or(tF(eK)and tF(ce)))then
+local uB=a8
+eK,a8=nil,false
 if fP.onEnd then
-d8(fP.onEnd,uA)
+d8(fP.onEnd,uB)
 end
-if fP.onMoved and uA then
+if fP.onMoved and uB then
 d8(fP.onMoved)
 end
 end
 end))
 end
-local function oo(b6,C4,I9,yn,Ft)
+local function op(b6,C4,I9,yn,Ft)
 local mu=false
 local function AK(x)
 I9(_B((x-C4.AbsolutePosition.X)/_e(C4.AbsoluteSize.X,1),0,1))
 end
 b6.InputBegan:Connect(function(ce)
-if nv(ce)then
+if nw(ce)then
 mu=true
 if yn then yn()end
 AK(ce.Position.X)
 end
 end)
 _a(aj,a7.InputEnded:Connect(function(ce)
-if mu and nv(ce)then
+if mu and nw(ce)then
 mu=false
 if Ft then Ft()end
 end
@@ -582,21 +582,21 @@ end
 end))
 end
 local y8,Dx=470,310
-local kc,nS=40,128
-function aT:CreateWindow(qv)
-qv=qv or{}
-local nU=qv.Name or"Find the Anomaly Hub"
-local A5=qv.Subtitle or"v2.0"
-local rw=qv.ToggleKey or Enum.KeyCode.RightShift
+local kc,nT=40,128
+function aT:CreateWindow(qw)
+qw=qw or{}
+local nV=qw.Name or"Find the Anomaly Hub"
+local A5=qw.Subtitle or"v2.0"
+local rx=qw.ToggleKey or Enum.KeyCode.RightShift
 local am={Tabs={},CurrentTab=nil,OnDestroy={}}
 _j(function()
-for _,e2 in U(af.PlayerGui:GetChildren())do
-if e2.Name==_1 or e2.Name=="FTAHub_HUD"then
-e2:Destroy()
+for _,e3 in U(af.PlayerGui:GetChildren())do
+if e3.Name==_1 or e3.Name=="FTAHub_HUD"then
+e3:Destroy()
 end
 end
 end)
-local o0=aJ("ScreenGui",{
+local o1=aJ("ScreenGui",{
 Name=_1,
 ResetOnSpawn=false,
 IgnoreGuiInset=true,
@@ -604,7 +604,7 @@ ZIndexBehavior=Enum.ZIndexBehavior.Sibling,
 DisplayOrder=100,
 Parent=af:WaitForChild("PlayerGui"),
 })
-am.Gui=o0
+am.Gui=o1
 local c9=aJ("Frame",{
 Name="Main",
 Size=_w(y8,0),
@@ -613,7 +613,7 @@ AnchorPoint=_I(.5,.5),
 Theme={BackgroundColor3="Background"},
 Fade=true,
 ClipsDescendants=true,
-Parent=o0,
+Parent=o1,
 },{cG(10),hU()})
 local x4=aJ("UIScale",{Scale=1,Parent=c9})
 am.fit=1
@@ -643,14 +643,14 @@ Theme={BackgroundColor3="Stroke"},
 BorderSizePixel=0,
 Parent=jE,
 })
-local qq=aJ("Frame",{
+local qr=aJ("Frame",{
 Size=_w(12,12),
 Position=_y(0,13,.5,0),
 AnchorPoint=_I(0,.5),
 Theme={BackgroundColor3="Accent"},
 Parent=jE,
 },{cG(6)})
-local i9=aJ("UIStroke",{Theme={Color="Accent"},Thickness=2,Transparency=.2,Parent=qq})
+local i9=aJ("UIStroke",{Theme={Color="Accent"},Thickness=2,Transparency=.2,Parent=qr})
 gP:Create(
 i9,
 TweenInfo.new(.9,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),
@@ -659,7 +659,7 @@ TweenInfo.new(.9,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,true),
 bE({
 Size=_y(1,-140,0,18),
 Position=_w(34,4),
-Text=nU,
+Text=nV,
 Weight="Bold",
 TextSize=14,
 Parent=jE,
@@ -672,7 +672,7 @@ TextSize=11,
 Theme={TextColor3="SubText"},
 Parent=jE,
 })
-local function ru(ax,DM)
+local function rw(ax,DM)
 local b=aJ("TextButton",{
 Size=_w(28,28),
 Position=_y(1,DM,.5,0),
@@ -693,12 +693,12 @@ cB(b,{BackgroundTransparency=1,TextColor3=T.SubText},.15)
 end)
 return b
 end
-local CR=ru("×",-10)
-local w7=ru("–",-42)
+local CR=rw("×",-10)
+local w7=rw("–",-42)
 jE.Active=true
-gh(jE,c9,{keep=120})
+gi(jE,c9,{keep=120})
 local l3=aJ("Frame",{
-Size=_y(0,nS,1,-kc-1),
+Size=_y(0,nT,1,-kc-1),
 Position=_w(0,kc+1),
 Theme={BackgroundColor3="Sidebar"},
 Fade=true,
@@ -732,7 +732,7 @@ Fade=true,
 Parent=l3,
 },{cG(8)})
 l3.Active=true
-gh({l3,iY},c9,{keep=120})
+gi({l3,iY},c9,{keep=120})
 local HX=aJ("ImageLabel",{
 Size=_w(28,28),
 Position=_y(0,7,.5,0),
@@ -768,17 +768,17 @@ TextTruncate=Enum.TextTruncate.AtEnd,
 Parent=iY,
 })
 local EN=aJ("Frame",{
-Size=_y(1,-nS-1,1,-kc-1),
-Position=_w(nS+1,kc+1),
+Size=_y(1,-nT-1,1,-kc-1),
+Position=_w(nT+1,kc+1),
 BackgroundTransparency=1,
 Parent=c9,
 })
-local n7=aJ("Frame",{
+local n8=aJ("Frame",{
 Size=_y(0,290,1,-20),
 Position=_y(1,-12,1,-12),
 AnchorPoint=_I(1,1),
 BackgroundTransparency=1,
-Parent=o0,
+Parent=o1,
 },{
 aJ("UIListLayout",{
 Padding=UDim.new(0,8),
@@ -790,17 +790,17 @@ SortOrder=Enum.SortOrder.LayoutOrder,
 local k9=0
 function am:Notify(fA)
 fA=fA or{}
-local vO=fA.Duration or 4
+local vP=fA.Duration or 4
 k9=k9+1
 local bA=aJ("Frame",{
 Size=_y(1,0,0,0),
 AutomaticSize=Enum.AutomaticSize.Y,
 BackgroundTransparency=1,
 LayoutOrder=k9,
-Parent=n7,
+Parent=n8,
 })
 local dH={}
-for _,h in U(n7:GetChildren())do
+for _,h in U(n8:GetChildren())do
 if h:IsA("Frame")then
 _a(dH,h)
 end
@@ -813,7 +813,7 @@ dH[i]:Destroy()
 end
 local bx=_d(fA.Content or"")
 if#bx>900 then
-fA.Content=_q(bx,1,880).."\n... (more in the Logs tab)"
+fA.Content=_r(bx,1,880).."\n... (more in the Logs tab)"
 end
 local Al=aJ("Frame",{
 Size=_y(1,0,0,0),
@@ -862,24 +862,24 @@ BorderSizePixel=0,
 Parent=C4,
 })
 cB(Al,{Position=_y()},.4)
-cB(CC,{Size=_O(0,1)},vO,Enum.EasingStyle.Linear)
-_H(vO,function()
+cB(CC,{Size=_O(0,1)},vP,Enum.EasingStyle.Linear)
+_H(vP,function()
 if not F4(Al)then return end
 local aw=cB(Al,{Position=_y(1,320,0,0)},.35,Enum.EasingStyle.Quad)
 aw.Completed:Wait()
 bA:Destroy()
 end)
 end
-local uq=46
-local eR=aJ("TextButton",{
-Name="Bubble",Size=_w(uq,uq),AnchorPoint=_I(.5,.5),
+local uw=46
+local eS=aJ("TextButton",{
+Name="Bubble",Size=_w(uw,uw),AnchorPoint=_I(.5,.5),
 Position=_y(1,-40,0,90),Visible=false,Text="",AutoButtonColor=false,Active=true,
-Theme={BackgroundColor3="Topbar"},Parent=o0,
+Theme={BackgroundColor3="Topbar"},Parent=o1,
 },{hU("Accent")})
-aJ("UICorner",{CornerRadius=UDim.new(1,0),Parent=eR})
+aJ("UICorner",{CornerRadius=UDim.new(1,0),Parent=eS})
 local wP=aJ("Frame",{
 Name="RedDot",Size=_w(14,14),AnchorPoint=_I(.5,.5),Position=_O(.5,.5),
-BackgroundColor3=_E(235,45,45),BorderSizePixel=0,Parent=eR,
+BackgroundColor3=_E(235,45,45),BorderSizePixel=0,Parent=eS,
 })
 aJ("UICorner",{CornerRadius=UDim.new(1,0),Parent=wP})
 local D6=aJ("UIStroke",{Color=_E(235,45,45),Thickness=2,Transparency=.2,Parent=wP})
@@ -888,51 +888,51 @@ local aZ=TweenInfo.new(.55,Enum.EasingStyle.Sine,Enum.EasingDirection.InOut,-1,t
 gP:Create(wP,aZ,{BackgroundTransparency=.75}):Play()
 gP:Create(D6,aZ,{Thickness=7,Transparency=1}):Play()
 end)
-am.Bubble=eR
-local ga=false
-am.pending=_r({},{__mode="k"})
+am.Bubble=eS
+local ge=false
+am.pending=_q({},{__mode="k"})
 function am:IsOpen()
-return c9.Visible and not ga
+return c9.Visible and not ge
 end
 local function mq()
 for o,v in _f(am.pending)do
 _j(o.apply,v[1],v[2])
 end
-am.pending=_r({},{__mode="k"})
+am.pending=_q({},{__mode="k"})
 end
-local function vK()
+local function vL()
 return _w(y8,Dx)
 end
 function am:Collapse()
-if ga then
+if ge then
 return
 end
-ga=true
+ge=true
 if not am.BubbleMoved then
 _j(function()
 local c=w7.AbsolutePosition+w7.AbsoluteSize/2
-eR.Position=_w(c.X,c.Y)
+eS.Position=_w(c.X,c.Y)
 end)
 end
 c9.Visible=false
-eR.Visible=true
-eR.Position=aT.ClampOnScreen(eR,eR.Position)
-eR.Size=_w(0,0)
-cB(eR,{Size=_w(uq,uq)},.25)
+eS.Visible=true
+eS.Position=aT.ClampOnScreen(eS,eS.Position)
+eS.Size=_w(0,0)
+cB(eS,{Size=_w(uw,uw)},.25)
 end
 function am:Expand()
-ga=false
-eR.Visible=false
+ge=false
+eS.Visible=false
 c9.Visible=true
-c9.Size=vK()
+c9.Size=vL()
 c9.Position=aT.ClampOnScreen(c9,c9.Position,120)
 mq()
 end
-gh(eR,eR,{
-onEnd=function(be)
-if be then
+gi(eS,eS,{
+onEnd=function(a8)
+if a8 then
 am.BubbleMoved=true
-elseif ga then
+elseif ge then
 am:Expand()
 end
 end,
@@ -954,7 +954,7 @@ return nil
 end
 am.udim,am.toU=Gm,KQ
 function am:GetLayout()
-return{main=Gm(c9.Position),bubble=am.BubbleMoved and Gm(eR.Position)or nil,collapsed=ga}
+return{main=Gm(c9.Position),bubble=am.BubbleMoved and Gm(eS.Position)or nil,collapsed=ge}
 end
 function am:SetLayout(t)
 if _z(t)~=_V then
@@ -965,7 +965,7 @@ if m then
 c9.Position=aT.ClampOnScreen(c9,m,120)
 end
 if b then
-eR.Position=aT.ClampOnScreen(eR,b)
+eS.Position=aT.ClampOnScreen(eS,b)
 am.BubbleMoved=true
 end
 if t.collapsed==true then
@@ -976,7 +976,7 @@ function am.waitForScreen()
 local t0=_g()
 while _g()-t0<3 do
 local ok,vs=_j(function()
-return o0.AbsoluteSize
+return o1.AbsoluteSize
 end)
 if ok and vs and vs.X>0 and vs.Y>0 then
 return vs
@@ -988,7 +988,7 @@ end
 _L(function()
 am.waitForScreen()
 _j(function()
-local vs=o0.AbsoluteSize
+local vs=o1.AbsoluteSize
 if vs and vs.X>0 and vs.Y>0 then
 local KH=_l(1,(vs.X-20)/y8,(vs.Y-20)/Dx)
 if KH<1 then
@@ -998,17 +998,17 @@ end
 end
 end)
 end)
-local r0=false
+local r4=false
 function am:Destroy()
-if r0 then return end
-r0=true
+if r4 then return end
+r4=true
 for _,fn in U(am.OnDestroy)do
 d8(fn)
 end
 for _,c in U(aj)do
 c:Disconnect()
 end
-o0:Destroy()
+o1:Destroy()
 end
 CR.MouseButton1Click:Connect(function()
 local aw=cB(c9,{Size=_w(y8,0)},.3,Enum.EasingStyle.Quad)
@@ -1016,11 +1016,11 @@ aw.Completed:Wait()
 am:Destroy()
 end)
 function am:SetToggleKey(Eu)
-rw=Eu
+rx=Eu
 end
 _a(aj,a7.InputBegan:Connect(function(ce,ie)
-if not ie and ce.KeyCode==rw then
-if ga then
+if not ie and ce.KeyCode==rx then
+if ge then
 am:Expand()
 else
 c9.Visible=not c9.Visible
@@ -1030,11 +1030,11 @@ end
 end
 end
 end))
-cB(c9,{Size=vK()},.5)
+cB(c9,{Size=vL()},.5)
 function am:CreateTab(ah)
-local uh={}
+local uj={}
 local cW=0
-local function rJ()
+local function rK()
 cW=cW+1
 return cW
 end
@@ -1054,7 +1054,7 @@ Theme={BackgroundColor3="Accent"},
 BorderSizePixel=0,
 Parent=kW,
 },{cG(2)})
-local pz=bE({
+local pA=bE({
 Size=_y(1,-24,1,0),
 Position=_w(14,0),
 Text=ah,
@@ -1077,36 +1077,36 @@ Parent=EN,
 aJ("UIListLayout",{Padding=UDim.new(0,6),SortOrder=Enum.SortOrder.LayoutOrder}),
 GO(12,14,12,12),
 })
-uh.Page=Ea
-local function u3(i6)
-local bP=am.CurrentTab==uh
+uj.Page=Ea
+local function u4(i6)
+local bP=am.CurrentTab==uj
 local t=i6 and 0 or .2
 cB(kW,{BackgroundColor3=bP and T.Element or T.Sidebar},t)
-cB(pz,{TextColor3=bP and T.Text or T.SubText},t)
+cB(pA,{TextColor3=bP and T.Text or T.SubText},t)
 cB(zX,{Size=_w(3,bP and 16 or 0)},t)
 end
-uh.Paint=u3
-je(kW,function()u3(true)end)
+uj.Paint=u4
+je(kW,function()u4(true)end)
 local function select()
-am.CurrentTab=uh
+am.CurrentTab=uj
 for _,t in U(am.Tabs)do
-t.Page.Visible=(t==uh)
+t.Page.Visible=(t==uj)
 t.Paint()
 end
 Ea.CanvasPosition=_I()
 end
 kW.MouseEnter:Connect(function()
-if am.CurrentTab~=uh then
-cB(pz,{TextColor3=T.Text},.15)
+if am.CurrentTab~=uj then
+cB(pA,{TextColor3=T.Text},.15)
 end
 end)
 kW.MouseLeave:Connect(function()
-if am.CurrentTab~=uh then
-cB(pz,{TextColor3=T.SubText},.15)
+if am.CurrentTab~=uj then
+cB(pA,{TextColor3=T.SubText},.15)
 end
 end)
 kW.MouseButton1Click:Connect(select)
-_a(am.Tabs,uh)
+_a(am.Tabs,uj)
 if#am.Tabs==1 then
 select()
 end
@@ -1115,7 +1115,7 @@ return aJ("Frame",{
 Size=_y(1,0,0,Hr or 38),
 Theme={BackgroundColor3="Element"},
 Fade=true,
-LayoutOrder=rJ(),
+LayoutOrder=rK(),
 Parent=Ea,
 },{cG(6),hU()})
 end
@@ -1128,7 +1128,7 @@ TextTruncate=Enum.TextTruncate.AtEnd,
 Parent=eB,
 })
 end
-function uh:CreateSection(ax)
+function uj:CreateSection(ax)
 local Hf=bE({
 Size=_y(1,0,0,24),
 Text=_P(ax),
@@ -1136,16 +1136,16 @@ Weight="Bold",
 TextSize=11,
 Theme={TextColor3="SubText"},
 TextYAlignment=Enum.TextYAlignment.Bottom,
-LayoutOrder=rJ(),
+LayoutOrder=rK(),
 Parent=Ea,
 })
 return{
-Set=function(_,s6)
-Hf.Text=_P(s6)
+Set=function(_,s7)
+Hf.Text=_P(s7)
 end,
 }
 end
-function uh:CreateButton(fA)
+function uj:CreateButton(fA)
 local aU=dw(38)
 local Hf=gV(aU,fA.Name or"Button")
 bE({
@@ -1186,11 +1186,11 @@ Hf.Text=Ee
 end,
 }
 end
-function uh:CreateToggle(fA)
+function uj:CreateToggle(fA)
 local jp=fA.CurrentValue==true
 local aU=dw(38)
 gV(aU,fA.Name or"Toggle")
-local pu=aJ("Frame",{
+local px=aJ("Frame",{
 Size=_w(40,20),
 Position=_y(1,-12,.5,0),
 AnchorPoint=_I(1,.5),
@@ -1202,39 +1202,39 @@ Size=_w(14,14),
 Position=_y(0,3,.5,0),
 AnchorPoint=_I(0,.5),
 BackgroundColor3=T.SubText,
-Parent=pu,
+Parent=px,
 },{cG(7)})
 local lP=gZ(aU)
 yF(lP,aU)
-local ug={CurrentValue=jp}
+local uh={CurrentValue=jp}
 local function g7(i6)
 local t=i6 and 0 or .2
 if jp then
-cB(pu,{BackgroundColor3=T.Accent},t)
+cB(px,{BackgroundColor3=T.Accent},t)
 cB(zU,{Position=_y(1,-17,.5,0),BackgroundColor3=Color3.new(1,1,1)},t)
 else
-cB(pu,{BackgroundColor3=T.Background},t)
+cB(px,{BackgroundColor3=T.Background},t)
 cB(zU,{Position=_y(0,3,.5,0),BackgroundColor3=T.SubText},t)
 end
 end
 je(aU,function()g7(true)end)
-function ug:Set(jh,kZ)
+function uh:Set(jh,kZ)
 jp=jh==true
-ug.CurrentValue=jp
+uh.CurrentValue=jp
 g7()
 if not kZ then
 _L(d8,fA.Callback,jp)
 end
 end
 lP.MouseButton1Click:Connect(function()
-ug:Set(not jp)
+uh:Set(not jp)
 end)
 g7(true)
-return ug
+return uh
 end
-function uh:CreateSlider(fA)
-local n3=fA.Range or{0,100}
-local zQ,Fz=n3[1],n3[2]
+function uj:CreateSlider(fA)
+local n4=fA.Range or{0,100}
+local zQ,Fz=n4[1],n4[2]
 local Mq=fA.Increment or 1
 local Gv=fA.Suffix and(" "..fA.Suffix)or""
 local jh=_B(fA.CurrentValue or zQ,zQ,Fz)
@@ -1246,7 +1246,7 @@ Text=fA.Name or"Slider",
 TextTruncate=Enum.TextTruncate.AtEnd,
 Parent=aU,
 })
-local o9=bE({
+local pd=bE({
 Size=_w(120,18),
 Position=_y(1,-12,0,8),
 AnchorPoint=_I(1,0),
@@ -1276,13 +1276,13 @@ BackgroundColor3=Color3.new(1,1,1),
 Parent=C4,
 },{cG(6)})
 local b6=gZ(aU,_y(1,0,0,26),_y(0,0,1,-26))
-local qO={CurrentValue=jh}
+local qP={CurrentValue=jh}
 local function g7(i6)
-local sY=(Fz==zQ)and 0 or(jh-zQ)/(Fz-zQ)
+local sZ=(Fz==zQ)and 0 or(jh-zQ)/(Fz-zQ)
 local t=i6 and 0 or .08
-cB(CC,{Size=_O(sY,1)},t)
-cB(zU,{Position=_O(sY,.5)},t)
-o9.Text=_c("%g",jh)..Gv
+cB(CC,{Size=_O(sZ,1)},t)
+cB(zU,{Position=_O(sZ,.5)},t)
+pd.Text=_c("%g",jh)..Gv
 end
 local function aE(v)
 v=_B(v,zQ,Fz)
@@ -1290,18 +1290,18 @@ v=_p((v-zQ)/Mq+.5)*Mq+zQ
 v=_B(v,zQ,Fz)
 return _s(_c("%.4f",v))
 end
-function qO:Set(v,kZ)
+function qP:Set(v,kZ)
 v=aE(v)
 if v==jh then return end
 jh=v
-qO.CurrentValue=v
+qP.CurrentValue=v
 g7()
 if not kZ then
 _L(d8,fA.Callback,v)
 end
 end
-oo(b6,C4,function(sY)
-qO:Set(zQ+(Fz-zQ)*sY)
+op(b6,C4,function(sZ)
+qP:Set(zQ+(Fz-zQ)*sZ)
 end,function()
 cB(zU,{Size=_w(15,15)},.1)
 end,function()
@@ -1314,22 +1314,22 @@ b6.MouseLeave:Connect(function()
 cB(aU,{BackgroundColor3=T.Element},.15)
 end)
 jh=aE(jh)
-qO.CurrentValue=jh
+qP.CurrentValue=jh
 g7(true)
-return qO
+return qP
 end
-function uh:CreateDropdown(fA)
-local oU=fA.Options or{}
+function uj:CreateDropdown(fA)
+local oV=fA.Options or{}
 local Fy=fA.MultipleOptions==true
 local bP=fA.CurrentOption or{}
 if _z(bP)~=_V then
 bP={bP}
 end
-local sZ=false
+local s3=false
 local aU=dw(38)
 aU.ClipsDescendants=true
 gV(aU,fA.Name or"Dropdown",.5)
-local o9=bE({
+local pd=bE({
 Size=_y(.5,-36,0,38),
 Position=_y(1,-32,0,0),
 AnchorPoint=_I(1,0),
@@ -1349,8 +1349,8 @@ Theme={TextColor3="SubText"},
 TextXAlignment=Enum.TextXAlignment.Center,
 Parent=aU,
 })
-local qe=gZ(aU,_y(1,0,0,38))
-yF(qe,aU)
+local qf=gZ(aU,_y(1,0,0,38))
+yF(qf,aU)
 local ac=aJ("Frame",{
 Size=_y(1,-16,0,0),
 Position=_w(8,42),
@@ -1361,13 +1361,13 @@ Parent=aU,
 aJ("UIListLayout",{Padding=UDim.new(0,4),SortOrder=Enum.SortOrder.LayoutOrder}),
 })
 local iH={CurrentOption=bP}
-local gg={}
+local gh={}
 local function xf(o)
 return table.find(bP,o)~=nil
 end
-local function oQ(i6)
-o9.Text=(#bP==0)and"None"or _h(bP,", ")
-for o,b in _f(gg)do
+local function oR(i6)
+pd.Text=(#bP==0)and"None"or _h(bP,", ")
+for o,b in _f(gh)do
 local on=xf(o)
 cB(b,{
 BackgroundColor3=on and T.AccentDark or T.Background,
@@ -1375,12 +1375,12 @@ TextColor3=on and T.Text or T.SubText,
 },i6 and 0 or .15)
 end
 end
-je(aU,function()oQ(true)end)
+je(aU,function()oR(true)end)
 local function w2()
-return 38+4+#oU*30+6
+return 38+4+#oV*30+6
 end
-local function sM(v)
-sZ=v
+local function sN(v)
+s3=v
 cB(aU,{Size=_y(1,0,0,v and w2()or 38)},.25)
 cB(J3,{Rotation=v and 180 or 0},.25)
 end
@@ -1392,11 +1392,11 @@ _L(d8,fA.Callback,bP[1])
 end
 end
 local function FX()
-for _,b in _f(gg)do
+for _,b in _f(gh)do
 b:Destroy()
 end
-gg={}
-for i,o in U(oU)do
+gh={}
+for i,o in U(oV)do
 local b=aJ("TextButton",{
 Size=_y(1,0,0,26),
 BackgroundColor3=T.Background,
@@ -1418,45 +1418,45 @@ _a(bP,o)
 end
 else
 bP={o}
-sM(false)
+sN(false)
 end
 iH.CurrentOption=bP
-oQ()
+oR()
 JH()
 end)
-gg[o]=b
+gh[o]=b
 end
-oQ(true)
+oR(true)
 end
-qe.MouseButton1Click:Connect(function()
-sM(not sZ)
+qf.MouseButton1Click:Connect(function()
+sN(not s3)
 end)
 function iH:Set(K3,kZ)
 bP=_z(K3)==_V and K3 or{K3}
 iH.CurrentOption=bP
-oQ()
+oR()
 if not kZ then JH()end
 end
 function iH:Refresh(w3)
-oU=w3 or{}
+oV=w3 or{}
 local he={}
 for _,o in U(bP)do
-if table.find(oU,o)then
+if table.find(oV,o)then
 _a(he,o)
 end
 end
 bP=he
 iH.CurrentOption=bP
 FX()
-if sZ then sM(true)end
+if s3 then sN(true)end
 end
 FX()
 return iH
 end
-function uh:CreateInput(fA)
+function uj:CreateInput(fA)
 local aU=dw(38)
 gV(aU,fA.Name or"Input",.5)
-local nK=hU()
+local nL=hU()
 local JX=aJ("TextBox",{
 Size=_y(.45,0,0,24),
 Position=_y(1,-8,.5,0),
@@ -1470,12 +1470,12 @@ TextXAlignment=Enum.TextXAlignment.Left,
 ClearTextOnFocus=false,
 ClipsDescendants=true,
 Parent=aU,
-},{cG(5),nK,GO(0,8,0,8)})
+},{cG(5),nL,GO(0,8,0,8)})
 JX.Focused:Connect(function()
-cB(nK,{Color=T.Accent},.15)
+cB(nL,{Color=T.Accent},.15)
 end)
 JX.FocusLost:Connect(function()
-cB(nK,{Color=T.Stroke},.15)
+cB(nL,{Color=T.Stroke},.15)
 _L(d8,fA.Callback,JX.Text)
 if fA.RemoveTextAfterFocusLost then
 JX.Text=""
@@ -1487,12 +1487,12 @@ JX.Text=ax
 end,
 }
 end
-function uh:CreateKeybind(fA)
+function uj:CreateKeybind(fA)
 local au=fA.CurrentKeybind or"Q"
 local aU=dw(38)
 gV(aU,fA.Name or"Keybind",.6)
-local nt=hU()
-local tC=aJ("TextButton",{
+local nu=hU()
+local tD=aJ("TextButton",{
 Size=_w(84,24),
 Position=_y(1,-8,.5,0),
 AnchorPoint=_I(1,.5),
@@ -1502,29 +1502,29 @@ Text=au,
 Weight="Bold",
 TextSize=11,
 Parent=aU,
-},{cG(5),nt})
-local ng=false
-local o5={CurrentKeybind=au}
-tC.MouseButton1Click:Connect(function()
-ng=true
-tC.Text="..."
-cB(nt,{Color=T.Accent},.15)
+},{cG(5),nu})
+local nh=false
+local o6={CurrentKeybind=au}
+tD.MouseButton1Click:Connect(function()
+nh=true
+tD.Text="..."
+cB(nu,{Color=T.Accent},.15)
 end)
-function o5:Set(G0)
+function o6:Set(G0)
 au=G0
-o5.CurrentKeybind=au
-tC.Text=au
+o6.CurrentKeybind=au
+tD.Text=au
 _L(d8,fA.ChangedCallback,au)
 end
 _a(aj,a7.InputBegan:Connect(function(ce,ie)
-if ng then
+if nh then
 if ce.UserInputType==Enum.UserInputType.Keyboard then
-ng=false
-cB(nt,{Color=T.Stroke},.15)
+nh=false
+cB(nu,{Color=T.Stroke},.15)
 if ce.KeyCode==Enum.KeyCode.Escape then
-tC.Text=au
+tD.Text=au
 else
-o5:Set(ce.KeyCode.Name)
+o6:Set(ce.KeyCode.Name)
 end
 end
 return
@@ -1535,12 +1535,12 @@ and ce.KeyCode.Name==au then
 _L(d8,fA.Callback,au)
 end
 end))
-return o5
+return o6
 end
-function uh:CreateColorPicker(fA)
+function uj:CreateColorPicker(fA)
 local j5=fA.Color or Color3.new(1,1,1)
-local sZ=false
-local qR={Color=j5}
+local s3=false
+local qS={Color=j5}
 local aU=dw(38)
 aU.ClipsDescendants=true
 gV(aU,fA.Name or"Colour",.6)
@@ -1551,11 +1551,11 @@ AnchorPoint=_I(1,.5),
 BackgroundColor3=j5,
 Parent=aU,
 },{cG(4),hU()})
-local qe=gZ(aU,_y(1,0,0,38))
-yF(qe,aU)
+local qf=gZ(aU,_y(1,0,0,38))
+yF(qf,aU)
 local MG=24
-local re={cL(235,70,70),cL(70,200,110),cL(80,140,255)}
-local vU={}
+local ri={cL(235,70,70),cL(70,200,110),cL(80,140,255)}
+local vV={}
 local g7
 for i,He in U({"R","G","B"})do
 local y=44+(i-1)*MG
@@ -1576,11 +1576,11 @@ Parent=aU,
 },{cG(3)})
 local CC=aJ("Frame",{
 Size=_O(0,1),
-BackgroundColor3=re[i],
+BackgroundColor3=ri[i],
 BorderSizePixel=0,
 Parent=C4,
 },{cG(3)})
-local rq=bE({
+local ru=bE({
 Size=_w(36,18),
 Position=_y(1,-12,0,y),
 AnchorPoint=_I(1,0),
@@ -1590,11 +1590,11 @@ TextXAlignment=Enum.TextXAlignment.Right,
 Parent=aU,
 })
 local b6=gZ(aU,_y(1,-84,0,18),_w(32,y))
-vU[i]={fill=CC,val=rq}
-oo(b6,C4,function(p)
-local qw={j5.R,j5.G,j5.B}
-qw[i]=p
-qR:Set(Color3.new(qw[1],qw[2],qw[3]))
+vV[i]={fill=CC,val=ru}
+op(b6,C4,function(p)
+local qx={j5.R,j5.G,j5.B}
+qx[i]=p
+qS:Set(Color3.new(qx[1],qx[2],qx[3]))
 end)
 end
 local Hq=44+3*MG+2
@@ -1619,16 +1619,16 @@ Parent=aU,
 },{cG(5),hU()})
 g7=function()
 Gu.BackgroundColor3=j5
-local qw={j5.R,j5.G,j5.B}
-for i,ch in U(vU)do
-ch.fill.Size=_O(qw[i],1)
-ch.val.Text=_d(_p(qw[i]*255+.5))
+local qx={j5.R,j5.G,j5.B}
+for i,ch in U(vV)do
+ch.fill.Size=_O(qx[i],1)
+ch.val.Text=_d(_p(qx[i]*255+.5))
 end
 xj.Text="#".._P(j5:ToHex())
 end
-function qR:Set(c,kZ)
+function qS:Set(c,kZ)
 j5=c
-qR.Color=c
+qS.Color=c
 g7()
 if not kZ then
 _L(d8,fA.Callback,c)
@@ -1638,19 +1638,19 @@ xj.FocusLost:Connect(function()
 local ji=_o(xj.Text,"#","")
 local ok,c=_j(Color3.fromHex,ji)
 if ok and c then
-qR:Set(c)
+qS:Set(c)
 else
 g7()
 end
 end)
-qe.MouseButton1Click:Connect(function()
-sZ=not sZ
-cB(aU,{Size=_y(1,0,0,sZ and(Hq+32)or 38)},.25)
+qf.MouseButton1Click:Connect(function()
+s3=not s3
+cB(aU,{Size=_y(1,0,0,s3 and(Hq+32)or 38)},.25)
 end)
 g7()
-return qR
+return qS
 end
-function uh:CreateLabel(ax)
+function uj:CreateLabel(ax)
 local aU=dw(0)
 aU.AutomaticSize=Enum.AutomaticSize.Y
 GO(10,12,10,12).Parent=aU
@@ -1664,17 +1664,17 @@ RichText=true,
 Parent=aU,
 })
 return{
-Set=function(_,s6)
-Hf.Text=s6
+Set=function(_,s7)
+Hf.Text=s7
 end,
 }
 end
-function uh:CreateParagraph(fA)
+function uj:CreateParagraph(fA)
 local aU=dw(0)
 aU.AutomaticSize=Enum.AutomaticSize.Y
 GO(10,12,10,12).Parent=aU
 aJ("UIListLayout",{Padding=UDim.new(0,4),SortOrder=Enum.SortOrder.LayoutOrder,Parent=aU})
-local px=bE({
+local py=bE({
 Size=_y(1,0,0,0),
 AutomaticSize=Enum.AutomaticSize.Y,
 Text=fA.Title or"",
@@ -1683,7 +1683,7 @@ TextWrapped=true,
 LayoutOrder=1,
 Parent=aU,
 })
-local t7=bE({
+local t8=bE({
 Size=_y(1,0,0,0),
 AutomaticSize=Enum.AutomaticSize.Y,
 Text=fA.Content or"",
@@ -1695,16 +1695,16 @@ Parent=aU,
 })
 local e5={}
 function e5.apply(t,b)
-if px.Text~=t then
-px.Text=t
+if py.Text~=t then
+py.Text=t
 end
-if t7.Text~=b then
-t7.Text=b
+if t8.Text~=b then
+t8.Text=b
 end
 end
 function e5.Set(_,BR)
-local t=BR.Title or(am.pending[e5]and am.pending[e5][1])or px.Text
-local b=BR.Content or(am.pending[e5]and am.pending[e5][2])or t7.Text
+local t=BR.Title or(am.pending[e5]and am.pending[e5][1])or py.Text
+local b=BR.Content or(am.pending[e5]and am.pending[e5][2])or t8.Text
 if am.IsOpen and not am:IsOpen()then
 am.pending[e5]={t,b}
 return
@@ -1714,11 +1714,11 @@ e5.apply(t,b)
 end
 return e5
 end
-return uh
+return uj
 end
 return am
 end
-local a9={DL="Distorted Limb",IM="Illogical Motion",SN="Supernatural",EV="Event",["?"]="Unknown"}
+local ba={DL="Distorted Limb",IM="Illogical Motion",SN="Supernatural",EV="Event",["?"]="Unknown"}
 local Az={
 {1,"Owl Neck","DL","Head turns further than a human neck allows while the body faces ahead.",{"owlNeck"}},
 {2,"The Stretcher","DL","Gap between collar and head. The neck is far too long.",{"neckLong"}},
@@ -1794,19 +1794,19 @@ local Az={
 {"?","The Ambush","EV","Ambush: one passenger waits to jump you (a fight with a key to press).",{"standUp","snapStare"},"ambush"},
 {"65-69","Undocumented","?","Cases 65, 66, 67 and 69 aren't fully documented. Seen in play: a limb turning invisible (always the anomaly, often in Flashlight), standing up when no event asks for it.",{"invisibleLimb","standUp"}},
 }
-local fW,bB={},{}
+local fX,bB={},{}
 for _,c in U(Az)do
 local eF={
-id=c[1],name=c[2],cat=c[3],category=a9[c[3]],
+id=c[1],name=c[2],cat=c[3],category=ba[c[3]],
 clue=c[4],tells=c[5],event=c[6],
 }
-_a(fW,eF)
+_a(fX,eF)
 if _z(c[1])=="number"then
 bB[c[1]]=eF
 end
 bB[c[2]]=eF
 end
-local function qA(eF)
+local function qB(eF)
 if not eF then
 return"Unknown"
 end
@@ -1848,7 +1848,7 @@ success={"ELIMINATED","ANOMALY DISCOVERED","NEW ANOMALY","CORRECT","CLEARED","WE
 failure={"WRONG","HUMAN","MISTAKE","INCORRECT","NOT AN ANOMALY","LIFE LOST"},
 timeout={"TIME'S UP","TIME UP","TOO LATE","MISSED"},
 }
-local rj={
+local rm={
 {family="hands",words={"ARM","HAND","WRIST","FINGER","SLEEVE"}},
 {family="head",words={"HEAD","NECK","FACE","COLLAR","EYES","GRIN"}},
 {family="legs",words={"LEG","KNEE","FEET","FOOT"}},
@@ -1858,12 +1858,12 @@ local rj={
 {family="motion",words={"MOVE","LOOK AWAY","TURN","TWITCH","SEAT"}},
 {family="objects",words={"PHONE","CUP","BOOK","BAG","PAPER","PEN","SANDWICH","TICKET","WATCH"}},
 }
-local gH={cache=_r({},{__mode="k"}),now=0}
+local gH={cache=_q({},{__mode="k"}),now=0}
 function gH.changedAt(aX)
 local c=gH.cache[aX]
 return c and c.changedAt or-100
 end
-local function oF(aP,aX)
+local function oG(aP,aX)
 local p=aP.Parent
 while p and p~=aX do
 if p:IsA("Accessory")or p:IsA("Tool")then
@@ -1962,17 +1962,17 @@ end
 return FT
 end
 function gH.analyze(aX)
-local bi,oS,hg,ni,hP={},{},{},{},{}
+local bi,oT,hg,nq,hP={},{},{},{},{}
 for _,d in U(aX:GetDescendants())do
 if d:IsA(_T)then
-if not oF(d,aX)then
+if not oG(d,aX)then
 _a(bi,d)
-oS[d]=true
+oT[d]=true
 end
 elseif d:IsA("JointInstance")or d:IsA("WeldConstraint")then
 _a(hg,d)
 elseif d:IsA("Light")then
-_a(ni,d)
+_a(nq,d)
 elseif d:IsA("Accessory")then
 _a(hP,d)
 end
@@ -1980,58 +1980,58 @@ end
 if#bi<2 then
 return nil
 end
-local qM={}
+local qN={}
 for _,p in U(bi)do
-qM[p]={}
+qN[p]={}
 end
 for _,j in U(hg)do
 local a,b=j.Part0,j.Part1
-if a and b and a~=b and oS[a]and oS[b]then
-_a(qM[a],{part=b,joint=j})
-_a(qM[b],{part=a,joint=j})
+if a and b and a~=b and oT[a]and oT[b]then
+_a(qN[a],{part=b,joint=j})
+_a(qN[b],{part=a,joint=j})
 end
 end
 local ia=aX:FindFirstChildOfClass("Humanoid")
 local bF=(ia and ia.RootPart)or aX.PrimaryPart
-if bF and not oS[bF]then
+if bF and not oT[bF]then
 bF=nil
 end
 local d6,ag
 for _,p in U(bi)do
-if p~=bF or#qM[p]>=3 then
-local s=#qM[p]*1000+iL(p)
+if p~=bF or#qN[p]>=3 then
+local s=#qN[p]*1000+iL(p)
 if not ag or s>ag then
 d6,ag=p,s
 end
 end
 end
-if not d6 or#qM[d6]<2 then
+if not d6 or#qN[d6]<2 then
 local a0=aX:FindFirstChild(_0)
 local t2=aX:FindFirstChild(_W)or aX:FindFirstChild("Torso")
 if a0 and t2 and a0:IsA(_T)and t2:IsA(_T)then
 return{
 torso=t2,head=a0,root=bF or t2,arms={},legs={},props={},hands={},
 body=bi,loose=0,handCount=0,limbCount=0,skin=a0.Color,
-lights=ni,accessories=hP,fallback=true,faces={},
+lights=nq,accessories=hP,fallback=true,faces={},
 }
 end
 return nil
 end
 bF=bF or d6
-local eV={[d6]=true,[bF]=true}
+local eW={[d6]=true,[bF]=true}
 local tv=iL(d6)
-for _,ac in U({qM[d6],qM[bF]})do
+for _,ac in U({qN[d6],qN[bF]})do
 for _,n in U(ac)do
-if#qM[n.part]>=3 and iL(n.part)>=tv*.15 then
-eV[n.part]=true
+if#qN[n.part]>=3 and iL(n.part)>=tv*.15 then
+eW[n.part]=true
 end
 end
 end
 local aC,Cb={},{}
-for c in _f(eV)do
-for _,n in U(qM[c])do
+for c in _f(eW)do
+for _,n in U(qN[c])do
 local L=n.part
-if not eV[L]and not aC[L]then
+if not eW[L]and not aC[L]then
 local bO={base=L,joint=n.joint,parts={},leaves={},parentOf={[L]=c},jointOf={[L]=n.joint}}
 aC[L]=true
 local Bv,qi={L},1
@@ -2040,9 +2040,9 @@ local p=Bv[qi]
 qi=qi+1
 _a(bO.parts,p)
 local j6=0
-for _,e in U(qM[p])do
+for _,e in U(qN[p])do
 local q=e.part
-if not eV[q]and not aC[q]then
+if not eW[q]and not aC[q]then
 aC[q]=true
 bO.parentOf[q]=p
 bO.jointOf[q]=e.joint
@@ -2058,16 +2058,16 @@ _a(Cb,bO)
 end
 end
 end
-local rM=aX:FindFirstChild(_0)
-local hj,nB
+local rN=aX:FindFirstChild(_0)
+local hj,nC
 for _,bO in U(Cb)do
 local gU=d6.CFrame:PointToObjectSpace(bO.base.Position)
 local s=gU.Y-1.5*_k(gU.X)
-if rM and table.find(bO.parts,rM)then
+if rN and table.find(bO.parts,rN)then
 s=s+1000
 end
-if not nB or s>nB then
-hj,nB=bO,s
+if not nC or s>nC then
+hj,nC=bO,s
 end
 end
 if not hj then
@@ -2079,67 +2079,67 @@ if iL(p)>iL(a0)then
 a0=p
 end
 end
-local sJ=a0.Color
-local function p7(p,fa,bA)
-local DE=(bA and gY(bA.Color,sJ)<.05)and .12 or .35
+local sK=a0.Color
+local function p8(p,fa,bA)
+local DE=(bA and gY(bA.Color,sK)<.05)and .12 or .35
 return not(fa and fa:IsA("Motor6D"))
-and gY(p.Color,sJ)>DE
+and gY(p.Color,sK)>DE
 and iL(p)<tv*.2
 end
 local aZ={
-root=bF,torso=d6,head=a0,skin=sJ,lights=ni,accessories=hP,
+root=bF,torso=d6,head=a0,skin=sK,lights=nq,accessories=hP,
 arms={},legs={},props={},body={},hands={},handCount=0,loose=0,faces={},
 neckJoint=hj.joint,neckBase=hj.base,
 }
-local function qg(p,bO)
+local function qh(p,bO)
 local sz=p.Size
 local lo,hi=_l(sz.X,sz.Y,sz.Z),_e(sz.X,sz.Y,sz.Z)
 if hi<=0 or lo/hi<.3 then
 return false
 end
-return gY(p.Color,sJ)<.25 or gY(p.Color,bO.base.Color)<.12
+return gY(p.Color,sK)<.25 or gY(p.Color,bO.base.Color)<.12
 end
 local kq={}
 for _,bO in U(Cb)do
 if bO~=hj then
-if#bO.parts<=2 and p7(bO.base,bO.joint)then
+if#bO.parts<=2 and p8(bO.base,bO.joint)then
 for _,p in U(bO.parts)do
 _a(aZ.props,{part=p,holder=nil,kind=dW(p,p)})
 kq[p]=true
 end
 else
-local nE={}
+local nF={}
 for _,ei in U(bO.leaves)do
-if ei~=bO.base and p7(ei,bO.jointOf[ei],bO.parentOf[ei])then
+if ei~=bO.base and p8(ei,bO.jointOf[ei],bO.parentOf[ei])then
 kq[ei]=true
 local bA=bO.parentOf[ei]
 bO.propHolder=bO.propHolder or bA
 _a(aZ.props,{part=ei,holder=bA,kind=dW(ei,ei)})
 else
-_a(nE,ei)
+_a(nF,ei)
 end
 end
 for _,ei in U(bO.leaves)do
 local bA=kq[ei]and bO.parentOf[ei]
-if bA and bA~=bO.base and not table.find(nE,bA)then
-local rI=true
+if bA and bA~=bO.base and not table.find(nF,bA)then
+local rJ=true
 for q,I4 in _f(bO.parentOf)do
 if I4==bA and not kq[q]then
-rI=false
+rJ=false
 end
 end
-if rI then
-_a(nE,bA)
+if rJ then
+_a(nF,bA)
 end
 end
 end
-if#nE>=1 then
+if#nF>=1 then
 local he,lD={},{}
 local function ER(bA)
-for _,dJ in U(nE)do
+for _,dJ in U(nF)do
 local q,Hn=bO.parentOf[dJ],0
 while q and Hn<12 do
-if q==bA and qg(dJ,bO)then
+if q==bA and qh(dJ,bO)then
 return true
 end
 q,Hn=bO.parentOf[q],Hn+1
@@ -2147,13 +2147,13 @@ end
 end
 return false
 end
-for _,e in U(nE)do
-if qg(e,bO)then
+for _,e in U(nF)do
+if qh(e,bO)then
 _a(he,e)
 else
 _a(lD,e)
 local bA=bO.parentOf[e]
-if bA and bA~=bO.base and qg(bA,bO)and not table.find(he,bA)and not ER(bA)then
+if bA and bA~=bO.base and qh(bA,bO)and not table.find(he,bA)and not ER(bA)then
 _a(he,bA)
 end
 end
@@ -2165,22 +2165,22 @@ for _,e in U(lD)do
 kq[e]=true
 _a(aZ.props,{part=e,holder=bO.parentOf[e],kind=dW(e,e)})
 end
-nE=he
+nF=he
 end
-if#nE==0 then
-_a(nE,bO.propHolder or bO.base)
+if#nF==0 then
+_a(nF,bO.propHolder or bO.base)
 end
-bO.ends=nE
-bO.endPart=nE[1]
+bO.ends=nF
+bO.endPart=nF[1]
 bO.chain=EQ(bO,bO.endPart)
-local nO=h7(bO.joint,bO.base)
-local gU=d6.CFrame:PointToObjectSpace(nO)
-bO.attach=nO
+local nP=h7(bO.joint,bO.base)
+local gU=d6.CFrame:PointToObjectSpace(nP)
+bO.attach=nP
 bO.side=gU.X<0 and"L"or"R"
 if gU.Y>-d6.Size.Y*.25 then
 _a(aZ.arms,bO)
-aZ.handCount=aZ.handCount+#nE
-for _,e in U(nE)do
+aZ.handCount=aZ.handCount+#nF
+for _,e in U(nF)do
 _a(aZ.hands,{part=e,side=bO.side,limb=bO})
 end
 else
@@ -2194,7 +2194,7 @@ for _,p in U(bi)do
 if not kq[p]and(p~=bF or bF==d6)then
 _a(aZ.body,p)
 end
-if not eV[p]and not aC[p]and gY(p.Color,sJ)<.35 then
+if not eW[p]and not aC[p]and gY(p.Color,sK)<.35 then
 aZ.loose=aZ.loose+1
 end
 end
@@ -2258,7 +2258,7 @@ return _c("Rig: %d arms, %d legs, %d hands, %d props, %d loose skin parts",
 #aZ.arms,#aZ.legs,aZ.handCount,#aZ.props,aZ.loose)
 end
 local cJ={set={},list={},dirty=true,exclude={}}
-local function vQ(aP)
+local function vR(aP)
 if aP:IsA("Humanoid")or aP:IsA("AnimationController")then
 local m=aP.Parent
 if m and m:IsA(_Y)and not cJ.set[m]and not cm:GetPlayerFromCharacter(m)then
@@ -2268,13 +2268,13 @@ end
 end
 end
 local lH={set={}}
-local nR={set={}}
+local nS={set={}}
 local function kP(aP)
-vQ(aP)
+vR(aP)
 if aP:IsA("Sound")then
 lH.set[aP]=true
 elseif aP:IsA("TextLabel")or aP:IsA("TextBox")or aP:IsA("TextButton")then
-nR.set[aP]=true
+nS.set[aP]=true
 end
 end
 for _,d in U(_v:GetDescendants())do
@@ -2287,9 +2287,9 @@ cJ.set[aP]=nil
 cJ.dirty=true
 end
 lH.set[aP]=nil
-nR.set[aP]=nil
+nS.set[aP]=nil
 end))
-local function vM(m)
+local function vN(m)
 for _,ex in U(cJ.exclude)do
 if ex.Parent and m:IsDescendantOf(ex)then
 return true
@@ -2297,15 +2297,15 @@ end
 end
 return false
 end
-function cJ.inScope(m,eh,vz)
+function cJ.inScope(m,eh,vA)
 local aM=m
 while aM.Parent and aM.Parent~=_v do
 aM=aM.Parent
 end
-if aM.Parent==_v and _q(aM.Name,1,7)=="FTAHub_"then
+if aM.Parent==_v and _r(aM.Name,1,7)=="FTAHub_"then
 return true
 end
-if vz then
+if vA then
 return false
 end
 if eh and#eh:GetChildren()>0 then
@@ -2315,36 +2315,36 @@ return true
 end
 function cJ:List()
 local ad=_g()
-local vz=cJ.lobbyNow and cJ.lobbyNow()or false
-if self.dirty or vz~=self.lastLobby or ad-(self.builtAt or 0)>1 then
+local vA=cJ.lobbyNow and cJ.lobbyNow()or false
+if self.dirty or vA~=self.lastLobby or ad-(self.builtAt or 0)>1 then
 local ac={}
 local eh=_v:FindFirstChild("Runs")
 for m in _f(self.set)do
-if m:IsDescendantOf(_v)and not cm:GetPlayerFromCharacter(m)and cJ.inScope(m,eh,vz)then
+if m:IsDescendantOf(_v)and not cm:GetPlayerFromCharacter(m)and cJ.inScope(m,eh,vA)then
 _a(ac,m)
 end
 end
-self.list,self.dirty,self.builtAt,self.lastLobby=ac,false,ad,vz
+self.list,self.dirty,self.builtAt,self.lastLobby=ac,false,ad,vA
 end
 return self.list
 end
-function cJ:Nearest(vm,hW,pE)
+function cJ:Nearest(vq,hW,pF)
 local bj=_v.CurrentCamera
 if not bj then
 return{}
 end
-local pL=bj.CFrame.Position
-local aw,e3,dT={},{},nil
+local pM=bj.CFrame.Position
+local aw,eQ,dT={},{},nil
 for _,m in U(self:List())do
-if not vM(m)and not(pE and pE[m])then
+if not vN(m)and not(pF and pF[m])then
 local dI=gH.get(m)
 if dI then
-local d=(dI.torso.Position-pL).Magnitude
+local d=(dI.torso.Position-pM).Magnitude
 local x={model=m,rig=dI,dist=d}
 if not hW or d<=hW then
 _a(aw,x)
 else
-e3[#e3+1]=x
+eQ[#eQ+1]=x
 end
 if not dT or d<dT.dist then
 dT=x
@@ -2352,7 +2352,7 @@ end
 end
 end
 end
-for _,x in U(e3)do
+for _,x in U(eQ)do
 if x.model.Parent==dT.model.Parent then
 aw[#aw+1]=x
 end
@@ -2360,14 +2360,14 @@ end
 _t(aw,function(a,b)
 return a.dist<b.dist
 end)
-if vm then
-for i=#aw,vm+1,-1 do
+if vq then
+for i=#aw,vq+1,-1 do
 aw[i]=nil
 end
 end
 return aw
 end
-local function u4(aP)
+local function u5(aP)
 local m=aP:FindFirstAncestorOfClass(_Y)
 while m do
 if cJ.set[m]then
@@ -2389,7 +2389,7 @@ elseif jd:IsA("Attachment")then
 dN=jd.WorldPosition
 end
 if dN then
-_a(aw,{sound=s,pos=dN,id=s.SoundId,loud=s.PlaybackLoudness,owner=u4(s)})
+_a(aw,{sound=s,pos=dN,id=s.SoundId,loud=s.PlaybackLoudness,owner=u5(s)})
 end
 end
 end
@@ -2401,20 +2401,20 @@ wagonNumber=nil,category=nil,categoryAt=0,
 families={},familiesAt=0,eventHits={},caseSeen=nil,caseSeenAt=0,
 outcome=nil,outcomeAt=0,
 }
-local function og(aP)
+local function oj(aP)
 if aP:IsA("TextLabel")or aP:IsA("TextButton")then
 as.set[aP]=true
 end
 end
-local fZ=af:WaitForChild("PlayerGui")
-for _,d in U(fZ:GetDescendants())do
-og(d)
+local f1=af:WaitForChild("PlayerGui")
+for _,d in U(f1:GetDescendants())do
+oj(d)
 end
-_a(aj,fZ.DescendantAdded:Connect(og))
-_a(aj,fZ.DescendantRemoving:Connect(function(aP)
+_a(aj,f1.DescendantAdded:Connect(oj))
+_a(aj,f1.DescendantRemoving:Connect(function(aP)
 as.set[aP]=nil
 end))
-local function qj(e5)
+local function qk(e5)
 if not e5.Visible or e5.TextTransparency>.9 then
 return false
 end
@@ -2432,7 +2432,7 @@ cg=cg+1
 end
 return true
 end
-local function pj(s)
+local function po(s)
 s=_P(s)
 s=_o(s,"<[^>]->","")
 s=_o(s,"^%s+","")
@@ -2452,7 +2452,7 @@ local i,j=_b(ax,Gw,1,true)
 if not i then
 return ax
 end
-return _q(ax,1,i-1).." ".._q(ax,j+1)
+return _r(ax,1,i-1).." ".._r(ax,j+1)
 end
 function as:Ignored(e5)
 for _,g in U(self.ignore or{})do
@@ -2467,9 +2467,9 @@ local ad=_g()
 local hI,cF={},{}
 for e5 in _f(self.set)do
 if e5.Parent and not(self.hubGui and e5:IsDescendantOf(self.hubGui))and not self:Ignored(e5)then
-local oC=e5.Text
-if oC~=""and#oC<=120 and qj(e5)then
-local t=pj(oC)
+local oD=e5.Text
+if oD~=""and#oD<=120 and qk(e5)then
+local t=po(oD)
 hI[t]=true
 if not self.visible[t]then
 _a(cF,t)
@@ -2502,16 +2502,16 @@ local n=_i(t,"^%s*WAGON%s*#?%s*(%d+)%s*$")
 if n and not self.fromGame then
 self.wagonNumber=_s(n)
 end
-local uE=(#t<=48 and _b(t,"KEEN",1,true))or(#t<=32 and(_b(t,"TYPE",1,true)or _b(t,"SCAN",1,true)))
-for db,ah in _f(a9)do
-if db~="?"and(t==_P(ah)or(uE and _b(t,_P(ah),1,true)))then
+local uF=(#t<=48 and _b(t,"KEEN",1,true))or(#t<=32 and(_b(t,"TYPE",1,true)or _b(t,"SCAN",1,true)))
+for db,ah in _f(ba)do
+if db~="?"and(t==_P(ah)or(uF and _b(t,_P(ah),1,true)))then
 self.category,self.categoryAt=db,ad
-self.categoryFrom=uE and"keen"or"scanner"
+self.categoryFrom=uF and"keen"or"scanner"
 end
 end
 if#t>12 then
 local fT={}
-for _,hf in U(rj)do
+for _,hf in U(rm)do
 if hO(t,hf.words)then
 fT[hf.family]=true
 end
@@ -2520,35 +2520,35 @@ if next(fT)then
 self.families,self.familiesAt=fT,ad
 end
 end
-local eU=t
-for _,c in U(fW)do
+local eV=t
+for _,c in U(fX)do
 if c.cat~="?"and#c.name>3 and _b(t,_P(c.name),1,true)then
 self.caseSeen,self.caseSeenAt=c,ad
-eU=yU(eU,_P(c.name))
+eV=yU(eV,_P(c.name))
 end
 end
 for ak,ec in _f(ii)do
-if t~="CORRECT"and t~="WRONG"and not _b(t,"YOU MISSED ONE",1,true)and hO(eU,ec)then
+if t~="CORRECT"and t~="WRONG"and not _b(t,"YOU MISSED ONE",1,true)and hO(eV,ec)then
 self.outcome,self.outcomeAt=ak,ad
 end
 end
 end
 end
-function as:EventStrength(au,sA)
+function as:EventStrength(au,sB)
 local t=self.eventHits[au]
 if not t then
 return 0
 end
 local ih=_g()-t
-sA=sA or 40
-if ih>sA then
+sB=sB or 40
+if ih>sB then
 return 0
 end
-return 1-ih/sA*.5
+return 1-ih/sB*.5
 end
 local wq={level=0,baseline=nil,dark=false,darkSince=0,tint=nil,upsideDown=false,lights={}}
 function wq:Update()
-local L=eZ
+local L=e1
 local M0=(L.ClockTime>6.5 and L.ClockTime<17.5)and 1 or .25
 local jP=kw(L.Ambient)+.5*kw(L.OutdoorAmbient)+.15*L.Brightness*M0
 for _,kN in U(self.lights)do
@@ -2568,9 +2568,9 @@ self.darkSince=_g()
 end
 self.tint=nil
 local bj=_v.CurrentCamera
-for _,r5 in U({eZ,bj})do
-if r5 then
-for _,fx in U(r5:GetChildren())do
+for _,r6 in U({e1,bj})do
+if r6 then
+for _,fx in U(r6:GetChildren())do
 if fx:IsA("ColorCorrectionEffect")and fx.Enabled then
 local c=fx.TintColor
 if c.R>.75 and c.G<.55 and c.B<.55 then
@@ -2587,25 +2587,25 @@ end
 self.upsideDown=bj~=nil and bj.CFrame.UpVector.Y<-.3
 end
 local dO={items={},list={},windows={},vanished={}}
-local function nw(aP)
-return(as.hubGui and aP:IsDescendantOf(as.hubGui))or vM(aP)
+local function ny(aP)
+return(as.hubGui and aP:IsDescendantOf(as.hubGui))or vN(aP)
 end
-function dO:Scan(tZ,hW)
+function dO:Scan(t3,hW)
 local gy=OverlapParams.new()
 gy.FilterType=Enum.RaycastFilterType.Exclude
 gy.FilterDescendantsInstances={af.Character}
 gy.MaxParts=1500
-local ok,bi=_j(_v.GetPartBoundsInRadius,_v,tZ,hW,gy)
+local ok,bi=_j(_v.GetPartBoundsInRadius,_v,t3,hW,gy)
 if not ok then
 return
 end
-local oP,ni,x1={},{},{}
+local oQ,nq,x1={},{},{}
 for _,p in U(bi)do
 local kN=p:FindFirstChildWhichIsA("Light")
 if kN then
-_a(ni,kN)
+_a(nq,kN)
 end
-if not u4(p)and not nw(p)then
+if not u5(p)and not ny(p)then
 local s=p.Size
 local G8=_e(s.X,s.Y,s.Z)
 local Lh=_l(s.X,s.Y,s.Z)
@@ -2620,15 +2620,15 @@ if MS and _e(JJ.X,JJ.Y,JJ.Z)<=5 then
 aP=eB
 end
 end
-if not oP[aP]then
-oP[aP]=p
+if not oQ[aP]then
+oQ[aP]=p
 end
 end
 end
 end
-wq.lights=ni
+wq.lights=nq
 self.windows=x1
-for aP,aR in _f(oP)do
+for aP,aR in _f(oQ)do
 if not self.items[aP]then
 self.items[aP]={
 inst=aP,part=aR,kind=dW(aP,aR),
@@ -2644,14 +2644,14 @@ if not it.wasVisible then
 _a(self.vanished,{pos=it.lastPos,kind=it.kind,t=_g()})
 end
 self.items[aP]=nil
-elseif not oP[aP]and it.lastPos and(it.lastPos-tZ).Magnitude>hW+5 then
+elseif not oQ[aP]and it.lastPos and(it.lastPos-t3).Magnitude>hW+5 then
 self.items[aP]=nil
 else
 _a(ac,it)
 end
 end
 _t(ac,function(a,b)
-return(a.part.Position-tZ).Magnitude<(b.part.Position-tZ).Magnitude
+return(a.part.Position-t3).Magnitude<(b.part.Position-t3).Magnitude
 end)
 for i=#ac,81,-1 do
 ac[i]=nil
@@ -2689,7 +2689,7 @@ local Ef=jM(dN,Bn,3)
 local hI=jC.visible(dN)
 if it.lastPos then
 local Ji=(dN-it.lastPos).Magnitude
-local pF=(not bA and not Ef)and Ji or 0
+local pG=(not bA and not Ef)and Ji or 0
 if it.inst:IsA(_Y)then
 local gU=0
 it.relPose=it.relPose or{}
@@ -2706,10 +2706,10 @@ it.relPose[sp]=cf
 end
 end
 if not bA then
-pF=pF+gU
+pG=pG+gU
 end
 end
-it.self=it.self*.85+_l(pF/_e(dt,.05),5)*.15
+it.self=it.self*.85+_l(pG/_e(dt,.05),5)*.15
 if hI and not it.wasVisible and not bA and it.lastSeenPos and(dN-it.lastSeenPos).Magnitude>.8 then
 it.moved=1
 end
@@ -2749,10 +2749,10 @@ end
 end
 end
 local dC={planes={},twinOf={},realOf={},isReflection={},missing={},orphans={},viewport=0}
-local function vf(p,n,d)
+local function vg(p,n,d)
 return p-2*(n:Dot(p)-d)*n
 end
-local function te(v,n)
+local function tf(v,n)
 return v-2*n:Dot(v)*n
 end
 local function l7(dI)
@@ -2829,7 +2829,7 @@ if da<0 then
 g8,wN=pr.b,pr.a
 end
 if not hS[g8.model]and not hS[wN.model]then
-local ht=(vf(g8.rig.torso.Position,c.n,c.d)-wN.rig.torso.Position).Magnitude
+local ht=(vg(g8.rig.torso.Position,c.n,c.d)-wN.rig.torso.Position).Magnitude
 if ht<1.5 then
 hS[g8.model],hS[wN.model]=true,true
 self.twinOf[g8.model]=wN
@@ -2864,7 +2864,7 @@ return
 end
 self.viewportAt=_g()
 local aS=0
-for _,bF in U({fZ,_v})do
+for _,bF in U({f1,_v})do
 for _,vp in U(bF:GetDescendants())do
 if vp:IsA("WorldModel")then
 for _,m in U(vp:GetChildren())do
@@ -2893,8 +2893,8 @@ if not g9 then
 return nil
 end
 local rh,th=e.rig.head,kH.rig.head
-local td=te(rh.CFrame.LookVector,g9.n)
-local B6=_C(math.acos(_B(td:Dot(th.CFrame.LookVector),-1,1)))
+local te=tf(rh.CFrame.LookVector,g9.n)
+local B6=_C(math.acos(_B(te:Dot(th.CFrame.LookVector),-1,1)))
 local function ha(dI)
 local gU=dI.torso.CFrame:ToObjectSpace(dI.head.CFrame)
 return _C(math.asin(_B(gU.LookVector.Y,-1,1)))
@@ -3012,28 +3012,28 @@ local As={
 {"gameMarker","The game's own anomaly marker","body",3.2},
 }
 local eN,cM={},{}
-local aa,bT,bh={marks=_r({},{__mode="k"}),ctxEv={},CURSES={
+local aa,bT,bh={marks=_q({},{__mode="k"}),ctxEv={},CURSES={
 Blackout="Blackout: dark wagons, look for glows",Crowd="Crowd: more passengers per wagon",
 NoTell="No Tell: Tells are weaker, take your time",ShortFuse="Short Fuse: less time per wagon",
-}},{Focus=_r({},{__mode="k"})},{list={}}
+}},{Focus=_q({},{__mode="k"})},{list={}}
 for i,t in U(As)do
-local a8={key=t[1],label=t[2],family=t[3],prior=t[4],gate=t[5],subject=t[6]or"npc",index=i,cases={}}
-eN[i]=a8
-cM[a8.key]=a8
+local a9={key=t[1],label=t[2],family=t[3],prior=t[4],gate=t[5],subject=t[6]or"npc",index=i,cases={}}
+eN[i]=a9
+cM[a9.key]=a9
 end
 local fI=#eN
-for _,c in U(fW)do
+for _,c in U(fX)do
 for _,tk in U(c.tells)do
-local a8=cM[tk]
-if a8 then
-_a(a8.cases,c)
+local a9=cM[tk]
+if a9 then
+_a(a9.cases,c)
 else
 warn("[Find the Anomaly Hub] Case ".._d(c.id).." uses unknown tell "..tk)
 end
 end
 end
-local function A0(a8,cj)
-local g=a8.gate
+local function A0(a9,cj)
+local g=a9.gate
 if not g then
 return 1
 end
@@ -3061,11 +3061,11 @@ return _l(.2+1.0*(cj.ev.nightshift or 0),1.2)
 end
 return 1
 end
-local function zm(a8,cj)
+local function zm(a9,cj)
 local f=1
-if cj.category and#a8.cases>0 then
+if cj.category and#a9.cases>0 then
 local yz=false
-for _,c in U(a8.cases)do
+for _,c in U(a9.cases)do
 if c.cat==cj.category then
 yz=true
 end
@@ -3073,9 +3073,9 @@ end
 f=f*(yz and 1.6 or .25)
 end
 if cj.families and next(cj.families)then
-f=f*(cj.families[a8.family]and 1.4 or .85)
+f=f*(cj.families[a9.family]and 1.4 or .85)
 end
-if cj.expectTells and cj.expectTells[a8.key]then
+if cj.expectTells and cj.expectTells[a9.key]then
 f=f*1.3
 end
 f=_l(f,2)
@@ -3089,8 +3089,8 @@ history={},labels=0,lastLoss=nil,
 lr=.04,l2=.015,
 }
 function aH:Reset()
-for i,a8 in U(eN)do
-self.w[i],self.w0[i],self.m[i],self.v[i]=a8.prior,a8.prior,0,0
+for i,a9 in U(eN)do
+self.w[i],self.w0[i],self.m[i],self.v[i]=a9.prior,a9.prior,0,0
 end
 self.b,self.mb,self.vb,self.t=self.b0,0,0,0
 self.buffer,self.history,self.labels,self.lastLoss={},{},0,nil
@@ -3123,7 +3123,7 @@ end
 end
 return s
 end
-local function pB(ex)
+local function pC(ex)
 if ex.nz then
 return ex.nz
 end
@@ -3142,18 +3142,18 @@ return nz
 end
 function aH:Probs(ex)
 local n=#ex.X
-local pY={[0]=self.b}
-local mx=pY[0]
+local pZ={[0]=self.b}
+local mx=pZ[0]
 local nz=ex.nz
 for i=1,n do
-pY[i]=self:Logit(ex.X[i],nz and nz[i])
-if pY[i]>mx then
-mx=pY[i]
+pZ[i]=self:Logit(ex.X[i],nz and nz[i])
+if pZ[i]>mx then
+mx=pZ[i]
 end
 end
 local p,cV={},0
 for i=0,n do
-p[i]=math.exp(pY[i]-mx)
+p[i]=math.exp(pZ[i]-mx)
 cV=cV+p[i]
 end
 for i=0,n do
@@ -3174,37 +3174,37 @@ end
 function aH:Accumulate(ex,gw)
 local p,n=self:Probs(ex)
 local wt=ex.wt or 1
-local vR,q5={}
+local vS,q6={}
 if ex.kind=="not"then
 local s=ex.y
 local ps=_l(p[s],.999)
 for j=0,n do
-vR[j]=(j==s)and ps or(-ps*p[j]/(1-ps))
+vS[j]=(j==s)and ps or(-ps*p[j]/(1-ps))
 end
-q5=-math.log(1-ps)
+q6=-math.log(1-ps)
 elseif ex.kind=="pick"then
 local S=_e(1-p[0],1e-6)
-vR[0]=0
+vS[0]=0
 for j=1,n do
-vR[j]=p[j]/S-((j==ex.y)and 1 or 0)
+vS[j]=p[j]/S-((j==ex.y)and 1 or 0)
 end
-q5=-math.log(_e(p[ex.y]/S,1e-9))
+q6=-math.log(_e(p[ex.y]/S,1e-9))
 elseif ex.kind=="bag"then
 local S=_e(1-p[0],1e-6)
-vR[0]=p[0]
+vS[0]=p[0]
 for j=1,n do
-vR[j]=p[j]-p[j]/S
+vS[j]=p[j]-p[j]/S
 end
-q5=-math.log(S)
+q6=-math.log(S)
 else
 for j=0,n do
-vR[j]=p[j]-((j==ex.y)and 1 or 0)
+vS[j]=p[j]-((j==ex.y)and 1 or 0)
 end
-q5=-math.log(_e(p[ex.y],1e-9))
+q6=-math.log(_e(p[ex.y],1e-9))
 end
-local nz=pB(ex)
+local nz=pC(ex)
 for i=1,n do
-local c=vR[i]*wt
+local c=vS[i]*wt
 if _k(c)>1e-6 then
 local x=ex.X[i]
 for _,d in U(nz[i])do
@@ -3212,17 +3212,17 @@ gw[d]=gw[d]+c*x[d]
 end
 end
 end
-ex.loss=q5
-return vR[0]*wt,q5*wt
+ex.loss=q6
+return vS[0]*wt,q6*wt
 end
-function aH:Step(oq)
+function aH:Step(ot)
 local gw=table.create(fI,0)
-local gb,q5=0,0
-for _,ex in U(oq)do
+local gb,q6=0,0
+for _,ex in U(ot)do
 local g,l=self:Accumulate(ex,gw)
-gb,q5=gb+g,q5+l
+gb,q6=gb+g,q6+l
 end
-local k=1/#oq
+local k=1/#ot
 self.t=self.t+1
 local lr=self.lr*(1+1.5/(1+self.labels/25))
 local b1,b2,Mx=.9,.999,1e-8
@@ -3237,24 +3237,24 @@ local g=gb*k+self.l2*(self.b-self.b0)
 self.mb=b1*self.mb+(1-b1)*g
 self.vb=b2*self.vb+(1-b2)*g*g
 self.b=_B(self.b-lr*(self.mb/c1)/(_Q(self.vb/c2)+Mx),1.6,self.b0+1.2)
-return q5*k
+return q6*k
 end
-function aH:Train(s5,cK)
+function aH:Train(s6,cK)
 if#self.buffer==0 then
 return
 end
 for _=1,cK do
-local oq={}
-if s5 then
-oq[1]=s5
+local ot={}
+if s6 then
+ot[1]=s6
 end
-for _=1,_l(8-#oq,#self.buffer)do
+for _=1,_l(8-#ot,#self.buffer)do
 local a=self.buffer[math.random(1,#self.buffer)]
 local b=self.buffer[math.random(1,#self.buffer)]
-oq[#oq+1]=((b.loss or 1)>(a.loss or 1))and b or a
+ot[#ot+1]=((b.loss or 1)>(a.loss or 1))and b or a
 end
-self.lastLoss=self:Step(oq)
-if s5 and(s5.loss or 1)<.03 and self.lastLoss<.15 then
+self.lastLoss=self:Step(ot)
+if s6 and(s6.loss or 1)<.03 and self.lastLoss<.15 then
 break
 end
 end
@@ -3275,7 +3275,7 @@ if#self.history>50 then
 _u(self.history,1)
 end
 end
-pB(ex)
+pC(ex)
 if ex.real then
 _a(self.real,ex)
 if#self.real>self.maxReal then
@@ -3305,16 +3305,16 @@ end
 self:Train(ex,cK)
 end
 function aH:Rehearse(n)
-local f7=0
+local f8=0
 for _=1,n or 1 do
 local ex=#self.real>0 and self.real[math.random(1,#self.real)]
 if not ex then
 break
 end
 self:Train(ex,6)
-f7=f7+1
+f8=f8+1
 end
-return f7
+return f8
 end
 function aH:ExportReal()
 local aw={}
@@ -3356,7 +3356,7 @@ _a(yg,x)
 end
 local ex={X=yg,y=_s(y)or 0,kind=ak,wt=_s(wt)or 1,real=true}
 if#yg>0 and ex.y<=#yg then
-pB(ex)
+pC(ex)
 _a(self.real,ex)
 end
 end
@@ -3383,19 +3383,19 @@ _u(self.rows,1)
 end
 self:Fit()
 end
-function aH.Conf.nll(aQ,oA)
+function aH.Conf.nll(aQ,oB)
 local b5=0
 for _,r in U(aQ)do
 local mx=r.null
 for _,l in U(r.l)do
 mx=_e(mx,l)
 end
-local cV=math.exp((r.null-mx)/oA)
+local cV=math.exp((r.null-mx)/oB)
 for _,l in U(r.l)do
-cV=cV+math.exp((l-mx)/oA)
+cV=cV+math.exp((l-mx)/oB)
 end
 local lt=r.t>0 and r.l[r.t]or r.null
-b5=b5-((lt-mx)/oA-math.log(cV))
+b5=b5-((lt-mx)/oB-math.log(cV))
 end
 return b5
 end
@@ -3405,11 +3405,11 @@ if n<self.MIN then
 self.T=1
 return self.T
 end
-local ag,qH=1,_A
-for oA=.85,3.001,.05 do
-local v=aH.Conf.nll(self.rows,oA)+6*math.log(oA)^2
-if v<qH then
-ag,qH=oA,v
+local ag,qI=1,_A
+for oB=.85,3.001,.05 do
+local v=aH.Conf.nll(self.rows,oB)+6*math.log(oB)^2
+if v<qI then
+ag,qI=oB,v
 end
 end
 self.T=ag
@@ -3466,28 +3466,28 @@ end
 return"FTA3|"..fI.."|".._c("%.3f",self.b).."|".._h(bi,",")
 end
 function aH:Import(db)
-local sV=_D(db,"|")
-local FO=_s(sV[2])
-if sV[1]~="FTA3"or not FO or FO>fI then
+local sW=_D(db,"|")
+local FO=_s(sW[2])
+if sW[1]~="FTA3"or not FO or FO>fI then
 return false,"This code is from a different engine version."
 end
-local ws=_D(sV[4]or"",",")
+local ws=_D(sW[4]or"",",")
 if#ws~=FO then
 return false,"The code is incomplete."
 end
-local qY={}
+local qZ={}
 for i=1,fI do
-qY[i]=i<=FO and _s(ws[i])or self.w0[i]
-if not qY[i]then
+qZ[i]=i<=FO and _s(ws[i])or self.w0[i]
+if not qZ[i]then
 return false,"The code is damaged."
 end
 end
-self.w=qY
-self.b=_s(sV[3])or self.b
+self.w=qZ
+self.b=_s(sW[3])or self.b
 return true
 end
 local hz={cases={}}
-local function pR(x)
+local function pS(x)
 local s=0
 for i=1,fI do
 s=s+x[i]*x[i]
@@ -3503,7 +3503,7 @@ end
 return aw
 end
 function hz:Add(au,x,wt)
-local nx=pR(x)
+local nx=pS(x)
 if not nx then
 return
 end
@@ -3519,7 +3519,7 @@ end
 p.n=p.n+(wt or 1)
 end
 function hz:Best(x)
-local nx=pR(x)
+local nx=pS(x)
 if not nx then
 return nil,0
 end
@@ -3536,7 +3536,7 @@ end
 end
 return mD,kE
 end
-local eg={cases={},done=_r({},{__mode="k"}),GENERIC={gameMarker=true,unlikeNormals=true}}
+local eg={cases={},done=_q({},{__mode="k"}),GENERIC={gameMarker=true,unlikeNormals=true}}
 function eg:Add(ah,x,wt,au)
 if _z(ah)~=_Z or ah==""or ah=="Unknown"or _z(x)~=_V then
 return false
@@ -3546,16 +3546,16 @@ return false
 end
 if not bB[ah]then
 local eF={id=ah,name=ah,cat="?",category="learned from your games",clue="Learned from anomalies the game named for you.",tells={},learned=true}
-_a(fW,eF)
+_a(fX,eF)
 bB[ah]=eF
 end
 local az=self.cases[ah]or{n=0,t={}}
 local mG=false
-local nF=_e(.35,self:Top(x)*.4)
-for i,a8 in U(eN)do
+local nG=_e(.35,self:Top(x)*.4)
+for i,a9 in U(eN)do
 local v=x[i]
-if v and v>=nF and not self.GENERIC[a8.key]then
-az.t[a8.key]=(az.t[a8.key]or 0)+_l(v,1)*(wt or 1)
+if v and v>=nG and not self.GENERIC[a9.key]then
+az.t[a9.key]=(az.t[a9.key]or 0)+_l(v,1)*(wt or 1)
 mG=true
 end
 end
@@ -3571,8 +3571,8 @@ return true
 end
 function eg:Top(x)
 local aM=0
-for i,a8 in U(eN)do
-if not self.GENERIC[a8.key]and(x[i]or 0)>aM then
+for i,a9 in U(eN)do
+if not self.GENERIC[a9.key]and(x[i]or 0)>aM then
 aM=x[i]
 end
 end
@@ -3584,11 +3584,11 @@ if not az or az.n<=0 then
 return 0
 end
 local Ck,sa,sp=0,0,0
-local nF=_e(.35,self:Top(x)*.4)
-for i,a8 in U(eN)do
-if not self.GENERIC[a8.key]then
-local a=(x[i]or 0)>=nF and _l(x[i],1)or 0
-local q=_l((az.t[a8.key]or 0)/az.n,1)
+local nG=_e(.35,self:Top(x)*.4)
+for i,a9 in U(eN)do
+if not self.GENERIC[a9.key]then
+local a=(x[i]or 0)>=nG and _l(x[i],1)or 0
+local q=_l((az.t[a9.key]or 0)/az.n,1)
 if q<.25 then
 q=0
 end
@@ -3633,38 +3633,38 @@ end
 end
 end
 local bm={stats={},seen={},enabled=true}
-local ge={gameMarker=true,invisibleLimb=true,faceOnBack=true,extraHand=true,extraLimb=true,handInBody=true,outOfBody=true,ceiling=true,lookalike=true,playerNameText=true,noReflection=true,reflectBackHead=true}
-function bm:Factor(au,eQ)
+local gf={gameMarker=true,invisibleLimb=true,faceOnBack=true,extraHand=true,extraLimb=true,handInBody=true,outOfBody=true,ceiling=true,lookalike=true,playerNameText=true,noReflection=true,reflectBackHead=true}
+function bm:Factor(au,eR)
 if not self.enabled then
 return 1
 end
 local j7=self.stats[au]
-local s=j7 and j7[eQ]
+local s=j7 and j7[eR]
 if not s or s.fp<4 then
 return 1
 end
 local zH=(s.tp+1)/(s.tp+s.fp+2)
-local fg=ge[au]and .6 or .3
+local fg=gf[au]and .6 or .3
 return _B(zH/.5,fg,1)
 end
-function bm:IdleFactor(au,eQ,av)
+function bm:IdleFactor(au,eR,av)
 if not self.enabled or _z(av)~=_Z then
 return 1
 end
-local ik=eQ.."@"..av
+local ik=eR.."@"..av
 local j7=self.stats[au]
 local s,aC=j7 and j7[ik],self.seen[ik]
 if not s or not aC or s.fp<2 or aC.n<4 then
 return 1
 end
 local jI=((s.tp+.5)/(aC.a+1))/((s.fp+.5)/(aC.n+1))
-return _B(jI/2,ge[au]and .6 or .3,1)
+return _B(jI/2,gf[au]and .6 or .3,1)
 end
-function bm:Seen(eQ,av,g2,wt)
+function bm:Seen(eR,av,g2,wt)
 if _z(av)~=_Z then
 return
 end
-local ik=eQ.."@"..av
+local ik=eR.."@"..av
 local aC=self.seen[ik]or{a=0,n=0}
 self.seen[ik]=aC
 if g2 then
@@ -3673,11 +3673,11 @@ else
 aC.n=aC.n+wt
 end
 end
-function bm:RecordIdle(au,eQ,av,g2,wt)
+function bm:RecordIdle(au,eR,av,g2,wt)
 if _z(av)~=_Z then
 return
 end
-local ik=eQ.."@"..av
+local ik=eR.."@"..av
 self.stats[au]=self.stats[au]or{}
 local s=self.stats[au][ik]or{tp=0,fp=0}
 self.stats[au][ik]=s
@@ -3687,12 +3687,12 @@ else
 s.fp=s.fp+wt
 end
 end
-function bm:Record(au,eQ,g2,wt)
+function bm:Record(au,eR,g2,wt)
 self.stats[au]=self.stats[au]or{}
-local s=self.stats[au][eQ]
+local s=self.stats[au][eR]
 if not s then
 s={tp=0,fp=0}
-self.stats[au][eQ]=s
+self.stats[au][eR]=s
 end
 s.tp,s.fp=s.tp*.97,s.fp*.97
 if g2 then
@@ -3702,29 +3702,29 @@ s.fp=s.fp+wt
 end
 end
 function bm:Save()
-local tU={}
+local tV={}
 for k,j7 in _f(self.stats)do
-tU[k]={}
+tV[k]={}
 for c,s in _f(j7)do
-tU[k][c]={tp=s.tp,fp=s.fp}
+tV[k][c]={tp=s.tp,fp=s.fp}
 end
 end
-return tU
+return tV
 end
 function bm:SaveSeen()
-local tU={}
+local tV={}
 for k,v in _f(self.seen)do
-tU[k]={a=v.a,n=v.n}
+tV[k]={a=v.a,n=v.n}
 end
-return tU
+return tV
 end
 function bm:Report(ee)
 local aQ={}
 for au,j7 in _f(self.stats)do
-for eQ,s in _f(j7)do
+for eR,s in _f(j7)do
 if s.fp>=1 then
-local aW,av=_i(eQ,"^(.-)@(.+)$")
-_a(aQ,{key=au,ctx=eQ,s=s,f=aW and self:IdleFactor(au,aW,av)or self:Factor(au,eQ)})
+local aW,av=_i(eR,"^(.-)@(.+)$")
+_a(aQ,{key=au,ctx=eR,s=s,f=aW and self:IdleFactor(au,aW,av)or self:Factor(au,eR)})
 end
 end
 end
@@ -3769,8 +3769,8 @@ local n=self.n[i]or 0
 if n<12 then
 return 0
 end
-local cv=_B((self.q[i]or 0)-.45,0,ge[au]and .3 or 1.2)
-return cv*_l(n/40,1)
+local cq=_B((self.q[i]or 0)-.45,0,gf[au]and .3 or 1.2)
+return cq*_l(n/40,1)
 end
 function dM:OffsetFor(i,au,av)
 local g=self:Offset(i,au)
@@ -3779,15 +3779,15 @@ local n=b and b.n[i]or 0
 if n<6 then
 return g
 end
-local cv=_B((b.q[i]or 0)-.45,0,ge[au]and .3 or 1.2)*_l(n/12,1)
-return _e(g,cv)
+local cq=_B((b.q[i]or 0)-.45,0,gf[au]and .3 or 1.2)*_l(n/12,1)
+return _e(g,cq)
 end
 function dM:Report(ee)
 local aQ={}
-for i,a8 in U(eN)do
-local cv=self:Offset(i,a8.key)
-if cv>.01 then
-_a(aQ,{label=a8.label,off=cv,n=self.n[i]})
+for i,a9 in U(eN)do
+local cq=self:Offset(i,a9.key)
+if cq>.01 then
+_a(aQ,{label=a9.label,off=cq,n=self.n[i]})
 end
 end
 _t(aQ,function(a,b)
@@ -3806,8 +3806,8 @@ stats={wagons=0,clean=0,found=0,missed=0,wrongPicks=0,falseAlarms=0,revealed=0,s
 hurtAt=-100,hurtWhy=nil,last="Waiting for the first wagon.",
 file="FindTheAnomalyHub/brain.txt",folder=_1,savedAt=-100,dirty=false,
 }
-local qW={}
-function qW.Export()
+local qX={}
+function qX.Export()
 local iW={}
 for ah,pr in _f(hz.cases)do
 local v={}
@@ -3818,11 +3818,11 @@ _a(iW,ah.."=".._c("%.2f",pr.n).."=".._h(v,";"))
 end
 local Mj={}
 for au,j7 in _f(bm.stats)do
-for eQ,s in _f(j7)do
-_a(Mj,_c("%s=%s=%.2f=%.2f",au,eQ,s.tp,s.fp))
+for eR,s in _f(j7)do
+_a(Mj,_c("%s=%s=%.2f=%.2f",au,eR,s.tp,s.fp))
 end
 end
-local aX=_q(aH:Export(),6)
+local aX=_r(aH:Export(),6)
 local aC={}
 for ik,v in _f(bm.seen)do
 if not _b(ik,"[=~|]")then
@@ -3831,8 +3831,8 @@ end
 end
 return"FTA5|"..aX.."|".._h(iW,"~").."|".._h(Mj,"~").."|"..ai:ExportExtra().."|".._h(aC,"~").."|"..(aa.Tok and aa.Tok:Export()or"|").."|"..(aa.World and aa.World:Export()or"").."|"..aH:ExportReal().."|"..aH.Conf:Export().."|"..eg:Export()
 end
-function qW.Import(db)
-if _q(db,1,5)=="FTA3|"then
+function qX.Import(db)
+if _r(db,1,5)=="FTA3|"then
 return aH:Import(db)
 end
 local bi=_D(db,"|")
@@ -3973,15 +3973,15 @@ local fi={
 [2]=_E(255,140,20),
 [3]=_E(255,40,40),
 }
-local si={[0]=1,[1]=.86,[2]=.84,[3]=.82}
+local sj={[0]=1,[1]=.86,[2]=.84,[3]=.82}
 local ab={
-PeakX=_r({},{__mode="k"}),
+PeakX=_q({},{__mode="k"}),
 Enabled=true,Radius=60,Sensitivity=5,ShowTag=true,ShowPointer=true,NotifyNew=true,ScanObjects=true,
 DefectGuard=true,SafetyMargin=1.15,
 Global={},
-Memory=_r({},{__mode="k"}),
-Dismissed=_r({},{__mode="k"}),
-Tier=_r({},{__mode="k"}),
+Memory=_q({},{__mode="k"}),
+Dismissed=_q({},{__mode="k"}),
+Tier=_q({},{__mode="k"}),
 Group={},Entries={},Cands={},Stats={},Top={},PNone=1,
 Status=0,Lead=nil,ctx=nil,ctxKey="normal",
 Wagons=0,WagonStart=_g(),lastWagonNumber=nil,TickMs=0,Count=0,
@@ -4011,7 +4011,7 @@ if#t>Fz then
 _u(t,1)
 end
 end
-local function sH(t)
+local function sI(t)
 local n=#t
 if n<2 then
 return 0,0
@@ -4102,14 +4102,14 @@ return s.Y
 end
 return _e(s.X,s.Y,s.Z)
 end
-local function p4(p)
+local function p5(p)
 local s,cf=p.Size,p.CFrame
 if s.Y>=.3*_e(s.X,s.Z)then
 return cf.UpVector
 end
 return s.X>=s.Z and cf.RightVector or cf.LookVector
 end
-local function vx(aR)
+local function vz(aR)
 local s=aR.Size
 if s.X>=s.Y and s.X>=s.Z then
 return aR.CFrame.RightVector
@@ -4118,7 +4118,7 @@ return aR.CFrame.UpVector
 end
 return aR.CFrame.LookVector
 end
-local function sO(aR)
+local function sP(aR)
 local bA=aR.Parent and aR.Parent:IsA(_Y)and aR.Parent or aR
 for _,d in U(bA:GetDescendants())do
 if d:IsA("SurfaceGui")and d.Enabled then
@@ -4127,27 +4127,27 @@ if hG and hG:IsA(_T)then
 return hG.CFrame:VectorToWorldSpace(Vector3.FromNormalId(d.Face)),d
 end
 elseif d:IsA(_T)and d~=aR and d.Material==Enum.Material.Neon then
-local cv=d.Position-aR.Position
-if cv.Magnitude>1e-3 then
+local cq=d.Position-aR.Position
+if cq.Magnitude>1e-3 then
 local s=aR.Size
-local uc=aR.CFrame.RightVector
+local ud=aR.CFrame.RightVector
 if s.Y<=s.X and s.Y<=s.Z then
-uc=aR.CFrame.UpVector
+ud=aR.CFrame.UpVector
 elseif s.Z<=s.X and s.Z<=s.Y then
-uc=aR.CFrame.LookVector
+ud=aR.CFrame.LookVector
 end
-return cv:Dot(uc)>=0 and uc or-uc,nil
+return cq:Dot(ud)>=0 and ud or-ud,nil
 end
 end
 end
 return nil,nil
 end
-local function oB(o0)
-if not o0 then
+local function oC(o1)
+if not o1 then
 return""
 end
 local bL={}
-for _,d in U(o0:GetDescendants())do
+for _,d in U(o1:GetDescendants())do
 if d:IsA("TextLabel")or d:IsA("TextButton")then
 _a(bL,d.Text)
 elseif d:IsA("ImageLabel")or d:IsA("ImageButton")then
@@ -4156,7 +4156,7 @@ end
 end
 return _h(bL,"|")
 end
-local function rO(s)
+local function rP(s)
 return _m(s or"")
 end
 local function xD()
@@ -4265,16 +4265,16 @@ local q=self:Q(k)
 if not q or not zv then
 return 0
 end
-local nh,h4
+local ni,h4
 if wC then
-zv,nh,h4=_k(zv),q.a[6],q.a[3]
+zv,ni,h4=_k(zv),q.a[6],q.a[3]
 elseif zv>=0 then
-nh,h4=q.z[6],q.z[3]
+ni,h4=q.z[6],q.z[3]
 else
-zv,nh,h4=-zv,-q.z[1],-q.z[3]
+zv,ni,h4=-zv,-q.z[1],-q.z[3]
 end
-local iO=_e(nh-h4,.75)
-return _e(0,(zv-nh)/iO)
+local iO=_e(ni-h4,.75)
+return _e(0,(zv-ni)/iO)
 end
 function aB:Percentile(k,zv)
 local l=self.sorted[k]
@@ -4319,9 +4319,9 @@ function aB:Describe(z,aS)
 local aQ={}
 for _,j4 in U(j9)do
 local k=j4[1]
-local sY=self:Percentile(k,z[k])
-if sY and sY>=.99 then
-_a(aQ,{k=k,pct=sY})
+local sZ=self:Percentile(k,z[k])
+if sZ and sZ>=.99 then
+_a(aQ,{k=k,pct=sZ})
 end
 end
 _t(aQ,function(a,b)
@@ -4394,7 +4394,7 @@ f.headScale=a0.Size.Magnitude/_e(ts.Magnitude,.1)
 local D2=a0.Size.Magnitude*(dI.mesh and dI.mesh.Parent and dI.mesh.Scale.Magnitude or 1)
 gq(st.headSizes,D2,16)
 if#st.headSizes>=8 then
-local sd,gL=sH(st.headSizes)
+local sd,gL=sI(st.headSizes)
 f.headPulse=sd/_e(gL,1e-3)
 end
 if st.samples%4==1 or not st.height then
@@ -4414,120 +4414,120 @@ st.height=Jd and JJ.Y or st.height
 end
 end
 f.height=st.height
-local vB,vA,rD,uy,t8,p9=0,0,0,0,0,0
-for _,mQ in U(dI.arms)do
+local vC,vB,rE,uz,t9,qb=0,0,0,0,0,0
+for _,mR in U(dI.arms)do
 local hb=0
-for _,p in U(mQ.chain)do
+for _,p in U(mR.chain)do
 hb=hb+lu(p)
 end
-if mQ.side=="L"then
-vB=_e(vB,hb)
+if mR.side=="L"then
+vC=_e(vC,hb)
 else
-vA=_e(vA,hb)
+vB=_e(vB,hb)
 end
-local nO=h7(mQ.joint,mQ.base)
-rD=_e(rD,(mQ.endPart.Position-nO).Magnitude/Fe)
+local nP=h7(mR.joint,mR.base)
+rE=_e(rE,(mR.endPart.Position-nP).Magnitude/Fe)
 local HV=0
-for i=2,#mQ.chain do
-local _,gO=mQ.chain[i-1].CFrame:ToObjectSpace(mQ.chain[i].CFrame):ToAxisAngle()
-if i==#mQ.chain and#mQ.chain>=3 then
-local d=_B(p4(mQ.chain[i-1]):Dot(p4(mQ.chain[i])),-1,1)
-uy=_e(uy,_C(math.acos(d)))
+for i=2,#mR.chain do
+local _,gO=mR.chain[i-1].CFrame:ToObjectSpace(mR.chain[i].CFrame):ToAxisAngle()
+if i==#mR.chain and#mR.chain>=3 then
+local d=_B(p5(mR.chain[i-1]):Dot(p5(mR.chain[i])),-1,1)
+uz=_e(uz,_C(math.acos(d)))
 else
 HV=HV+_C(_k(gO))
 end
 end
-t8=_e(t8,HV)
-for _,LF in U(mQ.ends)do
+t9=_e(t9,HV)
+for _,LF in U(mR.ends)do
 local lp=x8:PointToObjectSpace(LF.Position)
 if _k(lp.X)<ts.X*.38 and _k(lp.Y)<ts.Y*.4 and _k(lp.Z)<ts.Z*.32 then
-p9=p9+1
+qb=qb+1
 end
 end
 end
 if#dI.arms>0 then
-f.reach,f.wrist,f.armBend,f.handInBody=rD,uy,t8,p9
-if vB>0 and vA>0 then
-f.armAsym=_k(math.log(vB/vA))
+f.reach,f.wrist,f.armBend,f.handInBody=rE,uz,t9,qb
+if vC>0 and vB>0 then
+f.armAsym=_k(math.log(vC/vB))
 end
 if st.lastWrist then
-st.wristVar=st.wristVar*.8+(_k(uy-st.lastWrist)/_e(dt,.05))*.2
+st.wristVar=st.wristVar*.8+(_k(uz-st.lastWrist)/_e(dt,.05))*.2
 end
-st.lastWrist=uy
+st.lastWrist=uz
 if st.samples>=4 then
 f.wristVar=st.wristVar
 end
 end
-local q7,q6,tK,tA,yC=0,0,0,0,0
-for _,rQ in U(dI.legs)do
+local q8,q7,tL,tB,yC=0,0,0,0,0
+for _,rR in U(dI.legs)do
 local hb=0
-for _,p in U(rQ.chain)do
+for _,p in U(rR.chain)do
 hb=hb+lu(p)
 end
-if rQ.side=="L"then
-q7=_e(q7,hb)
+if rR.side=="L"then
+q8=_e(q8,hb)
 else
-q6=_e(q6,hb)
+q7=_e(q7,hb)
 end
-local nO=h7(rQ.joint,rQ.base)
-tK=tK+(rQ.endPart.Position-nO).Magnitude/_e(hb,.1)
-if rQ.endPart~=rQ.base then
-local JZ=x8:VectorToObjectSpace(rQ.endPart.CFrame.UpVector-rQ.base.CFrame.UpVector)
-tA=tA+JZ.Z
+local nP=h7(rR.joint,rR.base)
+tL=tL+(rR.endPart.Position-nP).Magnitude/_e(hb,.1)
+if rR.endPart~=rR.base then
+local JZ=x8:VectorToObjectSpace(rR.endPart.CFrame.UpVector-rR.base.CFrame.UpVector)
+tB=tB+JZ.Z
 yC=yC+1
 end
 end
 if#dI.legs>0 then
-f.legFold=tK/#dI.legs
+f.legFold=tL/#dI.legs
 end
-if q7>0 and q6>0 then
-f.legAsym=_k(math.log(q7/q6))
+if q8>0 and q7>0 then
+f.legAsym=_k(math.log(q8/q7))
 end
-if(vB+vA)>0 and(q7+q6)>0 then
-f.armLeg=(vB+vA)/(q7+q6)
+if(vC+vB)>0 and(q8+q7)>0 then
+f.armLeg=(vC+vB)/(q8+q7)
 end
-if vB>0 and vA>0 then
-f.armMin=_l(vB,vA)/Fe
+if vC>0 and vB>0 then
+f.armMin=_l(vC,vB)/Fe
 end
-if q7>0 and q6>0 then
-f.legMin=_l(q7,q6)/Fe
+if q8>0 and q7>0 then
+f.legMin=_l(q8,q7)/Fe
 end
 if yC>0 then
-f.knee=tA/yC
+f.knee=tB/yC
 end
-if q7>0 and q6>0 then
-f.height=(q7+q6)/2+ts.Y+a0.Size.Y
+if q8>0 and q7>0 then
+f.height=(q8+q7)/2+ts.Y+a0.Size.Y
 end
 if st.samples%4==1 or st.float==nil then
 ko.FilterDescendantsInstances={aX,df,af.Character}
-local pW,Jk=d6,_A
+local pX,Jk=d6,_A
 for _,p in U(dI.body)do
 local cf,s=p.CFrame,p.Size
 local Cv=.5*(_k(cf.RightVector.Y)*s.X+_k(cf.UpVector.Y)*s.Y+_k(cf.LookVector.Y)*s.Z)
 if p.Position.Y-Cv<Jk then
-pW,Jk=p,p.Position.Y-Cv
+pX,Jk=p,p.Position.Y-Cv
 end
 end
-local function qk(p)
+local function qm(p)
 local cf,sz=p.CFrame,p.Size
-local t6=p.Position.Y-.5*(_k(cf.RightVector.Y)*sz.X+_k(cf.UpVector.Y)*sz.Y+_k(cf.LookVector.Y)*sz.Z)
-local b6=_v:Raycast(_x(p.Position.X,t6+.5,p.Position.Z),_x(0,-6.5,0),ko)
-return b6 and _e(t6-b6.Position.Y,0)or nil
+local t7=p.Position.Y-.5*(_k(cf.RightVector.Y)*sz.X+_k(cf.UpVector.Y)*sz.Y+_k(cf.LookVector.Y)*sz.Z)
+local b6=_v:Raycast(_x(p.Position.X,t7+.5,p.Position.Z),_x(0,-6.5,0),ko)
+return b6 and _e(t7-b6.Position.Y,0)or nil
 end
 local gX
 if#dI.legs>=2 then
 local hq=0
-for _,rQ in U(dI.legs)do
-local Fg=rQ.chain and rQ.chain[1]or rQ.base
-if Fg and _k(p4(Fg).Y)<.5 then
+for _,rR in U(dI.legs)do
+local Fg=rR.chain and rR.chain[1]or rR.base
+if Fg and _k(p5(Fg).Y)<.5 then
 hq=hq+1
 end
 end
 if hq>=2 then
-gX=qk(bF~=d6 and bF or d6)
+gX=qm(bF~=d6 and bF or d6)
 else
-for _,rQ in U(dI.legs)do
-local g=qk(rQ.endPart)
+for _,rR in U(dI.legs)do
+local g=qm(rR.endPart)
 if g==nil then
 gX=nil
 break
@@ -4536,7 +4536,7 @@ gX=_l(gX or g,g)
 end
 end
 else
-gX=qk(pW)
+gX=qm(pX)
 end
 st.float=gX and gX/Fe or false
 local up=_v:Raycast(a0.Position,_x(0,6,0),ko)
@@ -4565,7 +4565,7 @@ st.invis0=_l(st.invis0 or Hm,Hm)
 end
 f.invisLimb=_e(Hm-(st.invis0 or Hm),0)
 f.invisRaw=Hm
-local oH=0
+local oI=0
 local Js=a0.CFrame.LookVector
 for _,ac in U({dI.faces,dI.sideFaces or{}})do
 for _,LI in U(ac)do
@@ -4573,12 +4573,12 @@ local pp=LI.Parent
 if pp and pp:IsA(_T)and LI.Transparency<.5 then
 local MU=pp.CFrame:VectorToWorldSpace(Vector3.FromNormalId(LI.Face))
 if MU:Dot(Js)<-.6 then
-oH=oH+1
+oI=oI+1
 end
 end
 end
 end
-f.faceBack=oH
+f.faceBack=oI
 local i9,l9=0,false
 for _,l in U(dI.lights)do
 if l.Parent and l.Enabled and l.Brightness>0 then
@@ -4615,14 +4615,14 @@ local aR=pr.part
 if aR.Parent then
 mj[pr.kind]=true
 if pr.kind=="phone"then
-local cT,o0=sO(aR)
+local cT,o1=sP(aR)
 local wG=a0.Position-aR.Position
 local hH=wG.Magnitude
-f.screenSig=oB(o0)
+f.screenSig=oC(o1)
 if cT and hH<3.5 and hH>.05 then
 local J2=_k(a0.CFrame:PointToObjectSpace(aR.Position).X)>a0.Size.X*.35 and hH<a0.Size.Magnitude*.9
 if J2 then
-f.phoneUp=vx(aR):Dot(a0.CFrame.UpVector)
+f.phoneUp=vz(aR):Dot(a0.CFrame.UpVector)
 f.phoneUpAbs=aR.CFrame.UpVector:Dot(a0.CFrame.UpVector)
 else
 local Eq=a0.CFrame.LookVector:Dot(-wG.Unit)>.5
@@ -4635,8 +4635,8 @@ elseif pr.kind=="cup"then
 if(aR.Position-z3).Magnitude<a0.Size.Magnitude*.6 then
 yd=true
 end
-local uc=(aR:IsA("Part")and aR.Shape==Enum.PartType.Cylinder)and aR.CFrame.RightVector or aR.CFrame.UpVector
-f.cupUp=uc.Y
+local ud=(aR:IsA("Part")and aR.Shape==Enum.PartType.Cylinder)and aR.CFrame.RightVector or aR.CFrame.UpVector
+f.cupUp=ud.Y
 elseif pr.kind=="food"then
 local v=iL(aR)
 st.food[aR]=st.food[aR]or{v0=v,t0=ad}
@@ -4644,8 +4644,8 @@ f.foodRatio=v/_e(st.food[aR].v0,1e-4)
 f.foodSig=_m(_o(aR.Name,"%d+",""))..":".._d(_p(st.food[aR].v0*4+.5))
 f.foodAge=ad-st.food[aR].t0
 elseif pr.kind=="pen"then
-local uc=vx(aR)
-local DS=uc:Dot(_x(0,-1,0))
+local ud=vz(aR)
+local DS=ud:Dot(_x(0,-1,0))
 f.penDown=DS
 end
 end
@@ -4656,31 +4656,31 @@ else
 st.sipRun=_e(st.sipRun-dt*3,0)
 end
 f.sipRun=st.sipRun
-local qz=0
+local qA=0
 for _,h in U(dI.hands)do
 local lp=x8:PointToObjectSpace(h.part.Position)
 local AR=(h.part.Position-a0.Position)
 if lp.Y>0 and lp.Z<-ts.Z*.4 and AR.Magnitude>.05 and a0.CFrame.LookVector:Dot(AR.Unit)>.8 then
-local vI=false
+local vJ=false
 for _,pr in U(dI.props)do
 if(pr.kind=="watch"or pr.accessory)and(pr.part.Position-h.part.Position).Magnitude<1.2 then
-vI=true
+vJ=true
 end
 end
-qz=vI and _e(qz,0)or 1
+qA=vJ and _e(qA,0)or 1
 end
 end
-st.phantom=st.phantom*.85+qz*.15
+st.phantom=st.phantom*.85+qA*.15
 local Jx=a0.Size.Magnitude
-local pT,jT=0,0
+local pU,jT=0,0
 for _,h in U(dI.hands)do
 local d=(h.part.Position-a0.Position).Magnitude
 jT=_e(jT,d)
 if d<Jx*.9 then
-pT=pT+1
+pU=pU+1
 end
 end
-if pT>=2 then
+if pU>=2 then
 st.griefAt=ad
 st.griefRef=_l(st.griefRef or jT,jT)
 end
@@ -4708,18 +4708,18 @@ st.pose2=st.pose
 st.pose=cO
 local gI=bF.Position
 if st.rootPos then
-local be=(gI-st.rootPos).Magnitude
-local IF=be/_e(dt,.01)
-local Hj=(be>1.5 and st.speed<2)and 1 or 0
+local a8=(gI-st.rootPos).Magnitude
+local IF=a8/_e(dt,.01)
+local Hj=(a8>1.5 and st.speed<2)and 1 or 0
 st.tele=st.tele*.95+Hj
 st.speed=st.speed*.6+IF*.4
 end
 st.rootPos=gI
 f.speed=st.speed
 local gE=x8:PointToObjectSpace(jC.pos)
-local t9=_C(_M(gE.X,-gE.Z))
+local ub=_C(_M(gE.X,-gE.Z))
 if st.bearing and st.yaw then
-local dB=iG(t9,st.bearing)
+local dB=iG(ub,st.bearing)
 local dY=iG(ij,st.yaw)
 if _k(dB)>1.5 then
 local ED=(_k(dY)>.4 and(dY>0)==(dB>0))and 1 or 0
@@ -4728,12 +4728,12 @@ st.trackN=st.trackN+1
 end
 if jC.yaw and st.camYaw then
 local LJ=iG(jC.yaw,st.camYaw)
-local pq=_k(dY)>1.5 and 1 or 0
+local pu=_k(dY)>1.5 and 1 or 0
 if _k(LJ)>3 then
-st.copy=st.copy*.85+pq*.15
+st.copy=st.copy*.85+pu*.15
 st.copyN=st.copyN+1
 else
-st.idle=st.idle*.95+pq*.05
+st.idle=st.idle*.95+pu*.05
 end
 end
 local Lu=a0.CFrame.LookVector:Dot((jC.pos-a0.Position).Unit)
@@ -4742,14 +4742,14 @@ st.snaps=st.snaps+1
 end
 end
 st.snaps=st.snaps*.97
-st.bearing,st.yaw,st.camYaw=t9,ij,jC.yaw
+st.bearing,st.yaw,st.camYaw=ub,ij,jC.yaw
 gq(st.yaws,ij,16)
 st.bears=st.bears or{}
-gq(st.bears,t9,24)
+gq(st.bears,ub,24)
 st.yaws24=st.yaws24 or{}
 gq(st.yaws24,ij,24)
 if#st.yaws>=8 then
-f.yawVar=sH(st.yaws)
+f.yawVar=sI(st.yaws)
 end
 f.followFast=nil
 if#st.bears>=8 then
@@ -4766,8 +4766,8 @@ end
 end
 if#st.bears>=20 then
 local ys=st.yaws24
-local sb,mb=sH(st.bears)
-local sy,my=sH(ys)
+local sb,mb=sI(st.bears)
+local sy,my=sI(ys)
 if sb>6 and sy>1.5 then
 local Ik,AE=0,0
 for i=1,#st.bears do
@@ -4782,9 +4782,9 @@ end
 end
 if#dI.arms>=2 then
 local yL,yR
-for _,mQ in U(dI.arms)do
-local y=x8:PointToObjectSpace(mQ.endPart.Position).Y
-if mQ.side=="L"then
+for _,mR in U(dI.arms)do
+local y=x8:PointToObjectSpace(mR.endPart.Position).Y
+if mR.side=="L"then
 yL=y
 else
 yR=y
@@ -4804,11 +4804,11 @@ end
 end
 if#dI.legs>=2 then
 local L,R
-for _,rQ in U(dI.legs)do
-if rQ.side=="L"then
-L=rQ
-elseif rQ.side=="R"then
-R=rQ
+for _,rR in U(dI.legs)do
+if rR.side=="L"then
+L=rR
+elseif rR.side=="R"then
+R=rR
 end
 end
 if L and R then
@@ -4871,12 +4871,12 @@ end
 local Gy=hH(cE,hX)<.15
 st.hAway=(Gy and ag>.45)and st.hAway+1 or 0
 end
-local tB={}
+local tC={}
 for k in _f(mj)do
-_a(tB,k)
+_a(tC,k)
 end
-_t(tB)
-local ks=_h(tB,",")
+_t(tC)
+local ks=_h(tC,",")
 if st.kindSig and ks~=st.kindSig and ih>4 and#ks>#st.kindSig then
 st.propSwapAt=gH.now
 end
@@ -4961,8 +4961,8 @@ return f
 end
 function ab:BuildContext(bz)
 local ev={}
-for _,rY in U(lM)do
-ev[rY.key]=as:EventStrength(rY.key,45)
+for _,rZ in U(lM)do
+ev[rZ.key]=as:EventStrength(rZ.key,45)
 end
 local lq=aa.inRun and aa.inRun()
 if lq then
@@ -4994,27 +4994,27 @@ end
 for k,v in _f(aa.ctxEv)do
 ev[k]=_e(ev[k]or 0,v)
 end
-local s9={}
+local ta={}
 for _,e in U(bz)do
 if e.f.motion then
-_a(s9,e.f.motion)
+_a(ta,e.f.motion)
 end
 end
-local m8=eD(s9)
+local m9=eD(ta)
 local g=self.Global.motion
-local tH,CO=_e(ev.frozen,ev.mannequins),ev.birthday
+local tI,CO=_e(ev.frozen,ev.mannequins),ev.birthday
 local jW=false
-if g and#s9>=4 then
-if m8<g.med*.15 and g.med>.3 then
-jW=tH<.5
-tH=_e(tH,.6)
-elseif m8>g.med*4 and m8>1 then
+if g and#ta>=4 then
+if m9<g.med*.15 and g.med>.3 then
+jW=tI<.5
+tI=_e(tI,.6)
+elseif m9>g.med*4 and m9>1 then
 CO=_e(CO,.6)
 end
 end
 local ad=_g()
 local cj={
-ev=ev,dark=(wq.dark and(not lq or aa.darkEvent()))or(ev.lights or 0)>=.75,freeze=tH,crowd=CO,freezeInferred=jW,
+ev=ev,dark=(wq.dark and(not lq or aa.darkEvent()))or(ev.lights or 0)>=.75,freeze=tI,crowd=CO,freezeInferred=jW,
 category=(as.category and ad-as.categoryAt<120)and as.category or nil,
 families=(ad-as.familiesAt<60)and as.families or{},
 vanished=#dO.vanished,
@@ -5075,9 +5075,9 @@ end
 function ab:Evaluate(bz,hM,cj,fP)
 fP=fP or{}
 local IR=1+(5-self.Sensitivity)*.06
-local rX=self.DefectGuard
-local eE=rX and self.SafetyMargin or 1
-local nN=rX and not fP.lab and aB:Size()>=300
+local rY=self.DefectGuard
+local eE=rY and self.SafetyMargin or 1
+local nO=rY and not fP.lab and aB:Size()>=300
 local yA=not fP.lab and _g()-ai.hurtAt<6
 local em={hands={},limbs={},loose={},headDrop={},pitch={},inBody=0,faces={},faceN=0,
 sides={},knees={},looks={},phones={},cupsUp={},pens={},tickets=0,sync={},food=0,foodSig={},sips={},
@@ -5085,7 +5085,7 @@ invisN=0,faceBackN=0,awayN=0,standN=0}
 local hJ=0
 for _,e in U(bz)do
 local st=self.Memory[e.model]
-e.unsettled=rX and not fP.lab and st~=nil
+e.unsettled=rY and not fP.lab and st~=nil
 and((gH.now-(st.firstSeen or gH.now)<1)or(gH.now-gH.changedAt(e.model)<1.5))
 if not e.unsettled then
 hJ=hJ+1
@@ -5169,26 +5169,26 @@ if cj.key=="normal"or cj.key=="dark"then
 cj.key="ticket"
 end
 end
-local vl=n>=3 and eD(em.hands)or 2
-local vj=n>=3 and eD(em.limbs)or 4
-local vi=n>=3 and eD(em.loose)or 0
+local vm=n>=3 and eD(em.hands)or 2
+local vl=n>=3 and eD(em.limbs)or 4
+local vj=n>=3 and eD(em.loose)or 0
 local Ej=eD(em.headDrop)
 local B0=eD(em.pitch)
 local G4=eD(em.sips)
 local function gK(t,b5)
-local ag,op=nil,0
+local ag,oq=nil,0
 for k,c in _f(t)do
-if c>op then
-ag,op=k,c
+if c>oq then
+ag,oq=k,c
 end
 end
-return ag,b5>0 and op/b5 or 0
+return ag,b5>0 and oq/b5 or 0
 end
-local vL,Ac=gK(em.faces,em.faceN)
-local uM=gK(em.sides,em.faceN)
-local vw,zS=gK(em.looks,n)
-local vD=#em.knees>=3 and(eD(em.knees)>=0 and 1 or-1)or nil
-local tj=#em.sync>=3 and eD(em.sync)or nil
+local vM,Ac=gK(em.faces,em.faceN)
+local uN=gK(em.sides,em.faceN)
+local vx,zS=gK(em.looks,n)
+local vE=#em.knees>=3 and(eD(em.knees)>=0 and 1 or-1)or nil
+local tu=#em.sync>=3 and eD(em.sync)or nil
 local bG={}
 for _,j4 in U(j9)do
 local au,fg=j4[1],j4[2]
@@ -5232,34 +5232,34 @@ for _,e in U(bz)do
 local lk=e.rig.torso.CFrame.LookVector
 gB[e]=_x(lk.X,0,lk.Z).Magnitude>.1 and _x(lk.X,0,lk.Z).Unit or nil
 end
-local qJ={}
+local qK={}
 for _,e in U(bz)do
 local fe=gB[e]
 if fe then
-local I4,b5,yx,pM=0,0,0,0
+local I4,b5,yx,pN=0,0,0,0
 for _,o in U(bz)do
 local fo=gB[o]
 if o~=e and fo then
 b5=b5+1
-local qq=fe:Dot(fo)
-if _k(qq)>.8 then
+local qr=fe:Dot(fo)
+if _k(qr)>.8 then
 I4=I4+1
 end
-local cv=o.rig.torso.Position-e.rig.torso.Position
-if cv.Magnitude<6 and _k(cv:Dot(fe))<1.2 and _k(qq)>.8 then
+local cq=o.rig.torso.Position-e.rig.torso.Position
+if cq.Magnitude<6 and _k(cq:Dot(fe))<1.2 and _k(qr)>.8 then
 yx=yx+1
-if qq<-.7 then
-pM=pM+1
+if qr<-.7 then
+pN=pN+1
 end
 end
 end
 end
 e.axisShare=b5>0 and I4/b5 or 1
-e.rowFlip=yx>=2 and pM==yx
-_a(qJ,e.axisShare)
+e.rowFlip=yx>=2 and pN==yx
+_a(qK,e.axisShare)
 end
 end
-local Ek=eD(qJ)
+local Ek=eD(qK)
 local iF=Vector3.zero
 for _,e in U(bz)do
 iF=iF+e.rig.torso.Position
@@ -5267,51 +5267,51 @@ end
 iF=n>0 and iF/n or iF
 local k2
 do
-local e3=0
+local eQ=0
 for i=1,n do
 for j=i+1,n do
 local d=bz[j].rig.torso.Position-bz[i].rig.torso.Position
 d=_x(d.X,0,d.Z)
-if d.Magnitude>e3 then
-e3,k2=d.Magnitude,d
+if d.Magnitude>eQ then
+eQ,k2=d.Magnitude,d
 end
 end
 end
-k2=(k2 and e3>3)and k2.Unit or nil
+k2=(k2 and eQ>3)and k2.Unit or nil
 end
-local sD,mh=0,0
+local sE,mh=0,0
 for _,e in U(bz)do
 local fe=gB[e]
-local cv=iF-e.rig.torso.Position
-cv=_x(cv.X,0,cv.Z)
+local cq=iF-e.rig.torso.Position
+cq=_x(cq.X,0,cq.Z)
 if k2 then
-cv=cv-k2*cv:Dot(k2)
+cq=cq-k2*cq:Dot(k2)
 end
-if fe and cv.Magnitude>1.5 then
-e.toCentre=fe:Dot(cv.Unit)
+if fe and cq.Magnitude>1.5 then
+e.toCentre=fe:Dot(cq.Unit)
 mh=mh+1
 if e.toCentre>.5 then
-sD=sD+1
+sE=sE+1
 end
 end
 end
-local vZ=mh>=4 and sD/mh>=.7
+local v1=mh>=4 and sE/mh>=.7
 for i=1,n do
 for j=i+1,n do
 local a,b=bz[i],bz[j]
 if(a.rig.torso.Position-b.rig.torso.Position).Magnitude<2.2 then
 local _,sa=a.f.skinColor:ToHSV()
 local _,sb=b.f.skinColor:ToHSV()
-local g8,tU=a,b
+local g8,tV=a,b
 if sa+(1-a.f.transp)<sb+(1-b.f.transp)then
-g8,tU=b,a
+g8,tV=b,a
 end
-g8.outOfBody,tU.outOfBody=2,1.2
+g8.outOfBody,tV.outOfBody=2,1.2
 end
 end
 end
 if not fP.lab then
-local jb,tG={},{}
+local jb,tH={},{}
 local kr=lH:Playing()
 for _,io in U(kr)do
 local eC=io.owner
@@ -5328,7 +5328,7 @@ end
 if eC then
 jb[eC]=jb[eC]or{}
 jb[eC][io.id]=_e(jb[eC][io.id]or 0,io.loud)
-local nm=rO(io.sound.Name)
+local nm=rP(io.sound.Name)
 for _,w in U(xL)do
 if _b(nm,w,1,true)then
 for _,e in U(bz)do
@@ -5340,33 +5340,33 @@ end
 end
 end
 end
-for _,oX in _f(jb)do
-for id in _f(oX)do
-tG[id]=(tG[id]or 0)+1
+for _,oY in _f(jb)do
+for id in _f(oY)do
+tH[id]=(tH[id]or 0)+1
 end
 end
-local mR=0
+local mS=0
 for _ in _f(jb)do
-mR=mR+1
+mS=mS+1
 end
 for _,e in U(bz)do
-local oX=jb[e.model]
-if oX and n>=3 and mR<=_e(2,n*.25)then
-for id,Lj in _f(oX)do
-if tG[id]==1 then
+local oY=jb[e.model]
+if oY and n>=3 and mS<=_e(2,n*.25)then
+for id,Lj in _f(oY)do
+if tH[id]==1 then
 e.soundOdd=_e(e.soundOdd or 0,1.4+_l(Lj/300,.6))
 e.soundId=id
 end
 end
 end
 end
-local Jg,Fx=rO(af.Name),rO(af.DisplayName)
-for t in _f(nR.set)do
+local Jg,Fx=rP(af.Name),rP(af.DisplayName)
+for t in _f(nS.set)do
 if t.Parent and t.Text~=""then
-local ji=rO(t.Text)
+local ji=rP(t.Text)
 if _b(ji,Jg,1,true)or(#Fx>=3 and _b(ji,Fx,1,true))then
-local o0=t:FindFirstAncestorWhichIsA("SurfaceGui")or t:FindFirstAncestorWhichIsA("BillboardGui")
-local aR=o0 and(o0.Adornee or o0.Parent)
+local o1=t:FindFirstAncestorWhichIsA("SurfaceGui")or t:FindFirstAncestorWhichIsA("BillboardGui")
+local aR=o1 and(o1.Adornee or o1.Parent)
 if aR and aR:IsA(_T)then
 local ag,mE=nil,6
 for _,e in U(bz)do
@@ -5379,12 +5379,12 @@ if ag then
 ag.nameText=3
 else
 local bA=aR.Parent and aR.Parent:IsA(_Y)and aR.Parent~=_v and aR.Parent or aR
-local mV=hM[bA]
-if not mV then
-mV=lc(bA,"object","Notebook",aR)
-hM[bA]=mV
+local mW=hM[bA]
+if not mW then
+mW=lc(bA,"object","Notebook",aR)
+hM[bA]=mW
 end
-mV.s.playerNameText=3
+mW.s.playerNameText=3
 end
 end
 end
@@ -5405,7 +5405,7 @@ end
 local function Io(au,z0,fm)
 local aW=z0*IR
 local Gr=aW*(ab.PRONE[au]and eE or 1)
-if nN then
+if nO then
 local q=aB:Q(au)
 if q then
 local LG=fm and-q.z[1]or(bG[au].two and q.a[5]or q.z[5])
@@ -5428,17 +5428,17 @@ local function KO(au,z0)
 local v=z[au]
 return v and IG(-v,Io(au,z0,true))or 0
 end
-local function nh(au,aW)
-return rX and aB:Limit(au,aW,eE)or aW
+local function ni(au,aW)
+return rY and aB:Limit(au,aW,eE)or aW
 end
-if f.hands>vl and not ja then
-s.extraHand=_l(1.6+(f.hands-vl)*.4,2.2)
+if f.hands>vm and not ja then
+s.extraHand=_l(1.6+(f.hands-vm)*.4,2.2)
 end
-if f.limbs>vj and not ja then
-s.extraLimb=_l(1.4+(f.limbs-vj)*.3,2)
+if f.limbs>vl and not ja then
+s.extraLimb=_l(1.4+(f.limbs-vl)*.3,2)
 end
-if f.loose>vi and not ja then
-s.looseSkin=_l(1+(f.loose-vi)*.3,1.8)
+if f.loose>vj and not ja then
+s.looseSkin=_l(1+(f.loose-vj)*.3,1.8)
 end
 s.neckLong=zs("neck",3)
 if f.neck and bG.neck then
@@ -5449,7 +5449,7 @@ jZ=0
 end
 if jZ>.07*eE then
 local v=_l(1.4+(jZ-.07)*14,2.8)
-local q=nN and aB:Q("neck")
+local q=nO and aB:Q("neck")
 if q and z.neck and z.neck<=(q.z[6]or _A)*eE then
 v=_l(v,1.4)
 end
@@ -5460,12 +5460,12 @@ if f.headDrop>.25*(1+(eE-1)*.6)and Ej<.12 then
 s.headDrop=_l(1+f.headDrop,2)
 end
 s.headOffset=(s.headDrop and s.headDrop>0)and 0 or zs("headOff",3.5)
-if f.headYaw>nh("headYaw",115)then
+if f.headYaw>ni("headYaw",115)then
 s.owlNeck=2.2
-elseif f.headYaw>nh("headYaw",90)then
+elseif f.headYaw>ni("headYaw",90)then
 s.owlNeck=zs("headYaw",3.5)*.8
 end
-if f.pitchUp>nh("pitchUp",45)and B0<20 then
+if f.pitchUp>ni("pitchUp",45)and B0<20 then
 s.lookUp=1.8
 else
 s.lookUp=zs("pitchUp",4)
@@ -5487,7 +5487,7 @@ s.uneven=_e(s.uneven or 0,zs("legAsym",3),zs("armLeg",3.5),(s.longArm>0 and zs("
 if s.longArm>0 and mF>0 then
 s.longArm=_e(s.longArm,mF)
 end
-if(f.wrist or 0)>nh("wrist",110)then
+if(f.wrist or 0)>ni("wrist",110)then
 s.wristBend=2.5
 else
 s.wristBend=zs("wrist",3.5)
@@ -5504,7 +5504,7 @@ end
 if f.griefDrift and f.griefDrift>.5 then
 s.griefDrift=_l(.5+(f.griefDrift-.5),1.6)
 end
-if vD and f.knee and _k(f.knee)>.15 and(f.knee>0 and 1 or-1)~=vD then
+if vE and f.knee and _k(f.knee)>.15 and(f.knee>0 and 1 or-1)~=vE then
 s.kneeDir=2.6
 end
 s.legFold=zs("legFold",3.5)
@@ -5516,7 +5516,7 @@ if f.height and bG.height and bG.height.med>0 then
 local jI=f.height/bG.height.med
 if jI>1.16*(1+(eE-1)*.3)then
 local v=_l(1.6+(jI-1.16)*20,2.9)
-local q=nN and aB:Q("height")
+local q=nO and aB:Q("height")
 if q and z.height and z.height<=(q.z[6]or _A)*eE then
 v=_l(v,1.6)
 end
@@ -5527,7 +5527,7 @@ if f.armMin and f.legMin and bG.armMin and bG.legMin and bG.armMin.med>0 and bG.
 local Fm=_l(f.armMin/bG.armMin.med,f.legMin/bG.legMin.med)
 if Fm>1.12*(1+(eE-1)*.3)then
 local v=_l(1.5+(Fm-1.12)*14,2.9)
-local qa,ql=nN and aB:Q("armMin"),nN and aB:Q("legMin")
+local qa,ql=nO and aB:Q("armMin"),nO and aB:Q("legMin")
 if(qa and z.armMin and z.armMin<=(qa.z[6]or _A)*eE)or(ql and z.legMin and z.legMin<=(ql.z[6]or _A)*eE)then
 v=_l(v,1.5)
 end
@@ -5552,7 +5552,7 @@ s.stutter=zs("stutter",3)
 if e.st.tele>.5 and not yA then
 s.seatJump=1.8
 end
-if(vZ and e.toCentre and e.toCentre<-.5)or e.rowFlip or(e.axisShare and Ek>=.6 and e.axisShare<.2)then
+if(v1 and e.toCentre and e.toCentre<-.5)or e.rowFlip or(e.axisShare and Ek>=.6 and e.axisShare<.2)then
 s.facingWrong=2.4
 end
 local B1=bG.motion and bG.motion.med or 0
@@ -5567,9 +5567,9 @@ end
 if cj.crowd>=.6 and bG.motion and bG.motion.med>1 and(f.motion or 0)<bG.motion.med*.15 then
 s.stillInCrowd=2.4
 end
-if f.sync and f.sync>.4 and tj and tj<0 then
+if f.sync and f.sync>.4 and tu and tu<0 then
 s.handSync=1+f.sync
-if f.sync>.6 and tj<-.3 then
+if f.sync>.6 and tu<-.3 then
 s.handSync=2.4
 end
 end
@@ -5584,7 +5584,7 @@ elseif f.nearCeiling then
 s.ceiling=2
 end
 s.lookAround=zs("yawVar",3)
-if e.look and vw and n>=4 and zS>=.6 and e.look~=vw then
+if e.look and vx and n>=4 and zS>=.6 and e.look~=vx then
 s.cloneOdd=1.6
 end
 if f.screenAway then
@@ -5604,7 +5604,7 @@ s.phoneUpsideDown=1
 end
 end
 if f.screenSig and f.screenSig~=""then
-if _b(rO(f.screenSig),rO(af.Name),1,true)then
+if _b(rP(f.screenSig),rP(af.Name),1,true)then
 s.screenOdd=2.5
 else
 local dF,b5=0,0
@@ -5676,13 +5676,13 @@ if f.glowRed then
 s.redGlow=cj.dark and 2.2 or 1.2
 end
 s.nightChange=zs("nightDelta",3)
-if vL and em.faceN>=3 and Ac>=.6 and f.faceTex~=vL then
+if vM and em.faceN>=3 and Ac>=.6 and f.faceTex~=vM then
 s.faceOdd=2.6
 end
 if e.st.faceChangedAt and _g()-e.st.faceChangedAt<20 then
 s.faceChange=2-(_g()-e.st.faceChangedAt)/20
 end
-if uM and f.faceSide and f.faceSide~=uM and em.faceN>=3 then
+if uN and f.faceSide and f.faceSide~=uN and em.faceN>=3 then
 s.faceShift=1.8
 end
 s.skinOdd=zs("skinDist",3.5)
@@ -5738,20 +5738,20 @@ if not fP.lab then
 if dC.missing[e.model]and#dC.planes>0 then
 s.noReflection=2
 end
-local vS=dC:Compare(e)
-e.reflect=vS
-if vS then
-if vS.pitchDiff>20 then
+local vT=dC:Compare(e)
+e.reflect=vT
+if vT then
+if vT.pitchDiff>20 then
 s.reflectAwake=1.8
 end
-if vS.lookDiff>120 then
+if vT.lookDiff>120 then
 s.reflectBackHead=2
-elseif vS.twinGaze>.85 and vS.lookDiff>30 then
+elseif vT.twinGaze>.85 and vT.lookDiff>30 then
 s.reflectGaze=2
 end
 end
 end
-if nN then
+if nO then
 local sc,sk=aB:Outlier(z)
 if sc>.35 then
 s.unlikeNormals=_l(.5+sc*.6,2)
@@ -5763,8 +5763,8 @@ e.key=e.model
 e.name=e.model.Name
 _a(fV,e)
 end
-for _,mV in _f(hM)do
-_a(fV,mV)
+for _,mW in _f(hM)do
+_a(fV,mW)
 end
 local Bd=cj.key or"normal"
 for _,e in U(fV)do
@@ -5777,62 +5777,62 @@ e.st=st
 st.ema=st.ema or{}
 st.persist=st.persist or{}
 local l4=false
-if rX and not fP.lab and e.kind=="npc"then
+if rY and not fP.lab and e.kind=="npc"then
 l4=(gH.now-(st.firstSeen or gH.now)<1)or(gH.now-gH.changedAt(e.model)<1.5)
 end
 e.settling=l4
 local x=table.create(fI,0)
 local xr=table.create(fI,0)
-local oV,ag=0,nil
-local f8=self.Dismissed[e.key]
+local oW,ag=0,nil
+local f9=self.Dismissed[e.key]
 local FI=bT.Focus[e.key]or 0
-local vF=(not fP.lab and _J(e.model)==_X)and e.model:GetAttribute(_3)or nil
+local vG=(not fP.lab and _J(e.model)==_X)and e.model:GetAttribute(_3)or nil
 local gF=ab.IDLE_QUIET[_J(e.model)==_X and e.kind=="npc"and e.model:GetAttribute(_3)or false]
-for i,a8 in U(eN)do
-local oC=e.s[a8.key]or 0
-if(a8.subject=="object"and e.kind~="object")or l4 then
-oC=0
+for i,a9 in U(eN)do
+local oD=e.s[a9.key]or 0
+if(a9.subject=="object"and e.kind~="object")or l4 then
+oD=0
 end
 local hX=st.ema[i]or 0
-local k=oC>hX and .4 or .13*(1-.65*FI)
-local v=hX+(oC-hX)*k
+local k=oD>hX and .4 or .13*(1-.65*FI)
+local v=hX+(oD-hX)*k
 if v<.02 then
 v=0
 end
 st.ema[i]=v
 local fy=1
-local iV=rX and ab.PERSIST[a8.key]
+local iV=rY and ab.PERSIST[a9.key]
 if iV then
 local pv=st.persist[i]or 0
-pv=pv+(((oC>=.8)and 1 or 0)-pv)*(iV==true and .25 or iV)
+pv=pv+(((oD>=.8)and 1 or 0)-pv)*(iV==true and .25 or iV)
 st.persist[i]=pv
 fy=_B(.25+pv*1.5,.25,1)
 end
 if l4 then
 fy=0
 end
-if v>0 and not f8 then
-local xt=A0(a8,cj)*zm(a8,cj)*fy*(gF and gF[a8.key]or 1)
+if v>0 and not f9 then
+local xt=A0(a9,cj)*zm(a9,cj)*fy*(gF and gF[a9.key]or 1)
 if not fP.lab then
-xt=xt*bm:Factor(a8.key,Bd)*bm:IdleFactor(a8.key,Bd,vF)
+xt=xt*bm:Factor(a9.key,Bd)*bm:IdleFactor(a9.key,Bd,vG)
 end
 xr[i]=_l(v*xt,3)
-x[i]=fP.lab and xr[i]or _e(xr[i]-dM:OffsetFor(i,a8.key,vF),0)
+x[i]=fP.lab and xr[i]or _e(xr[i]-dM:OffsetFor(i,a9.key,vG),0)
 if x[i]<.02 then
 x[i]=0
 end
-if x[i]>oV then
-oV,ag=x[i],a8
+if x[i]>oW then
+oW,ag=x[i],a9
 end
 end
 end
 e.x,e.xr=x,xr
-e.maxTell,e.bestTell=oV,ag
+e.maxTell,e.bestTell=oW,ag
 local iy=aH:Logit(x)
 local fT,EJ={},0
-for i,a8 in U(eN)do
-if x[i]>=.9 and a8.key~="unlikeNormals"and not fT[a8.family]then
-fT[a8.family]=true
+for i,a9 in U(eN)do
+if x[i]>=.9 and a9.key~="unlikeNormals"and not fT[a9.family]then
+fT[a9.family]=true
 EJ=EJ+1
 end
 end
@@ -5840,14 +5840,14 @@ e.families=EJ
 if EJ>=2 then
 iy=iy+.35+.35*FI
 end
-if oV>0 then
+if oW>0 then
 local pk,DF=hz:Best(x)
 if pk and DF>.75 and not(aa.SelfName.cases[pk]and not aa.SelfName.On)then
 iy=iy+_l((DF-.75)*6,1.5)
 e.proto=pk
 end
 end
-if f8 then
+if f9 then
 iy=iy-6
 end
 e.logit=iy
@@ -5860,25 +5860,25 @@ if gm and gm.case and bB[gm.case]then
 return bB[gm.case]
 end
 local ag,eL,aO,hK=nil,0,nil,0
-local y4,r9=0,0
+local y4,se=0,0
 local xv=e.x
-for _,c in U(fW)do
+for _,c in U(fX)do
 local bK,fH=0,0
 if#c.tells>0 then
-local i4,pA=0,0
+local i4,pB=0,0
 for _,tk in U(c.tells)do
-local a8=cM[tk]
-local c1=xv[a8.index]*aH.w[a8.index]
+local a9=cM[tk]
+local c1=xv[a9.index]*aH.w[a9.index]
 bK=bK+c1
 if c1>.3 then
 i4=i4+1
 if tk~="gameMarker"and tk~="unlikeNormals"then
-pA=pA+1
+pB=pB+1
 fH=_e(fH,c1)
 end
 end
 end
-if(c.fromGame or c.selfNamed)and pA==0 and cj.expect~=c and e.proto~=c.name then
+if(c.fromGame or c.selfNamed)and pB==0 and cj.expect~=c and e.proto~=c.name then
 bK=0
 end
 if c.renamedTo or(c.selfNamed and not aa.SelfName.On)then
@@ -5932,21 +5932,21 @@ end
 end
 if bK>eL then
 aO,hK=ag,eL
-ag,eL,y4,r9=c,bK,hF,fH
+ag,eL,y4,se=c,bK,hF,fH
 elseif bK>hK then
 aO,hK=c,bK
 end
 end
-local rS=ag and(e.proto==ag.name or cj.expect==ag or y4>=.5)
-if ag and not rS and self.SureNames~=false then
+local rT=ag and(e.proto==ag.name or cj.expect==ag or y4>=.5)
+if ag and not rT and self.SureNames~=false then
 if gm and not gm.case and gm.str>=2.5 then
 return nil,nil,eL
 end
-if r9<(self.NameClear or .8)then
+if se<(self.NameClear or .8)then
 return nil,ag,eL
 end
 end
-if ag and not rS and self.SureNames~=false then
+if ag and not rT and self.SureNames~=false then
 if eL<(self.NameMin or .6)or(aO and eL<hK*(self.NameRatio or 1.35))then
 return nil,ag,eL
 end
@@ -5955,10 +5955,10 @@ return ag,aO,eL
 end
 function ab:TellList(e,aS)
 local aw={}
-for i,a8 in U(eN)do
+for i,a9 in U(eN)do
 local c=e.x[i]*aH.w[i]
 if c>.05 then
-_a(aw,{tell=a8,c=c,x=e.x[i]})
+_a(aw,{tell=a9,c=c,x=e.x[i]})
 end
 end
 _t(aw,function(a,b)
@@ -6000,7 +6000,7 @@ end
 return 1
 end
 function ab:AssignTiers(fV,dt)
-local qM=(self.Sensitivity-5)*.025
+local qN=(self.Sensitivity-5)*.025
 local cp=_K(fV)
 _t(cp,function(a,b)
 return a.p>b.p
@@ -6026,7 +6026,7 @@ st.bodyHold=0
 end
 local zO=is==1 and(cp[2]and cp[2].logit or self.nullLogit-2)or cp[1].logit
 local eE=e.logit-_e(zO,self.nullLogit-2)
-local yi=is==1 and e.p>=.78-qM and e.logit>=4.2 and eE>=1.5
+local yi=is==1 and e.p>=.78-qN and e.logit>=4.2 and eE>=1.5
 local ew=e.logit>=(st.prevLogit or e.logit)-.35
 st.prevLogit=e.logit
 st.redHold=(yi and ew)and(st.redHold or 0)+dt or 0
@@ -6035,9 +6035,9 @@ local Mv=e.kind=="npc"and aa.marks[e.key]
 local fy=(Mv and Mv.str>=(self.SureNow or 3.3))and 0 or 1
 if(yi and st.redHold>=fy)or(hX==3 and is==1 and e.p>=.6)then
 d7=3
-elseif(is==1 and e.p>=.55-qM and e.logit>=2.5)or(hX>=2 and is<=2 and e.p>=.4)then
+elseif(is==1 and e.p>=.55-qN and e.logit>=2.5)or(hX>=2 and is<=2 and e.p>=.4)then
 d7=2
-elseif(is<=2 and e.maxTell>=1.1 and e.p>=.2-qM)or(hX>=1 and is<=3 and e.maxTell>=.75 and e.p>=.12)then
+elseif(is<=2 and e.maxTell>=1.1 and e.p>=.2-qN)or(hX>=1 and is<=3 and e.maxTell>=.75 and e.p>=.12)then
 d7=1
 end
 e.rank=is
@@ -6062,11 +6062,11 @@ end
 e.genTier,e.st.genTier=t,t
 end
 end
-local eV=self.Core and self.Core.sus
-if eV and next(eV)then
+local eW=self.Core and self.Core.sus
+if eW and next(eW)then
 local aM
 for _,e in U(cp)do
-local v=e.kind=="npc"and eV[e.key]and(self.Core.View(e.key)or{tier=0,p=0,r=0})
+local v=e.kind=="npc"and eW[e.key]and(self.Core.View(e.key)or{tier=0,p=0,r=0})
 e.coreView=v or nil
 if v then
 v.want=v.tier
@@ -6110,12 +6110,12 @@ v.final,v.why=1,mk.label
 end
 end
 end
-elseif eV then
+elseif eW then
 for _,e in U(cp)do
 e.coreView=nil
 end
 end
-if eV then
+if eW then
 if self.Fuse then
 local MR,LB=_j(self.Fuse.Merge,cp,self.Dismissed)
 if not MR and not self.Fuse.warned then
@@ -6178,31 +6178,31 @@ wagon=aY.current,lead=self.Lead and self.Lead.key or nil,null=self.nullLogit,
 name=(y>0 and self.Cands[y].name)or nil,category=self.ctx and self.ctx.category or nil,
 }
 end
-local function iP(aE,er,qo,wt)
+local function iP(aE,er,qp,wt)
 for i,_ in U(aE.entries)do
 local DH=er and i==er
-local MY=(er and i~=er)or(qo and i==qo)
-for ti,a8 in U(eN)do
+local MY=(er and i~=er)or(qp and i==qp)
+for ti,a9 in U(eN)do
 if aE.X[i][ti]>=.5 and(DH or MY)then
-bm:Record(a8.key,aE.ctxKey,DH,wt)
+bm:Record(a9.key,aE.ctxKey,DH,wt)
 end
 end
 end
 end
-local function sG(aE,er,bR)
+local function sH(aE,er,bR)
 local w=aE.wagon
 local gD=er and aE.entries[er]
-local vC="nothing"
+local vD="nothing"
 if aE.lead then
 for i,k in U(aE.keys)do
 if k==aE.lead then
-vC=aE.entries[i].name
+vD=aE.entries[i].name
 end
 end
 end
 if gD then
 local AY=ab:TellList({x=aE.X[er]},3)
-local vX={}
+local vY={}
 if gD.z then
 local zs={}
 for k,v in _f(gD.z)do
@@ -6212,13 +6212,13 @@ _t(zs,function(a,b)
 return _k(a.v)>_k(b.v)
 end)
 for i=1,_l(3,#zs)do
-_a(vX,_c("%s z%+.1f",zs[i].k,zs[i].v))
+_a(vY,_c("%s z%+.1f",zs[i].k,zs[i].v))
 end
 end
 if aE.lead~=gD.key then
 _a(aY.mistakes,_c("Wagon %s: I led with %s, the anomaly was %s%s. Its tells: %s. Strongest raw signals: %s",
-w and _d(w.n)or"?",vC,gD.name,bR and(" ("..bR..")")or"",
-AY,#vX>0 and _h(vX,", ")or"-"))
+w and _d(w.n)or"?",vD,gD.name,bR and(" ("..bR..")")or"",
+AY,#vY>0 and _h(vY,", ")or"-"))
 if#aY.mistakes>40 then
 _u(aY.mistakes,1)
 end
@@ -6305,7 +6305,7 @@ if ak=="is"then
 w.truth=aE.entries[aE.y].name
 w.truthKey=aE.keys[aE.y]
 w.truthCase=bR
-sG(aE,aE.y,bR)
+sH(aE,aE.y,bR)
 elseif ak=="not"and aE.lead==aE.keys[aE.y]then
 w.wrongKey=aE.keys[aE.y]
 _a(aY.mistakes,_c("Wagon %s: %s was normal, but I led with it. Its tells are now trusted less here.",_d(w.n),aE.entries[aE.y].name))
@@ -6359,16 +6359,16 @@ local ih=_g()-p.t
 local kl,kB=false,false
 for t in _f(as.visible)do
 local yB=ai:Classify(t)
-local eU=t
-for _,c in U(fW)do
-if#c.name>3 and _b(eU,_P(c.name),1,true)then
-eU=yU(eU,_P(c.name))
+local eV=t
+for _,c in U(fX)do
+if#c.name>3 and _b(eV,_P(c.name),1,true)then
+eV=yU(eV,_P(c.name))
 end
 end
-if hO(eU,ii.success)or yB=="success"then
+if hO(eV,ii.success)or yB=="success"then
 kl=true
 end
-if hO(eU,ii.failure)or yB=="failure"then
+if hO(eV,ii.failure)or yB=="failure"then
 kB=true
 end
 end
@@ -6392,7 +6392,7 @@ self.pending=nil
 end
 end
 ai.wordAt=-100
-local function u2(t)
+local function u3(t)
 t=_o(t,"%d+","#")
 t=_o(t,"[|~=:;]"," ")
 t=_o(t,"%s+"," ")
@@ -6406,7 +6406,7 @@ end
 return t
 end
 function ai:Classify(t)
-local ph=u2(t)
+local ph=u3(t)
 local w=ph and self.words[ph]
 if not w then
 return nil
@@ -6465,22 +6465,22 @@ az.tEnd=_g()
 az.advanced=Df
 _a(self.records,az)
 if#self.records>4 then
-local e2=_u(self.records,1)
-local ok,ht=_j(self.Finalize,self,e2)
+local e3=_u(self.records,1)
+local ok,ht=_j(self.Finalize,self,e3)
 if not ok then
 warn("[Find the Anomaly Hub] learning error: ".._d(ht))
 end
 end
 end
 function ai:WatchPlayer()
-local vT=af.Character
-if vT~=self.lastChar then
-if self.lastChar~=nil and vT~=nil then
+local vU=af.Character
+if vU~=self.lastChar then
+if self.lastChar~=nil and vU~=nil then
 self:Hurt("respawned")
 end
-self.lastChar,self.lastHealth=vT,nil
+self.lastChar,self.lastHealth=vU,nil
 end
-local ia=vT and vT:FindFirstChildOfClass("Humanoid")
+local ia=vU and vU:FindFirstChildOfClass("Humanoid")
 if ia then
 if self.lastHealth and ia.Health<self.lastHealth-1 then
 self:Hurt("lost health")
@@ -6515,13 +6515,13 @@ for _,t in U(as.fresh)do
 local cr=self.cur
 if cr and ai.Rec.On then
 cr.hints=cr.hints or{}
-local g6=_q(_d(t),1,90)
+local g6=_r(_d(t),1,90)
 if#cr.hints<30 and not cr.hints[g6]then
 cr.hints[g6]=true
 _a(cr.hints,g6)
 end
 end
-local ph=u2(t)
+local ph=u3(t)
 if ph then
 _a(self.textLog,{t=ad,ph=ph})
 if self.cur and not self.cur.seenPhrases[ph]then
@@ -6555,7 +6555,7 @@ az=self.cur
 end
 local ad=_g()
 if self.SignalTeach~=false and not az.signal and aa.event~="Parasite"then
-local hY,m9=nil,false
+local hY,na=nil,false
 az.markFirst=az.markFirst or{}
 for _,e in U(dV.Cands)do
 local gm=e.kind=="npc"and aa.marks[e.model]
@@ -6563,13 +6563,13 @@ if gm and gm.str>=3 and not gm.learned then
 az.markFirst[e.key]=az.markFirst[e.key]or ad
 if ad-az.markFirst[e.key]>=1 then
 if hY then
-m9=true
+na=true
 end
 hY=e
 end
 end
 end
-if hY and not m9 then
+if hY and not na then
 local aE=dV:Snapshot(hY.key)
 if aE and aE.y>0 and#aE.X>=3 then
 local gm=aa.marks[hY.model]
@@ -6623,7 +6623,7 @@ if dV.Lead and dV.Lead.tier==3 then
 az.red=az.red or{key=dV.Lead.key,name=dV.Lead.name}
 end
 if self.Rec.On then
-az.dumps=az.dumps or _r({},{__mode="k"})
+az.dumps=az.dumps or _q({},{__mode="k"})
 if not az.dumpedAll and ad-az.t0>=6 and#dV.Cands>=2 then
 az.dumpedAll=true
 for _,e in U(dV.Cands)do
@@ -6707,20 +6707,20 @@ self:Finalize(r)
 end
 end
 end
-local function ra(aP)
+local function rb(aP)
 if _J(aP)~=_X or not aP:IsDescendantOf(_v)then
 return true
 end
 local ia=aP:FindFirstChildOfClass("Humanoid")
 return ia~=nil and(_s(ia.Health)or 1)<=0
 end
-function ai:Verdict(m,sR)
+function ai:Verdict(m,sS)
 for _,az in U({self.cur,table.unpack(self.records)})do
 for i=#(az and az.picks or{}),1,-1 do
 local pk=az.picks[i]
 if pk.key==m and _g()-pk.t<10 then
-pk.result,pk.byGame,pk.vt=sR,true,_g()
-if sR=="wrong"and _J(m)==_X then
+pk.result,pk.byGame,pk.vt=sS,true,_g()
+if sS=="wrong"and _J(m)==_X then
 ab.Dismissed[m]=true
 end
 return true
@@ -6746,7 +6746,7 @@ if _J(pk.key)==_X then
 ab.Dismissed[pk.key]=true
 end
 elseif ih>=3 then
-if ra(pk.key)or(az.tEnd and az.tEnd-pk.t<5)then
+if rb(pk.key)or(az.tEnd and az.tEnd-pk.t<5)then
 pk.result="right"
 else
 pk.result="unclear"
@@ -6768,10 +6768,10 @@ self.words[fE.ph]=w
 end
 end
 end
-function ai:Calibrate(az,sI)
+function ai:Calibrate(az,sJ)
 local aS=0
 for au,pk in _f(az.peaks)do
-if au~=sI then
+if au~=sJ then
 aS=aS+1
 local av=_J(au)==_X and au:GetAttribute(_3)or nil
 for i=1,fI do
@@ -6795,16 +6795,16 @@ if j and aa.jumperAt and _k(aa.jumperAt-h)<5 and az.pos[j]then
 az.reveal={key=j,at=h,name=az.names[j]or"?",direct=true}
 return
 end
-local vV=nil
+local vW=nil
 for _,c in U(az.cam)do
 if c.t<=h+.5 then
-vV=c.p
+vW=c.p
 end
 end
-if not vV then
+if not vW then
 return
 end
-local sP={}
+local sQ={}
 for au,wM in _f(az.pos)do
 local p0=nil
 for _,GA in U(wM)do
@@ -6813,23 +6813,23 @@ p0=GA.p
 end
 end
 if p0 then
-local tW,be=(p0-vV).Magnitude,0
+local tX,a8=(p0-vW).Magnitude,0
 for _,GA in U(wM)do
 if GA.t>=h-1.5 and GA.t<=h+1.5 then
-tW=_l(tW,(GA.p-vV).Magnitude)
-be=_e(be,(GA.p-p0).Magnitude)
+tX=_l(tX,(GA.p-vW).Magnitude)
+a8=_e(a8,(GA.p-p0).Magnitude)
 end
 end
-local v2=(p0-vV).Magnitude-tW
-if be>=2.5 and v2>=2 then
-_a(sP,{key=au,approach=v2})
+local v4=(p0-vW).Magnitude-tX
+if a8>=2.5 and v4>=2 then
+_a(sQ,{key=au,approach=v4})
 end
 end
 end
-_t(sP,function(a,b)
+_t(sQ,function(a,b)
 return a.approach>b.approach
 end)
-local ag,aO=sP[1],sP[2]
+local ag,aO=sQ[1],sQ[2]
 if ag and(not aO or aO.approach<ag.approach*.45)then
 az.reveal={key=ag.key,at=h,name=az.names[ag.key]or"?"}
 end
@@ -6848,10 +6848,10 @@ end
 end
 return dj
 end
-function ai:FeedBank(az,sI)
+function ai:FeedBank(az,sJ)
 local aS=0
 for au,ac in _f(az.samples)do
-if au~=sI then
+if au~=sJ then
 for _,ao in U(ac)do
 aB:Add(ao.z,ao.f)
 aS=aS+1
@@ -6883,7 +6883,7 @@ end
 end
 return aw
 end
-function ai:Study(az,au,o8)
+function ai:Study(az,au,o9)
 local ac=az.samples[au]
 local bo=aB:Size()
 if not ac or#ac==0 or bo<100 then
@@ -6902,7 +6902,7 @@ b6[j4[1]]=true
 end
 end
 end
-local D4=o8 and 1 or 3
+local D4=o9 and 1 or 3
 aB.featN=aB.featN+D4
 for k in _f(b6)do
 aB.featHit[k]=(aB.featHit[k]or 0)+(CP[k]and D4 or 1)
@@ -6910,19 +6910,19 @@ end
 local FP=aB:Describe(y3.z,3)
 if#FP==0 then
 return _c("compared with %d normal passengers it looked normal in every body measurement%s",bo,
-o8 and""or": its clue is in behaviour, objects, light or sound")
+o9 and""or": its clue is in behaviour, objects, light or sound")
 end
 return _c("compared with %d normal passengers it stood out in: %s",bo,_h(FP,", "))
 end
-function ai:IdleTrust(az,gp,pN)
+function ai:IdleTrust(az,gp,pO)
 local n=0
 for au,rp in _f(az.rawPeaks or{})do
 local DH=gp~=nil and au==gp
-if rp.idle and(pN==nil or pN[au])then
+if rp.idle and(pO==nil or pO[au])then
 bm:Seen(rp.ctx,rp.idle,DH,1)
-for i,a8 in U(eN)do
+for i,a9 in U(eN)do
 if(rp.v[i]or 0)>=.8 then
-bm:RecordIdle(a8.key,rp.ctx,rp.idle,DH,1)
+bm:RecordIdle(a9.key,rp.ctx,rp.idle,DH,1)
 end
 end
 n=n+1
@@ -6930,32 +6930,32 @@ end
 end
 return n
 end
-function ai:TokLearn(az,dN,pE)
-local f3={}
+function ai:TokLearn(az,dN,pF)
+local f4={}
 for au in _f(az.gw or{})do
-if au~=dN and not(pE and pE[au])then
-_a(f3,au)
+if au~=dN and not(pF and pF[au])then
+_a(f4,au)
 end
 end
-_j(aa.Tok.LearnWagon,aa.Tok,az,dN,f3)
+_j(aa.Tok.LearnWagon,aa.Tok,az,dN,f4)
 end
-function ai:Correct(az,gp,pE)
+function ai:Correct(az,gp,pF)
 local jt={}
 for au,fl in _f(az.flagged or{})do
-if au~=gp and not(pE and pE[au])then
+if au~=gp and not(pF and pF[au])then
 local x=fl.snap.X and fl.snap.X[fl.snap.y]
 local av=_J(au)==_X and au:GetAttribute(_3)or nil
 local D4=fl.tier>=2 and 3 or 1
-local sT={}
-for i,a8 in U(eN)do
+local sU={}
+for i,a9 in U(eN)do
 local v=x and x[i]
-if v and v>=.5 and not ge[a8.key]then
+if v and v>=.5 and not gf[a9.key]then
 if _z(av)==_Z then
 for _=1,D4 do
 dM:AddIdle(av,i,v)
 end
 end
-_a(sT,a8.label)
+_a(sU,a9.label)
 end
 end
 if fl.tier>=2 and not fl.snap.applied then
@@ -6963,7 +6963,7 @@ ab:LearnSnapshot(fl.snap,"not",.3,nil,"play")
 end
 self.stats.corrected=(self.stats.corrected or 0)+1
 _a(jt,_c("%s (%s%s)",fl.name or"?",({"yellow","orange","red"})[fl.tier]or"?",
-#sT>0 and": ".._h(sT,", ")or""))
+#sU>0 and": ".._h(sU,", ")or""))
 end
 end
 if#jt>0 then
@@ -7016,16 +7016,16 @@ if aE.X[aE.y][i]and aE.X[aE.y][i]>=.5 then
 AZ=AZ+1
 end
 end
-local ub=p>=.15 or AZ>=1 or bR~=nil or(e and aa.marks[e.key])
-local wt=ub and .35 or .1
-if not ub then
+local uc=p>=.15 or AZ>=1 or bR~=nil or(e and aa.marks[e.key])
+local wt=uc and .35 or .1
+if not uc then
 aE.weakReveal=true
 else
 bT:LearnOdd(rv.key,"reveal")
 end
-ab:LearnSnapshot(aE,"is",wt,bR,ub and"reveal"or"reveal-weak")
+ab:LearnSnapshot(aE,"is",wt,bR,uc and"reveal"or"reveal-weak")
 self.stats.revealed=self.stats.revealed+1
-bh:Add("learn",_c("Reveal: %s came after you · learned at weight %.2f (%s)",rv.name,wt,ub and"backed by other evidence"or"nothing else agreed"))
+bh:Add("learn",_c("Reveal: %s came after you · learned at weight %.2f (%s)",rv.name,wt,uc and"backed by other evidence"or"nothing else agreed"))
 local A6=self:Study(az,rv.key,p>=.3)
 _a(aY.mistakes,_c("%s: %s came after you, so it was the anomaly. I had it at %d%%%s; %s.",
 aK,rv.name,_p(p*100+.5),p<.3 and" (not flagged)"or"",A6))
@@ -7096,13 +7096,13 @@ local av=_J(pm)==_X and pm:GetAttribute(_3)
 local x=pk.snap.X and pk.snap.X[pk.snap.y]
 if ai.TeachIdle~=false and _z(av)==_Z and x then
 local wH={}
-for i,a8 in U(eN)do
+for i,a9 in U(eN)do
 local v=x[i]
-if v and v>=.5 and not ge[a8.key]then
+if v and v>=.5 and not gf[a9.key]then
 for _=1,6 do
 dM:AddIdle(av,i,v)
 end
-_a(wH,a8.label)
+_a(wH,a9.label)
 end
 end
 if#wH>0 then
@@ -7184,12 +7184,12 @@ ab:LearnSnapshot(bC.snap,"is",bC.signalBacked and .6 or .4,bR,"play")
 end
 self:LearnWords("success",bC.t,bC.t+3)
 local zo=self:Surprise(az,bC.key,bC.snap)
-local tM=(bC.snap.entries[bC.snap.y].p or 0)>=.3 and not zo
-local A6=self:Study(az,bC.key,tM)
-if not tM and as.caseSeen and aa.NoteReal then
+local tN=(bC.snap.entries[bC.snap.y].p or 0)>=.3 and not zo
+local A6=self:Study(az,bC.key,tN)
+if not tN and as.caseSeen and aa.NoteReal then
 _j(aa.NoteReal,as.caseSeen.name,"found")
 end
-if not tM then
+if not tN then
 _a(aY.mistakes,_c("%s: you found %s and I had not flagged it; %s. Learned it at triple speed.",dc,bC.name or"it",A6))
 end
 self:Correct(az,bC.key,az.wrongKeys)
@@ -7205,7 +7205,7 @@ elseif Co then
 ca="missed"
 st.missed=st.missed+1
 local aE=az.snapPeak or az.snap
-local oM=(not az.reveal)and self:BankSuspect(az)or nil
+local oN=(not az.reveal)and self:BankSuspect(az)or nil
 if az.reveal then
 aH.Conf:Add(aE,az.reveal.key)
 end
@@ -7214,10 +7214,10 @@ _j(aa.NoteReal,as.caseSeen.name,"missed")
 end
 if az.reveal and self:LearnReveal(az,dc..", missed")then
 self:FeedBank(az,az.reveal.key)
-elseif oM and kY(az,oM,self.hurtAt)then
-local fF=kY(az,oM,self.hurtAt)
+elseif oN and kY(az,oN,self.hurtAt)then
+local fF=kY(az,oN,self.hurtAt)
 ab:LearnSnapshot(fF,"is",.2,nil,"study")
-_a(aY.mistakes,_c("%s: missed. Best guess %s: %s.",dc,fF.name or"?",self:Study(az,oM,false)))
+_a(aY.mistakes,_c("%s: missed. Best guess %s: %s.",dc,fF.name or"?",self:Study(az,oN,false)))
 elseif aE and#aE.X>=2 then
 aH:Learn({X=aE.X,y=0,kind="bag",wt=.3},12,true)
 local bf={}
@@ -7397,7 +7397,7 @@ elseif d:IsA("Sound")then
 b4("id",function()return d.SoundId end)
 b4("playing",function()return d.IsPlaying end)
 elseif d:IsA("TextLabel")or d:IsA("TextButton")or d:IsA("TextBox")then
-b4("text",function()return ai.Rec.anon(_q(d.Text,1,80))end)
+b4("text",function()return ai.Rec.anon(_r(d.Text,1,80))end)
 elseif d:IsA("ImageLabel")or d:IsA("ImageButton")then
 b4("img",function()return ai.Rec.anon(d.Image)end)
 elseif d:IsA("JointInstance")then
@@ -7406,7 +7406,7 @@ b4("p1",function()return d.Part1 and d.Part1.Name end)
 end
 _j(function()
 for k,v in _f(d:GetAttributes())do
-_a(t,"@"..k.."="..ai.Rec.anon(_q(_d(v),1,60)))
+_a(t,"@"..k.."="..ai.Rec.anon(_r(_d(v),1,60)))
 end
 end)
 return _h(t," ")
@@ -7487,7 +7487,7 @@ _a(kV,aA(t))
 end
 end
 _t(kV)
-local qn={}
+local qo={}
 local aQ=az.samples and az.samples[k]
 local hi={}
 for _,ao in U(aQ or{})do
@@ -7498,9 +7498,9 @@ end
 end
 end
 for fk,fv in _f(hi)do
-_a(qn,aA(fk).."="..yp(fv))
+_a(qo,aA(fk).."="..yp(fv))
 end
-_t(qn)
+_t(qo)
 local fx={}
 _j(function()
 for fk in _f(aa.Novel.SigOf(k,{}))do
@@ -7513,11 +7513,11 @@ local gm=_J(k)==_X and aa.marks[k]
 local rp=az.rawPeaks and az.rawPeaks[k]
 _a(aG,_h({"P","role="..Bm,"name="..aA(az.names[k]),"idle="..aA(rp and rp.idle or(w and w.idleName)),
 "tier="..(fl and fl.tier or 0),"p="..yp(fl and fl.p or 0),"mark="..aA(gm and gm.label),"tells=".._h(jF,";"),
-"tok=".._h(kV,";"),"f=".._h(qn,";"),"fx=".._h(fx,";")},"|"))
+"tok=".._h(kV,";"),"f=".._h(qo,";"),"fx=".._h(fx,";")},"|"))
 end
-local qp={}
+local qq={}
 if gD and az.dumps and az.dumps[gD]then
-_a(qp,gD)
+_a(qq,gD)
 local ag,bp=nil,_A
 for _,k in U(bU)do
 local fl=az.flagged and az.flagged[k]
@@ -7527,10 +7527,10 @@ ag,bp=k,pp
 end
 end
 if ag then
-_a(qp,ag)
+_a(qq,ag)
 end
 end
-for _,k in U(qp)do
+for _,k in U(qq)do
 _a(aG,"D|role="..(k==gD and"A"or"N").."|name="..aA(az.names[k]))
 _a(aG,az.dumps[k])
 _a(aG,"D|end")
@@ -7549,10 +7549,10 @@ R.size=R.size or{}
 if(R.size[jy]or 0)>R.CAP then
 return
 end
-local tP=_z(X.isfile)=="function"and X.isfile(jy)
-if tP and _z(X.appendfile)=="function"then
+local tQ=_z(X.isfile)=="function"and X.isfile(jy)
+if tQ and _z(X.appendfile)=="function"then
 X.appendfile(jy,bx)
-elseif tP and _z(X.readfile)=="function"then
+elseif tQ and _z(X.readfile)=="function"then
 X.writefile(jy,X.readfile(jy)..bx)
 else
 X.writefile(jy,bx)
@@ -7575,7 +7575,7 @@ local ok=_j(function()
 if _z(X.isfolder)=="function"and _z(X.makefolder)=="function"and not X.isfolder(self.folder)then
 X.makefolder(self.folder)
 end
-X.writefile(self.file,qW.Export())
+X.writefile(self.file,qX.Export())
 end)
 if ok then
 self.dirty,self.savedAt=false,_g()
@@ -7595,17 +7595,17 @@ end)
 if not ok or _z(ax)~=_Z or ax==""then
 return false,"no saved brain"
 end
-return qW.Import(ax)
+return qX.Import(ax)
 end
 function ai:ExportExtra()
 local JW,ec={},{}
-for i,a8 in U(eN)do
+for i,a9 in U(eN)do
 if(dM.n[i]or 0)>0 then
-_a(JW,_c("%s=%.3f=%d",a8.key,dM.q[i]or 0,dM.n[i]))
+_a(JW,_c("%s=%.3f=%d",a9.key,dM.q[i]or 0,dM.n[i]))
 end
 for av,b in _f(dM.idle)do
 if(b.n[i]or 0)>=4 and not _b(av,"[=~|@]")then
-_a(JW,_c("@%s@%s=%.3f=%d",av,a8.key,b.q[i]or 0,b.n[i]))
+_a(JW,_c("@%s@%s=%.3f=%d",av,a9.key,b.q[i]or 0,b.n[i]))
 end
 end
 end
@@ -7654,12 +7654,12 @@ dM.q,dM.n,dM.idle={},{},{}
 for _,fE in U(_D(JW or"","~"))do
 local b=_D(fE,"=")
 local av,tk=_i(b[1]or"","^@(.-)@(.+)$")
-local a8=cM[tk or b[1]]
-if av and#b==3 and a8 then
+local a9=cM[tk or b[1]]
+if av and#b==3 and a9 then
 dM.idle[av]=dM.idle[av]or{q={},n={}}
-dM.idle[av].q[a8.index],dM.idle[av].n[a8.index]=_s(b[2])or 0,_s(b[3])or 0
-elseif#b==3 and a8 then
-dM.q[a8.index],dM.n[a8.index]=_s(b[2])or 0,_s(b[3])or 0
+dM.idle[av].q[a9.index],dM.idle[av].n[a9.index]=_s(b[2])or 0,_s(b[3])or 0
+elseif#b==3 and a9 then
+dM.q[a9.index],dM.n[a9.index]=_s(b[2])or 0,_s(b[3])or 0
 end
 end
 self.words={}
@@ -7725,8 +7725,8 @@ function ai:Summary()
 local st=self.stats
 local s,f=self:LearnedWords()
 local AM=0
-for i,a8 in U(eN)do
-if dM:Offset(i,a8.key)>.01 then
+for i,a9 in U(eN)do
+if dM:Offset(i,a9.key)>.01 then
 AM=AM+1
 end
 end
@@ -7759,9 +7759,9 @@ end
 local ag,y5=nil,.97
 for au,e in _f(self.Entries)do
 if e.head and e.head.Parent then
-local qq=KB.Direction.Unit:Dot((e.head.Position-KB.Origin).Unit)
-if qq>y5 then
-ag,y5=au,qq
+local qr=KB.Direction.Unit:Dot((e.head.Position-KB.Origin).Unit)
+if qr>y5 then
+ag,y5=au,qr
 end
 end
 end
@@ -7773,13 +7773,13 @@ end
 aa.Know={synced=false,added={},radio={},radioCase=nil,radioAt=0,entries=0,names={}}
 do
 local K=aa.Know
-local function f1(x)
+local function f3(x)
 return(_o(_m(_d(x or"")),"[^%w]",""))
 end
-K.norm=f1
+K.norm=f3
 local Dz={}
-for db,ah in _f(a9)do
-Dz[f1(ah)]=db
+for db,ah in _f(ba)do
+Dz[f3(ah)]=db
 end
 K.CLUE_WORDS={
 {{"neck","collar"},{"neckLong","headOffset","headDrop"}},
@@ -7855,37 +7855,37 @@ end
 return aw
 end
 local function y7(eF)
-_a(fW,eF)
+_a(fX,eF)
 bB[eF.name]=eF
 if _z(eF.id)=="number"and not bB[eF.id]then
 bB[eF.id]=eF
 end
 for _,tk in U(eF.tells)do
-local a8=cM[tk]
-if a8 then
-_a(a8.cases,eF)
+local a9=cM[tk]
+if a9 then
+_a(a9.cases,eF)
 end
 end
 end
 K.addCase=y7
-aa.Info=function(m7)
+aa.Info=function(m8)
 local RS=aa.RS or game:GetService("ReplicatedStorage")
-m7=m7 or RS:FindFirstChild("AnomalyInfo")or RS:FindFirstChild("AnomalyInfo",true)
-local oC=require(m7)
-if _z(oC)~=_V then
-return oC
+m8=m8 or RS:FindFirstChild("AnomalyInfo")or RS:FindFirstChild("AnomalyInfo",true)
+local oD=require(m8)
+if _z(oD)~=_V then
+return oD
 end
 local function au(v)
 return _z(v)==_Z and _i(v,"^AnomalyInfo%.([^%.]+)%.%a+$")or nil
 end
 local mG=false
-for _,e in _f(oC)do
+for _,e in _f(oD)do
 mG=mG or(_z(e)==_V and(au(e.Name)or au(e.Clue)or au(e.Tip))~=nil)
 end
 if not mG then
-return oC
+return oD
 end
-if aa.infoFrom==oC then
+if aa.infoFrom==oD then
 return aa.infoOut
 end
 local ax={}
@@ -7902,9 +7902,9 @@ end
 end
 end
 end)
-local nq={["59"]="Hitchhiker",["61"]="Dead Stop",["81"]="Red Flame",["82"]="Warm Blooded"}
+local nr={["59"]="Hitchhiker",["61"]="Dead Stop",["81"]="Red Flame",["82"]="Warm Blooded"}
 local aw={}
-for k,e in _f(oC)do
+for k,e in _f(oD)do
 if _z(e)==_V then
 local c={}
 for a,b in _f(e)do
@@ -7915,7 +7915,7 @@ local no=au(e.Name)
 if no then
 local n=_s(no)
 local bX=n and n<=58 and bB[n]
-c.Name=ax[e.Name]or(aa.IdName or{})[id]or nq[no]or(bX and bX.name)or(id~=""and not _s(id)and _o(id,"(%l)(%u)","%1 %2"))or nil
+c.Name=ax[e.Name]or(aa.IdName or{})[id]or nr[no]or(bX and bX.name)or(id~=""and not _s(id)and _o(id,"(%l)(%u)","%1 %2"))or nil
 end
 for _,f in U({"Clue","Tip","Category"})do
 if au(e[f])then
@@ -7927,48 +7927,48 @@ else
 aw[k]=e
 end
 end
-aa.infoFrom,aa.infoOut=oC,aw
+aa.infoFrom,aa.infoOut=oD,aw
 return aw
 end
-function K:Merge(aZ,n4)
-local nH={}
-for _,c in U(fW)do
-nH[f1(c.name)]=c
+function K:Merge(aZ,n5)
+local nJ={}
+for _,c in U(fX)do
+nJ[f3(c.name)]=c
 end
 local kR=0
 for _,e in U(_z(aZ)==_V and aZ or{})do
 if _z(e)==_V and e.Name and not e.IndexHidden then
-local au=f1(e.Name)
-local oG=Dz[f1(e.Category)]or"?"
-local c=nH[au]
+local au=f3(e.Name)
+local oH=Dz[f3(e.Category)]or"?"
+local c=nJ[au]
 if c then
-if oG~="?"and c.cat~=oG then
-c.cat,c.category=oG,a9[oG]
+if oH~="?"and c.cat~=oH then
+c.cat,c.category=oH,ba[oH]
 end
 c.gameClue=e.Clue and _d(e.Clue)or c.gameClue
 else
 local yp=_s(e.Id)or _s(_i(_d(e.Id or""),"(%d+)"))
 c={
-id=yp or _d(e.Id or e.Name),name=_d(e.Name),cat=oG,category=a9[oG],
+id=yp or _d(e.Id or e.Name),name=_d(e.Name),cat=oH,category=ba[oH],
 clue=_d(e.Clue or"Added by a game update (from the game's own index)."),gameClue=e.Clue and _d(e.Clue),
 tells=K.TellsFromClue(e.Clue,e.Name),fromGame=true,
 }
 y7(c)
-nH[au]=c
+nJ[au]=c
 kR=kR+1
 _a(self.added,c)
 end
 c.gameId=e.Id
-self.names[f1(e.Id)]=c
+self.names[f3(e.Id)]=c
 self.entries=self.entries+1
 end
 end
-for id,cQ in _f(_z(n4)==_V and n4 or{})do
-local c=self.names[f1(id)]or nH[f1(id)]
+for id,cQ in _f(_z(n5)==_V and n5 or{})do
+local c=self.names[f3(id)]or nJ[f3(id)]
 if c then
 local aG=_z(cQ)==_V and cQ or{cQ}
 for _,l in U(aG)do
-local n=f1(l)
+local n=f3(l)
 if#n>=10 then
 self.radio[n]=c
 end
@@ -7984,19 +7984,19 @@ return kR
 end
 function K:Sync()
 local RS=aa.RS or game:GetService("ReplicatedStorage")
-local aZ,n4
+local aZ,n5
 _j(function()
 local m=RS:FindFirstChild("AnomalyInfo")or RS:WaitForChild("AnomalyInfo",5)or RS:FindFirstChild("AnomalyInfo",true)
 aZ=m and aa.Info(m)
 end)
 _j(function()
 local m=RS:FindFirstChild("ConductorRadioLines",true)
-n4=m and require(m)
+n5=m and require(m)
 end)
 if _z(aZ)~=_V then
 return 0
 end
-local kR=self:Merge(aZ,n4)
+local kR=self:Merge(aZ,n5)
 bh:Add("game",_c("Read the game's own index: %d cases (%d new to the encyclopedia), %d radio lines.",self.entries,kR,(function()
 local n=0
 for _ in _f(self.radio)do
@@ -8012,7 +8012,7 @@ end
 function K:Scan(cF)
 local ad=_g()
 for _,t in U(cF or{})do
-local n=f1(t)
+local n=f3(t)
 if#n>=10 then
 local c=self.radio[n]
 if not c then
@@ -8054,13 +8054,13 @@ end
 aa.SelfName={cases={},n=0,On=false}
 do
 local S=aa.SelfName
-local un={gameMarker=true,unlikeNormals=true}
+local uo={gameMarker=true,unlikeNormals=true}
 local Ib={
 hands={"Twisted","DL"},head={"Crooked","DL"},legs={"Bent","DL"},body={"Misshapen","DL"},
 motion={"Restless","IM"},objects={"Haunted","IM"},reflection={"Mirrored","SN"},dark={"Glowing","SN"},
 sound={"Murmuring","SN"},
 }
-local Ne={
+local Nf={
 unseenMove="Unwatched",objectMoved="Unwatched",headFollow="Staring",snapStare="Staring",reflectGaze="Staring",
 tall="Towering",neckLong="Long-Necked",longArm="Long-Armed",extraHand="Many-Handed",extraLimb="Many-Limbed",
 hover="Floating",invisibleLimb="Fading",seeThrough="Fading",glow="Glowing",redGlow="Glowing",soundOdd="Murmuring",
@@ -8070,7 +8070,7 @@ movesInFreeze="Breathing",stillInCrowd="Still",noReflection="Reflectionless",owl
 local Dp={hands="Hands",head=_0,legs="Legs",body="Body",motion="Mover",objects="Prop",
 reflection="Reflection",dark="Glow",sound="Voice"}
 local Dq={DL="Limbs",IM="Motion",SN="Presence",EV="Guest"}
-local function tT(x,If)
+local function tU(x,If)
 local a,b,d=0,0,0
 for i=1,fI do
 local xi=x[i]or 0
@@ -8081,12 +8081,12 @@ return 0
 end
 return d/_Q(a*b)
 end
-S.cosine=tT
+S.cosine=tU
 function S.topTells(x)
 local aM={}
-for i,a8 in U(eN)do
-if not un[a8.key]and(x[i]or 0)>=.5 then
-_a(aM,{key=a8.key,v=x[i],tell=a8})
+for i,a9 in U(eN)do
+if not uo[a9.key]and(x[i]or 0)>=.5 then
+_a(aM,{key=a9.key,v=x[i],tell=a9})
 end
 end
 _t(aM,function(a,b)
@@ -8099,7 +8099,7 @@ return aM
 end
 function S.explained(x,aM)
 local jL=_l(2,#aM)
-for _,c in U(fW)do
+for _,c in U(fX)do
 if not c.selfNamed and not c.renamedTo and#c.tells>0 then
 local fR,shared={},0
 for _,tk in U(c.tells)do
@@ -8112,7 +8112,7 @@ end
 end
 if shared>=jL then
 local p=hz.cases[c.name]
-if not p or p.n<2 or tT(x,p.vec)>=.5 then
+if not p or p.n<2 or tU(x,p.vec)>=.5 then
 return c
 end
 end
@@ -8120,14 +8120,14 @@ end
 end
 return nil
 end
-function S:MakeName(aM,oG)
+function S:MakeName(aM,oH)
 local cY=aM[1]
-local tO=Ib[cY.tell.family]or{"Strange","?"}
-local qM=Ne[cY.key]or tO[1]
-oG=(oG and oG~="?"and oG)or tO[2]
+local tP=Ib[cY.tell.family]or{"Strange","?"}
+local qN=Nf[cY.key]or tP[1]
+oH=(oH and oH~="?"and oH)or tP[2]
 local aO=aM[2]and aM[2].tell.family
-local Ld=(aO and aO~=cY.tell.family and Dp[aO])or Dq[oG]or"Anomaly"
-local ah="The "..qM.." "..Ld
+local Ld=(aO and aO~=cY.tell.family and Dp[aO])or Dq[oH]or"Anomaly"
+local ah="The "..qN.." "..Ld
 local aW,k=ah,1
 while bB[ah]do
 k=k+1
@@ -8136,7 +8136,7 @@ if k>6 then
 ah=aW.." "..k
 end
 end
-return ah,oG
+return ah,oH
 end
 local function GF(c,x,aM)
 local aN={}
@@ -8151,12 +8151,12 @@ end
 end
 local BU=0
 for tk in _f(aN)do
-if not un[tk]then
+if not uo[tk]then
 BU=BU+1
 end
 end
 local p=hz.cases[c.renamedTo or c.name]
-local DF=(p and p.n>=.3)and tT(x,p.vec)or nil
+local DF=(p and p.n>=.3)and tU(x,p.vec)or nil
 if DF and DF>=.8 then
 return true
 end
@@ -8190,24 +8190,24 @@ end
 if self.explained(x,aM)then
 return nil
 end
-local qI,kE=nil,-1
+local qJ,kE=nil,-1
 for _,c in _f(self.cases)do
 if c.renamedTo~="(forgotten)"and GF(c,x,aM)then
 local p=hz.cases[c.renamedTo or c.name]
-local DF=p and tT(x,p.vec)or 0
+local DF=p and tU(x,p.vec)or 0
 if DF>kE then
-qI,kE=c,DF
+qJ,kE=c,DF
 end
 end
 end
-if qI then
-if qI.renamedTo then
-return qI.renamedTo
+if qJ then
+if qJ.renamedTo then
+return qJ.renamedTo
 end
-qI.seen=(qI.seen or 1)+1
-return qI.name
+qJ.seen=(qJ.seen or 1)+1
+return qJ.name
 end
-local ah,oG=self:MakeName(aM,aE.category)
+local ah,oH=self:MakeName(aM,aE.category)
 self.n=self.n+1
 local jF,h6={},{}
 for _,t in U(aM)do
@@ -8215,10 +8215,10 @@ _a(jF,t.key)
 _a(h6,_m(t.tell.label))
 end
 _a(jF,"unlikeNormals")
-self:Add({id="H"..self.n,name=ah,cat=oG,category=a9[oG],tells=jF,seen=1,
+self:Add({id="H"..self.n,name=ah,cat=oH,category=ba[oH],tells=jF,seen=1,
 clue="Named by the hub from what it saw: ".._h(h6,", ").."."})
 bh:Add("learn",_c("Named a new anomaly: '%s' (%s): %s. It keeps this name until the game's index names it.",
-ah,a9[oG]or"type unknown",_h(h6,", ")))
+ah,ba[oH]or"type unknown",_h(h6,", ")))
 _j(self.Match,self)
 return ah
 end
@@ -8228,12 +8228,12 @@ for ah,c in _f(self.cases)do
 if not c.renamedTo then
 local aN={}
 for _,tk in U(c.tells)do
-if not un[tk]then
+if not uo[tk]then
 aN[tk]=true
 end
 end
 local ag,bs,Gq=nil,0,false
-for _,g in U(fW)do
+for _,g in U(fX)do
 if g.fromGame then
 local sc=0
 for _,tk in U(g.tells)do
@@ -8275,7 +8275,7 @@ end
 return aw
 end
 function S:Import(cQ)
-local ah,oG,jF,g8,aC=_i(cQ,"^@self@(.-)=(.-)=(.-)=(.-)=(%d+)$")
+local ah,oH,jF,g8,aC=_i(cQ,"^@self@(.-)=(.-)=(.-)=(.-)=(%d+)$")
 if not ah then
 return false
 end
@@ -8286,7 +8286,7 @@ ok=ok and cM[tk]~=nil
 end
 if ok then
 self.n=self.n+1
-local c=self.cases[ah]or self:Add({id="H"..self.n,name=ah,cat=oG,category=a9[oG],tells=ac,
+local c=self.cases[ah]or self:Add({id="H"..self.n,name=ah,cat=oH,category=ba[oH],tells=ac,
 clue="Named by the hub from what it saw."})
 c.renamedTo=g8~=""and g8 or nil
 c.seen=_s(aC)or 1
@@ -8295,8 +8295,8 @@ return true
 end
 end
 aa.Novel={
-On=true,per=_r({},{__mode="k"}),mem={},named={},flagged={},items=_r({},{__mode="k"}),
-SETTLE=2.5,ORANGE=2.6,RED=3.4,LIKELY=2.9,every=.4,lastAt=0,wagonAt=0,printAt=0,oddSince=_r({},{__mode="k"}),
+On=true,per=_q({},{__mode="k"}),mem={},named={},flagged={},items=_q({},{__mode="k"}),
+SETTLE=2.5,ORANGE=2.6,RED=3.4,LIKELY=2.9,every=.4,lastAt=0,wagonAt=0,printAt=0,oddSince=_q({},{__mode="k"}),
 }
 do
 local N=aa.Novel
@@ -8361,7 +8361,7 @@ end
 end
 return ag
 end
-local function p5(dU)
+local function p6(dU)
 local ak,dQ=_i(dU,"^([^/]+)/(.*)$")
 if not ak then
 return{dU}
@@ -8370,7 +8370,7 @@ local JT=_i(dQ,"^([^:]+)")or dQ
 return{dU,ak.."/"..JT,ak}
 end
 function N:Strength(dU,aW)
-local lv=p5(dU)
+local lv=p6(dU)
 local m=self.mem[lv[1]]
 if m and(m.hit+m.miss)>0 then
 if m.hit>=3 and m.miss==0 then
@@ -8429,7 +8429,7 @@ _a(ec,w)
 end
 end
 local ag,bs,Gq=nil,0,false
-for _,c in U(fW)do
+for _,c in U(fX)do
 if c.fromGame then
 local Lr=" ".._m(_d(c.name).." ".._d(c.gameClue or c.clue or"")).." "
 local sc=0
@@ -8492,9 +8492,9 @@ local o=_m((_o(_d(e5 or""),"[%d_%s]+","")))
 if#o<3 then
 return nil
 end
-for _,c in U(fW)do
+for _,c in U(fX)do
 local t=_m(_d(c.clue or"").." ".._d(c.name or""))
-if _b(t,o,1,true)or(#o>4 and _q(o,-1)=="s"and _b(t,_q(o,1,-2),1,true))then
+if _b(t,o,1,true)or(#o>4 and _r(o,-1)=="s"and _b(t,_r(o,1,-2),1,true))then
 return c.name
 end
 end
@@ -8540,7 +8540,7 @@ return
 end
 local dU=aA(ak.."/"..bM)
 if(ak=="appear"or ak=="vanish"or(ak=="change"and i8~="Text"))then
-local m0=self.mem[p5(dU)[1]]
+local m0=self.mem[p6(dU)[1]]
 local dm=N.KnownObj(e5)
 if not dm and not(m0 and m0.hit>=1 and m0.hit>m0.miss)then
 return
@@ -8551,12 +8551,12 @@ end
 end
 local de=self:Strength(dU,aW)
 if de<self.RED and self.MAYBE[ak]then
-local dm=self.mem[p5(dU)[1]]
+local dm=self.mem[p6(dU)[1]]
 if not(dm and dm.hit>dm.miss)then
-local po=0
+local pq=0
 for m2,f2 in _f(self.flagged)do
 if m2~=aX and f2.kind==ak and m2.Parent==aX.Parent then
-po=po+1
+pq=pq+1
 f2.str=_l(f2.str,1.8)
 local KE=aa.marks[m2]
 if KE and KE.src=="prop"then
@@ -8564,11 +8564,11 @@ KE.str=_l(KE.str,1.8)
 end
 end
 end
-de=_l(de,po>=1 and 1.8 or(self.SOFT[ak]and 2.3 or de))
+de=_l(de,pq>=1 and 1.8 or(self.SOFT[ak]and 2.3 or de))
 end
 end
 if de<self.RED and self:IsFx(ak,bM,aD)then
-local m=self.mem[p5(dU)[1]]
+local m=self.mem[p6(dU)[1]]
 if not(m and m.hit>=1 and m.hit>m.miss)then
 de=_l(de,1.8)
 end
@@ -8604,7 +8604,7 @@ elseif(mH and aX~=mH)or(cT and aX==cT)then
 jA=false
 end
 if jA~=nil then
-for _,lv in U(p5(f.sig))do
+for _,lv in U(p6(f.sig))do
 local m=self.mem[lv]or{hit=0,miss=0}
 if jA then
 m.hit=m.hit+1
@@ -8618,9 +8618,9 @@ if jA then
 self.lastSig,self.lastSigAt=f.sig,_g()
 end
 if jA and not self.named[f.sig]and not self:IsFx(f.kind,f.sig,f.label)and(f.str or 0)>=self.ORANGE then
-local ah,oG=N.MakeName(f.kind,f.obj,f.how)
-self.named[f.sig]={name=ah,cat=oG,kind=f.kind,obj=aA(wR(f.obj)),at=os.time()}
-bh:Add("learn",_c("Named a new anomaly: '%s' (%s). The hub uses this name until the game's index names it.",ah,a9[oG]or"type unknown"))
+local ah,oH=N.MakeName(f.kind,f.obj,f.how)
+self.named[f.sig]={name=ah,cat=oH,kind=f.kind,obj=aA(wR(f.obj)),at=os.time()}
+bh:Add("learn",_c("Named a new anomaly: '%s' (%s). The hub uses this name until the game's index names it.",ah,ba[oH]or"type unknown"))
 _j(self.MatchNames,self)
 end
 if jA then
@@ -8687,8 +8687,8 @@ self.featPending={}
 _j(self.CommitVary,self)
 self.flagged={}
 self.wroteWagon,self.yearWagon,self.featWagon={},false,{}
-self.oddSince=_r({},{__mode="k"})
-self.per=_r({},{__mode="k"})
+self.oddSince=_q({},{__mode="k"})
+self.per=_q({},{__mode="k"})
 self.wagonAt=_g()
 end
 function N:Export()
@@ -8725,10 +8725,10 @@ end
 return aw
 end
 function N:Import(cQ)
-local GW,ah,oG,ak,e5,g8=_i(cQ,"^@novname@(.-)=(.-)=(.-)=(.-)=(.-)=(.*)$")
+local GW,ah,oH,ak,e5,g8=_i(cQ,"^@novname@(.-)=(.-)=(.-)=(.-)=(.-)=(.*)$")
 if GW then
 if not self:IsFx(ak,GW,ah.." "..e5)then
-self.named[GW]={name=ah,cat=oG,kind=ak,obj=e5,real=g8~=""and g8 or nil}
+self.named[GW]={name=ah,cat=oH,kind=ak,obj=e5,real=g8~=""and g8 or nil}
 end
 return true
 end
@@ -8787,7 +8787,7 @@ _a(print,_d(d.Texture))
 elseif d:IsA("TextLabel")or d:IsA("TextBox")or d:IsA("TextButton")then
 if Gg and Gg[d]then
 x3=true
-elseif d.Text~=""and not nw(d)then
+elseif d.Text~=""and not ny(d)then
 _a(ax,d.Text)
 end
 end
@@ -8836,20 +8836,20 @@ end
 if mj==2 and jx==#ac-1 and eM~=""then
 for _,r in U(ac)do
 local v=r.it[cR]
-local eW=self.oddSince[r.e.model]or{}
-self.oddSince[r.e.model]=eW
-local az=eW[au..cR]
+local eX=self.oddSince[r.e.model]or{}
+self.oddSince[r.e.model]=eX
+local az=eX[au..cR]
 local ad=_g()
 if v~=eM and(not az or ad-az.last>1.6)then
-eW[au..cR]={t0=ad,last=ad}
+eX[au..cR]={t0=ad,last=ad}
 elseif v~=eM then
 az.last=ad
 end
-az=eW[au..cR]
+az=eX[au..cR]
 if v~=eM and ad-az.t0>=3 then
 local aD
 if cR=="text"then
-aD=_c("Its %s says '%s', everyone else's says '%s'",r.it.name,_q(v,1,24),_q(eM,1,24))
+aD=_c("Its %s says '%s', everyone else's says '%s'",r.it.name,_r(v,1,24),_r(eM,1,24))
 else
 aD=_c("Its %s has a different print from everyone else's",r.it.name)
 end
@@ -8862,13 +8862,13 @@ end
 end
 end
 local lN={head=true,torso=true,uppertorso=true,lowertorso=true,humanoidrootpart=true}
-for _,ba in U({"left","right"})do
+for _,be in U({"left","right"})do
 for _,bO in U({"arm","leg","hand","foot","upperarm","lowerarm","upperleg","lowerleg"})do
-lN[ba..bO]=true
+lN[be..bO]=true
 end
 end
 N.write,N.years={},{}
-local function oI(de,aw)
+local function oJ(de,aw)
 for y in _F(" ".._d(de).." ","%f[%d](%d%d%d%d)%f[%D]")do
 local n=_s(y)
 if n and n>=1990 and n<=2099 then
@@ -8904,11 +8904,11 @@ local BO
 BO=(gt and gt[c]==true)or(not lN[_m(c.Name)]and not(bx and bx[c])and not bO(c))
 local e6=c:IsA("Accessory")or c:IsA("Tool")or(c:IsA(_Y)and not c:FindFirstChildWhichIsA("Humanoid")and not g6)
 or(c:IsA(_T)and c.Transparency<.9 and not g6 and BO)
-if e6 and not nw(c)then
-local au,iK,ux,dH=nil,0,{},false
+if e6 and not ny(c)then
+local au,iK,uy,dH=nil,0,{},false
 local ac=c:GetDescendants()
 _a(ac,c)
-oI(c.Name,ux)
+oJ(c.Name,uy)
 for _,d in U(ac)do
 if d:IsA("MeshPart")then
 au=au or("mesh:".._d(d.MeshId))
@@ -8918,17 +8918,17 @@ end
 if d:IsA("TextLabel")or d:IsA("TextBox")or d:IsA("TextButton")then
 if Gg and Gg[d]then
 dH=true
-elseif not nw(d)and _i(d.Text,"%S")and d.Visible~=false and d.TextTransparency<.95 then
+elseif not ny(d)and _i(d.Text,"%S")and d.Visible~=false and d.TextTransparency<.95 then
 iK=iK+1
-oI(d.Text,ux)
+oJ(d.Text,uy)
 end
 elseif(d:IsA("Decal")or d:IsA("Texture"))and _d(d.Texture)~=""and d.Transparency<.95 then
 iK=iK+1
-oI(d.Name,ux)
+oJ(d.Name,uy)
 elseif d:IsA("ImageLabel")and _d(d.Image)~=""and d.ImageTransparency<.95 then
 iK=iK+1
 elseif d~=c and d:IsA(_T)then
-oI(d.Name,ux)
+oJ(d.Name,uy)
 end
 end
 au=au or("name:".._m((_o(c.Name,"[%d_%s]+",""))))
@@ -8943,7 +8943,7 @@ _j(function()
 en=d.Enabled~=false
 end)
 fx=fx or en
-elseif(d:IsA("TextLabel")or d:IsA("TextBox"))and not(Gg and Gg[d])and _i(d.Text,"%S")and not nw(d)then
+elseif(d:IsA("TextLabel")or d:IsA("TextBox"))and not(Gg and Gg[d])and _i(d.Text,"%S")and not ny(d)then
 _a(jl,_m((_o(d.Text,"%s+"," "))))
 end
 end
@@ -8957,28 +8957,28 @@ f.clear=c9.Transparency>=.5 and"yes"or"no"
 f.size=_e(c9.Size.X,c9.Size.Y,c9.Size.Z)
 f.cf=c9.CFrame
 end
-fU[au]={name=(_o(c.Name,"[%d_]+","")),writing=iK,years=ux,live=dH,inst=c,f=f,partList=aV}
+fU[au]={name=(_o(c.Name,"[%d_]+","")),writing=iK,years=uy,live=dH,inst=c,f=f,partList=aV}
 end
 end
 return fU
 end
 N.propsOf=iX
-local function e7(eW,k,LK,ad)
-local az=eW[k]
+local function e7(eX,k,LK,ad)
+local az=eX[k]
 if LK then
 if not az or ad-az.last>1.6 then
 az={t0=ad,last=ad}
-eW[k]=az
+eX[k]=az
 end
 az.last=ad
 return ad-az.t0
 end
-eW[k]=nil
+eX[k]=nil
 return-1
 end
 N.feat={}
 local wo={"color","material","clear","parts","fx","upright","text"}
-local function vN(a,b)
+local function vO(a,b)
 if _k(#a-#b)>2 then
 return 99
 end
@@ -8989,14 +8989,14 @@ end
 for i=1,#a do
 local fO={[0]=i}
 for j=1,#b do
-fO[j]=_l(hX[j]+1,fO[j-1]+1,hX[j-1]+((_q(a,i,i)==_q(b,j,j))and 0 or 1))
+fO[j]=_l(hX[j]+1,fO[j-1]+1,hX[j-1]+((_r(a,i,i)==_r(b,j,j))and 0 or 1))
 end
 hX=fO
 end
 return hX[#b]
 end
-N.editDist=vN
-local uj={jan=31,feb=29,mar=31,apr=30,may=31,jun=30,jul=31,aug=31,sep=30,oct=31,nov=30,dec=31}
+N.editDist=vO
+local uk={jan=31,feb=29,mar=31,apr=30,may=31,jun=30,jul=31,aug=31,sep=30,oct=31,nov=30,dec=31}
 function N.Impossible(t)
 t=_m(t)
 for h,mi in _F(t,"%f[%d](%d%d?):(%d%d)%f[%D]")do
@@ -9005,12 +9005,12 @@ return h..":"..mi
 end
 end
 for BY,d in _F(t,"(%a%a%a)%a*%.?%s+(%d%d?)%f[%D]")do
-if uj[BY]and _s(d)>uj[BY]then
+if uk[BY]and _s(d)>uk[BY]then
 return BY.." "..d
 end
 end
 for d,BY in _F(t,"%f[%d](%d%d?)%a*%s+(%a%a%a)")do
-if uj[BY]and _s(d)>uj[BY]then
+if uk[BY]and _s(d)>uk[BY]then
 return d.." "..BY
 end
 end
@@ -9022,7 +9022,7 @@ end
 end
 return nil
 end
-local function nD(r,f)
+local function nE(r,f)
 local v=r.it.f[f]
 if f=="upright"then
 local cf,d6=r.it.f.cf,r.e.rig and r.e.rig.torso
@@ -9071,22 +9071,22 @@ _t(l1)
 local d3=l1[_N(#l1/2)]
 local Ix=d3 and l1[1]>=d3*.9 and l1[#l1]<=d3*1.1
 local dK=aN and d3 and Ix and#l1>=2 and(aN>=d3*1.4 or aN<=d3*.7)
-local eW=self.oddSince[r.e.model]or{}
-self.oddSince[r.e.model]=eW
-if e7(eW,au.."|size",dK,ad)>=2.5*self:Hold()and dK then
+local eX=self.oddSince[r.e.model]or{}
+self.oddSince[r.e.model]=eX
+if e7(eX,au.."|size",dK,ad)>=2.5*self:Hold()and dK then
 self:Flag(r.e.model,"size",au,_c("Its %s is much %s than everyone else's",r.it.name,aN>d3 and"bigger"or"smaller"),#l1>=3 and self.LIKELY or self.ORANGE,r.it.name,"size")
 end
 end
 end
 for _,f in U(wo)do
 for _,r in U(ac)do
-local aN=nD(r,f)
+local aN=nE(r,f)
 if aN~=nil and not r.it.live and not(f=="clear"and EC(r.it.name))then
 local eI,cd,hx=nil,0,true
-local m4={}
+local m5={}
 for _,o in U(ac)do
 if o~=r and(f~="upright"or Cn(o)==Cn(r))then
-local v=nD(o,f)
+local v=nE(o,f)
 if v~=nil then
 cd=cd+1
 if eI==nil then
@@ -9094,33 +9094,33 @@ eI=v
 elseif v~=eI then
 hx=false
 end
-m4[#m4+1]=v
+m5[#m5+1]=v
 end
 end
 end
 local hF=self.feat[au.."#"..f]
-local w8,vg,jN=nil,0,0
+local w8,vi,jN=nil,0,0
 for v,c in _f(hF or{})do
 jN=jN+c
-if c>vg then
-w8,vg=v,c
+if c>vi then
+w8,vi=v,c
 end
 end
 local dK,g4,aD=false,self.ORANGE,nil
 if f=="text"then
 if aN~=""then
 local Mr=N.Impossible(aN)
-local sX=false
-for _,t in U(m4)do
-sX=sX or(t~=""and N.Impossible(t)~=nil)
+local sY=false
+for _,t in U(m5)do
+sY=sY or(t~=""and N.Impossible(t)~=nil)
 end
-if Mr and not sX then
+if Mr and not sY then
 dK,g4,aD=true,self.LIKELY,_c("Its %s shows an impossible date or time (%s)",r.it.name,Mr)
 elseif cd>=2 and hx and eI~=""and eI~=aN and not N.Printed(r.it.name)then
 if#aN>=4 and string.reverse(aN)==eI then
 dK,g4,aD=true,self.LIKELY,_c("Its %s is written backwards",r.it.name)
-elseif#eI>=5 and vN(aN,eI)<=2 then
-dK,g4,aD=true,self.LIKELY,_c("Its %s says '%s', everyone else's says '%s'",r.it.name,_q(aN,1,24),_q(eI,1,24))
+elseif#eI>=5 and vO(aN,eI)<=2 then
+dK,g4,aD=true,self.LIKELY,_c("Its %s says '%s', everyone else's says '%s'",r.it.name,_r(aN,1,24),_r(eI,1,24))
 end
 end
 end
@@ -9148,12 +9148,12 @@ g4=cd>=3 and self.LIKELY or self.ORANGE
 end
 elseif cd>=2 and hx and eI~=aN then
 dK,g4,aD=true,cd>=3 and self.LIKELY or self.ORANGE,Gb[f](r.it.name,aN)
-elseif cd<=1 and jN>=6 and w8~=aN and vg>=jN*.95 and(cd==0 or eI==w8)then
+elseif cd<=1 and jN>=6 and w8~=aN and vi>=jN*.95 and(cd==0 or eI==w8)then
 dK,g4,aD=true,self.ORANGE,(_o(Gb[f](r.it.name,aN),"everyone else's","every one it has seen before"))
 end
-local eW=self.oddSince[r.e.model]or{}
-self.oddSince[r.e.model]=eW
-local ih=e7(eW,au.."|"..f,dK,ad)
+local eX=self.oddSince[r.e.model]or{}
+self.oddSince[r.e.model]=eX
+local ih=e7(eX,au.."|"..f,dK,ad)
 if dK and aD and ih>=2.5*self:Hold()then
 self:Flag(r.e.model,f,au,aD,g4,r.it.name,f)
 end
@@ -9165,7 +9165,7 @@ for _,f in U(wo)do
 if f~="text"and f~="parts"and f~="upright"then
 local m={}
 for _,r in U(ac)do
-local v=nD(r,f)
+local v=nE(r,f)
 if v~=nil and not self.flagged[r.e.model]then
 m[v]=(m[v]or 0)+1
 end
@@ -9205,8 +9205,8 @@ return aw
 end
 N.vary={}
 N.varyPending={}
-N.descCache=_r({},{__mode="k"})
-local su={Idle=true}
+N.descCache=_q({},{__mode="k"})
+local sA={Idle=true}
 local function jR(v)
 local de=_d(v or"")
 local Ir=_i(de,"[?&]id=(%d+)")
@@ -9216,7 +9216,7 @@ end
 local d=_i(de,"(%d+)%D*$")
 return d or de
 end
-local function nJ(c)
+local function nK(c)
 return _c("%d,%d,%d",_p(c.R*10+.5),_p(c.G*10+.5),_p(c.B*10+.5))
 end
 local function Bz(d)
@@ -9228,7 +9228,7 @@ aw[k]=_d(v)
 end
 end
 if d:IsA(_T)then
-b4("colour",function()return nJ(d.Color)end)
+b4("colour",function()return nK(d.Color)end)
 b4("material",function()return d.Material.Name end)
 b4("see-through",function()return _p(d.Transparency*5+.5)end)
 if d:IsA("MeshPart")then
@@ -9254,7 +9254,7 @@ b4("clothes",function()return jR(d.PantsTemplate)end)
 end
 _j(function()
 for k,v in _f(d:GetAttributes())do
-if not su[k]and(_z(v)=="boolean"or _z(v)==_Z)then
+if not sA[k]and(_z(v)=="boolean"or _z(v)==_Z)then
 aw["@"..k]=_d(v)
 end
 end
@@ -9301,7 +9301,7 @@ local c=N.descCache[m]
 if c and ad-c.at<1 then
 return c
 end
-local BM,fT,aM,s3={[""]=true},{},{},{}
+local BM,fT,aM,s4={[""]=true},{},{},{}
 local BN={[m]=""}
 local ac=aa.Desc(m)
 local zR={}
@@ -9315,7 +9315,7 @@ bD=bD.."#"..d.ClassName
 end
 BN[d]=bD
 BM[bD]=true
-s3[bD]=d
+s4[bD]=d
 local cY=_i(bD,"^[^/#]+")
 aM[bD]=cY
 local hf="has:"..pp..">"..d.ClassName
@@ -9326,15 +9326,15 @@ fT[hf]=f
 end
 local AC=d.Name
 if not d:IsA(_T)and not gR[d.ClassName]then
-local n9={}
+local oa={}
 for _,x in U(d:GetDescendants())do
 if gR[x.ClassName]and Cw(x)then
-_a(n9,x.Name)
+_a(oa,x.Name)
 end
 end
-if#n9>0 then
-_t(n9)
-AC=AC.."[".._h(n9,"+").."]"
+if#oa>0 then
+_t(oa)
+AC=AC.."[".._h(oa,"+").."]"
 end
 end
 f.names[AC]=(f.names[AC]or 0)+1
@@ -9346,7 +9346,7 @@ end
 end
 _j(function()
 for k,v in _f(m:GetAttributes())do
-if not su[k]and(_z(v)=="boolean"or _z(v)==_Z)then
+if not sA[k]and(_z(v)=="boolean"or _z(v)==_Z)then
 fT["p:.@"..k]={path="",val=_d(v),prop="@"..k,kind="marker"}
 end
 end
@@ -9361,17 +9361,17 @@ _t(ks)
 f.val=_h(ks,",")
 end
 end
-local qF={}
-for bD in _f(s3)do
-local bF=s3[_i(bD,"^[^/#]+")or bD]
-qF[bD]=bF and(bx[bF]or bF.Name==_U or(aa.BODY and aa.BODY[bF.Name]))and true or false
+local qG={}
+for bD in _f(s4)do
+local bF=s4[_i(bD,"^[^/#]+")or bD]
+qG[bD]=bF and(bx[bF]or bF.Name==_U or(aa.BODY and aa.BODY[bF.Name]))and true or false
 end
-qF[""]=true
-c={at=ad,paths=BM,fams=fT,top=aM,ofPath=s3,bodyPath=qF}
+qG[""]=true
+c={at=ad,paths=BM,fams=fT,top=aM,ofPath=s4,bodyPath=qG}
 N.descCache[m]=c
 return c
 end
-local function uC(c,bD)
+local function uD(c,bD)
 local bF=c.ofPath[_i(bD,"^[^/#]+")or bD]
 if not bF then
 return true
@@ -9379,14 +9379,14 @@ end
 local aR=bF:IsA(_T)and bF or bF:FindFirstChildWhichIsA(_T,true)
 return not aR or aR.Transparency<.95
 end
-function N:DiffLabel(f,aN,py,c)
+function N:DiffLabel(f,aN,pz,c)
 local b7=(f.path==""and"its body")or("its ".._d(c.top[f.path]or f.path))
 if f.kind=="has"then
 local a,b={},{}
 for n in _F(aN,"[^,]+")do
 a[(_o(n,"%*%d+$",""))]=true
 end
-for n in _F(py,"[^,]+")do
+for n in _F(pz,"[^,]+")do
 b[(_o(n,"%*%d+$",""))]=true
 end
 for nm in _f(a)do
@@ -9415,13 +9415,13 @@ return _c("It's missing the %s '%s' everyone else has on %s",f.cls,cC,b7),cC
 end
 end
 return _c("It has a different number of %s on %s",f.cls,b7),f.cls
-elseif f.kind=="marker"or _q(f.prop,1,1)=="@"then
-return _c("Only it carries the game marker '%s' (%s)",_q(f.prop,2),aN),_q(f.prop,2)
+elseif f.kind=="marker"or _r(f.prop,1,1)=="@"then
+return _c("Only it carries the game marker '%s' (%s)",_r(f.prop,2),aN),_r(f.prop,2)
 elseif f.prop=="text"then
 if aN==""then
-return _c("%s is blank, everyone else's says '%s'",b7:gsub("^its","Its"),py),c.top[f.path]
+return _c("%s is blank, everyone else's says '%s'",b7:gsub("^its","Its"),pz),c.top[f.path]
 end
-return _c("%s says '%s', everyone else's says '%s'",b7:gsub("^its","Its"),aN,py),c.top[f.path]
+return _c("%s says '%s', everyone else's says '%s'",b7:gsub("^its","Its"),aN,pz),c.top[f.path]
 elseif f.prop=="on"then
 return _c("Only its %s is %s",f.inst and f.inst.Name or"effect",aN=="true"and"switched on"or"switched off"),c.top[f.path]
 end
@@ -9430,9 +9430,9 @@ local hR
 if f.prop=="colour"then
 hR="is a different colour from everyone else's"
 elseif f.prop=="material"then
-hR="is made of ".._m(aN)..", everyone else's of ".._m(py)
+hR="is made of ".._m(aN)..", everyone else's of ".._m(pz)
 elseif f.prop=="see-through"then
-hR=(_s(aN)or 0)>(_s(py)or 0)and"is see-through, unlike everyone else's"or"is solid, everyone else's is see-through"
+hR=(_s(aN)or 0)>(_s(pz)or 0)and"is see-through, unlike everyone else's"or"is solid, everyone else's is see-through"
 elseif f.prop=="picture"or f.prop=="texture"then
 hR="shows a different picture from everyone else's"
 elseif f.prop=="mesh"then
@@ -9448,28 +9448,28 @@ function N:Diff(aQ,ad)
 if zb[aa.event]then
 return
 end
-local r4,n={},0
+local r5,n={},0
 for e,bx in _f(aQ)do
-r4[e]=N.Describe(e.model,bx)
+r5[e]=N.Describe(e.model,bx)
 n=n+1
 end
 if n<4 then
 return
 end
 local yM={}
-for _,c in _f(r4)do
+for _,c in _f(r5)do
 for fk in _f(c.fams)do
 yM[fk]=true
 end
 end
 for fk in _f(yM)do
 local jU={}
-for e,c in _f(r4)do
+for e,c in _f(r5)do
 local f=c.fams[fk]
 local bD=f and f.path or _i(fk,"^has:(.*)>[^>]+$")or _i(fk,"^p:(.-)%.@[^.]*$")
 local ec=bD and N.Printed(_i(bD,"^[^/#]+")or bD)and(_b(fk,"%.text$")or _b(fk,">TextLabel$")or _b(fk,">Frame$")or _b(fk,">TextBox$"))
-if bD and not ec and c.paths[bD]and(c.bodyPath[bD]~=false or uC(c,bD))then
-local HS=(bD==""and _q(fk,1,4)=="has:")or c.bodyPath[bD]==false or _b(fk,"%.picture$")~=nil
+if bD and not ec and c.paths[bD]and(c.bodyPath[bD]~=false or uD(c,bD))then
+local HS=(bD==""and _r(fk,1,4)=="has:")or c.bodyPath[bD]==false or _b(fk,"%.picture$")~=nil
 local gk=HS and("idle:".._d(e.model:GetAttribute(_3)))or"all"
 local g=jU[gk]or{vals={},holders={}}
 jU[gk]=g
@@ -9480,17 +9480,17 @@ g.sample=g.sample or(f and{f=f,c=c})
 end
 end
 for gk,g in _f(jU)do
-self:DiffGroup(fk,gk,g,r4,ad)
+self:DiffGroup(fk,gk,g,r5,ad)
 end
 end
 end
-function N:DiffGroup(fk,gk,g,r4,ad)
+function N:DiffGroup(fk,gk,g,r5,ad)
 do
 local cP,gM,iS=g.vals,g.holders,g.sample
-local ek,qr,eM,jx=0,0,nil,0
+local ek,qs,eM,jx=0,0,nil,0
 for v,k in _f(cP)do
 ek=ek+k
-qr=qr+1
+qs=qs+1
 if k>jx then
 eM,jx=v,k
 end
@@ -9504,14 +9504,14 @@ local mB=not _b(fk,"^has:")and not _b(fk,"%.@")and not _b(fk,"%.text$")and(iS an
 if mB then
 self.stable=self.stable or{}
 end
-if qr==2 and jx==ek-1 and jx>=3 and(self.vary[vk]or 0)<(mB and 1 or 2)and(not mB or(self.stable[vk]or 0)>=3)then
+if qs==2 and jx==ek-1 and jx>=3 and(self.vary[vk]or 0)<(mB and 1 or 2)and(not mB or(self.stable[vk]or 0)>=3)then
 for e,v in _f(gM)do
 if v~=eM and(self.vary[vk.."::"..v]or 0)<2 then
-local c=r4[e]
+local c=r5[e]
 local f=c.fams[fk]or(iS and iS.f)
-local eW=self.oddSince[e.model]or{}
-self.oddSince[e.model]=eW
-local ih=e7(eW,"diff|"..fk,true,ad)
+local eX=self.oddSince[e.model]or{}
+self.oddSince[e.model]=eX
+local ih=e7(eX,"diff|"..fk,true,ad)
 local KG=aa.marks[e.model]
 local Ad=KG and KG.str>=2 and not(self.flagged[e.model]and self.flagged[e.model].kind=="diff")
 if f and ih>=2.5*(mB and 1 or self:Hold())and not Ad then
@@ -9549,7 +9549,7 @@ self.stable=self.stable or{}
 self.stable[vk]=(self.stable[vk]or 0)+1
 end
 if k>=2 then
-if _q(vk,1,4)=="has:"then
+if _r(vk,1,4)=="has:"then
 local eM,mn=nil,-1
 for v,c in _f(aC)do
 if c>mn then
@@ -9570,7 +9570,7 @@ self.varyPending={}
 end
 function N:Props(bz)
 local ad=_g()
-local by,oJ,aQ,nM={},{},{},{}
+local by,oK,aQ,nN={},{},{},{}
 for _,e in U(bz)do
 local st=self.per[e.model]
 if e.model.Parent and st and ad-st.since>=self.SETTLE*self:Hold()then
@@ -9596,7 +9596,7 @@ end
 end
 local fU=iX(e.model,self.volOf and self.volOf[e.model],bx,gt)
 aQ[e]=fU
-nM[e]=bx
+nN[e]=bx
 local ys={}
 for au,it in _f(fU)do
 by[au]=by[au]or{}
@@ -9606,12 +9606,12 @@ ys[y]=ys[y]or it.name or true
 end
 end
 for y in _f(ys)do
-oJ[y]=(oJ[y]or 0)+1
+oK[y]=(oK[y]or 0)+1
 end
 aQ[e].ys=ys
 end
 end
-_j(self.Diff,self,nM,ad)
+_j(self.Diff,self,nN,ad)
 for au,ac in _f(by)do
 local x0,kQ=0,0
 for _,r in U(ac)do
@@ -9627,9 +9627,9 @@ if r.it.writing==0 and not r.it.live then
 local cd=x0
 local yv=hF.w>=5 and hF.b<=hF.w*.05
 local ok=(cd>=2 and kQ==1)or(cd>=1 and kQ==1 and hF.w>=3 and hF.b==0)or(yv and kQ==1)
-local eW=self.oddSince[r.e.model]or{}
-self.oddSince[r.e.model]=eW
-local ih=e7(eW,au.."blank",ok,ad)
+local eX=self.oddSince[r.e.model]or{}
+self.oddSince[r.e.model]=eX
+local ih=e7(eX,au.."blank",ok,ad)
 if ok and ih>=2.5*self:Hold()then
 local aD=cd>=1 and _c("Its %s is blank, the others have writing (Blank Notebook)",r.it.name)
 or _c("Its %s is blank, it always has writing (Blank Notebook)",r.it.name)
@@ -9648,40 +9648,40 @@ self.write[au]=hF
 end
 end
 local eM,jx,b5=nil,0,0
-for y,c in _f(oJ)do
+for y,c in _f(oK)do
 b5=b5+c
 if c>jx then
 eM,jx=y,c
 end
 end
-local pU,vg,jN=nil,0,0
+local pV,vi,jN=nil,0,0
 for y,c in _f(self.years)do
 jN=jN+c
-if c>vg then
-pU,vg=y,c
+if c>vi then
+pV,vi=y,c
 end
 end
-local ir,rC=nil,false
+local ir,rD=nil,false
 if eM and jx>=2 and jx>b5-jx then
-ir,rC=eM,jx>=3
-elseif pU and vg>=4 and vg>=jN*.8 then
-ir=pU
+ir,rD=eM,jx>=3
+elseif pV and vi>=4 and vi>=jN*.8 then
+ir=pV
 end
 for e,fU in _f(aQ)do
 local ys=fU.ys
 local dK=nil
 if ir and next(ys)and not ys[ir]then
 for y in _f(ys)do
-if(oJ[y]or 0)==1 then
+if(oK[y]or 0)==1 then
 dK=y
 end
 end
 end
-local eW=self.oddSince[e.model]or{}
-self.oddSince[e.model]=eW
-local ih=e7(eW,"year",dK~=nil,ad)
+local eX=self.oddSince[e.model]or{}
+self.oddSince[e.model]=eX
+local ih=e7(eX,"year",dK~=nil,ad)
 if dK and ih>=2*self:Hold()then
-self:Flag(e.model,"year","year",(_z(ys[dK])==_Z and _c("Its %s says %d, everything else says %d (Wrong Year)",ys[dK],dK,ir)or _c("Shows the year %d, everything else says %d (Wrong Year)",dK,ir)),rC and self.RED or self.LIKELY,_z(ys[dK])==_Z and ys[dK]or _d(dK),"year")
+self:Flag(e.model,"year","year",(_z(ys[dK])==_Z and _c("Its %s says %d, everything else says %d (Wrong Year)",ys[dK],dK,ir)or _c("Shows the year %d, everything else says %d (Wrong Year)",dK,ir)),rD and self.RED or self.LIKELY,_z(ys[dK])==_Z and ys[dK]or _d(dK),"year")
 end
 end
 if not self.yearWagon and jx>=2 then
@@ -9689,7 +9689,7 @@ self.yearWagon=true
 self.years[eM]=(self.years[eM]or 0)+jx
 end
 end
-local function p9(aP)
+local function qb(aP)
 if lN[_m(aP.Name)]then
 return true
 end
@@ -9709,7 +9709,7 @@ a=a.Parent
 end
 return false
 end
-local function qu(d)
+local function qv(d)
 local aR=d:IsA(_T)and d or(d:FindFirstChildWhichIsA(_T,true))
 if not aR then
 return false
@@ -9729,31 +9729,31 @@ if ad-self.lastAt<self.every then
 return
 end
 self.lastAt=ad
-local tQ={}
+local tR={}
 for _,e in U(bz)do
 local m=e.model
 local st=self.per[m]
-local uD=e.head and e.head.Parent and jC.visible(e.head.Position)or false
+local uE=e.head and e.head.Parent and jC.visible(e.head.Position)or false
 local bx={}
 for _,bp in U(e.rig and e.rig.body or{})do
 bx[bp]=true
 end
 local fO={}
 for _,d in U(aa.Desc(m))do
-if lT(d)and not nw(d)then
+if lT(d)and not ny(d)then
 fO[d]={shown=zx(d),look=dG(d)}
 end
 end
 local av=m:GetAttribute(_3)
 if not st then
-st={since=ad,cur=fO,wasVis=uD,idle=av,seen=false,vol=_r({},{__mode="k"})}
+st={since=ad,cur=fO,wasVis=uE,idle=av,seen=false,vol=_q({},{__mode="k"})}
 self.per[m]=st
 else
-if uD and st.wasVis then
+if uE and st.wasVis then
 for d,a in _f(fO)do
 local b=st.cur[d]
 if b and(a.look~=b.look or a.shown~=b.shown)then
-st.vc=st.vc or _r({},{__mode="k"})
+st.vc=st.vc or _q({},{__mode="k"})
 st.vc[d]=(st.vc[d]or 0)+1
 if st.vc[d]>=3 or not(d:IsA("TextLabel")or d:IsA("TextBox")or d:IsA("TextButton"))then
 st.vol[d]=true
@@ -9761,48 +9761,48 @@ end
 end
 end
 end
-self.volOf=self.volOf or _r({},{__mode="k"})
+self.volOf=self.volOf or _q({},{__mode="k"})
 self.volOf[m]=st.vol
 local hJ=ad-st.since>=self.SETTLE*self:Hold()and ad-self.wagonAt>=self.SETTLE*self:Hold()
-if hJ and uD and not st.wasVis and st.seen and av==st.idle then
-local qK,fS,o4={},{},{}
+if hJ and uE and not st.wasVis and st.seen and av==st.idle then
+local qL,fS,o5={},{},{}
 for d,zN in _f(fO)do
-local eS=st.cur[d]
-if not st.vol[d]and zN.shown and not(eS and eS.shown)then
-_a(qK,d)
-elseif not st.vol[d]and zN.shown and eS and eS.shown and zN.look~=eS.look and not bx[d]then
-if not qu(d)then
-_a(o4,{d=d,was=eS.look,now=zN.look})
+local eT=st.cur[d]
+if not st.vol[d]and zN.shown and not(eT and eT.shown)then
+_a(qL,d)
+elseif not st.vol[d]and zN.shown and eT and eT.shown and zN.look~=eT.look and not bx[d]then
+if not qv(d)then
+_a(o5,{d=d,was=eT.look,now=zN.look})
 else
-local c0,s0=_i(eS.look,"^(%w+):(%d+)$")
+local c0,s0=_i(eT.look,"^(%w+):(%d+)$")
 local c1,s1=_i(zN.look,"^(%w+):(%d+)$")
 if c0 and c0==c1 and _s(s1)>=_s(s0)+_e(2,_s(s0)*.08)then
-_a(o4,{d=d,was=eS.look,now=zN.look,grew=true})
+_a(o5,{d=d,was=eT.look,now=zN.look,grew=true})
 end
 end
 end
 end
-for d,eS in _f(st.cur)do
-if eS.shown and not(fO[d]and fO[d].shown)and not qu(d)and not st.vol[d]then
+for d,eT in _f(st.cur)do
+if eT.shown and not(fO[d]and fO[d].shown)and not qv(d)and not st.vol[d]then
 _a(fS,d)
 end
 end
-if#qK>0 or#fS>0 or#o4>0 then
-_a(tQ,{e=e,appeared=qK,gone=fS,changed=o4})
+if#qL>0 or#fS>0 or#o5>0 then
+_a(tR,{e=e,appeared=qL,gone=fS,changed=o5})
 end
 end
-if uD or not hJ then
+if uE or not hJ then
 st.cur=fO
 st.idle=av
-if hJ and uD then
+if hJ and uE then
 st.seen=true
 end
 end
-st.wasVis=uD
+st.wasVis=uE
 end
 end
-if#tQ>=1 and#tQ<=_e(1,_p(#bz*.15))then
-for _,ev in U(tQ)do
+if#tR>=1 and#tR<=_e(1,_p(#bz*.15))then
+for _,ev in U(tR)do
 if#ev.appeared>0 then
 local d=N.Rep(ev.appeared)
 self:Flag(ev.e.model,"appear",N.Sig(d),"Something appeared while you looked away (".._d(d.Name)..")",self.ORANGE,d.Name)
@@ -9815,7 +9815,7 @@ end
 end
 local xe=c.d:IsA("TextLabel")or c.d:IsA("TextBox")
 local eC=c.d:FindFirstAncestorWhichIsA("Accessory")or c.d:FindFirstAncestorWhichIsA("Tool")or c.d
-local aD=xe and _c("Its %s now says '%s' (it said '%s')",eC.Name,_q(c.now,1,20),_q(c.was,1,20))
+local aD=xe and _c("Its %s now says '%s' (it said '%s')",eC.Name,_r(c.now,1,20),_r(c.was,1,20))
 or(c.grew and _c("Its %s grew back while you looked away",eC.Name))
 or _c("Its %s changed while you looked away",eC.Name)
 self:Flag(ev.e.model,"change",N.Sig(eC),aD,xe and self.ORANGE or 2.2,eC.Name,xe and"Text"or(c.grew and"Grew")or nil)
@@ -9827,7 +9827,7 @@ end
 end
 for _,it in U(dO.list)do
 local az=self.items[it.inst]
-if not az and p9(it.inst)then
+if not az and qb(it.inst)then
 self.items[it.inst]={body=true}
 elseif not az then
 az={born=ad,bornVis=jC.visible(it.part.Position),late=ad-self.wagonAt>=self.SETTLE+1.5}
@@ -9879,7 +9879,7 @@ end
 local jC=xD()
 as:Poll()
 wq:Update()
-local zJ,pJ=gG(af.Character)
+local zJ,pK=gG(af.Character)
 local BS=cJ:Nearest(nil,self.Radius)
 dC:Update(BS,jC.pos)
 local bz,hC={},{}
@@ -9888,7 +9888,7 @@ for _,n in U(BS)do
 if not dC.isReflection[n.model]then
 local e={model=n.model,rig=n.rig,head=n.rig.head}
 self:Measure(e,dt,jC)
-if pJ>=2 then
+if pK>=2 then
 local bM=gG(n.model)
 II[e]=bM
 for k in _f(bM)do
@@ -9900,36 +9900,36 @@ hC[n.model]=true
 end
 end
 for e,bM in _f(II)do
-local fd,d7,qh=0,0,0
+local fd,d7,qj=0,0,0
 for k,w in _f(zJ)do
 if(shared[k]or 0)<3 then
 d7=d7+w
 if bM[k]then
 fd=fd+w
 if w>=2 then
-qh=qh+1
+qj=qj+1
 end
 end
 end
 end
 e.f.doppel=d7>=2 and fd/d7 or 0
-if qh>=2 then
+if qj>=2 then
 e.f.doppel=_e(e.f.doppel,.8)
 end
 end
-local he,m1=0,0
+local he,m3=0,0
 for _,e in U(self.Group)do
-m1=m1+1
+m3=m3+1
 if hC[e.model]then
 he=he+1
 end
 end
-local q3=as.wagonNumber~=nil and as.wagonNumber~=self.lastWagonNumber
-if q3 or(#bz>=3 and he/_e(m1,#bz,1)<.3)then
+local q4=as.wagonNumber~=nil and as.wagonNumber~=self.lastWagonNumber
+if q4 or(#bz>=3 and he/_e(m3,#bz,1)<.3)then
 self.lastWagonNumber=as.wagonNumber
 self.Wagons=self.Wagons+1
 self.WagonStart=_g()
-self.Dismissed=_r({},{__mode="k"})
+self.Dismissed=_q({},{__mode="k"})
 self.NotifiedRed=nil
 for k,t in _f(as.eventHits)do
 if _g()-t>3 then
@@ -9963,10 +9963,10 @@ if it.self>.4 then
 cD=cD+1
 end
 end
-local uB=cD>_e(2,#dO.list*.25)
+local uC=cD>_e(2,#dO.list*.25)
 for _,it in U(dO.list)do
 local s={}
-if it.self>.4 and not uB then
+if it.self>.4 and not uC then
 s.objectSelfMove=_l(.5+it.self,2)
 end
 if it.breath>.02 then
@@ -9980,18 +9980,18 @@ s.objectMoved=1.4*it.moved
 it.moved=it.moved*.97
 end
 if next(s)then
-local mV=lc(it.inst,"object",(it.kind~="object"and it.kind or"Object"),it.part)
-mV.s=s
-mV.kinds={[it.kind]=true}
-hM[it.inst]=mV
+local mW=lc(it.inst,"object",(it.kind~="object"and it.kind or"Object"),it.part)
+mW.s=s
+mW.kinds={[it.kind]=true}
+hM[it.inst]=mW
 end
 end
 for _,g in U(dC:GlassFaces())do
 local jd=g:IsA(_Y)and(g.PrimaryPart or g:FindFirstChildWhichIsA(_T,true))or g
 if jd then
-local mV=hM[g]or lc(g,"object","Window face",jd)
-mV.s.glassFace=2
-hM[g]=mV
+local mW=hM[g]or lc(g,"object","Window face",jd)
+mW.s.glassFace=2
+hM[g]=mW
 end
 end
 end
@@ -10028,17 +10028,17 @@ local mx=ku
 for _,e in U(fV)do
 mx=_e(mx,e.logit)
 end
-local oA=(self.Calibrate~=false)and aH.Conf.T or 1
-self.Temp=oA
-local cV=math.exp((ku-mx)/oA)
+local oB=(self.Calibrate~=false)and aH.Conf.T or 1
+self.Temp=oB
+local cV=math.exp((ku-mx)/oB)
 for _,e in U(fV)do
-e.p=math.exp((e.logit-mx)/oA)
+e.p=math.exp((e.logit-mx)/oB)
 cV=cV+e.p
 end
 for _,e in U(fV)do
 e.p=e.p/cV
 end
-self.PNone=math.exp((ku-mx)/oA)/cV
+self.PNone=math.exp((ku-mx)/oB)/cV
 local cp,i3=self:AssignTiers(fV,dt)
 self.Top=cp
 self.Status=i3
@@ -10048,12 +10048,12 @@ if not e.coreView then
 return self:InferCase(e,cj)
 end
 local aK=_d(e.coreView.why or(e.bestTell and e.bestTell.label)or"")
-local n9=_i(aK,"%(([^()]+)%)%s*$")or _i(aK,"^([%a' ]+):")
-if n9 and _b(n9,"/",1,true)then
+local oa=_i(aK,"%(([^()]+)%)%s*$")or _i(aK,"^([%a' ]+):")
+if oa and _b(oa,"/",1,true)then
 return nil
 end
-for oC in _F(n9 or"","[^/]+")do
-local nm=_o(_o(oC,"^%s+",""),"[%s%?]+$","")
+for oD in _F(oa or"","[^/]+")do
+local nm=_o(_o(oD,"^%s+",""),"[%s%?]+$","")
 if bB[nm]then
 return bB[nm]
 end
@@ -10097,18 +10097,18 @@ gz=self.Lead
 end
 return gz
 end
-local v9={screenAway="phone",phoneUpsideDown="phone",screenOdd="phone",longSip="cup",foodNotShrinking="food"}
+local wa={screenAway="phone",phoneUpsideDown="phone",screenOdd="phone",longSip="cup",foodNotShrinking="food"}
 function ab:Culprit(e)
-local a8=e.bestTell
+local a9=e.bestTell
 local dI=e.rig
-if e.kind~="npc"or not a8 or not dI then
+if e.kind~="npc"or not a9 or not dI then
 return e.head
 end
-local k,tO=a8.key,a8.family
+local k,tP=a9.key,a9.family
 if k=="extraHand"or k=="extraLimb"then
-for _,mQ in U(dI.arms)do
-if#mQ.ends>1 then
-return mQ.ends[#mQ.ends]
+for _,mR in U(dI.arms)do
+if#mR.ends>1 then
+return mR.ends[#mR.ends]
 end
 end
 return dI.hands[#dI.hands]and dI.hands[#dI.hands].part or dI.torso
@@ -10121,43 +10121,43 @@ return h.part
 end
 end
 end
-if v9[k]or k=="propWrongWay"then
-local d7=v9[k]or e.wrongProp
+if wa[k]or k=="propWrongWay"then
+local d7=wa[k]or e.wrongProp
 for _,pr in U(dI.props)do
 if pr.kind==d7 then
 return pr.part
 end
 end
 end
-if tO=="reflection"then
+if tP=="reflection"then
 local kH=dC.twinOf[e.model]
 return kH and kH.rig.head or dI.head
 end
-if tO=="hands"and#dI.arms>0 then
-local ag,qH=dI.arms[1],-1
-for _,mQ in U(dI.arms)do
+if tP=="hands"and#dI.arms>0 then
+local ag,qI=dI.arms[1],-1
+for _,mR in U(dI.arms)do
 local v=0
 if k=="longArm"or k=="uneven"then
-for _,aR in U(mQ.chain)do
+for _,aR in U(mR.chain)do
 v=v+lu(aR)
 end
 else
-local n=#mQ.chain
+local n=#mR.chain
 if n>=2 then
-local _,gO=mQ.chain[n-1].CFrame:ToObjectSpace(mQ.chain[n].CFrame):ToAxisAngle()
+local _,gO=mR.chain[n-1].CFrame:ToObjectSpace(mR.chain[n].CFrame):ToAxisAngle()
 v=gO
 end
 end
-if v>qH then
-ag,qH=mQ,v
+if v>qI then
+ag,qI=mR,v
 end
 end
 return ag.endPart
 end
-if tO=="legs"and k~="tall"and dI.legs[1]then
+if tP=="legs"and k~="tall"and dI.legs[1]then
 return dI.legs[1].endPart
 end
-if tO=="head"or tO=="dark"or k=="snapStare"or k=="copycat"or k=="headFollow"or k=="lookAround"or k=="lookalike"then
+if tP=="head"or tP=="dark"or k=="snapStare"or k=="copycat"or k=="headFollow"or k=="lookAround"or k=="lookalike"then
 return dI.head
 end
 return dI.torso
@@ -10242,7 +10242,7 @@ local c=fi[d4]or fi[0]
 h.Adornee=mK
 h.FillColor=c
 h.OutlineColor=c
-h.FillTransparency=si[d4]or si[0]
+h.FillTransparency=sj[d4]or sj[0]
 h.OutlineTransparency=0
 end
 function cN:Update()
@@ -10254,19 +10254,19 @@ local bj=_v.CurrentCamera
 if df.Parent~=bj then
 df.Parent=bj
 end
-local nu,hS={},0
+local nv,hS={},0
 if ab.Enabled then
 for _,e in U(ab.Top)do
 if(e.tier or 0)>0 and hS<fK and(e.kind=="npc"or self.Objects)then
 local aP=e.key
 if _J(aP)==_X and aP.Parent then
 self:Paint(aP,e.tier)
-nu[aP]=true
+nv[aP]=true
 hS=hS+1
 local kH=e.reflect and e.reflect.twin
 if kH and hS<fK then
 self:Paint(kH,e.tier)
-nu[kH]=true
+nv[kH]=true
 hS=hS+1
 end
 end
@@ -10277,14 +10277,14 @@ for _,n in U(cJ:Nearest(fK))do
 if hS>=fK then
 break
 end
-if not nu[n.model]then
+if not nv[n.model]then
 self:Paint(n.model,0)
-nu[n.model]=true
+nv[n.model]=true
 hS=hS+1
 end
 end
 for k,h in _f(self.Highlights)do
-if not nu[k]then
+if not nv[k]then
 h:Destroy()
 self.Highlights[k]=nil
 end
@@ -10335,19 +10335,19 @@ end
 end
 return nil
 end
-function W:Caught(rY,ah)
+function W:Caught(rZ,ah)
 if _z(ah)~=_Z or ah==""then
 return
 end
-local ev=aA(rY or"Off")
+local ev=aA(rZ or"Off")
 local t=self.caught[ev]or{}
 self.caught[ev]=t
 local k=aA(ah)
 t[k]=(t[k]or 0)+1
 end
-function W:TopCaught(rY,n)
+function W:TopCaught(rZ,n)
 local aQ={}
-for k,v in _f(self.caught[aA(rY or"Off")]or{})do
+for k,v in _f(self.caught[aA(rZ or"Off")]or{})do
 _a(aQ,{k=k,v=v})
 end
 _t(aQ,function(a,b)
@@ -10437,11 +10437,11 @@ Subtitle="Something is not right here...",
 ToggleKey=Enum.KeyCode.RightShift,
 })
 as.hubGui=am.Gui
-local function vJ()
-local vT=af.Character
-return vT and vT:FindFirstChildOfClass("Humanoid")
+local function vK()
+local vU=af.Character
+return vU and vU:FindFirstChildOfClass("Humanoid")
 end
-local function sY(x)
+local function sZ(x)
 return _d(_p((x or 0)*100+.5)).."%"
 end
 local eG={[0]="⚪",[1]="🟡",[2]="🟠",[3]="🔴"}
@@ -10451,7 +10451,7 @@ Ds:CreateSection("Player")
 Ds:CreateSlider({
 Name="Walk speed",Range={16,100},Increment=1,Suffix="studs/s",CurrentValue=16,
 Callback=function(v)
-local ia=vJ()
+local ia=vK()
 if ia then
 ia.WalkSpeed=v
 end
@@ -10573,11 +10573,11 @@ end})
 ar:CreateButton({Name="Anomalies it named itself",Callback=function()
 local ac={}
 for _,nm in _f(aa.Novel.named)do
-_a(ac,nm.real and _c("%s = the game's '%s'",nm.name,nm.real)or _c("%s (%s, waiting for the game's name)",nm.name,a9[nm.cat]or"type unknown"))
+_a(ac,nm.real and _c("%s = the game's '%s'",nm.name,nm.real)or _c("%s (%s, waiting for the game's name)",nm.name,ba[nm.cat]or"type unknown"))
 end
 for ah,c in _f(aa.SelfName.cases)do
 _a(ac,c.renamedTo and _c("%s = the game's '%s'",ah,c.renamedTo)
-or _c("%s (%s, seen %dx: %s)",ah,a9[c.cat]or"type unknown",c.seen or 1,_o(c.clue or"","^Named by the hub from what it saw: ","")))
+or _c("%s (%s, seen %dx: %s)",ah,ba[c.cat]or"type unknown",c.seen or 1,_o(c.clue or"","^Named by the hub from what it saw: ","")))
 end
 _t(ac)
 for _,l in U(ac)do
@@ -10595,35 +10595,35 @@ end
 aa.SelfName.cases={}
 bh:Add("learn","Forgot every learned new anomaly and quirk.")
 end})
-local rN
+local rO
 local b8
-local e1
+local e2
 ar:CreateSection("Inspector")
-local n8=ar:CreateParagraph({Title="Inspector",Content="Point at a passenger or object and press the Inspect key to see its tells and sensors."})
+local n9=ar:CreateParagraph({Title="Inspector",Content="Point at a passenger or object and press the Inspect key to see its tells and sensors."})
 ar:CreateKeybind({
 Name="Inspect what I'm pointing at",
 CurrentKeybind="Y",
 Callback=function()
 if not ab.Enabled then
-n8:Set({Title="Inspector",Content="Turn on the engine first."})
+n9:Set({Title="Inspector",Content="Turn on the engine first."})
 return
 end
-n8:Set({Title="Inspector",Content=ab:Inspect(ab:LookTarget())})
+n9:Set({Title="Inspector",Content=ab:Inspect(ab:LookTarget())})
 end,
 })
 ar:CreateSection(_Y)
-rN=ar:CreateParagraph({Title=_Y,Content=""})
+rO=ar:CreateParagraph({Title=_Y,Content=""})
 b8=function()
 local cI=aH:Accuracy()
 local iW=0
 for _ in _f(hz.cases)do
 iW=iW+1
 end
-rN:Set({
+rO:Set({
 Title=_Y,
 Content=_c(
 "Labels learned: %d · memory: %d wagons · known anomaly patterns: %d\nAccuracy on your last %d labels: %s\nTraining loss: %s · \"not found yet\" bias: %.2f\nWagons seen: %d · last scan: %.1f ms · %d tells",
-aH.labels,#aH.buffer,iW,#aH.history,cI and sY(cI)or"-",
+aH.labels,#aH.buffer,iW,#aH.history,cI and sZ(cI)or"-",
 aH.lastLoss and _c("%.3f",aH.lastLoss)or"-",aH.b,
 ab.Wagons,ab.TickMs,fI),
 })
@@ -10640,7 +10640,7 @@ end,
 ar:CreateButton({
 Name="Save brain code to output (model + patterns + false alarms)",
 Callback=function()
-print("[Find the Anomaly Hub] Brain code (paste it back after rejoining):\n"..qW.Export())
+print("[Find the Anomaly Hub] Brain code (paste it back after rejoining):\n"..qX.Export())
 am:Notify({Title="Brain saved to output",Content="Open the Output/console (F9) and copy the line that starts with FTA5."})
 end,
 })
@@ -10650,7 +10650,7 @@ Callback=function(ax)
 if ax==""then
 return
 end
-local ok,ht=qW.Import(ax)
+local ok,ht=qX.Import(ax)
 am:Notify({Title=ok and"Brain loaded"or"Load failed",Content=ok and"Weights, patterns and false-alarm memory are restored."or ht})
 b8()
 end,
@@ -10813,45 +10813,45 @@ aw[#aw+1]=cQ
 bo=bo+#cQ+1
 end
 end
-local sN={}
+local sO={}
 for _,pl in U(cm:GetPlayers())do
 for _,v in U({pl.Name,pl.DisplayName,_d(pl.UserId)})do
 if v and#v>=3 then
-sN[#sN+1]=v
+sO[#sO+1]=v
 end
 end
 end
-_t(sN,function(a,b)
+_t(sO,function(a,b)
 return#a>#b
 end)
 local function dg(v)
 local de=_d(v)
-for _,x in U(sN)do
+for _,x in U(sO)do
 local i=_b(de,x,1,true)
 while i do
-de=_q(de,1,i-1).."<player>".._q(de,i+#x)
+de=_r(de,1,i-1).."<player>".._r(de,i+#x)
 i=_b(de,x,i+8,true)
 end
 end
 de=_o(de,"[%c]"," ")
 if#de>120 then
-de=_q(de,1,117).."..."
+de=_r(de,1,117).."..."
 end
 return de
 end
-local pE=_r({},{__mode="k"})
+local pF=_q({},{__mode="k"})
 _j(function()
-pE[DD.Gui]=true
+pF[DD.Gui]=true
 end)
 local function xg(d)
-return pE[d]or _b(d.Name,"^FTAHub")~=nil
+return pF[d]or _b(d.Name,"^FTAHub")~=nil
 end
-local r7,t4={},{}
-for _,c in U(fW)do
+local r8,t5={},{}
+for _,c in U(fX)do
 for _,v in U({c.name,(_o(c.name,"^The ",""))})do
 local k=_m((_o(v,"[^%w]","")))
 if#k>=4 then
-r7[k]=c.name
+r8[k]=c.name
 end
 end
 end
@@ -10859,9 +10859,9 @@ local L5={"anomal","template","variant","passenger","npc","idle","wagon","tell",
 local eJ,Ho={},0
 local function jK(b7,ax)
 local l=_m((_o(_d(ax),"[^%w]","")))
-for k,nm in _f(r7)do
+for k,nm in _f(r8)do
 if _b(l,k,1,true)then
-t4[nm]=t4[nm]or b7
+t5[nm]=t5[nm]or b7
 end
 end
 if Ho<800 then
@@ -10920,7 +10920,7 @@ end
 end)
 return _h(bL," ")
 end
-local function jB(d,cg,pV,bD)
+local function jB(d,cg,pW,bD)
 if xg(d)then
 return
 end
@@ -10941,7 +10941,7 @@ if Cj then
 yZ=yZ+1
 end
 w(string.rep(" ",cg)..nm.." ["..d.ClassName.."]"..(Cj and" [CHARACTER]"or"")..(FD~=""and(" "..FD)or""))
-if cg>=pV then
+if cg>=pW then
 local n=#d:GetChildren()
 if n>0 then
 w(string.rep(" ",cg+1).."... "..n.." children not listed")
@@ -10959,24 +10959,24 @@ _a(jU[au],ch)
 end
 for _,au in U(cW)do
 local g=jU[au]
-jB(g[1],cg+1,pV,lz)
+jB(g[1],cg+1,pW,lz)
 if#g>1 then
 w(string.rep(" ",cg+1).."(+"..(#g-1).." more "..dg(g[1].Name).." ["..g[1].ClassName.."] like the one above)")
 local gC=0
 for i=2,#g do
 if gC<3 and#g[i]:GetChildren()~=#g[1]:GetChildren()then
 gC=gC+1
-jB(g[i],cg+1,pV,lz)
+jB(g[i],cg+1,pW,lz)
 end
 end
 end
 end
 end
-local function gf(nU)
+local function gg(nV)
 w("")
-w("==== "..nU.." ====")
+w("==== "..nV.." ====")
 end
-gf("PLACE")
+gg("PLACE")
 w(_c("PlaceId=%s GameId=%s PlaceVersion=%s",_d(game.PlaceId),_d(game.GameId),_d(game.PlaceVersion)))
 _j(function()
 w("Event=".._d(aa.event and aa.event()).." Hard=".._d(aa.hard()).." InRun=".._d(aa.inRun()))
@@ -10992,10 +10992,10 @@ local IT={
 {"Chat",game:GetService("Chat"),3},
 }
 for _,r in U(IT)do
-gf(r[1])
+gg(r[1])
 _j(jB,r[2],0,r[3],"")
 end
-gf("Workspace (characters of real players skipped)")
+gg("Workspace (characters of real players skipped)")
 _j(function()
 local ws=_v
 for _,ch in U(ws:GetChildren())do
@@ -11004,7 +11004,7 @@ _j(jB,ch,0,9,"Workspace")
 end
 end
 end)
-gf("Your PlayerGui (names scrubbed)")
+gg("Your PlayerGui (names scrubbed)")
 _j(function()
 local H8={Chat=true,BubbleChat=true,ExperienceChat=true,TouchGui=true,Freecam=true}
 for _,g in U(af:WaitForChild("PlayerGui",2):GetChildren())do
@@ -11013,7 +11013,7 @@ _j(jB,g,0,12,"PlayerGui")
 end
 end
 end)
-gf("Your PlayerScripts (Roblox's PlayerModule skipped)")
+gg("Your PlayerScripts (Roblox's PlayerModule skipped)")
 _j(function()
 for _,g in U(af:FindFirstChild("PlayerScripts"):GetChildren())do
 if g.Name~="PlayerModule"and g.Name~="RbxCharacterSounds"and g.Name~="ChatScript"and g.Name~="BubbleChat"then
@@ -11022,7 +11022,7 @@ end
 end
 end)
 if X.getnilinstances then
-gf("Instances outside the game tree (nil-parented: often templates)")
+gg("Instances outside the game tree (nil-parented: often templates)")
 _j(function()
 local n=0
 for _,d in U(X.getnilinstances())do
@@ -11033,9 +11033,9 @@ end
 end
 end)
 else
-gf("nil instances: your executor has no getnilinstances")
+gg("nil instances: your executor has no getnilinstances")
 end
-gf("Game modules already loaded by the game (their data, read from cache, not re-run)")
+gg("Game modules already loaded by the game (their data, read from cache, not re-run)")
 local Eg=0
 if X.getloadedmodules then
 _j(function()
@@ -11078,43 +11078,43 @@ if cC>120 then
 w(FE.."... "..(#bU-120).." more keys")
 break
 end
-local La,rq=_j(function()
+local La,ru=_j(function()
 return rawget(v,k)
 end)
-rq=La and rq or nil
+ru=La and ru or nil
 local ks=dg(k)
 jK(bD.."."..ks,k)
-local t=_J(rq)
+local t=_J(ru)
 if t==_V then
 w(FE..ks.." = {")
-JO(rq,cg+1,bD.."."..ks)
+JO(ru,cg+1,bD.."."..ks)
 w(FE.."}")
 elseif t==_Z or t=="number"or t=="boolean"or t=="EnumItem"or t=="Color3"or t=="Vector3"or t=="BrickColor"or t=="UDim2"or t=="NumberRange"or t=="CFrame"then
-local vs=dg(rq)
+local vs=dg(ru)
 jK(bD.."."..ks,vs)
 w(FE..ks.." = "..t..":"..vs)
 elseif t==_X then
-w(FE..ks.." = Instance:"..dg(rq:GetFullName()))
+w(FE..ks.." = Instance:"..dg(ru:GetFullName()))
 else
 w(FE..ks.." = "..t)
 end
 end
 end
 local Bb={CoreGui=true,CorePackages=true,RobloxReplicatedStorage=true}
-for _,m7 in U(X.getloadedmodules())do
+for _,m8 in U(X.getloadedmodules())do
 local dU=""
 _j(function()
-dU=m7:GetFullName()
+dU=m8:GetFullName()
 end)
 local aM=_i(dU,"^([^%.]+)")
-if not Bb[aM or""]and not _b(dU,"PlayerModule",1,true)and not _b(dU,"ChatScript",1,true)and not xg(m7)and bo<Du then
-local Fu,mA=_j(require,m7)
+if not Bb[aM or""]and not _b(dU,"PlayerModule",1,true)and not _b(dU,"ChatScript",1,true)and not xg(m8)and bo<Du then
+local Fu,mA=_j(require,m8)
 Eg=Eg+1
 w("")
 w("-- module "..dg(dU).." returns "..(Fu and _J(mA)or"error"))
 jK("module "..dU,dU)
 if Fu and _z(mA)==_V then
-JO(mA,1,dg(m7.Name))
+JO(mA,1,dg(m8.Name))
 end
 end
 end
@@ -11122,7 +11122,7 @@ end)
 else
 w("Your executor has no getloadedmodules, so module data was not read (names are still in the trees above).")
 end
-gf("Remote events the game sent you this session (listen only)")
+gg("Remote events the game sent you this session (listen only)")
 _j(function()
 for _,l in U(aa.Reader.Report())do
 w(dg(l))
@@ -11132,13 +11132,13 @@ for _,l in U(aa.Reader.log)do
 w(dg(l))
 end
 end)
-gf("Passengers right now (one per idle)")
+gg("Passengers right now (one per idle)")
 _j(function()
-local uQ={}
+local uR={}
 for _,m in U(ab.Core.passengers())do
 local av=_d(m:GetAttribute(_3))
-if not uQ[av]then
-uQ[av]=true
+if not uR[av]then
+uR[av]=true
 _j(jB,m,0,4,"Passenger")
 local h=m:FindFirstChildOfClass("Humanoid")
 local an=h and h:FindFirstChildOfClass("Animator")
@@ -11149,7 +11149,7 @@ end
 end
 end)
 local ff={}
-for nm,b7 in _f(t4)do
+for nm,b7 in _f(t5)do
 ff[#ff+1]=nm.."  <-  "..b7
 end
 _t(ff)
@@ -11157,7 +11157,7 @@ local a0={
 "Find the Anomaly Hub · game file explorer · "..os.date("%Y-%m-%d %H:%M"),
 "Read only. Player names and IDs are replaced by <player>. Roblox core UI and this hub's windows are skipped.",
 _c("Objects listed: %d · characters: %d · modules read: %d · known case names found: %d/%d · size %d KB%s",
-aS,yZ,Eg,#ff,#fW,_p(bo/1024),bo>=Du and" (cut at the size limit)"or""),
+aS,yZ,Eg,#ff,#fX,_p(bo/1024),bo>=Du and" (cut at the size limit)"or""),
 "",
 "==== KNOWN CASE NAMES FOUND IN GAME FILES ====",
 }
@@ -11178,20 +11178,20 @@ X.makefolder(_1)
 end
 dh=_j(X.writefile,bD,ax)
 end
-local vH=_h(a0,"\n")
+local vI=_h(a0,"\n")
 ab.explore={parts={},at=0}
-local ri=15000
-local cY=_q(vH,1,ri)
+local rj=15000
+local cY=_r(vI,1,rj)
 _a(ab.explore.parts,cY)
-local dQ=_q(vH,#cY+1).."\n".._h(aw,"\n")
+local dQ=_r(vI,#cY+1).."\n".._h(aw,"\n")
 while#dQ>0 do
-local nF=ri
-local nl=_b(_q(dQ,1,ri),"\n[^\n]*$")
-if#dQ>ri and nl and nl>ri/2 then
-nF=nl
+local nG=rj
+local nl=_b(_r(dQ,1,rj),"\n[^\n]*$")
+if#dQ>rj and nl and nl>rj/2 then
+nG=nl
 end
-_a(ab.explore.parts,_q(dQ,1,nF))
-dQ=_q(dQ,nF+1)
+_a(ab.explore.parts,_r(dQ,1,nG))
+dQ=_r(dQ,nG+1)
 end
 local n=#ab.explore.parts
 for i,GI in U(ab.explore.parts)do
@@ -11202,7 +11202,7 @@ if X.setclipboard then
 ej=_j(X.setclipboard,ab.explore.parts[1])
 ab.explore.at=ej and 1 or 0
 end
-ab.exploreSummary=_c("%d objects, %d characters, %d modules, %d/%d case names found",aS,yZ,Eg,#ff,#fW)
+ab.exploreSummary=_c("%d objects, %d characters, %d modules, %d/%d case names found",aS,yZ,Eg,#ff,#fX)
 _j(ab.ShowReport,DD,1)
 DD:Notify({Title="Game files explored",Duration=20,Content=ab.exploreSummary..".\n"..(ej and _c("Part 1 of %d (the summary) is copied: paste it to me. Then press 'Copy next part' for the rest if I ask.",n)or"Your executor can't copy to the clipboard.")..(dh and("\nAlso saved to workspace/"..bD)or"")})
 bh:Add("learn","Explored game files: "..ab.exploreSummary)
@@ -11220,7 +11220,7 @@ am:Notify({Title="Explore game files",Content="Reading the game's files. Read on
 ab.Explore(am)
 end,
 })
-local Au={on=X.saved.wagonRec~=false,seen=_r({},{__mode="k"}),wag={},cur=nil}
+local Au={on=X.saved.wagonRec~=false,seen=_q({},{__mode="k"}),wag={},cur=nil}
 ab.WagonRec=Au
 function Au.Snap(AC)
 local r=ab.Ledger and ab.Ledger.cur
@@ -11253,11 +11253,11 @@ if ab.Box then
 ab.Box.Event(cQ)
 end
 end
-local nY,sS=nil,0
+local nZ,sT=nil,0
 _a(aj,aF.Heartbeat:Connect(function(dt)
-sS=sS+(dt or 0)
-if sS>=1 then
-sS=0
+sT=sT+(dt or 0)
+if sT>=1 then
+sT=0
 if Au.on and ab.Core and not cJ.lobbyNow()then
 _j(function()
 local ps,cF=ab.Core.passengers(),0
@@ -11281,8 +11281,8 @@ fO.done.b=true
 Au.Snap("late")
 end
 end
-if aa.elimAt and aa.elimAt~=nY then
-nY=aa.elimAt
+if aa.elimAt and aa.elimAt~=nZ then
+nZ=aa.elimAt
 local ls=aa.lastShot
 Au.Note("HINT ANOMALY ELIMINATED"..(ls and ls.m and(" · your last shot: ".._d(ls.m.Name))or""))
 end
@@ -11381,15 +11381,15 @@ return
 end
 local ax=_h(jl,"\n")
 ab.explore={parts={},at=0}
-local ri=15000
+local rj=15000
 while#ax>0 do
-local nF=ri
-local nl=_b(_q(ax,1,ri),"\n[^\n]*$")
-if#ax>ri and nl and nl>ri/2 then
-nF=nl
+local nG=rj
+local nl=_b(_r(ax,1,rj),"\n[^\n]*$")
+if#ax>rj and nl and nl>rj/2 then
+nG=nl
 end
-_a(ab.explore.parts,_q(ax,1,nF))
-ax=_q(ax,nF+1)
+_a(ab.explore.parts,_r(ax,1,nG))
+ax=_r(ax,nG+1)
 end
 local n=#ab.explore.parts
 for i,GI in U(ab.explore.parts)do
@@ -11470,7 +11470,7 @@ end
 am:Notify({Title="What it has learned",Content=ji,Duration=10})
 end,
 })
-e1=function()
+e2=function()
 BI:Set({Title="Learned from play",Content=ai:Summary()})
 end
 ar:CreateToggle({
@@ -11496,7 +11496,7 @@ Name="Save brain now",
 Callback=function()
 local ok=ai:Save(true)
 if not ok then
-print("[Find the Anomaly Hub] Brain code (paste it back after rejoining):\n"..qW.Export())
+print("[Find the Anomaly Hub] Brain code (paste it back after rejoining):\n"..qX.Export())
 end
 am:Notify({Title=ok and"Brain saved"or"Saved to output instead",Content=ok and("Saved to "..ai.file)or"This executor can't write files. The brain code is in the Output/console (F9)."})
 end,
@@ -11517,7 +11517,7 @@ for k in _f(ai.stats)do
 ai.stats[k]=0
 end
 ai.dirty=true
-e1()
+e2()
 am:Notify({Title="Play tuning cleared",Content="Tells are back to their encyclopedia strength."})
 end,
 })
@@ -11534,19 +11534,19 @@ Size=_O(1,1),BackgroundTransparency=1,Font=Enum.Font.GothamBold,TextSize=13,
 TextStrokeTransparency=.2,TextColor3=fi[2],Text="",Parent=hL,
 })
 as.ignore={AC,hL}
-local uG=aJ("Frame",{
+local uH=aJ("Frame",{
 Size=_O(1,1),Theme={BackgroundColor3="Topbar"},BackgroundTransparency=.1,Parent=AC,
 },{cG(8),GO(4,8,4,12)})
 local A3=aJ("Frame",{
 Size=_y(0,4,1,0),Position=_w(-8,0),BorderSizePixel=0,
-BackgroundColor3=fi[1],Parent=uG,
+BackgroundColor3=fi[1],Parent=uH,
 },{cG(2)})
 local A4=bE({
 Size=_O(1,1),Text="",TextSize=12,Weight="Bold",TextWrapped=true,
-TextXAlignment=Enum.TextXAlignment.Center,Parent=uG,
+TextXAlignment=Enum.TextXAlignment.Center,Parent=uH,
 })
 ab.TagUI={tag=AC,strip=A3,label=A4}
-local function oc(cj)
+local function og(cj)
 if not cj then
 return"-"
 end
@@ -11560,11 +11560,11 @@ if cj.dark then
 _a(bL,"lights low")
 end
 if cj.category then
-_a(bL,"scanner: "..a9[cj.category])
+_a(bL,"scanner: "..ba[cj.category])
 end
 local fT={}
-for tO in _f(cj.families)do
-_a(fT,tO)
+for tP in _f(cj.families)do
+_a(fT,tP)
 end
 if#fT>0 then
 _a(bL,"hint: ".._h(fT,"/"))
@@ -11581,28 +11581,28 @@ end
 local ay={}
 for i=1,_l(4,#ab.Top)do
 local e=ab.Top[i]
-_a(ay,eG[e.tier or 0].." "..e.name.." "..sY(e.p))
+_a(ay,eG[e.tier or 0].." "..e.name.." "..sZ(e.p))
 end
 local CA=_c("\nWagon: %s\nTop: %s · not found yet %s\nScanned %d subjects in %.1f ms",
-oc(ab.ctx),#ay>0 and _h(ay,", ")or"-",sY(ab.PNone),ab.Count,ab.TickMs)
+og(ab.ctx),#ay>0 and _h(ay,", ")or"-",sZ(ab.PNone),ab.Count,ab.TickMs)
 local c8=ab.Lead
 local d4=ab.Status
 if c8 then
 local zk=ab:TellList(c8,3)
 local Mw=aa.marks[c8.key]
-local qB=c8.case and qA(c8.case)or(Mw and("Not named yet: "..Mw.label))or(c8.case2 and("Not sure which anomaly yet (maybe "..c8.case2.name..")")or"Unknown case")
+local qC=c8.case and qB(c8.case)or(Mw and("Not named yet: "..Mw.label))or(c8.case2 and("Not sure which anomaly yet (maybe "..c8.case2.name..")")or"Unknown case")
 if c8.case and c8.case2 and d4<3 then
-qB=qB.."\nOr: "..qA(c8.case2)
+qC=qC.."\nOr: "..qB(c8.case2)
 end
 kX:Set({
-Title=eG[d4].." "..lG[d4]..": "..c8.name.."  ("..sY(c8.p)..")",
-Content="Likely: "..qB
+Title=eG[d4].." "..lG[d4]..": "..c8.name.."  ("..sZ(c8.p)..")",
+Content="Likely: "..qC
 .."\nClue: "..(c8.case and c8.case.clue or"-")
 .."\nTells: "..zk..CA,
 })
-local tS=c8.tier>=2 and ab:Culprit(c8)or nil
-if ab.ShowPointer and tS and tS.Parent and c8.bestTell then
-hL.Adornee=tS
+local tT=c8.tier>=2 and ab:Culprit(c8)or nil
+if ab.ShowPointer and tT and tT.Parent and c8.bestTell then
+hL.Adornee=tT
 ma.Text="▼ "..c8.bestTell.label
 ma.TextColor3=fi[c8.tier]
 hL.Enabled=true
@@ -11622,44 +11622,44 @@ Content="Some anomalies only show over time, in the dark, or in the window refle
 })
 end
 if gz and ab.NotifyNew then
-am:Notify({Title="🔴 Anomaly confirmed: "..gz.name,Content=gz.case and qA(gz.case)or"Unknown case",Duration=4})
+am:Notify({Title="🔴 Anomaly confirmed: "..gz.name,Content=gz.case and qB(gz.case)or"Unknown case",Duration=4})
 end
 end
-local eT=am:CreateTab("Logbook")
-eT:CreateLabel("Every wagon is logged. When the game tells you an answer was right or wrong, the engine studies the wagon: where it was wrong, what the real anomaly looked like, and which tells raised false alarms.")
-local Er=eT:CreateParagraph({Title="Recent wagons",Content=aY:Recent(8)})
-local ve=eT:CreateParagraph({Title="Mistakes studied",Content=aY:Mistakes(5)})
-local uL=eT:CreateParagraph({Title="False alarms (silencer)",Content=bm:Report(8)})
-local C7=eT:CreateParagraph({Title="Learning from your answers",Content=bN.last})
+local eU=am:CreateTab("Logbook")
+eU:CreateLabel("Every wagon is logged. When the game tells you an answer was right or wrong, the engine studies the wagon: where it was wrong, what the real anomaly looked like, and which tells raised false alarms.")
+local Er=eU:CreateParagraph({Title="Recent wagons",Content=aY:Recent(8)})
+local vf=eU:CreateParagraph({Title="Mistakes studied",Content=aY:Mistakes(5)})
+local uM=eU:CreateParagraph({Title="False alarms (silencer)",Content=bm:Report(8)})
+local C7=eU:CreateParagraph({Title="Learning from your answers",Content=bN.last})
 local function iU()
 local s=aY:Stats()
 Er:Set({Title=_c("Recent wagons · %d right, %d wrong, %d unknown",s.right,s.wrong,s.unknown),Content=aY:Recent(8)})
-ve:Set({Title="Mistakes studied ("..#aY.mistakes..")",Content=aY:Mistakes(5)})
-uL:Set({Title="False alarms (silencer)",Content=bm:Report(8)})
+vf:Set({Title="Mistakes studied ("..#aY.mistakes..")",Content=aY:Mistakes(5)})
+uM:Set({Title="False alarms (silencer)",Content=bm:Report(8)})
 C7:Set({Title="Learning from your answers",Content=bN.last..(bN.pending and("\nWaiting for the game's verdict on ".._d(bN.pending.snap.name).."…")or"")})
 end
-eT:CreateSection("Send your games to improve the hub")
-eT:CreateButton({
+eU:CreateSection("Send your games to improve the hub")
+eU:CreateButton({
 Name="Copy training data (to send)",
 Callback=function()
 ai.Rec.Share(am)
 end,
 })
-eT:CreateSection("Careful auto-learning")
-eT:CreateToggle({
+eU:CreateSection("Careful auto-learning")
+eU:CreateToggle({
 Name="Learn from my answers automatically",CurrentValue=true,
 Callback=function(on)
 bN.Enabled=on
 end,
 })
-eT:CreateLabel("It only learns when you pick someone and the game clearly says right or wrong within 4 seconds. These labels count half as much as yours, and you can undo the last one.")
-eT:CreateSlider({
+eU:CreateLabel("It only learns when you pick someone and the game clearly says right or wrong within 4 seconds. These labels count half as much as yours, and you can undo the last one.")
+eU:CreateSlider({
 Name="Auto-label weight",Range={10,100},Increment=5,Suffix="%",CurrentValue=50,
 Callback=function(v)
 bN.Weight=v/100
 end,
 })
-eT:CreateButton({
+eU:CreateButton({
 Name="Undo the last automatic label",
 Callback=function()
 local ok=bN:Undo()
@@ -11668,14 +11668,14 @@ iU()
 b8()
 end,
 })
-eT:CreateToggle({
+eU:CreateToggle({
 Name="Silence tells that keep raising false alarms",CurrentValue=true,
 Callback=function(on)
 bm.enabled=on
 end,
 })
-eT:CreateLabel("The silencer needs at least 4 false alarms in the same situation. It never turns a tell down below 30% (60% for body-structure tells), and old evidence fades so a tell can recover.")
-eT:CreateButton({
+eU:CreateLabel("The silencer needs at least 4 false alarms in the same situation. It never turns a tell down below 30% (60% for body-structure tells), and old evidence fades so a tell can recover.")
+eU:CreateButton({
 Name="Reset the silencer",
 Callback=function()
 bm.stats={}
@@ -11683,19 +11683,19 @@ bm.seen={}
 iU()
 end,
 })
-eT:CreateButton({
+eU:CreateButton({
 Name="Clear the logbook",
 Callback=function()
 aY.wagons,aY.mistakes,aY.current={},{},nil
 iU()
 end,
 })
-local sj=am:CreateTab("World Sensors")
-sj:CreateLabel("What the engine reads from the world besides the passengers: event title cards, darkness, colour tints, the scanner, Conductor Radio hints, reflections, objects and sounds.")
-local rm=sj:CreateParagraph({Title="World",Content="Turn on the engine."})
-local function pI()
+local su=am:CreateTab("World Sensors")
+su:CreateLabel("What the engine reads from the world besides the passengers: event title cards, darkness, colour tints, the scanner, Conductor Radio hints, reflections, objects and sounds.")
+local ro=su:CreateParagraph({Title="World",Content="Turn on the engine."})
+local function pJ()
 if not ab.Enabled or not ab.ctx then
-rm:Set({Title="World",Content="Turn on the engine."})
+ro:Set({Title="World",Content="Turn on the engine."})
 return
 end
 local cj=ab.ctx
@@ -11703,29 +11703,29 @@ local Lx={}
 for _,ev in U(lM)do
 local v=cj.ev[ev.key]or 0
 if v>.05 then
-_a(Lx,_c("%s %s",ev.name,sY(v)))
+_a(Lx,_c("%s %s",ev.name,sZ(v)))
 end
 end
 local Gz=#lH:Playing()
-local po=0
+local pq=0
 for _ in _f(dC.twinOf)do
-po=po+1
+pq=pq+1
 end
-local ta=0
+local tc=0
 for _ in _f(dC.missing)do
-ta=ta+1
+tc=tc+1
 end
-rm:Set({
+ro:Set({
 Title="World · event: "..ab.EventName(cj.key),
 Content=_c(
 "Events: %s\nLight: %.2f (normal %.2f) · %s · tint: %s · camera upside down: %s\nScanner: %s · hints: %s · wagon number: %s\nReflections: %d planes, %d pairs, %d missing, %d viewport figures\nObjects tracked: %d · windows: %d · vanished recently: %d\nSounds playing: %d · freeze %s · crowd motion %s",
 #Lx>0 and _h(Lx,", ")or"none",
 wq.level,wq.baseline or 0,wq.dark and"DARK"or"lit",_d(wq.tint or"none"),wq.upsideDown and"yes"or"no",
-cj.category and a9[cj.category]or"-",oc({ev={},dark=false,families=cj.families}),
+cj.category and ba[cj.category]or"-",og({ev={},dark=false,families=cj.families}),
 _d(as.wagonNumber or"-"),
-#dC.planes,po,ta,dC.viewport,
+#dC.planes,pq,tc,dC.viewport,
 #dO.list,#dO.windows,#dO.vanished,
-Gz,sY(cj.freeze),sY(cj.crowd)),
+Gz,sZ(cj.freeze),sZ(cj.crowd)),
 })
 end
 aa.Light={want={},base=nil,wrote={}}
@@ -11733,11 +11733,11 @@ do
 local L=aa.Light
 local Dm={"Brightness","ClockTime","FogEnd","GlobalShadows","Ambient","OutdoorAmbient"}
 function L:Target()
-local dU,FO,pS=false,false,false
+local dU,FO,pT=false,false,false
 for _,m in _f(self.want)do
 dU=dU or m=="full"
 FO=FO or m=="soft"
-pS=pS or m=="noShadow"
+pT=pT or m=="noShadow"
 end
 local aW=self.base or{}
 if dU then
@@ -11748,7 +11748,7 @@ if FO then
 t.Ambient,t.OutdoorAmbient=_E(120,120,130),_E(120,120,130)
 t.Brightness=_e(_s(aW.Brightness)or 1,1.5)
 end
-if pS then
+if pT then
 t.GlobalShadows=false
 end
 return t
@@ -11758,36 +11758,36 @@ if not self.base then
 self.base={}
 for _,k in U(Dm)do
 _j(function()
-self.base[k]=eZ[k]
+self.base[k]=e1[k]
 end)
 end
 end
 for _,k in U(Dm)do
 _j(function()
-if self.wrote[k]~=nil and eZ[k]~=self.wrote[k]then
-self.base[k]=eZ[k]
+if self.wrote[k]~=nil and e1[k]~=self.wrote[k]then
+self.base[k]=e1[k]
 self.wrote[k]=nil
 end
 end)
 end
-local sF=self:Target()
+local sG=self:Target()
 for _,k in U(Dm)do
-local v=sF[k]
+local v=sG[k]
 if v~=nil then
 if _j(function()
-if eZ[k]~=v then
-eZ[k]=v
+if e1[k]~=v then
+e1[k]=v
 end
 end)then
 self.wrote[k]=v
 end
 elseif self.wrote[k]~=nil then
-local jA,oH=self.wrote[k],self.base[k]
+local jA,oI=self.wrote[k],self.base[k]
 self.wrote[k]=nil
-if oH~=nil then
+if oI~=nil then
 _j(function()
-if eZ[k]==jA then
-eZ[k]=oH
+if e1[k]==jA then
+e1[k]=oI
 end
 end)
 end
@@ -11842,8 +11842,8 @@ end)()
 local wj=am:CreateTab("Anomaly Index")
 wj:CreateLabel("All 69 cases: Distorted Limb 19 · Illogical Motion 12 · Supernatural 28 · Event 10. Case 44 is Extra Hand and Case 49 is Out of Body. Each case lists the tells the engine looks for.")
 for _,db in U({"DL","IM","SN","EV","?"})do
-wj:CreateSection(a9[db])
-for _,c in U(fW)do
+wj:CreateSection(ba[db])
+for _,c in U(fX)do
 if c.cat==db then
 local id=_z(c.id)=="number"and _c("%02d",c.id)or _d(c.id)
 local h6={}
@@ -11862,22 +11862,22 @@ wj:CreateLabel(_c("<b>%s</b>  %s",ev.name,i8))
 end
 end)()
 local e8=am:CreateTab("Themes")
-local sW={}
-local oR={on=false,speed=.15}
+local sX={}
+local oS={on=false,speed=.15}
 local function jG()
-for au,p in _f(sW)do
+for au,p in _f(sX)do
 p:Set(T[au],true)
 end
 end
 e8:CreateSection("Presets")
-for _,m3 in U(aT.Presets)do
+for _,m4 in U(aT.Presets)do
 e8:CreateButton({
-Name=m3.Name,
-Swatches={m3.Text,m3.Accent,m3.Element},
+Name=m4.Name,
+Swatches={m4.Text,m4.Accent,m4.Element},
 Callback=function()
-aT:SetPreset(m3.Name)
+aT:SetPreset(m4.Name)
 jG()
-am:Notify({Title="Theme applied",Content=m3.Name,Duration=2})
+am:Notify({Title="Theme applied",Content=m4.Name,Duration=2})
 end,
 })
 end
@@ -11912,9 +11912,9 @@ end,
 e8:CreateToggle({
 Name="Rainbow accent",CurrentValue=false,
 Callback=function(on)
-oR.on=on
+oS.on=on
 if not on then
-T.Accent=sW.Accent.Color
+T.Accent=sX.Accent.Color
 aT:ApplyTheme()
 end
 end,
@@ -11922,7 +11922,7 @@ end,
 e8:CreateSlider({
 Name="Rainbow speed",Range={1,10},Increment=1,CurrentValue=3,
 Callback=function(v)
-oR.speed=v*.05
+oS.speed=v*.05
 end,
 })
 e8:CreateSection("Custom colours")
@@ -11930,10 +11930,10 @@ local gS={
 {"Accent","Accent"},{"Background","Background"},{"Topbar","Top bar"},{"Sidebar","Sidebar"},
 {"Element","Elements"},{"Stroke","Borders"},{"Text","Text"},{"SubText","Secondary text"},
 }
-for _,pD in U(gS)do
-local au=pD[1]
-sW[au]=e8:CreateColorPicker({
-Name=pD[2],Color=T[au],
+for _,pE in U(gS)do
+local au=pE[1]
+sX[au]=e8:CreateColorPicker({
+Name=pE[2],Color=T[au],
 Callback=function(c)
 T[au]=c
 aT:ApplyTheme()
@@ -11945,8 +11945,8 @@ e8:CreateButton({
 Name="Export theme code to output",
 Callback=function()
 local Jt={}
-for _,pD in U(gS)do
-_a(Jt,T[pD[1]]:ToHex())
+for _,pE in U(gS)do
+_a(Jt,T[pE[1]]:ToHex())
 end
 local db=_c("FTT1|%s|%.2f|%.2f|%s",_h(Jt,","),aT.Transparency,aT.Rounding,aT.FontFamily)
 print("[Find the Anomaly Hub] Theme code:\n"..db)
@@ -11965,10 +11965,10 @@ if p[1]~="FTT1"or#Jt~=#gS then
 am:Notify({Title="Import failed",Content="That isn't a valid theme code."})
 return
 end
-for i,pD in U(gS)do
+for i,pE in U(gS)do
 local ok,c=_j(Color3.fromHex,Jt[i])
 if ok then
-T[pD[1]]=c
+T[pE[1]]=c
 end
 end
 aT.Transparency=_s(p[3])or 0
@@ -12031,7 +12031,7 @@ end)()
 local c7={
 Enabled=true,Compact=false,where="lobby",evidence=0,run=nil,lastRun=nil,
 mode=nil,endless=false,modeAt=-100,coins=nil,lives=nil,maxLives=nil,timer=nil,timerAt=-100,
-popupCoins=0,tipIndex=1,tipAt=0,heartIcons={},numbers=_r({},{__mode="k"}),timerObj=nil,
+popupCoins=0,tipIndex=1,tipAt=0,heartIcons={},numbers=_q({},{__mode="k"}),timerObj=nil,
 MODES={
 {key="endlessNightmare",name="Endless Nightmare",words={"ENDLESS NIGHTMARE"},lives=1,
 notes="One life · no scanner · no stations · no revives · ×2 coins · a Curse Card every 10 wagons",
@@ -12090,7 +12090,7 @@ Font=Enum.Font.Gotham,TextSize=11,TextColor3=T.Text,TextXAlignment=Enum.TextXAli
 TextYAlignment=Enum.TextYAlignment.Top,TextWrapped=true,RichText=true,Text="",Parent=c7.Frame,
 })
 _a(as.ignore,c7.Gui)
-gh({c7.Frame,c7.Title,c7.Body},c7.Frame,{keep=50})
+gi({c7.Frame,c7.Title,c7.Body},c7.Frame,{keep=50})
 c7.ClampOnScreen=function()
 c7.Frame.Position=aT.ClampOnScreen(c7.Frame,c7.Frame.Position,50)
 end
@@ -12103,11 +12103,11 @@ c7.heartIcons[aP]=true
 end
 end
 end
-for _,d in U(fZ:GetDescendants())do
+for _,d in U(f1:GetDescendants())do
 gu(d)
 end
-_a(aj,fZ.DescendantAdded:Connect(gu))
-_a(aj,fZ.DescendantRemoving:Connect(function(aP)
+_a(aj,f1.DescendantAdded:Connect(gu))
+_a(aj,f1.DescendantRemoving:Connect(function(aP)
 c7.heartIcons[aP]=nil
 end))
 end)()
@@ -12128,13 +12128,13 @@ return nil
 end
 function c7:Scan()
 local ad=_g()
-local f5,FS,jO,x7=0,nil,nil,nil
+local f6,FS,jO,x7=0,nil,nil,nil
 local fB,ds=nil,false
 for e5 in _f(as.set)do
 if e5.Parent and not(as.hubGui and e5:IsDescendantOf(as.hubGui))and not as:Ignored(e5)then
-local oC=e5.Text
-if oC~=""and#oC<=60 and qj(e5)then
-local t=pj(oC)
+local oD=e5.Text
+if oD~=""and#oD<=60 and qk(e5)then
+local t=po(oD)
 local g6=#t<=28 or _b(t,"MODE",1,true)or _b(t,"DIFFICULTY",1,true)
 if g6 then
 if _b(t,"ENDLESS",1,true)then
@@ -12144,9 +12144,9 @@ for _,m in U(self.MODES)do
 for _,w in U(m.words)do
 local i=_b(t,w,1,true)
 if i and not fB then
-local eS=i==1 or not _b(_q(t,i-1,i-1),"%a")
-local mJ=_q(t,i+#w,i+#w)
-if eS and(mJ==""or not _b(mJ,"%a"))and not _b(t,"PASSENGER",1,true)then
+local eT=i==1 or not _b(_r(t,i-1,i-1),"%a")
+local mJ=_r(t,i+#w,i+#w)
+if eT and(mJ==""or not _b(mJ,"%a"))and not _b(t,"PASSENGER",1,true)then
 fB=m.key
 end
 end
@@ -12201,7 +12201,7 @@ self.numbers[e5]=self.numbers[e5]or{v=-1,t=ad,down=0}
 end
 for _,w in U(self.LOBBY_WORDS)do
 if t==w then
-f5=f5+1
+f6=f6+1
 end
 end
 end
@@ -12210,7 +12210,7 @@ end
 if not jO then
 local yE=0
 for Ii in _f(self.heartIcons)do
-if Ii.Parent and Ii.Visible and Ii.ImageTransparency<.8 and qj(Ii)then
+if Ii.Parent and Ii.Visible and Ii.ImageTransparency<.8 and qk(Ii)then
 yE=yE+1
 end
 end
@@ -12259,18 +12259,18 @@ end
 if x7 then
 self.timer,self.timerAt=x7,ad
 end
-return f5
+return f6
 end
-function c7:Where(f5)
+function c7:Where(f6)
 local ad=_g()
-local p8=aa.attr("InRun")
-if p8~=nil then
+local p9=aa.attr("InRun")
+if p9~=nil then
 self.knowsRun=true
 end
 if self.knowsRun then
-self.outAt=p8~=true and(self.outAt or ad)or nil
+self.outAt=p9~=true and(self.outAt or ad)or nil
 local jA=self.where
-if p8==true then
+if p9==true then
 self.where,self.evidence="train",6
 elseif ad-self.outAt>6 then
 self.where,self.evidence="lobby",-6
@@ -12286,16 +12286,16 @@ end
 return
 end
 local e4=#(ab.Group or{})
-local nG=ad-self.timerAt<3
+local nH=ad-self.timerAt<3
 local bK=0
 if e4>=3 then
-bK=(nG or as.wagonNumber)and 2 or 1
-elseif nG then
+bK=(nH or as.wagonNumber)and 2 or 1
+elseif nH then
 bK=1
 end
-if f5>=2 then
+if f6>=2 then
 bK=bK-2
-elseif e4==0 and not nG then
+elseif e4==0 and not nH then
 bK=bK-1
 end
 self.evidence=_B(self.evidence+bK,-6,6)
@@ -12316,18 +12316,18 @@ self:EndRun("back in the lobby")
 end
 end
 end
-aa.left=_r({},{__mode="k"})
+aa.left=_q({},{__mode="k"})
 aa.Result={shots={},dead={},TIPS="HeadTurn|Owl Neck|Heads only turn so far.|Teleport|Seat Thief|Remember who sat where.|Smile|The Grin|Study every face.|Hover|Levitator|Look under them.|LongArm|Long Reach|One arm is longer than it should be.|Whisper|The Murmur|Stand still. Listen.|Pale|Cold Skin|Someone looks lifeless.|NoReflection|No Reflection|Check the windows.|PhoneFace|Caller ID|Peek at their screens.|UpsideCall|Wrong Way Up|How are the phones held?|EndlessSip|Bottomless Cup|That sip is taking too long.|LongNeck|The Stretcher|Mind the gap between collar and head.|NoShrink|Endless Lunch|Does the food ever shrink?|PoleWrap|Boneless Grip|Look at the hands on the poles.|NoWatch|Phantom Watch|Check their wrists.|HandsStretch|Long Grief|Trace the hands back to the head.|DeepBag|Bottomless Bag|How deep does that hand go?|ArmsThrough|Through and Through|Where do the folded hands end up?|PageTurn|Self-Reading Paper|Who's turning the pages?|NameNotebook|Familiar Handwriting|Read what they're writing.|Translucent|See-Through|Look through the passengers.|PenSpin|Click Click Click|Get close to the pens. Listen.|Folded|Folded Man|Where are their legs?|FloatBook|Weightless Read|What's holding that book up?|BreathingBag|Breathing Luggage|Keep an eye on the bags.|CeilingBend|Look Up|Heads shouldn't bend back that far.|BalloonHead|Balloon Head|Watch the heads. One swells.|SleepDrop|Dead Asleep|Look closer at the sleepers.|HeadphoneScream|Bad Playlist|Lean in to the headphones.|UprightReflection|Straight Reflection|Compare sleepers to their reflections.|BackFace|Back of the Head|Check the glass behind them.|FaceSlide|Wandering Face|Faces should stay put.|WideMouth|Ear to Ear|Look closely at the smiles.|ArmBend|Backhand|Shoulders bend one way. Check them.|HeadFollow|Sudden Stare|Watch for a head that snaps.|NeckJut|Neck Out|Check how heads sit on necks.|ReflectionLook|Watching Glass|Where are the reflections looking?|ReflectionFace|Glass Face|Watch the glass beside them.|ThirdArm|Extra Hand|Count the arms.|BackKnees|Wrong Knees|Knees bend one way.|WristSpin|Loose Wrist|Watch the wrists.|Backwards|Wrong Way Round|Who's facing the wrong way?|LongLimbs|Uneven|One arm and one leg are longer than the others.|SoulLeak|Out of Body|Something rises out of them.|Twitch|The Twitcher|Watch for a sudden twitch.|StandDark|Night Stand|Watch them when the lights die.|DarkVisible|Afterglow|Nobody should be visible in the dark.|GlowEyes|Night Eyes|When the lights go out, look for glowing eyes.|DarkPose|Shuffle|Memorize poses before the blackout.|Ev_SixSeven|Off Beat|Watch the gestures.|Ev_Run|The Runner|Back off, turn, shoot.|Ev_Empty|Ceiling Crawler|Look up.|Ev_Ticket|Fare Dodger|Watch who the conductor stops at. Then you have 10 seconds.|Ev_Follower|The Ambush|Shoot the one that lunges before it reaches anyone.|Ev_Parasite|Hitchhiker|Shoot the body it is in right now.|Watcher|The Watcher|Look away. Then look back.|Ev_Decouple|Loose End|Shoot it before the timer runs out.|Ev_Brake|Dead Stop|Mash to get up, then shoot.|Ev_Birthday|Uninvited|Who isn't clapping?|Ev_Clones|Misprint|Spot the one difference.|Ev_NightShift|Light Sleeper|Walk past the sleepers. Watch their heads.|Ev_Frozen|Still Breathing|One chest still moves.|Ev_Doppelganger|Doppelganger|That face looks familiar.|Ev_Mannequins|Display Model|One mannequin is breathing.|TallHead|Tall Order|Check how tall the heads are.|BagHand|Carry-On|Watch the bags. Something reaches out.|Mirror|Copycat|Turn your head. Who follows?|LiveFeed|Live Feed|Peek at the phones. Who's filming you?|LegSwap|Leg Swap|Watch the crossed legs.|ReversedPen|Wrong End|How are the pens held?|UpsideCoffee|Upside Cup|Check how the cups are held.|UpsidePaper|Topsy-Turvy|Check how the newspapers are held.|ColdBreath|Cold Breath|Watch for breath in the air.|Gingerbread|Second Helping|Does every cookie shrink?|PocketSnowman|Pocket Snowman|Look away, then check the snowmen.|BoilingCup|Boiling Cup|Look into the cups of cocoa.|WrongYear|Wrong Year|Read the year on every party hat.|BackwardPhone|Wrong Screen|Which way do the screens face?|FrostTouch|Frost Touch|Watch the poles where people hold on.|Ev_Candlelight|Red Flame|Watch the flames.|Ev_ColdSnap|Warm Blooded|Whose breath doesn't show?|Follower|The Ambush|Be ready to shoot the moment it moves.|Stutter|Lag|Someone skips like a glitch.|"}
 do
 local Z=aa.Result
-local function sU(ac,x)
+local function sV(ac,x)
 _a(ac,1,x)
 while#ac>20 do
 _u(ac)
 end
 end
 function Z.Shot(m,fN)
-sU(Z.shots,{m=m,who=fN,t=_g()})
+sV(Z.shots,{m=m,who=fN,t=_g()})
 end
 function Z.Died(m)
 for _,d in U(Z.dead)do
@@ -12335,7 +12335,7 @@ if d.m==m then
 return
 end
 end
-sU(Z.dead,{m=m,t=_g()})
+sV(Z.dead,{m=m,t=_g()})
 end
 function Z.Stale(m)
 for _,d in U(Z.dead)do
@@ -12437,7 +12437,7 @@ at=hY.t+.3
 end
 end
 local aN=aa.lastShot and at-aa.lastShot.t<6 and aa.lastShot.m or nil
-local function f7(x,kD)
+local function f8(x,kD)
 local by=x and Z.ShooterOf(x,at)
 local me=x~=nil and(by=="you"or(by==nil and x==aN))
 if me then
@@ -12468,7 +12468,7 @@ local function Kz()
 n=n+1
 local x,kD=Z.FindAnomaly(at,n>=4)
 if x or n>=4 then
-local ok,ht=_j(f7,x,kD)
+local ok,ht=_j(f8,x,kD)
 if not ok then
 bh:Add("error","result: ".._d(ht))
 end
@@ -12564,29 +12564,29 @@ elseif _b(_P(t),"YOU MISSED ONE",1,true)then
 Z.MissedText(t)
 end
 end
-local function eU(t)
+local function eV(t)
 return(_o(_P(t),"[^%w]",""))
 end
-Z.plain=eU
+Z.plain=eV
 function Z.CaseOfTip(t)
 if not Z.byTip then
 Z.byTip={}
 for id,ah,Ig in _F(Z.TIPS,"([^|]+)|([^|]+)|([^|]+)|")do
-Z.byTip[#Z.byTip+1]={id=id,name=ah,tip=eU(Ig)}
+Z.byTip[#Z.byTip+1]={id=id,name=ah,tip=eV(Ig)}
 end
 _j(function()
 for _,a in _f(aa.Info())do
 if _z(a)==_V and a.Name then
 for _,k in U({"Tip","Clue"})do
 if _z(a[k])==_Z and#a[k]>8 then
-Z.byTip[#Z.byTip+1]={id=_d(a.Id),name=_d(a.Name),tip=eU(a[k])}
+Z.byTip[#Z.byTip+1]={id=_d(a.Id),name=_d(a.Name),tip=eV(a[k])}
 end
 end
 end
 end
 end)
 end
-local p,ag=eU(t),nil
+local p,ag=eV(t),nil
 for _,c in U(Z.byTip)do
 if#c.tip>=8 and _b(p,c.tip,1,true)and(not ag or#c.tip>#ag.tip)then
 ag=c
@@ -12638,18 +12638,18 @@ lr[k]=SC[k]
 end
 end
 end
-local function aS(r,au,sR,aK)
+local function aS(r,au,sS,aK)
 SC[au]=SC[au]+1
 if r then
-r.counted,r.result=au,sR
+r.counted,r.result=au,sS
 end
 bW(aK)
 KT()
 end
-local function e2(r)
+local function e3(r)
 return r.t0<(SC.t0 or 0)-10
 end
-local function vX(r,p,t)
+local function vY(r,p,t)
 local eb=r.t0
 if aa.watchAt and aa.watchAt>eb and aa.watchAt<=t then
 eb=aa.watchAt
@@ -12664,11 +12664,11 @@ end
 end
 return true,t-eb
 end
-local function sL(r,x,p,t,i8)
+local function sM(r,x,p,t,i8)
 if r.counted=="life"then
 SC.missed,r.counted=_e(0,SC.missed-1),nil
 end
-if r.counted or e2(r)then
+if r.counted or e3(r)then
 return
 end
 local L=ab.Ledger
@@ -12682,7 +12682,7 @@ SC[AF[aN]]=SC[AF[aN]]+1
 aS(r,"found","found "..AF[aN],_c("found: %s was the anomaly and the hub had it %s (%s)",ah(x),AF[aN],i8))
 return
 end
-local fF,mJ=vX(r,p,t)
+local fF,mJ=vY(r,p,t)
 if fF and to<2 then
 aS(r,"early","early guess",_c("not counted: %s was shot %.0f seconds in, before the hub had seen a tell (%s)",ah(x),mJ,i8))
 return
@@ -12699,11 +12699,11 @@ if x then
 r,p,t=ab.Ledger.Elim(x,iQ,false,kD)
 end
 if r then
-sL(r,x,p,t,iQ.." shot it")
+sM(r,x,p,t,iQ.." shot it")
 return
 end
 local c=ab.Ledger.cur
-if c and not c.x and not c.counted and not e2(c)then
+if c and not c.x and not c.counted and not e3(c)then
 aS(c,"unclear","unclear","unclear: the anomaly was eliminated but the hub could not tell which passenger it was")
 end
 end
@@ -12717,7 +12717,7 @@ if not ab.Ledger.of[y]and y.Parent then
 _j(ab.Ledger.Watch,y)
 end
 local r,p,t=ab.Ledger.Wrong(y,iQ)
-if not r or e2(r)then
+if not r or e3(r)then
 return
 end
 local v=ab.Ledger.At(p,"f",t)
@@ -12741,14 +12741,14 @@ if not r or r.x or r.counted or r.pend then
 return
 end
 _H(2,function()
-if r.x or r.counted or e2(r)or(SC.evAt and _k(SC.evAt-at)<=3)then
+if r.x or r.counted or e3(r)or(SC.evAt and _k(SC.evAt-at)<=3)then
 return
 end
 local j=aa.jumper and _k((aa.jumperAt or-99)-at)<=3 and aa.jumper or nil
 if j and r.ms[j]and not r.wrong[j]then
 local r2,p,t=ab.Ledger.Elim(j,"jumpscare",true)
 if r2 then
-sL(r2,j,p,_l(t,at),"nobody shot it in time")
+sM(r2,j,p,_l(t,at),"nobody shot it in time")
 end
 return
 end
@@ -12775,7 +12775,7 @@ end
 function SC.MissedCase(bX)
 local l=SC.lost
 local r=l and _g()-l.t<90 and l.r or ab.Ledger.cur
-if not r or r.x or e2(r)or r.counted=="found"then
+if not r or r.x or e3(r)or r.counted=="found"then
 return
 end
 r.case=bX
@@ -12826,18 +12826,18 @@ if not r then
 return nil
 end
 local st=ai.stats
-local nC=nil
+local nD=nil
 if r.coins0 and self.coins and self.coins>=r.coins0 then
-nC=self.coins-r.coins0
+nD=self.coins-r.coins0
 elseif not r.coins0 and self.coins then
 r.coins0=self.coins
-nC=0
+nD=0
 end
-if(not nC or nC==0)and self.popupCoins>0 then
-nC=self.popupCoins
+if(not nD or nD==0)and self.popupCoins>0 then
+nD=self.popupCoins
 end
 return{
-mode=self.mode or r.mode,wagon=r.maxWagon,coins=nC,found=aa.Score.found,
+mode=self.mode or r.mode,wagon=r.maxWagon,coins=nD,found=aa.Score.found,
 missed=aa.Score.missed,wrong=aa.Score.wrong,red=aa.Score.red,orange=aa.Score.orange,yellow=aa.Score.yellow,early=aa.Score.early,unclear=aa.Score.unclear,learned=st.wagons-r.wagons0,
 minutes=(_g()-r.t0)/60,
 }
@@ -12888,9 +12888,9 @@ if not gn or gn==0 then
 return nil
 end
 if self.mode=="endlessNightmare"then
-local rK=(_p(gn/10)+1)*10
-local nU=gn<50 and"Insomniac at wagon 50"or(gn<100 and"Night Terror at wagon 100"or"past wagon 100!")
-return _c("Curse Card at wagon %d (%d to go) · %s",rK,rK-gn,nU)
+local rL=(_p(gn/10)+1)*10
+local nV=gn<50 and"Insomniac at wagon 50"or(gn<100 and"Night Terror at wagon 100"or"past wagon 100!")
+return _c("Curse Card at wagon %d (%d to go) · %s",rL,rL-gn,nV)
 elseif self.mode=="endlessNormal"then
 return gn<20 and _c("%d wagons until the 60-coin wagons",20-gn)or"60 coins per wagon now · watch for stations"
 end
@@ -12932,7 +12932,7 @@ _a(aG,c7.line("Engine:","off"))
 elseif c8 then
 local e,a0,kK,fF=aa.Look.Lines()
 if e then
-_a(aG,c7.line(a0,_c("%s %s %s",eG[e.tier],e.name,sY(e.p))))
+_a(aG,c7.line(a0,_c("%s %s %s",eG[e.tier],e.name,sZ(e.p))))
 _a(aG,c7.line("Clue:",kK))
 _a(aG,"<b>"..fF.."</b>")
 for _,o in U(ab.Top)do
@@ -13040,13 +13040,13 @@ self.Gui.Enabled=self.Enabled
 if not self.Enabled then
 return
 end
-local f5=self:Scan()
+local f6=self:Scan()
 local gn=as.wagonNumber
 if self.run and gn and self.run.maxWagon>1 and gn==1 and(as.fromGame or not self.knowsRun)then
 self:EndRun("run ended")
 self:StartRun()
 end
-self:Where(f5)
+self:Where(f6)
 self:Render()
 end
 _a(am.OnDestroy,function()
@@ -13090,8 +13090,8 @@ aa.EVENT_ACTS={FaintL=true,FaintR=true,LeanL=true,LeanR=true,Stand=true,Lunge=tr
 aa.CARD_PRIO={KeenEye=10,LoudTell=9,ExtraTime=8,Bounty=7,CoinBonus=6,Scavenger=5,LuckyCharm=4,LuckyShot=3,FastFeet=2,
 Blackout=-2,Crowd=-3,ShortFuse=-4,NoTell=-5}
 aa.ACT,aa.curses,aa.event={},{},"Off"
-aa.idle0=_r({},{__mode="k"})
-aa.scanned=_r({},{__mode="k"})
+aa.idle0=_q({},{__mode="k"})
+aa.scanned=_q({},{__mode="k"})
 aa.Auto={
 Farm=false,Scan=false,NextWagon=false,Cards=false,Ready=false,Skip=false,AfterRun="Off",
 Queue=false,QueueDiff="Normal",QueueSize=1,QueueFriends=false,QueueWait=40,Runner=false,
@@ -13175,20 +13175,20 @@ bh:Add("game","Event: "..(ev and ev.name or ah)..(ev and ev.hint and(" · "..ev.
 end
 end
 function aa:FoundChanged()
-local qY={}
+local qZ={}
 for id in _d(af:GetAttribute("Found")or""):gmatch("[^,]+")do
 if not self.found[id]then
-_a(qY,id)
+_a(qZ,id)
 end
 self.found[id]=true
 end
-if#qY==0 then
+if#qZ==0 then
 return
 end
 if not aa.Know.synced then
 _j(aa.Know.Sync,aa.Know)
 end
-for _,id in U(qY)do
+for _,id in U(qZ)do
 local c=aa.Know.names[aa.Know.norm(id)]
 local ah=c and c.name or _d(id)
 local ls=self.lastShot
@@ -13209,7 +13209,7 @@ _j(aa.Novel.RealName,aa.Novel,ah)
 _j(aa.World.Caught,aa.World,self.event~="Off"and self.event or(ai.cur and ai.cur.event),ah)
 end
 end
-aa.descCache=_r({},{__mode="k"})
+aa.descCache=_q({},{__mode="k"})
 function aa.Desc(m)
 local c=aa.descCache[m]
 local ad=_g()
@@ -13240,7 +13240,7 @@ function aa.darkEvent()
 local e=aa.event
 return e=="Flashlight"or e=="Lights"or e=="LightsOut"or e=="Blackout"or aa.curses.Blackout==true
 end
-aa.hatOff=_r({},{__mode="k"})
+aa.hatOff=_q({},{__mode="k"})
 function aa.HatName(cI)
 local n=_m(cI.Name)
 n=_o(n,"accessory","")
@@ -13272,12 +13272,12 @@ end
 return nil
 end
 function aa:Mark(m,aD,bX,de,fy,gF)
-local e2=self.marks[m]
+local e3=self.marks[m]
 de=de or 3
-if e2 and e2.label~=aD and e2.str>de and _g()-e2.t<e2.hold then
+if e3 and e3.label~=aD and e3.str>de and _g()-e3.t<e3.hold then
 return
 end
-if(not e2 or e2.label~=aD)and not gF then
+if(not e3 or e3.label~=aD)and not gF then
 bh:Add("tell",bh:Name(m)..": "..aD..(bX and(" ("..bX..")")or"").." · the game's own marker")
 end
 self.marks[m]={label=aD,case=bX,str=de,t=_g(),hold=fy or 30}
@@ -13378,20 +13378,20 @@ aa.Cards.takeUnknown=sv.takeUnknown==true
 end
 do
 local C=aa.Cards
-local function f1(v)
+local function f3(v)
 return _m(_o(_d(v),"[^%w]",""))
 end
-local qD={}
+local qE={}
 for id,aZ in _f(C.INFO)do
-qD[f1(id)]=id
-qD[f1(aZ[1])]=id
+qE[f3(id)]=id
+qE[f3(aZ[1])]=id
 end
 function C.idOf(v)
 if _z(v)~=_Z or#v>40 then
 return nil
 end
-local k=f1(v)
-return qD[k]or qD[(_o(k,"^cards?",""))]or qD[(_o(k,"cards?$",""))]
+local k=f3(v)
+return qE[k]or qE[(_o(k,"^cards?",""))]or qE[(_o(k,"cards?$",""))]
 end
 function C:Count(id)
 return self.held[id]or 0
@@ -13470,12 +13470,12 @@ self:Add(id,n,"attribute")
 end
 end
 end
-local p8=aa.attr("InRun")
-if self.inRun and p8==false then
+local p9=aa.attr("InRun")
+if self.inRun and p9==false then
 self:Clear()
 end
-if p8~=nil then
-self.inRun=p8
+if p9~=nil then
+self.inRun=p9
 end
 end
 function C.idsIn(...)
@@ -13501,16 +13501,16 @@ end
 return aw
 end
 end
-function aa:OnCards(ak,n,a3,a4,a5,oX,fP)
+function aa:OnCards(ak,n,a3,a4,a5,oY,fP)
 local C=aa.Cards
 if ak=="Offer"then
 local HA=_z(fP)==_V and fP.curse
 local ag,bs=1,nil
 n=_s(n)or 3
-if _z(oX)==_V then
+if _z(oY)==_V then
 for i=1,n do
-local sc=oX[i]~=nil and C:Score(oX[i])or-99
-if oX[i]~=nil and not C:Allowed(oX[i])then
+local sc=oY[i]~=nil and C:Score(oY[i])or-99
+if oY[i]~=nil and not C:Allowed(oY[i])then
 sc=-50
 end
 if not bs or sc>bs then
@@ -13518,7 +13518,7 @@ ag,bs=i,sc
 end
 end
 end
-self.offer={ids=oX,forced=HA,best=ag,t=_g()}
+self.offer={ids=oY,forced=HA,best=ag,t=_g()}
 self.offerAt=_g()
 if aa.on("Cards")then
 _H(1.6,function()
@@ -13535,7 +13535,7 @@ end)
 end
 end)
 end
-local id=_z(oX)==_V and oX[dj]and _d(oX[dj])
+local id=_z(oY)==_V and oY[dj]and _d(oY[dj])
 if id then
 self.offer.picked=id
 C:Add(C.idOf(id)or id,nil,"picked")
@@ -13545,13 +13545,13 @@ end
 elseif ak=="Result"then
 local of=self.offer
 if not(of and of.picked)then
-local ff=C.idsIn(n,a3,a4,a5,oX,fP)
+local ff=C.idsIn(n,a3,a4,a5,oY,fP)
 if#ff>0 then
 C:Add(ff[1],nil,"picked")
 elseif of and _z(of.ids)==_V then
-local pD=_s(n)
-if pD and of.ids[pD]then
-C:Add(C.idOf(_d(of.ids[pD]))or _d(of.ids[pD]),nil,"picked")
+local pE=_s(n)
+if pE and of.ids[pE]then
+C:Add(C.idOf(_d(of.ids[pE]))or _d(of.ids[pE]),nil,"picked")
 end
 end
 end
@@ -13575,8 +13575,8 @@ if not R then
 return false
 end
 for _,a in U(self.RS:GetDescendants())do
-if a:IsA("Animation")and _q(a.Name,1,4)=="Act_"then
-self.ACT[a.AnimationId]=_q(a.Name,5)
+if a:IsA("Animation")and _r(a.Name,1,4)=="Act_"then
+self.ACT[a.AnimationId]=_r(a.Name,5)
 end
 end
 local function on(ah,fn)
@@ -13645,14 +13645,14 @@ _j(aa.Know.Scan,aa.Know,{_d(t)})
 self:OnHint(_d(t))
 end)
 _j(function()
-local nr=af:GetAttribute("Lives")
+local nt=af:GetAttribute("Lives")
 _a(aj,af:GetAttributeChangedSignal("Lives"):Connect(function()
 local v=af:GetAttribute("Lives")
-if _z(v)=="number"and _z(nr)=="number"and v<nr and aa.inRun()then
+if _z(v)=="number"and _z(nt)=="number"and v<nt and aa.inRun()then
 self.attrSeen=true
 ai:Hurt("lost a life",true)
 end
-nr=v
+nt=v
 end))
 _a(aj,af:GetAttributeChangedSignal("Down"):Connect(function()
 if af:GetAttribute("Down")and aa.inRun()then
@@ -13732,11 +13732,11 @@ end
 _j(aa.Cards.ReadAttributes,aa.Cards)
 self.pollN=(self.pollN or 0)+1
 local xz=self.pollN%2==0
-local tc=0
+local td=0
 local lS,kT=0,0
 for _,m in U(ac)do
 if m:GetAttribute("NoFaceMirror")then
-tc=tc+1
+td=td+1
 end
 if m:GetAttribute(_3)=="Watch"then
 kT=kT+1
@@ -13756,7 +13756,7 @@ elseif m.Name=="Chaser"or m.Name=="Crawler"then
 self:Mark(m,m.Name=="Chaser"and"The Runner"or"Ceiling Crawler",m.Name=="Chaser"and"The Runner"or"Ceiling Crawler",3.5)
 else
 for k,aZ in _f(self.SURE_ATTR)do
-if m:GetAttribute(k)and not(k=="NoFaceMirror"and(tc>=2 or self.event=="Parasite"))then
+if m:GetAttribute(k)and not(k=="NoFaceMirror"and(td>=2 or self.event=="Parasite"))then
 self:Mark(m,aZ[1],aZ[2],3.3,2)
 end
 end
@@ -13785,12 +13785,12 @@ elseif d.Name=="FaceLines"then
 ef=ef+1
 end
 elseif d:IsA("Accessory")and self.event=="Off"then
-local cv=self.HatOff(m,d)
+local cq=self.HatOff(m,d)
 local ho=self.hatOff
-if cv then
+if cq then
 ho[d]=ho[d]or ad
 if ad-ho[d]>=2 then
-self:Mark(m,_c("Its %s is not sitting where it is worn (%.1f studs off)",self.HatName(d),cv),nil,2.6,2)
+self:Mark(m,_c("Its %s is not sitting where it is worn (%.1f studs off)",self.HatName(d),cq),nil,2.6,2)
 if self.marks[m]then
 self.marks[m].src="prop"
 end
@@ -13844,7 +13844,7 @@ if not aa.inRun()and self.remotes then
 table.clear(self.curses)
 end
 end
-aa.W=_r({},{__mode="k"})
+aa.W=_q({},{__mode="k"})
 aa.BODY={
 Head=true,UpperTorso=true,LowerTorso=true,LeftUpperArm=true,LeftLowerArm=true,LeftHand=true,
 RightUpperArm=true,RightLowerArm=true,RightHand=true,LeftUpperLeg=true,LeftLowerLeg=true,LeftFoot=true,
@@ -13882,7 +13882,7 @@ _a(w.cons,bM:Connect(function(...)
 _j(fn,...)
 end))
 end
-local function rG(d)
+local function rH(d)
 if d:IsA(_T)and aa.BODY[d.Name]and d.Parent==m then
 local sz,tr,yW=d.Size,d.Transparency,d.Color
 c(d:GetPropertyChangedSignal("Size"),function()
@@ -13930,7 +13930,7 @@ c(d:GetPropertyChangedSignal("Size"),function()
 if d.Size.Magnitude<sz.Magnitude*.97 then
 w.ateAt=w.ateAt or _g()
 elseif d.Size.Magnitude>sz.Magnitude*1.03 then
-if d:FindFirstAncestor("Bag")or _q(d.Name,1,3)=="Bag"then
+if d:FindFirstAncestor("Bag")or _r(d.Name,1,3)=="Bag"then
 aa:Clue(m,"The bag breathes","Breathing Luggage",3.4)
 else
 aa:Clue(m,d.Name.." swells",nil,2.2)
@@ -13976,10 +13976,10 @@ end)
 end
 end
 for _,d in U(m:GetDescendants())do
-rG(d)
+rH(d)
 end
 c(m.DescendantAdded,function(d)
-rG(d)
+rH(d)
 if d:IsA(_T)then
 task.defer(function()
 aa:Ghosts(m)
@@ -14016,21 +14016,21 @@ local w=self.W[m]
 if not w or not m.Parent or not aa.calm()then
 return
 end
-local aC,o2,nX={},0,0
+local aC,o3,nY={},0,0
 for _,p in U(aa.Desc(m))do
 if p:IsA(_T)and p.Name~=_U then
 if aa.BODY[p.Name]then
 aC[p.Name]=(aC[p.Name]or 0)+1
 if aC[p.Name]>1 then
-o2=o2+1
+o3=o3+1
 end
 end
 if p.Transparency>.05 and p.Transparency<.95 then
-nX=nX+1
+nY=nY+1
 end
 end
 end
-if o2>=2 or nX>=3 then
+if o3>=2 or nY>=3 then
 self:Clue(m,"See-through copies on the body","Afterimage",3.3)
 end
 end
@@ -14088,7 +14088,7 @@ end
 function aa:Deep()
 local ac=cJ:List()
 local ad=_g()
-local p6=aa.attr("LaneZ")
+local p7=aa.attr("LaneZ")
 local jX=aa.event=="UpsideDown"or ad-(aa.eventAt or-99)<3
 local me=af.Character
 local bV={}
@@ -14100,17 +14100,17 @@ _a(g8,m)
 end
 end
 ac=g8
-local tL=0
+local tM=0
 for _,m in U(ac)do
 local r=m:FindFirstChild(_U)
 if r and r.CFrame.UpVector.Y<-.3 then
-tL=tL+1
+tM=tM+1
 end
 end
-if tL>=2 then
+if tM>=2 then
 jX=true
 end
-local iR,oK=0,0
+local iR,oL=0,0
 for _,m in U(ac)do
 local Lq,KP=m:FindFirstChild(_0),m:FindFirstChild(_W)or m:FindFirstChild("Torso")
 if Lq and KP and KP:IsA(_T)and Lq:IsA(_T)and not KP.CastShadow and not Lq.CastShadow then
@@ -14118,12 +14118,12 @@ iR=iR+1
 end
 for _,d in U(aa.Desc(m))do
 if d:IsA(_Y)and d.Name==_Y and not d:FindFirstChild(_0)then
-oK=oK+1
+oL=oL+1
 break
 end
 end
 end
-local eX=#ac>=3
+local eY=#ac>=3
 for _,m in U(ac)do
 self:Watch(m)
 local w=self.W[m]
@@ -14132,8 +14132,8 @@ self:Settle(m,w)
 bV[w.car]=bV[w.car]or{}
 _a(bV[w.car],m)
 local hd,ut,dq=m:FindFirstChild(_0),m:FindFirstChild(_W)or m:FindFirstChild("Torso"),m:FindFirstChild(_U)
-if dq and p6 and not jX and aa.calm()and _k(dq.Position.Z-p6)>2.5 then
-local lW=p6>dq.Position.Z and 1 or-1
+if dq and p7 and not jX and aa.calm()and _k(dq.Position.Z-p7)>2.5 then
+local lW=p7>dq.Position.Z and 1 or-1
 if dq.CFrame.LookVector.Z*lW<-.5 then
 self:Clue(m,"Faces the wrong way","Wrong Way Round",2.9)
 end
@@ -14161,16 +14161,16 @@ if jX then
 w.p0=nil
 end
 w.p0=w.p0 or dq.Position
-local be=((dq.Position-w.p0)*_x(1,0,1)).Magnitude
+local a8=((dq.Position-w.p0)*_x(1,0,1)).Magnitude
 local ev=aa.event
-if(ev=="Red"or ev=="Run"or ev=="Brake")and be>4 then
+if(ev=="Red"or ev=="Run"or ev=="Brake")and a8>4 then
 self:Clue(m,"Runs at you","Dead Stop",3.5)
-elseif be>2 and not(aa.lostAt or aa.attr("Down"))and aa.calm()then
+elseif a8>2 and not(aa.lostAt or aa.attr("Down"))and aa.calm()then
 self:Clue(m,"Moved seats","Seat Thief",3.1)
 end
 end
 if ut and hd and ut:IsA(_T)and not ut.CastShadow and not hd.CastShadow and iR<3 then
-self:Clue(m,"Casts no shadow",nil,iR==1 and((eX and w.settled)and 3.4 or 3.0)or 2.4)
+self:Clue(m,"Casts no shadow",nil,iR==1 and((eY and w.settled)and 3.4 or 3.0)or 2.4)
 end
 for _,d in U(aa.Desc(m))do
 if d:IsA("SurfaceGui")and d.Parent and d.Parent:IsA(_T)and hd and(d.Parent.Name=="Screen"or _b(d.Parent:GetFullName(),"Phone",1,true))then
@@ -14193,8 +14193,8 @@ elseif d:IsA("Light")and d.Parent and aa.BODY[d.Parent.Name]then
 self:Clue(m,"Body glows","Afterglow",2.9)
 elseif d:IsA(_Y)and d~=m and aa.isCopy(d)then
 self:Clue(m,"A copy leans out of it","Out of Body",3.0)
-elseif d:IsA(_Y)and d.Name==_Y and oK<3 then
-self:Clue(m,"Something hidden in its things","Carry-On",oK==1 and((eX and w.settled)and 3.4 or 3.1)or 2.6)
+elseif d:IsA(_Y)and d.Name==_Y and oL<3 then
+self:Clue(m,"Something hidden in its things","Carry-On",oL==1 and((eY and w.settled)and 3.4 or 3.1)or 2.6)
 elseif d:IsA("Decal")and d:FindFirstAncestor(_0)and aa.event=="Doppelganger"and d.Face==Enum.NormalId.Front
 and not _b(d.Texture,aa.DEFAULT_FACE,1,true)then
 self:Clue(m,"Wears your face","Doppelganger",3.5)
@@ -14222,8 +14222,8 @@ end
 end
 local s1,s2=me:FindFirstChildOfClass("Shirt"),m:FindFirstChildOfClass("Shirt")
 local p1,p2=me:FindFirstChildOfClass("Pants"),m:FindFirstChildOfClass("Pants")
-local tV=s1 and s2 and p1 and p2 and s1.ShirtTemplate~=""and s1.ShirtTemplate==s2.ShirtTemplate and p1.PantsTemplate==p2.PantsTemplate
-if dF>=2 or tV then
+local tW=s1 and s2 and p1 and p2 and s1.ShirtTemplate~=""and s1.ShirtTemplate==s2.ShirtTemplate and p1.PantsTemplate==p2.PantsTemplate
+if dF>=2 or tW then
 self:Clue(m,"Dressed like you","Doppelganger",3.5)
 end
 end
@@ -14343,28 +14343,28 @@ end
 end
 for _,a in U(m:GetChildren())do
 if a:IsA("Accessory")or a:IsA("Tool")then
-local cX,mP="",{}
+local cX,mQ="",{}
 for _,d in U(a:GetDescendants())do
 if d:IsA("MeshPart")then
 cX=TK.digits(d.MeshId)
-_a(mP,TK.digits(d.TextureID))
+_a(mQ,TK.digits(d.TextureID))
 elseif d:IsA(_4)then
 cX=TK.digits(d.MeshId)
-_a(mP,TK.digits(d.TextureId))
+_a(mQ,TK.digits(d.TextureId))
 elseif d:IsA("Decal")or d:IsA("Texture")then
-_a(mP,TK.digits(d.Texture))
+_a(mQ,TK.digits(d.Texture))
 elseif(d:IsA("TextLabel")or d:IsA("TextBox"))and d.Text~=""then
-local tx=_q(d.Text,1,16)
+local tx=_r(d.Text,1,16)
 if _b(_m(tx),_m(af.Name),1,true)then
 tx="you"
 end
-_a(mP,TK.clean(tx))
+_a(mQ,TK.clean(tx))
 end
 end
-_t(mP)
+_t(mQ)
 local ak=TK.clean(_m(_o(a.Name,"[%d_%s]+","")))..":"..cX
 t["acc:"..ak]=true
-t["print:"..ak..":".._h(mP,"+")]=true
+t["print:"..ak..":".._h(mQ,"+")]=true
 end
 end
 for _,d in U(aa.Desc(m))do
@@ -14377,7 +14377,7 @@ end
 end
 _j(function()
 for k in _f(aa.Novel.SigOf(m,{}))do
-if _q(k,1,3)=="fx:"then
+if _r(k,1,3)=="fx:"then
 t[k]=true
 end
 end
@@ -14419,9 +14419,9 @@ end
 end
 return self.kv[ak]or 0
 end
-function TK:NameTokens(oL,ah)
+function TK:NameTokens(oM,ah)
 local n=0
-for t in _f(oL)do
+for t in _f(oM)do
 local _,tn=self:Counts(t)
 if tn<=1 then
 self.caseOf[t]=TK.clean(ah)
@@ -14480,7 +14480,7 @@ end
 local de
 if ag and not fF and bp>=2 and bn==0 and bw>=3 and nn>=40 then
 de=3.0
-elseif ag and bw>=2 and(fF or(bn==0 and(bp>=2 or _q(ag,1,2)=="a:"or _q(ag,1,4)=="snd:"))or(bn==1 and bp>=3))then
+elseif ag and bw>=2 and(fF or(bn==0 and(bp>=2 or _r(ag,1,2)=="a:"or _r(ag,1,4)=="snd:"))or(bn==1 and bp>=3))then
 de=2.5
 end
 if de and not aa.dead(m)then
@@ -14558,25 +14558,25 @@ if not self.On or _z(av)~=_Z then
 return
 end
 local dm=self:Normals(av)>=self.MIN_NORMALS
-for a8,Em in _f(self.FEAT)do
-local v0=s[a8]
+for a9,Em in _f(self.FEAT)do
+local v0=s[a9]
 if _z(v0)=="number"and v0>0 then
 local jQ,Cf=true,false
 for i=1,#Em,2 do
 local k,wC=Em[i],Em[i+1]
 local v=f[k]
-local iB,oW=self:Limits(av,k)
+local iB,oX=self:Limits(av,k)
 if iB and _z(v)=="number"then
 Cf=true
-if v>iB or(wC and v<oW)then
+if v>iB or(wC and v<oX)then
 jQ=false
 end
 end
 end
 if Cf and jQ then
-s[a8]=0
+s[a9]=0
 elseif not dm then
-s[a8]=v0*.8
+s[a9]=v0*.8
 end
 end
 end
@@ -14594,7 +14594,7 @@ return
 end
 end
 end
-function TK:LearnWagon(az,dN,f3)
+function TK:LearnWagon(az,dN,f4)
 local function b4(au,i)
 local w=az.gw and az.gw[au]
 for t in _f(w and w.tok or{})do
@@ -14616,7 +14616,7 @@ end
 if dN~=nil then
 b4(dN,1)
 end
-for _,k in U(f3)do
+for _,k in U(f4)do
 b4(k,2)
 end
 local n=0
@@ -14631,16 +14631,16 @@ end
 end
 end
 if self.Research and dN~=nil then
-_j(self.Log,self,az,dN,f3)
+_j(self.Log,self,az,dN,f4)
 end
 end
-function TK:Log(az,dN,f3)
+function TK:Log(az,dN,f4)
 if _z(X.writefile)~="function"then
 return
 end
 local w=az.gw and az.gw[dN]
 local ay={}
-for _,k in U(f3)do
+for _,k in U(f4)do
 local ow=az.gw and az.gw[k]
 for t in _f(ow and ow.tok or{})do
 ay[t]=true
@@ -14658,9 +14658,9 @@ _a(aG,"  only on it: "..(#bq>0 and _h(bq,", ")or"nothing"))
 local dK={}
 for _,ao in U(az.samples and az.samples[dN]or{})do
 for k,v in _f(ao.f or{})do
-local iB,oW=self:Limits(w and w.idleName,k)
-if iB and _z(v)=="number"and(v>iB or v<oW)and not dK[k]then
-dK[k]=_c("%s %.2f (normal %.2f..%.2f)",k,v,oW,iB)
+local iB,oX=self:Limits(w and w.idleName,k)
+if iB and _z(v)=="number"and(v>iB or v<oX)and not dK[k]then
+dK[k]=_c("%s %.2f (normal %.2f..%.2f)",k,v,oX,iB)
 end
 end
 end
@@ -14675,12 +14675,12 @@ for _,v in _f(dK)do
 _a(ol,v)
 end
 _a(aG,"  outside normal range: "..(#ol>0 and _h(ol,"; ")or"nothing"))
-local qb={}
-for _,k in U(f3)do
+local qc={}
+for _,k in U(f4)do
 local ow=az.gw and az.gw[k]
-_a(qb,_d(ow and ow.idleName or"?"))
+_a(qc,_d(ow and ow.idleName or"?"))
 end
-_a(aG,"  normals: ".._h(qb,", "))
+_a(aG,"  normals: ".._h(qc,", "))
 local a6="FindTheAnomalyHub/research"
 if _z(X.isfolder)=="function"and _z(X.makefolder)=="function"and not X.isfolder(a6)then
 _j(X.makefolder,_1)
@@ -14769,13 +14769,13 @@ return c~=""and("snd:"..c)or nil
 end
 return nil
 end
-function TK:ImportOther(oC)
+function TK:ImportOther(oD)
 local function CM(de)
 return game:GetService("HttpService"):JSONDecode(de)
 end
 local fd
-if oC then
-local ok,t=_j(CM,oC)
+if oD then
+local ok,t=_j(CM,oD)
 fd=ok and _z(t)==_V and t or nil
 else
 if _z(X.readfile)~="function"or _z(X.isfile)~="function"then
@@ -14839,25 +14839,25 @@ for i=1,_l(6,#aQ)do
 local cn=self.caseOf[aQ[i].t]
 _a(CQ,_c("%s%s (%d anomalies, %d normals)",cn and(cn..": ")or"",self:Text(aQ[i].t),aQ[i].p,aQ[i].n))
 end
-local qb={}
+local qc={}
 for k,v in _f(self.base)do
 local av=_i(k,"^#(.+)$")
 if av then
-_a(qb,_c("%s %d",av,v))
+_a(qc,_c("%s %d",av,v))
 end
 end
-_t(qb)
+_t(qc)
 return _c("Learned from %d anomalies and %d normal passengers%s.\nNormal ranges per idle (%d needed before it judges): %s\nStrongest learned clues:\n%s\nMuted checks:\n%s",
-self.np,self.nn,self.other.n>0 and _c(" (plus %d and %d from your other hub)",self.other.np,self.other.nn)or"",self.MIN_NORMALS,#qb>0 and _h(qb,", ")or"none yet",
+self.np,self.nn,self.other.n>0 and _c(" (plus %d and %d from your other hub)",self.other.np,self.other.nn)or"",self.MIN_NORMALS,#qc>0 and _h(qc,", ")or"none yet",
 #CQ>0 and _h(CQ,"\n")or"none yet (needs 2 caught anomalies)",bm:Report(6))
 end
 end
 function aa:LearnedMark(m,aD,de,bX)
-local e2=self.marks[m]
-if e2 and not e2.learned and e2.str>=de and _g()-e2.t<e2.hold then
+local e3=self.marks[m]
+if e3 and not e3.learned and e3.str>=de and _g()-e3.t<e3.hold then
 return
 end
-self:Mark(m,aD,bX,de,4,e2 and e2.learned and e2.label==aD)
+self:Mark(m,aD,bX,de,4,e3 and e3.learned and e3.label==aD)
 local ad=self.marks[m]
 if ad and ad.label==aD then
 ad.learned=true
@@ -14868,18 +14868,18 @@ local cw=aa.event=="Off"and aa.calm()and(_s(m:GetAttribute("GestureUntil"))or 0)
 local ll,rl=aa.relPos(m,"LeftLowerLeg")or aa.relPos(m,"Left Leg"),aa.relPos(m,"RightLowerLeg")or aa.relPos(m,"Right Leg")
 if cw and m:GetAttribute(_3)=="LegsCrossed"and ll and rl then
 local dy=ll.Y-rl.Y
-local mW=dy>.35 and 1 or dy<-.35 and-1 or 0
-if mW~=0 and mW==w.legSign then
+local mX=dy>.35 and 1 or dy<-.35 and-1 or 0
+if mX~=0 and mX==w.legSign then
 w.legRun=(w.legRun or 0)+1
 else
-w.legRun=mW~=0 and 1 or 0
+w.legRun=mX~=0 and 1 or 0
 end
-w.legSign=mW~=0 and mW or w.legSign
+w.legSign=mX~=0 and mX or w.legSign
 if w.legRun>=3 then
-if w.legHeld and w.legHeld~=mW then
+if w.legHeld and w.legHeld~=mX then
 self:Clue(m,"Crossed legs switched sides","Leg Swap",3.4)
 end
-w.legHeld=mW
+w.legHeld=mX
 end
 else
 w.legRun,w.legSign=0,nil
@@ -14887,11 +14887,11 @@ end
 local bj=_v.CurrentCamera
 if hd and hd:IsA(_T)and bj then
 local dG=hd.CFrame.LookVector
-local fX=_C(_M(dG.X,dG.Z))
+local fY=_C(_M(dG.X,dG.Z))
 local to=bj.CFrame.Position-hd.Position
 local gB=to.Magnitude>.1 and _C(math.acos(_B(dG:Dot(to.Unit),-1,1)))or 180
 if w.yawLast and cw then
-local d=_k((fX-w.yawLast+180)%360-180)
+local d=_k((fY-w.yawLast+180)%360-180)
 if d>25 and gB<15 then
 w.snaps=(w.snaps or 0)+1
 if w.snaps>=2 then
@@ -14899,7 +14899,7 @@ self:Clue(m,"Head snaps round to stare at you","Sudden Stare",2.9,10)
 end
 end
 end
-w.yawLast=fX
+w.yawLast=fY
 for _,d in U(hd:GetChildren())do
 if d:IsA("Decal")and d.Name~="Flash"and _m(d.Name)~="flash"then
 if d.Face==Enum.NormalId.Back then
@@ -14914,7 +14914,7 @@ end
 function aa:HookBites(m,w)
 local ia=m:FindFirstChildOfClass("Humanoid")
 local an=ia and ia:FindFirstChildOfClass("Animator")
-w.kf=w.kf or _r({},{__mode="k"})
+w.kf=w.kf or _q({},{__mode="k"})
 for _,tr in U(an and an:GetPlayingAnimationTracks()or{})do
 if not w.kf[tr]then
 w.kf[tr]=true
@@ -14969,8 +14969,8 @@ local a0=m:FindFirstChild(_0)
 local ut=m:FindFirstChild(_W)or m:FindFirstChild("Torso")
 if a0 and ut then
 local l=ut.CFrame:VectorToObjectSpace(a0.CFrame.LookVector)
-local fX=_C(_M(l.X,-l.Z))
-w.yawMin,w.yawMax=_l(w.yawMin or fX,fX),_e(w.yawMax or fX,fX)
+local fY=_C(_M(l.X,-l.Z))
+w.yawMin,w.yawMax=_l(w.yawMin or fY,fY),_e(w.yawMax or fY,fY)
 end
 end
 end
@@ -14978,8 +14978,8 @@ local bj=_v.CurrentCamera
 local a0=m:FindFirstChild(_0)
 local r=aa.root()
 if aa.event=="NightShift"and bj and a0 and r then
-local be=aa.myLast and(r.Position-aa.myLast).Magnitude>.8
-if be then
+local a8=aa.myLast and(r.Position-aa.myLast).Magnitude>.8
+if a8 then
 local hG=_C(math.acos(_B(a0.CFrame.LookVector:Dot((bj.CFrame.Position-a0.Position).Unit),-1,1)))
 local h0=w.hist and w.hist[#w.hist-1]
 local MA=h0 and _B(ad-h0.t,0,1)or .15
@@ -15008,19 +15008,19 @@ local function W(m)
 return self.W[m]
 end
 if ev=="Birthday"and bJ>4 then
-local n3,cP={},{}
+local n4,cP={},{}
 for _,m in U(ms)do
 local w=W(m)
 local rg=(w.sepMax and w.sepMin)and(w.sepMax-w.sepMin)or nil
 if rg then
-n3[m]=rg
+n4[m]=rg
 _a(cP,rg)
 end
 end
 _t(cP)
 local d3=cP[_N(#cP/2)]
 local gF={}
-for m,v in _f(n3)do
+for m,v in _f(n4)do
 if d3 and d3>.35 and v<d3*.25 then
 _a(gF,m)
 end
@@ -15172,7 +15172,7 @@ self:Clue(m,"No reflection in the window","No Reflection",3.3,4)
 end
 else
 local f0,s0=ef(m),iq(m)
-local cv=0
+local cq=0
 for _,c in U(cl)do
 for _,k in U(c:GetChildren())do
 if not m:FindFirstChild(k.Name)and aa.Rules.ExtraFace(m,c,k)then
@@ -15186,12 +15186,12 @@ local sh=iq(c)
 if sh and s0 then
 for n,d in _f(s0)do
 if sh[n]then
-cv=_e(cv,_k(sh[n]-d))
+cq=_e(cq,_k(sh[n]-d))
 end
 end
 end
 end
-GS[m]=cv
+GS[m]=cq
 end
 end
 end
@@ -15220,7 +15220,7 @@ end
 end
 end
 function aa:Unknown()
-self.unknownSeen=self.unknownSeen or _r({},{__mode="k"})
+self.unknownSeen=self.unknownSeen or _q({},{__mode="k"})
 local function Bo(o,b7)
 if self.unknownSeen[o]then
 return
@@ -15388,13 +15388,13 @@ gC="Normal"
 end
 return gC,hN
 end
-local function sE(o)
+local function sF(o)
 local ok,t=_j(function()
 return o.Text
 end)
 return ok and _z(t)==_Z and _P(t)or""
 end
-local function qE(o)
+local function qF(o)
 if o:IsA("GuiButton")then
 return o
 end
@@ -15416,10 +15416,10 @@ for _,sg in U(pg:GetChildren())do
 if sg:IsA("ScreenGui")and sg.Enabled~=false and not(am.Gui and sg==am.Gui)then
 local iE,yK
 for _,d in U(sg:GetDescendants())do
-local t=sE(d)
+local t=sF(d)
 if t~=""and aa.Tap.visible(d)then
-if _b(t,"CREATE",1,true)and qE(d)then
-iE=qE(d)
+if _b(t,"CREATE",1,true)and qF(d)then
+iE=qF(d)
 elseif _b(t,"FRIENDS",1,true)or _b(t,"PARTY SIZE",1,true)or _b(t,"PLAYERS",1,true)then
 yK=true
 end
@@ -15435,7 +15435,7 @@ end
 local function DX(lP)
 local bF=lP.Parent or lP
 for _,d in U(bF:GetDescendants())do
-local t=sE(d)
+local t=sF(d)
 if t=="ON"or t=="✓"or t=="YES"then
 return true
 elseif t=="OFF"or t=="NO"then
@@ -15458,15 +15458,15 @@ end
 local A=aa.Auto
 local gC,hN=Q.split(A.QueueDiff)
 local bo=A.QueueSize
-local oO,o3,lC,lB
+local oP,o4,lC,lB
 for _,d in U(sg:GetDescendants())do
-local t=sE(d)
-local b=t~=""and aa.Tap.visible(d)and qE(d)
+local t=sF(d)
+local b=t~=""and aa.Tap.visible(d)and qF(d)
 if b then
 if t==_d(bo)or t==bo.." PLAYER"or t==bo.." PLAYERS"or t==bo.."P"then
-oO=oO or b
+oP=oP or b
 elseif t==_P(gC)then
-o3=o3 or b
+o4=o4 or b
 elseif _b(t,"ENDLESS",1,true)then
 lC=lC or b
 elseif _b(t,"FRIENDS",1,true)then
@@ -15474,14 +15474,14 @@ lB=lB or b
 end
 end
 end
-local n5=aa.Tap.press
-if oO then
-n5(oO)
+local n6=aa.Tap.press
+if oP then
+n6(oP)
 end
-if o3 then
-n5(o3)
+if o4 then
+n6(o4)
 end
-local function rA(lP,d7)
+local function rB(lP,d7)
 if not lP then
 return
 end
@@ -15490,13 +15490,13 @@ if st==nil then
 st=false
 end
 if st~=d7 then
-n5(lP)
+n6(lP)
 end
 end
-rA(lC,hN)
-rA(lB,A.QueueFriends and bo>1)
+rB(lC,hN)
+rB(lB,A.QueueFriends and bo>1)
 _S(.3)
-n5(iE)
+n6(iE)
 bh:Add("game",_c("Queue: made a %d-player %s%s party with the game's menu%s",bo,hN and"Endless "or"",gC,
 (A.QueueFriends and bo>1)and" (friends only)"or""))
 return true
@@ -15601,7 +15601,7 @@ return
 end
 _j(function()
 for _,d in U(af.PlayerGui:GetDescendants())do
-if d:IsA("GuiButton")and Dv[sE(d)]and aa.Tap.visible(d)and not(am.Gui and d:IsDescendantOf(am.Gui))then
+if d:IsA("GuiButton")and Dv[sF(d)]and aa.Tap.visible(d)and not(am.Gui and d:IsDescendantOf(am.Gui))then
 aa.Tap.press(d)
 return
 end
@@ -15749,9 +15749,9 @@ for m,mk in _f(self.marks)do
 if mk.case=="The Runner"and m.Parent and r then
 local dq=m:FindFirstChild(_U)
 if dq then
-local v1=_x(r.Position.X-dq.Position.X,0,r.Position.Z-dq.Position.Z)
-if v1.Magnitude>.1 then
-aa.walk(r.Position+v1.Unit*14)
+local v2=_x(r.Position.X-dq.Position.X,0,r.Position.Z-dq.Position.Z)
+if v2.Magnitude>.1 then
+aa.walk(r.Position+v2.Unit*14)
 end
 end
 end
@@ -15770,29 +15770,29 @@ end
 return x~=nil and x.Enabled~=false
 end
 function aa.Tap.press(lP)
-local f7=false
+local f8=false
 if X.getconnections then
 for _,bM in U({"MouseButton1Down","MouseButton1Click","Activated","MouseButton1Up"})do
 _j(function()
 for _,cn in U(X.getconnections(lP[bM]))do
 if cn.Function then
 _L(cn.Function)
-f7=true
+f8=true
 elseif cn.Fire then
 cn:Fire()
-f7=true
+f8=true
 end
 end
 end)
 end
 end
-if not f7 then
-local rV=_I()
+if not f8 then
+local rW=_I()
 _j(function()
-rV=game:GetService("GuiService"):GetGuiInset()
+rW=game:GetService("GuiService"):GetGuiInset()
 end)
 local sg=lP:FindFirstAncestorWhichIsA("ScreenGui")
-local c=lP.AbsolutePosition+lP.AbsoluteSize/2+((sg and sg.IgnoreGuiInset)and _I()or rV)
+local c=lP.AbsolutePosition+lP.AbsoluteSize/2+((sg and sg.IgnoreGuiInset)and _I()or rW)
 local Ky=game:GetService("VirtualInputManager")
 local DQ=a7.TouchEnabled and _j(function()
 Ky:SendTouchEvent(7001,0,c.X,c.Y)
@@ -15808,7 +15808,7 @@ end
 end
 end
 bh.MAX,bh.Enabled,bh.ToFile,bh.Filter=800,true,true,"All"
-bh.alias=_r({},{__mode="k"})
+bh.alias=_q({},{__mode="k"})
 bh.n,bh.pending,bh.savedAt=0,{},_g()
 bh.KINDS={"All","Passengers","Tells","Hunt","Learning","Game","Wagons"}
 bh.KIND_OF={passenger="Passengers",tell="Tells",hunt="Hunt",learn="Learning",game="Game",wagon="Wagons",error="Game"}
@@ -15837,12 +15837,12 @@ _u(self.list,1)
 end
 _a(self.pending,_c("%s [%s] %s",cQ.clock,ak,ax))
 end
-function bh:Recent(n,tN)
-tN=tN or"All"
+function bh:Recent(n,tO)
+tO=tO or"All"
 local aw={}
 for i=#self.list,1,-1 do
 local l=self.list[i]
-if tN=="All"or self.KIND_OF[l.kind]==tN then
+if tO=="All"or self.KIND_OF[l.kind]==tO then
 _a(aw,_c("%s  %s",l.clock,l.text))
 if#aw>=n then
 break
@@ -15866,8 +15866,8 @@ end
 if X.appendfile and X.isfile(self.file)then
 X.appendfile(self.file,bx)
 else
-local e2=X.isfile(self.file)and X.readfile(self.file)or""
-X.writefile(self.file,_q(e2..bx,-400000))
+local e3=X.isfile(self.file)and X.readfile(self.file)or""
+X.writefile(self.file,_r(e3..bx,-400000))
 end
 end)
 if ok then
@@ -15939,8 +15939,8 @@ self.limits[m]=_p(aW+.5)
 end
 end
 function bT:Clock()
-local rx=(aa.watchAt and aa.inRun())and aa.watchAt or ab.WagonStart or _g()
-local el=_g()-rx
+local rz=(aa.watchAt and aa.inRun())and aa.watchAt or ab.WagonStart or _g()
+local el=_g()-rz
 local t=aa.timeLeft()
 if t then
 self:Observe(el+t)
@@ -15951,24 +15951,24 @@ self:Observe(el+c7.timer)
 return el,c7.timer,"screen"
 end
 local yP=ab.ctx and ab.ctx.key
-local nh=self.EVENT_LIMIT[yP]or self.limits[c7.mode or"normal"]or self.DEFAULT_LIMIT[c7.mode or"normal"]
-if aa.curses.ShortFuse and nh then
-nh=nh*.75
+local ni=self.EVENT_LIMIT[yP]or self.limits[c7.mode or"normal"]or self.DEFAULT_LIMIT[c7.mode or"normal"]
+if aa.curses.ShortFuse and ni then
+ni=ni*.75
 end
-if nh then
-nh=nh+3*aa.Cards:Count("ExtraTime")
+if ni then
+ni=ni+3*aa.Cards:Count("ExtraTime")
 end
-return el,nh and(nh-el),nh and"estimate"or nil
+return el,ni and(ni-el),ni and"estimate"or nil
 end
-function bT:Say(id,nU,ax,GX)
+function bT:Say(id,nV,ax,GX)
 if self.w.said[id]then
 return
 end
 self.w.said[id]=true
 self.status=ax
-bh:Add("hunt",nU..": "..ax)
+bh:Add("hunt",nV..": "..ax)
 if GX and self.Alerts then
-am:Notify({Title=nU,Content=ax,Duration=4})
+am:Notify({Title=nV,Content=ax,Duration=4})
 end
 end
 function bT:OnResult(bC,_,aK)
@@ -16009,7 +16009,7 @@ end
 bh:Add("hunt",_c("%s · caution now %.1f (it waits longer before acting)",aK=="timeout"and"Time ran out"or"Wrong pick",self.Caution))
 end
 end
-bT.peerOf=_r({},{__mode="k"})
+bT.peerOf=_q({},{__mode="k"})
 bT.Odd=bT.Odd or{n=0,k={}}
 function bT:LearnOdd(lF,i8)
 local w=lF and self.peerOf[lF]
@@ -16029,7 +16029,7 @@ local bU={}
 for k in _f(w.za[lF])do
 bU[k]=true
 end
-local cq={}
+local cu={}
 for k in _f(bU)do
 local ag,bv=nil,0
 for m,za in _f(w.za)do
@@ -16044,13 +16044,13 @@ o.n=o.n+1
 o.g=o.g+(g-o.g)*.1
 if ag==lF then
 o.hit=o.hit+1
-_a(cq,k)
+_a(cu,k)
 end
 self.Odd.k[k]=o
 end
 end
-if#cq>0 then
-bh:Add("learn",_c("Odd one out (%s): the anomaly stood out on %s",i8 or"?",_h(cq,", ")))
+if#cu>0 then
+bh:Add("learn",_c("Odd one out (%s): the anomaly stood out on %s",i8 or"?",_h(cu,", ")))
 end
 end
 function bT:BestGuess(el)
@@ -16129,16 +16129,16 @@ f=_e(0,f-dt*.2)
 end
 self.Focus[e.key]=f>0 and f or nil
 local n=0
-for i,a8 in U(eN)do
+for i,a9 in U(eN)do
 if e.x and e.x[i]>=.75 then
 n=n+1
-if not sn.tells[a8.key]then
-sn.tells[a8.key]=true
+if not sn.tells[a9.key]then
+sn.tells[a9.key]=true
 if sn.firstTell and d4>=1 then
-self:Say("2nd".._d(e.key)..a8.key,"Another Tell on "..(e.name or"?"),
-(e.name or"?").." also shows: "..a8.label..". "..(d4>=2 and"Very likely the anomaly."or"Getting more likely."),true)
+self:Say("2nd".._d(e.key)..a9.key,"Another Tell on "..(e.name or"?"),
+(e.name or"?").." also shows: "..a9.label..". "..(d4>=2 and"Very likely the anomaly."or"Getting more likely."),true)
 end
-sn.firstTell=sn.firstTell or a8.key
+sn.firstTell=sn.firstTell or a9.key
 end
 end
 end
@@ -16148,10 +16148,10 @@ return
 end
 local yP=ab.ctx and ab.ctx.key
 local Iu=self:TrustEvent()
-local vG=Iu
-local Ed=(self.NO_GUESS[yP]and yP~="trust")or aa.ctxEv.empty or vG
+local vH=Iu
+local Ed=(self.NO_GUESS[yP]and yP~="trust")or aa.ctxEv.empty or vH
 local sn=w.seen[aM.key]
-local uS=(aa.hard()and .35 or .75)+(aa.hard()and .25 or .5)*self.Caution
+local uT=(aa.hard()and .35 or .75)+(aa.hard()and .25 or .5)*self.Caution
 if aM.tier==3 then
 self.status=_c("🔴 %s is the anomaly (%s)",aM.name or"?",aM.case and aM.case.name or"certain")
 w.redFor=(w.redKey==aM.key)and(w.redFor or 0)+dt or 0
@@ -16159,17 +16159,17 @@ w.redKey=aM.key
 local aO=ab.Top[2]
 local yh=aO and aO.key~=aM.key and((aO.tier or 0)>=3 or((aO.tier or 0)>=2 and(aO.p or 0)>=(aM.p or 0)-.08))
 if yh then
-w.redFor=_l(w.redFor,uS*.5)
+w.redFor=_l(w.redFor,uT*.5)
 self.status=_c("🔴 %s and %s both look certain · waiting for one to stand out",aM.name or"?",aO.name or"?")
 self:Say("rival".._d(aM.key),"Two suspects",(aM.name or"?").." and "..(aO.name or"?").." both look like the anomaly. Wait until one stands out.",false)
 end
 elseif aM.tier>=1 then
 w.redFor=0
-local tO=aM.bestTell and aM.bestTell.family
+local tP=aM.bestTell and aM.bestTell.family
 self.status=_c("%s focusing on %s · %s",eG[aM.tier],aM.name or"?",aM.bestTell and aM.bestTell.label or"")
 if sn and sn.colouredFor>=4-_l(self.Caution,2)-(aa.curses.NoTell and 1 or 0)then
 self:Say("inspect".._d(aM.key),"Inspect "..(aM.name or"?"),
-"Still "..(aM.tier==2 and"orange"or"yellow")..(aM.bestTell and(": "..aM.bestTell.label)or"")..". Look at "..(self.LOOK[tO]or"it closely")..".",true)
+"Still "..(aM.tier==2 and"orange"or"yellow")..(aM.bestTell and(": "..aM.bestTell.label)or"")..". Look at "..(self.LOOK[tP]or"it closely")..".",true)
 if aa.on("Scan")and aa.scans()>0 and not aa.scanned[aM.key]and c7.mode~="nightmare"and c7.mode~="endlessNightmare"and _J(aM.key)==_X then
 aa.Scan(aM.key)
 end
@@ -16177,7 +16177,7 @@ end
 else
 self.status="⚪ No Tell yet · watching everyone"
 end
-if vG then
+if vH then
 self.status="🤝 Don't Shoot Anyone · don't shoot (Trust ending)"
 end
 if d5 and not w.shot and not w.decided then
@@ -16186,7 +16186,7 @@ if(c7.mode=="nightmare"or c7.mode=="endlessNightmare")and(aM.tier or 0)<1 then
 at=_e(1.5,at*.6)
 end
 if d5<=at+4 and aM.tier<3 then
-self.status=_c("%d s left · best guess %s (%s)",_e(0,_p(d5)),aM.name or"?",sY(aM.p or 0))
+self.status=_c("%d s left · best guess %s (%s)",_e(0,_p(d5)),aM.name or"?",sZ(aM.p or 0))
 end
 if d5<=at then
 w.decided=true
@@ -16194,7 +16194,7 @@ if Ed then
 self:Say("noguess","Not guessing","This event can have no anomaly (or wants you to trust them): no guess.",true)
 else
 local g=aM.tier==3 and aM or self:BestGuess(el)or aM
-self:Say("pick","Time's almost up",_c("Best guess: %s (%s, %s). Pick it now.",g.name or"?",sY(g.p or 0),g.bestTell and g.bestTell.label or"no clear Tell"),true)
+self:Say("pick","Time's almost up",_c("Best guess: %s (%s, %s). Pick it now.",g.name or"?",sZ(g.p or 0),g.bestTell and g.bestTell.label or"no clear Tell"),true)
 end
 end
 end
@@ -16207,15 +16207,15 @@ self.lastAL=bN.last
 bh:Add("learn","Label: ".._d(bN.last))
 end
 end
-local E5={Labels=false,Distance=true,Idle=true,Players=false,tags=_r({},{__mode="k"})}
+local E5={Labels=false,Distance=true,Idle=true,Players=false,tags=_q({},{__mode="k"})}
 aa.ESP=E5
 function E5:Tag(au,mK)
 local t=self.tags[au]
 if not t or not t.gui.Parent then
-local o0=aJ("BillboardGui",{Name="FTAHub_Tag",Size=_w(220,34),StudsOffset=_x(0,2.6,0),AlwaysOnTop=true,Parent=df})
+local o1=aJ("BillboardGui",{Name="FTAHub_Tag",Size=_w(220,34),StudsOffset=_x(0,2.6,0),AlwaysOnTop=true,Parent=df})
 local Hf=aJ("TextLabel",{Size=_O(1,1),BackgroundTransparency=1,TextStrokeTransparency=.4,RichText=true,
-Font=Enum.Font.GothamBold,TextSize=12,TextColor3=Color3.new(1,1,1),TextWrapped=true,Parent=o0})
-t={gui=o0,lbl=Hf}
+Font=Enum.Font.GothamBold,TextSize=12,TextColor3=Color3.new(1,1,1),TextWrapped=true,Parent=o1})
+t={gui=o1,lbl=Hf}
 self.tags[au]=t
 end
 t.gui.Adornee=mK
@@ -16306,18 +16306,18 @@ _j(aa.Connect,aa)
 local co=am:CreateTab("Auto")
 co:CreateSection("Shoot, ping, tap and turn")
 co:CreateLabel("Auto shot never fires on Krampus or Don't Shoot. Instantly on red works by itself in every wagon you can shoot in: it fires the moment someone turns red, and never on yellow or orange. The other two wait for the last seconds and then also take a best guess. Auto ping marks only sure reds, never a last-seconds guess. Auto turn looks away and back while you stand still.")
-local function Ao(ah,au,EM,o1,cv)
+local function Ao(ah,au,EM,o2,cq)
 local ad=X.saved[au]
 if ad==nil then
 ad=EM
 end
 co:CreateToggle({Name=ah,CurrentValue=ad,Callback=function(v)
 X.saved[au]=v
-local e=o1()
+local e=o2()
 if e then
 e.On=v
-if cv and not v then
-cv(e)
+if cq and not v then
+cq(e)
 end
 end
 _j(aa.SaveSettings)
@@ -16379,7 +16379,7 @@ end})
 co:CreateSection("Cards: take or skip each one")
 co:CreateLabel("Auto pick only takes cards switched on here, best first. If none of the three offered is on, it skips the offer (if the game doesn't allow that, the game's own timer picks after ~14 s).")
 local xW={"KeenEye","LoudTell","ExtraTime","LuckyShot","LuckyCharm","Bounty","CoinBonus","Scavenger","FastFeet","Blackout","Crowd","NoTell","ShortFuse"}
-local function qC(id)
+local function qD(id)
 local aZ=aa.Cards.INFO[id]
 local aD=aZ and _c("Take %s (%s): %s",aZ[1],aZ[2],aZ[3])or("Take new card '"..id.."' (from an update, unknown effect)")
 co:CreateToggle({Name=aD,CurrentValue=aa.Cards:Allowed(id),Callback=function(v)
@@ -16387,12 +16387,12 @@ aa.Cards.allow[id]=v
 end})
 end
 for _,id in U(xW)do
-qC(id)
+qD(id)
 end
 co:CreateToggle({Name="Take cards it has never seen (new in an update)",CurrentValue=aa.Cards.takeUnknown,Callback=function(v)
 aa.Cards.takeUnknown=v
 end})
-aa.Cards.newToggle=qC
+aa.Cards.newToggle=qD
 co:CreateSection("Lobby")
 AQ("Auto queue","Queue")
 co:CreateDropdown({Name="Mode",Options=aa.Queue.MODES,CurrentOption=table.find(aa.Queue.MODES,aa.Auto.QueueDiff)and aa.Auto.QueueDiff or"Normal",Callback=function(v)
@@ -16458,10 +16458,10 @@ end,
 })
 fL:CreateSection("Everything the hub sees and learns")
 fL:CreateLabel("Each passenger gets a short name (P1, P2...) with its model name and idle. Logged: passengers, Tells and tier changes, the game's markers, events, what the Hunt decided, every label and lesson. Saved to FindTheAnomalyHub/logs in your executor folder. Nothing is uploaded.")
-local m5=fL:CreateParagraph({Title="Recent",Content=bh:Recent(30,"All")})
+local m6=fL:CreateParagraph({Title="Recent",Content=bh:Recent(30,"All")})
 fL:CreateDropdown({Name="Show",Options=bh.KINDS,CurrentOption="All",Callback=function(v)
 bh.Filter=v
-m5:Set({Title="Recent · "..v,Content=bh:Recent(30,v)})
+m6:Set({Title="Recent · "..v,Content=bh:Recent(30,v)})
 end})
 fL:CreateToggle({Name="Logging",CurrentValue=bh.Enabled,Callback=function(v)
 bh.Enabled=v
@@ -16481,10 +16481,10 @@ end
 end})
 fL:CreateButton({Name="Clear",Callback=function()
 table.clear(bh.list)
-m5:Set({Title="Recent",Content="Nothing logged yet."})
+m6:Set({Title="Recent",Content="Nothing logged yet."})
 end})
 bh.refresh=function()
-m5:Set({Title="Recent · "..bh.Filter.._c(" (%d lines)",#bh.list),Content=bh:Recent(30,bh.Filter)})
+m6:Set({Title="Recent · "..bh.Filter.._c(" (%d lines)",#bh.list),Content=bh:Recent(30,bh.Filter)})
 end
 end)()
 ;(function()
@@ -16534,11 +16534,11 @@ aa.Reconnect=Rc
 local Kl={DisconnectConnectionLost=true,DisconnectTimeout=true,DisconnectReceivePacketError=true,
 DisconnectReceivePacketStreamError=true,DisconnectSendPacketError=true,DisconnectRaknetErrors=true,
 DisconnectNoResponse=true,DisconnectTransportIoInternetError=true,DisconnectIdle=true}
-local rP={}
+local rQ={}
 _j(function()
 for _,e in U(Enum.ConnectionError:GetEnumItems())do
 if Kl[e.Name]then
-rP[e.Value]=true
+rQ[e.Value]=true
 end
 end
 end)
@@ -16584,7 +16584,7 @@ if not Rc.on then
 return
 end
 local db=Ae()
-if not rP[db]then
+if not rQ[db]then
 Rc.tries,Rc.pending=0,false
 Rc.status="Watching the connection"
 return
@@ -16630,20 +16630,20 @@ end)
 local K6,t=_j(function()
 return game:GetService("HttpService"):JSONDecode(bx)
 end)
-local rF={}
+local rG={}
 for _,sv in U(ok and K6 and _z(t)==_V and t.data or{})do
 if sv.id~=game.JobId and(sv.maxPlayers or 0)>(sv.playing or 0)then
-_a(rF,sv)
+_a(rG,sv)
 end
 end
-if#rF==0 then
+if#rG==0 then
 am:Notify({Title="Server hop",Content="No other server found (or this executor can't look them up)."})
 return
 end
-_t(rF,function(a,b)
+_t(rG,function(a,b)
 return(a.playing or 0)<(b.playing or 0)
 end)
-local dj=Fj and rF[1]or rF[math.random(#rF)]
+local dj=Fj and rG[1]or rG[math.random(#rG)]
 _j(bS.TeleportToPlaceInstance,bS,game.PlaceId,dj.id,af)
 end
 bY:CreateButton({Name="Join the smallest server",Callback=function()
@@ -16712,10 +16712,10 @@ am:Notify({Title="Codes",Content="Open this in the lobby."})
 return
 end
 fM.busy=true
-local fd,HI,dJ,oN={},{},{},0
+local fd,HI,dJ,oO={},{},{},0
 for _,c in U(fM.list)do
 if fM.done[c]then
-oN=oN+1
+oO=oO+1
 else
 local ji=wO(c,true)
 local v=fM.done[c]
@@ -16728,7 +16728,7 @@ local bi={}
 if#fd>0 then _a(bi,"Claimed: ".._h(fd,", "))end
 if#HI>0 then _a(bi,"Expired or invalid: ".._h(HI,", "))end
 if#dJ>0 then _a(bi,"Unclear answer: ".._h(dJ,"; "))end
-if oN>0 then _a(bi,oN.." already done before")end
+if oO>0 then _a(bi,oO.." already done before")end
 am:Notify({Title="Claim all codes",Content=#bi>0 and _h(bi,"\n")or"Nothing to claim.",Duration=8})
 if aa.SaveSettings then
 _j(aa.SaveSettings)
@@ -16793,24 +16793,24 @@ end
 _j(function()
 local RS=aa.RS
 local aZ=aa.Info()
-local uU=RS:FindFirstChild("ConductorRadioLines",true)
-local n4=uU and require(uU)or{}
+local uV=RS:FindFirstChild("ConductorRadioLines",true)
+local n5=uV and require(uV)or{}
 for _,e in U(aZ)do
 if not e.IndexHidden then
-_a(aw,_c("%s%s (%s): %s%s",ff[e.Id]and""or"🔒 ",_d(e.Name),_d(e.Category),_d(e.Clue),n4[e.Id]and(" · Radio: ".._d(n4[e.Id]))or""))
+_a(aw,_c("%s%s (%s): %s%s",ff[e.Id]and""or"🔒 ",_d(e.Name),_d(e.Category),_d(e.Clue),n5[e.Id]and(" · Radio: ".._d(n5[e.Id]))or""))
 end
 end
 end)
 z5:Set({Title=_c("Guide (%d entries)",#aw),Content=#aw>0 and _h(aw,"\n")or"The guide isn't readable here."})
 end})
 bY:CreateSection("Performance")
-local Dt={on=false,fx=_r({},{__mode="k"}),cons={}}
+local Dt={on=false,fx=_q({},{__mode="k"}),cons={}}
 aa.LowGfx=Dt
 local function Lo(d)
 return d:IsA(_2)or d:IsA("Trail")or d:IsA("Smoke")or d:IsA("Sparkles")or d:IsA("Fire")
 or d:IsA("BloomEffect")or d:IsA("BlurEffect")or d:IsA("SunRaysEffect")or d:IsA("DepthOfFieldEffect")
 end
-local function u5(d)
+local function u6(d)
 local bj=_v.CurrentCamera
 if bj and d:IsDescendantOf(bj)then
 return true
@@ -16825,7 +16825,7 @@ end
 return aa.event=="Candlelight"or aa.event=="ColdSnap"
 end
 local function gF(d)
-if Lo(d)and not u5(d)then
+if Lo(d)and not u6(d)then
 if Dt.fx[d]==nil then
 Dt.fx[d]=d.Enabled
 end
@@ -16841,7 +16841,7 @@ for _,c in U(Dt.cons)do
 c:Disconnect()
 end
 Dt.cons={}
-for _,bF in U({_v,eZ})do
+for _,bF in U({_v,e1})do
 if v then
 for _,d in U(bF:GetDescendants())do
 _j(gF,d)
@@ -16859,7 +16859,7 @@ _j(function()
 d.Enabled=jA
 end)
 end
-Dt.fx=_r({},{__mode="k"})
+Dt.fx=_q({},{__mode="k"})
 end
 aa.Light:Set("lowGraphics",v and"noShadow"or nil)
 end
@@ -16868,7 +16868,7 @@ Dt.set(v)
 end})
 bY:CreateLabel("Lag saver never touches passengers or their reflections, because breath, steam and flames on them are tells.")
 bY:CreateSection("Ping")
-local u0=bY:CreateParagraph({Title="Ping",Content="Measuring..."})
+local u1=bY:CreateParagraph({Title="Ping",Content="Measuring..."})
 local mM={t=0,v={},fps=60}
 aa.Ping=mM
 function mM.Now()
@@ -16905,7 +16905,7 @@ mM.fps=mM.fps*.97+_l(1/_e(dt,.001),240)*.03
 mM.t=mM.t+dt
 if mM.t>=3 then
 mM.t=0
-_j(u0.Set,u0,{Title="Ping",Content=mM.Text()})
+_j(u1.Set,u1,{Title="Ping",Content=mM.Text()})
 end
 end))
 bY:CreateButton({Name="Join the lobby server with the lowest listed ping",Callback=function()
@@ -16948,11 +16948,11 @@ end
 cI=0
 local st,pl=bT.stats,ai.stats
 local bC=st.redRight+st.guessRight
-local f7=bC+st.redWrong+st.guessWrong+st.timeouts
+local f8=bC+st.redWrong+st.guessWrong+st.timeouts
 local Lg=(_g()-t0)/60
 _j(IQ.Set,IQ,{Title=_c("Session · %d min",_p(Lg)),Content=_c(
 "Hunt: %d / %d right (%d certain, %d guesses) · %d wrong picks, %d timeouts\nLearned from %d wagons · %d found · %d reveals · %d false alarms silenced\nOdd-one-out: %d wagons learned · caution %.1f%s",
-bC,f7,st.redRight,st.guessRight,st.redWrong+st.guessWrong,st.timeouts,
+bC,f8,st.redRight,st.guessRight,st.redWrong+st.guessWrong,st.timeouts,
 pl.wagons or 0,pl.found or 0,pl.revealed or 0,pl.falseAlarms or 0,bT.Odd and bT.Odd.n or 0,bT.Caution or 0,
 as.wagonNumber and(" · wagon ".._d(as.wagonNumber))or"")})
 end))
@@ -16994,8 +16994,8 @@ end})
 bY:CreateKeybind({Name="Pause key (keyboard only)",CurrentKeybind="F6",ChangedCallback=function(k)
 aa.pauseKey=Enum.KeyCode[k]or aa.pauseKey
 end})
-_a(aj,a7.InputBegan:Connect(function(ce,mZ)
-if mZ or ce.KeyCode~=aa.pauseKey then
+_a(aj,a7.InputBegan:Connect(function(ce,m1)
+if m1 or ce.KeyCode~=aa.pauseKey then
 return
 end
 X.pauseToggle:Set(not aa.paused)
@@ -17055,7 +17055,7 @@ local k=e and e.kinds or{}
 return k
 end
 function jz:NewWagon()
-self.done,self.near,self.said={},_r({},{__mode="k"}),{}
+self.done,self.near,self.said={},_q({},{__mode="k"}),{}
 self.lookedAway,self.awayFor,self.walked=false,0,0
 self.orangeSince,self.looks={},0
 self.wagonStart=ab.WagonStart
@@ -17064,7 +17064,7 @@ local Ay={neck="neck length",headOff="head offset",headYaw="head turn",pitchUp="
 reach="arm reach",armAsym="arm difference",legAsym="leg difference",wrist="wrist bend",wristVar="wrist wobble",armBend="arm curl",legFold="leg fold",
 height="height",float="float",spike="twitching",stutter="stutter",speed="speed",yawVar="looking around",shift="moving while unseen",
 transp="see-through",glow="glow",skinDist="skin colour"}
-function jz:Compare(e,gi)
+function jz:Compare(e,gj)
 local tl=e.bestTell
 local Em=tl and aa.Tok.FEAT[tl.key]
 if not Em or not e.f or _J(e.model)~=_X then
@@ -17078,7 +17078,7 @@ if _z(v)~="number"then
 return nil
 end
 local ay={}
-for m,o in _f(gi)do
+for m,o in _f(gj)do
 if o~=e and o.f and _z(o.f[k])=="number"then
 local ow=aa.W[m]
 local oi=(ow and ow.idleName)or(_J(m)==_X and m:GetAttribute(_3))
@@ -17088,13 +17088,13 @@ end
 end
 end
 local il=Ay[k]or k
-local iB,oW=aa.Tok:Limits(av,k)
+local iB,oX=aa.Tok:Limits(av,k)
 if#ay>=2 then
 _t(ay)
 return _c("next to %d others doing %s, its %s is %.2f (theirs %.2f to %.2f)%s",#ay,_d(av or"the same"),il,v,ay[1],ay[#ay],
-iB and(v<=iB and(not oW or v>=oW)and": inside what normal ones do, probably fine"or": outside what normal ones ever do")or"")
+iB and(v<=iB and(not oX or v>=oX)and": inside what normal ones do, probably fine"or": outside what normal ones ever do")or"")
 elseif iB then
-return _c("its %s is %.2f; normal %s passengers stay between %.2f and %.2f%s",il,v,_d(av),oW,iB,(v>iB or v<oW)and", so it stands out"or", so it's probably fine")
+return _c("its %s is %.2f; normal %s passengers stay between %.2f and %.2f%s",il,v,_d(av),oX,iB,(v>iB or v<oX)and", so it stands out"or", so it's probably fine")
 end
 return nil
 end
@@ -17115,20 +17115,20 @@ if not bj or bj.CameraType==Enum.CameraType.Scriptable then
 return
 end
 self.looking,self.lookAt,self.looks=true,_g(),self.looks+1
-local eS=bj.CFrame
-local v1=eS*CFrame.Angles(0,math.pi,0)
+local eT=bj.CFrame
+local v2=eT*CFrame.Angles(0,math.pi,0)
 local ah,t0="FTAHubLookAway",_g()
 bh:Add("hunt","Looking away for 2 s so anything that moves while unseen gives itself away")
 _j(function()
 aF:BindToRenderStep(ah,(Enum.RenderPriority.Camera.Value or 200)+1,function()
 if _g()-t0<(ml and 1.5 or 2.2)and not(bT.w and bT.w.shot)then
 _j(function()
-bj.CFrame=CFrame.new(bj.CFrame.Position)*(v1-v1.Position)
+bj.CFrame=CFrame.new(bj.CFrame.Position)*(v2-v2.Position)
 end)
 else
 _j(aF.UnbindFromRenderStep,aF,ah)
 _j(function()
-bj.CFrame=CFrame.new(bj.CFrame.Position)*(eS-eS.Position)
+bj.CFrame=CFrame.new(bj.CFrame.Position)*(eT-eT.Position)
 end)
 self.looking=false
 end
@@ -17141,7 +17141,7 @@ self.looking=false
 end
 end)
 end
-function jz:Learned(ac,gi)
+function jz:Learned(ac,gj)
 local W,TK=aa.World,aa.Tok
 local ev=aa.event~="Off"and aa.event or nil
 if ev then
@@ -17150,13 +17150,13 @@ if#aM>0 then
 local aV={}
 for _,r in U(aM)do
 local c=bB[r.k]
-_a(aV,r.k..(r.v>1 and(" ×"..r.v)or"")..(c and c.clue and(" (".._m(_q(c.clue,1,60))..")")or""))
+_a(aV,r.k..(r.v>1 and(" ×"..r.v)or"")..(c and c.clue and(" (".._m(_r(c.clue,1,60))..")")or""))
 end
 _a(ac,"In "..(bI[aa.EVENT_MAP[ev]or""]and bI[aa.EVENT_MAP[ev]].name or ev).." wagons you've caught ".._h(aV,", ")..". Check for that first.")
 end
 end
-local Bs,rL=nil,false
-for m in _f(gi)do
+local Bs,rM=nil,false
+for m in _f(gj)do
 local w=aa.W[m]
 local av=w and w.idleName
 if av and TK.On then
@@ -17164,11 +17164,11 @@ if TK:Normals(av)<TK.MIN_NORMALS and not Bs then
 Bs={m=m,idle=av}
 end
 if(w.jmSecs or 0)<8 and TK:Normals(av)>=TK.MIN_NORMALS and w.jm and next(w.jm)then
-rL=true
+rM=true
 end
 end
 end
-if rL then
+if rM then
 _a(ac,"Keep everyone in view for about 8 seconds: the hub checks whether any part of them stops moving (frozen joints).")
 end
 if Bs then
@@ -17181,10 +17181,10 @@ if ab.WagonStart~=self.wagonStart then
 self:NewWagon()
 end
 local ac={}
-local gi=ab.Entries or{}
+local gj=ab.Entries or{}
 local r=aa.root and aa.root()
 local F1=false
-for m in _f(gi)do
+for m in _f(gj)do
 local hd=Hs(m)
 local sp=hd and km(hd)
 if sp then
@@ -17194,7 +17194,7 @@ if r and hd and(hd.Position-r.Position).Magnitude<7 then
 self.near[m]=(self.near[m]or 0)+dt
 end
 end
-if next(gi)then
+if next(gj)then
 self.awayFor=F1 and 0 or self.awayFor+dt
 if self.awayFor>=1.2 then
 self.lookedAway=true
@@ -17206,9 +17206,9 @@ self.walked=self.walked+((r.Position-self.lastRoot)*_x(1,0,1)).Magnitude
 end
 self.lastRoot=r.Position
 end
-local tY={}
+local tZ={}
 local bf={}
-for _,e in _f(gi)do
+for _,e in _f(gj)do
 if(e.tier or 0)>=1 then
 _a(bf,e)
 end
@@ -17220,7 +17220,7 @@ self.orangeSince=self.orangeSince or{}
 for i=1,_l(2,#bf)do
 local e=bf[i]
 local tl=e.bestTell
-local tO=tl and tl.family
+local tP=tl and tl.family
 local aR=e.rig and(e.rig.root or e.rig.head)
 local hH=(r and aR and aR.Parent)and(aR.Position-r.Position).Magnitude or 0
 if(e.tier or 0)>=2 then
@@ -17229,21 +17229,21 @@ end
 local e7=self.orangeSince[e.key]and _g()-self.orangeSince[e.key]or 0
 if hH>12 then
 _a(ac,_c("%s Walk up to %s (%d studs away): small tells only show up close. Then check %s.",eG[e.tier]or"",
-e.name or"?",_p(hH+.5),bT.LOOK[tO]or"it closely"))
+e.name or"?",_p(hH+.5),bT.LOOK[tP]or"it closely"))
 else
-local K8,vS=_j(self.Compare,self,e,gi)
-vS=K8 and vS or nil
+local K8,vT=_j(self.Compare,self,e,gj)
+vT=K8 and vT or nil
 if(e.tier or 0)==2 and e7>8 then
 _a(ac,_c("%s Still not sure about %s%s. Look away from it for 2 seconds and back. Don't shoot on orange alone.",
-eG[e.tier]or"",e.name or"?",vS and(": "..vS)or", so compare it with someone doing the same thing"))
+eG[e.tier]or"",e.name or"?",vT and(": "..vT)or", so compare it with someone doing the same thing"))
 else
 _a(ac,_c("%s Look closer at %s: %s. Check %s.%s",eG[e.tier]or"",e.name or"?",
-tl and _m(tl.label)or"something is off",bT.LOOK[tO]or"it closely",vS and(" ".._P(_q(vS,1,1)).._q(vS,2)..".")or""))
+tl and _m(tl.label)or"something is off",bT.LOOK[tP]or"it closely",vT and(" ".._P(_r(vT,1,1)).._r(vT,2)..".")or""))
 end
 end
 end
 if#bf==0 or(bf[1].tier or 0)<2 then
-_j(self.Learned,self,ac,gi)
+_j(self.Learned,self,ac,gj)
 local ih=_g()-(ab.WagonStart or _g())
 if ih>4 and aa.Copy.turns<4 then
 _a(ac,#bf==0 and 1 or#ac+1,"Turn left and right 3 or 4 times: Copycat only gives itself away when you turn your head.")
@@ -17252,14 +17252,14 @@ if ih>4 and not self.lookedAway then
 _a(ac,"Look away for 2 seconds, then back: some only move when nobody watches (The Watcher, Seat Thief, things appearing).")
 end
 local l5={}
-tY={}
-for m,e in _f(gi)do
+tZ={}
+for m,e in _f(gj)do
 local k=Et(e)
 for _,ao in U(E6)do
 local ak,ax=ao[1],ao[2]
 if k[ak]and not l5[ak]and(self.near[m]or 0)<1.5 then
 l5[ak]=true
-tY[m]=ak
+tZ[m]=ak
 _a(ac,_c(ax,e.name or"them"))
 end
 end
@@ -17270,7 +17270,7 @@ end)
 local ao=av and E7[_d(av)]
 if ao and not l5["idle:".._d(av)]and(self.near[m]or 0)<1.5 then
 l5["idle:".._d(av)]=true
-tY[m]=_d(av)
+tZ[m]=_d(av)
 _a(ac,_c(ao[1],e.name or"them"))
 end
 end
@@ -17295,7 +17295,7 @@ while#ac>5 do
 _u(ac)
 end
 self.list=ac
-self.checks=tY
+self.checks=tZ
 if self.Notify and bT.Alerts and#bf==0 and ac[1]and _g()-(ab.WagonStart or 0)>6 and not self.said[ac[1]]then
 self.said[ac[1]]=true
 if not self.said._n or self.said._n<2 then
@@ -17313,7 +17313,7 @@ local cH={
 Claim=dh.lobby and dh.lobby.Claim==true,Spin=dh.lobby and dh.lobby.Spin==true,
 Chest=dh.lobby and dh.lobby.Chest==true,Gifts=dh.lobby and dh.lobby.Gifts==true,
 Group=dh.lobby and dh.lobby.Group==true,Keep=(dh.lobby and _s(dh.lobby.Keep))or 500,
-at={},pressed=_r({},{__mode="k"}),found={},groupDone=false,
+at={},pressed=_q({},{__mode="k"}),found={},groupDone=false,
 }
 aa.Lobby=cH
 local Nc={"quest","reward","daily","weekly","christmas","xmas","advent","calendar","gift","present","event",
@@ -17346,9 +17346,9 @@ a=a.Parent
 end
 return _h(aV,"/")
 end
-local function jS(s,ec,eU)
+local function jS(s,ec,eV)
 for _,w in U(ec)do
-if _b(s,eU and w or _m(w),1,true)then
+if _b(s,eV and w or _m(w),1,true)then
 return w
 end
 end
@@ -17383,7 +17383,7 @@ end
 end
 return aw
 end
-local function n5(b,aK)
+local function n6(b,aK)
 if cH.pressed[b]and _g()-cH.pressed[b]<6 then
 return false
 end
@@ -17392,12 +17392,12 @@ _j(aa.Tap.press,b)
 bh:Add("game",_c("Lobby: %s (%s)",aK,b:GetFullName()))
 return true
 end
-local we={"total","earned","lifetime","spent","gained","run","bonus","per","multi","max","best"}
+local wf={"total","earned","lifetime","spent","gained","run","bonus","per","multi","max","best"}
 function cH.balance(il)
 local yO,dJ
 local function gu(ah,v)
 local n=_m(ah)
-if _z(v)~="number"or not _b(n,il,1,true)or jS(n,we)then
+if _z(v)~="number"or not _b(n,il,1,true)or jS(n,wf)then
 return
 end
 if n==il or n==il.."s"then
@@ -17469,34 +17469,34 @@ return
 end
 self.at.scan=ad
 local ac=ES()
-local tX={}
+local tY={}
 for _,b in U(ac)do
 local ji=_o(jc(b),"^%s*(.-)%s*$","%1")
 local cj=yV(b)
 local Jr=jS(cj,Nc)~=nil
 if self.Claim and Jr and Kv[ji]and b.Active~=false and not GN(b)then
-n5(b,"claimed "..ji)
+n6(b,"claimed "..ji)
 elseif self.Spin and(_b(cj,"spin",1,true)or _b(cj,"wheel",1,true))and _b(ji,"SPIN",1,true)
 and not GN(b)and(_b(ji,"FREE",1,true)or zt()>0)then
-n5(b,"spun the wheel")
+n6(b,"spun the wheel")
 elseif self.Chest and(_b(cj,"chest",1,true)or _b(cj,"crate",1,true)or _b(cj,"lootbox",1,true)
 or _b(cj,"present",1,true))and(ji=="OPEN"or ji=="UNLOCK"or _b(ji,"^OPEN")or _b(ji,"^BUY"))and not GN(b)then
 local aU=b.Parent
 local Fp,fO=D8(aU or b)
 if Fp then
-_a(tX,{b=b,price=Fp,cur=fO})
+_a(tY,{b=b,price=Fp,cur=fO})
 end
 end
 end
-if self.Chest and#tX>0 and(not self.at.chest or ad-self.at.chest>10)then
-_t(tX,function(a,b)
+if self.Chest and#tY>0 and(not self.at.chest or ad-self.at.chest>10)then
+_t(tY,function(a,b)
 return a.price>b.price
 end)
-for _,c in U(tX)do
+for _,c in U(tY)do
 local M1=cH.balance(c.cur)or 0
 if M1-c.price>=self.Keep then
 self.at.chest=ad
-n5(c.b,_c("opened the best chest it could afford (%d %s)",c.price,c.cur))
+n6(c.b,_c("opened the best chest it could afford (%d %s)",c.price,c.cur))
 break
 end
 end
@@ -17543,8 +17543,8 @@ local ok,at=_j(function()
 return af:GetAttributes()
 end)
 for k,v in _f(ok and at or{})do
-if jS(_m(k),ec)or _z(v)==_Z and _q(v,1,1)=="{"then
-b4(_c("Attribute  %s = %s",k,_q(_d(v),1,80)))
+if jS(_m(k),ec)or _z(v)==_Z and _r(v,1,1)=="{"then
+b4(_c("Attribute  %s = %s",k,_r(_d(v),1,80)))
 end
 end
 _t(aw)
@@ -17556,7 +17556,7 @@ local ok,at=_j(function()
 return af:GetAttributes()
 end)
 for k,v in _f(ok and at or{})do
-if _z(v)==_Z and _q(v,1,1)=="{"then
+if _z(v)==_Z and _r(v,1,1)=="{"then
 local K6,t=_j(b9.JSONDecode,b9,v)
 if K6 and _z(t)==_V and _z(t.List)==_V then
 _a(aG,"<b>"..k.."</b>")
@@ -17569,9 +17569,9 @@ end
 end
 return#aG>0 and _h(aG,"\n")or"No quests loaded yet (they show in the lobby)."
 end
-local qX="https://raw.githubusercontent.com/mapleleaf27/anomaly-hub/main/hub.lua"
+local qY="https://raw.githubusercontent.com/mapleleaf27/anomaly-hub/main/hub.lua"
 local AL={on=dh.alV~=2 or dh.autoload~=false,queued=false,
-url=(_z(dh.loaderUrl)==_Z and dh.loaderUrl~=""and not _b(dh.loaderUrl,"kAMm4v85",1,true)and not _b(dh.loaderUrl,"NAG9jPzD",1,true))and dh.loaderUrl or qX}
+url=(_z(dh.loaderUrl)==_Z and dh.loaderUrl~=""and not _b(dh.loaderUrl,"kAMm4v85",1,true)and not _b(dh.loaderUrl,"NAG9jPzD",1,true))and dh.loaderUrl or qY}
 local lL="if game.GameId == 10774254581 or game.GameId == 10779792441 then "
 local Di="local okS, sF = pcall(readfile, '"..X.SETTINGS_FILE.."') "
 .."if not (okS and type(sF) == 'string' and string.find(sF, '\"autoload\":false', 1, true)) then\n"
@@ -17619,7 +17619,7 @@ AL.queued=false
 end
 end))
 end)
-local rT
+local rU
 local function EO()
 return{
 auto=aa.Auto,
@@ -17631,7 +17631,7 @@ lobby={Claim=cH.Claim,Spin=cH.Spin,Chest=cH.Chest,Gifts=cH.Gifts,Group=cH.Group,
 ui={win=am.GetLayout and am:GetLayout()or nil,hud=am.udim and am.udim(c7.Frame.Position)or nil},
 gameSignalsOnly=ab.GameSignalsOnly,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
 tokOn=aa.Tok.On,tokResearch=aa.Tok.Research,recOn=ai.Rec.On,
-autoload=AL.on,alV=2,loaderUrl=(AL.url~=""and AL.url~=qX)and AL.url or nil,afk=X.afkOn==true,reconnect=aa.Reconnect and aa.Reconnect.on==true,
+autoload=AL.on,alV=2,loaderUrl=(AL.url~=""and AL.url~=qY)and AL.url or nil,afk=X.afkOn==true,reconnect=aa.Reconnect and aa.Reconnect.on==true,
 }
 end
 local function fC()
@@ -17639,8 +17639,8 @@ if not(X.writefile and aa.Auto)then
 return
 end
 local ok,bx=_j(b9.JSONEncode,b9,EO())
-if ok and bx~=rT then
-rT=bx
+if ok and bx~=rU then
+rU=bx
 _j(X.writefile,X.SETTINGS_FILE,bx)
 end
 end
@@ -17700,7 +17700,7 @@ local Ex=X.extrasTab
 if Ex then
 Ex:CreateSection("Auto-load in every new server")
 local xI=Ex:CreateParagraph({Title="Auto-load",Content="Off"})
-local function qL()
+local function qM()
 local db=AL.loader()
 if not AL.on then
 return"Off"
@@ -17717,7 +17717,7 @@ if v then
 AL.queue()
 end
 _j(fC)
-xI:Set({Title="Auto-load",Content=qL()})
+xI:Set({Title="Auto-load",Content=qM()})
 end})
 Ex:CreateInput({Name="Link to your copy of the hub (raw)",CurrentValue=AL.url,PlaceholderText="https://.../raw (optional)",Callback=function(ax)
 ax=_o(ax or"","%s","")
@@ -17728,7 +17728,7 @@ end
 AL.url,AL.queued=ax,false
 AL.queue()
 _j(fC)
-xI:Set({Title="Auto-load",Content=qL()})
+xI:Set({Title="Auto-load",Content=qM()})
 end})
 Ex:CreateButton({Name="Save it so auto-load always works (writes FindTheAnomalyHub.lua)",Callback=function()
 if not(AL.url~=""and X.writefile)then
@@ -17758,23 +17758,23 @@ _a(aj,aF.Heartbeat:Connect(function()
 if(cH.alAt or 0)+2<_g()then
 cH.alAt=_g()
 _j(function()
-xI:Set({Title="Auto-load",Content=qL()})
+xI:Set({Title="Auto-load",Content=qM()})
 end)
 end
 end))
 end
-local cI,qZ=0,0
+local cI,q1=0,0
 _a(aj,aF.Heartbeat:Connect(function(dt)
-cI,qZ=cI+dt,qZ+dt
+cI,q1=cI+dt,q1+dt
 if cI<.5 then
 return
 end
-local uJ=cI
+local uK=cI
 cI=0
-_j(jz.Tick,jz,uJ)
+_j(jz.Tick,jz,uK)
 _j(cH.Tick,cH)
-if qZ>=3 then
-qZ=0
+if q1>=3 then
+q1=0
 _j(function()
 DT:Set({Title="Tips",Content=#jz.list>0 and _h(jz.list,"\n")or"Nothing to add: keep watching."})
 end)
@@ -17828,8 +17828,8 @@ end
 aP=aP.Parent
 end
 end))
-_a(aj,a7.InputBegan:Connect(function(ce,mZ)
-if mZ or not ab.Enabled then
+_a(aj,a7.InputBegan:Connect(function(ce,m1)
+if m1 or not ab.Enabled then
 return
 end
 if ce.UserInputType==Enum.UserInputType.MouseButton1 or ce.UserInputType==Enum.UserInputType.Touch then
@@ -17842,7 +17842,7 @@ local ok,ht=ai:Load()
 if ok then
 am:Notify({Title="Brain loaded",Content=_c("Welcome back. Restored learning from %d wagons.",ai.stats.wagons),Duration=4})
 b8()
-e1()
+e2()
 elseif ht~="files unsupported"and ht~="no saved brain"then
 am:Notify({Title="Saved brain not loaded",Content=_d(ht),Duration=4})
 end
@@ -17886,7 +17886,7 @@ end
 local function ev()
 return aa.event or"Off"
 end
-local function oj(x,a,b)
+local function oo(x,a,b)
 return _e(a,_l(b,x))
 end
 local function r3(v)
@@ -17910,9 +17910,9 @@ local AB,fj={},{}
 _j(function()
 for _,a in U((aa.RS or game:GetService("ReplicatedStorage")):GetDescendants())do
 if a:IsA("Animation")then
-if _q(a.Name,1,4)=="Act_"then
-AB[a.AnimationId]=_q(a.Name,5)
-elseif _q(a.Name,1,5)=="Idle_"then
+if _r(a.Name,1,4)=="Act_"then
+AB[a.AnimationId]=_r(a.Name,5)
+elseif _r(a.Name,1,5)=="Idle_"then
 fj[a.AnimationId]=true
 end
 end
@@ -17921,7 +17921,7 @@ end)
 for id,nm in _f(aa.ACT or{})do
 AB[id]=AB[id]or nm
 end
-local uw={FaintL=0,FaintR=0,LeanL=0,LeanR=0,Stand=1}
+local ux={FaintL=0,FaintR=0,LeanL=0,LeanR=0,Stand=1}
 local kg={Chaser=true,Crawler=true}
 local Dh={
 FollowerUp="Waiting to lunge (The Ambush)",SipForever="Drinks without stopping (Bottomless Cup)",CupFlip="Cup held upside down (Upside Cup)",
@@ -17929,7 +17929,7 @@ NoReflection="No reflection in the window (No Reflection)",ReflectAnim="Reflecti
 ReflectFace="A face in the window that isn't theirs (Glass Face)",NoFaceMirror="Reflection shows a face on the back of the head (Back of the Head)",
 }
 local hy={BoneCrack="Bones crack",Whisper="Whispers when nobody is talking (The Murmur)",GlitchStinger="Makes a glitch sound"}
-local qV={Frozen=true,Mannequins=true}
+local qW={Frozen=true,Mannequins=true}
 local eH={Head=true,UpperTorso=true,LowerTorso=true,LeftUpperArm=true,LeftLowerArm=true,LeftHand=true,RightUpperArm=true,RightLowerArm=true,RightHand=true,
 LeftUpperLeg=true,LeftLowerLeg=true,LeftFoot=true,RightUpperLeg=true,RightLowerLeg=true,RightFoot=true}
 local function bZ(n)
@@ -17991,7 +17991,7 @@ l.np,l.nn=_s(l.np)or 0,_s(l.nn)or 0
 O.learn=l
 end
 for k,v in _f(O.bl)do
-if _q(k,1,1)=="#"and _z(v)=="number"then
+if _r(k,1,1)=="#"and _z(v)=="number"then
 O.normals=O.normals+v
 end
 end
@@ -18038,7 +18038,7 @@ return p+(_s(oe[1])or 0),n+(_s(oe[2])or 0),aI.np+O.learn.np,aI.nn+O.learn.nn
 end
 return p,n,aI.np,aI.nn
 end
-local function q2(a,b)
+local function q3(a,b)
 local x,y=_z(a)==_V and a or nil,_z(b)==_V and b or nil
 if not(x or y)then
 return nil
@@ -18085,8 +18085,8 @@ reach={"hi",.05,function()return"Arm reaches too far (Long Reach)"end},
 chest={"lo",.05,function()return"Hand inside the body (Through and Through)"end},
 prophand={"hi",.1,function(p)
 local n=_m(p)
-local eW=_b(n,"book",1,true)or _b(n,"paper",1,true)or _b(n,"news",1,true)or _b(n,"page",1,true)
-return(_i(p,"^[^/]+")or p)..(eW and" not in the hands (Weightless Read)"or" not in the hands")
+local eX=_b(n,"book",1,true)or _b(n,"paper",1,true)or _b(n,"news",1,true)or _b(n,"page",1,true)
+return(_i(p,"^[^/]+")or p)..(eX and" not in the hands (Weightless Read)"or" not in the hands")
 end},
 dwell={"hi",.5,function(p)
 local n=_m(p)
@@ -18132,7 +18132,7 @@ Jl=Jl or v
 if C.cfg.motionGuard and BL.LAGGY[_i(f,"^[^:]+")]and BL.lag()then
 return
 end
-if(f=="reach"or _q(f,1,5)=="grip:")and s.m and(_s(s.m:GetAttribute("GestureUntil"))or 0)>(_v.DistributedGameTime or 0)then
+if(f=="reach"or _r(f,1,5)=="grip:")and s.m and(_s(s.m:GetAttribute("GestureUntil"))or 0)>(_v.DistributedGameTime or 0)then
 return
 end
 local e=s.f[f]
@@ -18155,12 +18155,12 @@ local av=_d(s.idle)
 local n=0
 for f,e in _f(s.f)do
 if f~="shrinkwait"then
-local iB,oW=BL.limits(s.idle,f)
+local iB,oX=BL.limits(s.idle,f)
 local kd=BL.kind[_i(f,"^[^:]+")]
-local jQ=not iB or((not kd or kd[1]=="lo"or e[1]<=iB)and(not kd or kd[1]=="hi"or e[2]>=oW))
+local jQ=not iB or((not kd or kd[1]=="lo"or e[1]<=iB)and(not kd or kd[1]=="hi"or e[2]>=oX))
 if jQ then
 local k=BL.key(av,f)
-for _,kk in U(_q(k,1,1)~="*"and{k,"*|"..f}or{k})do
+for _,kk in U(_r(k,1,1)~="*"and{k,"*|"..f}or{k})do
 local b=BL.d[kk]or{hi={},lo={}}
 BL.d[kk]=b
 _a(b.hi,r3(e[1]))
@@ -18182,7 +18182,7 @@ end
 function BL.learn(s)
 local av=_d(s.idle)
 BL.sawFor(s)
-local function sU(k,e)
+local function sV(k,e)
 local b=BL.d[k]or{hi={},lo={}}
 BL.d[k]=b
 _a(b.hi,r3(e[1]))
@@ -18195,13 +18195,13 @@ end
 for f,e in _f(s.f)do
 if f~="shrinkwait"or s.ateAt then
 local k=BL.key(av,f)
-sU(k,e)
-if _q(k,1,1)~="*"then
-sU("*|"..f,e)
+sV(k,e)
+if _r(k,1,1)~="*"then
+sV("*|"..f,e)
 end
 local pi=BL.POSE[_i(f,"^[^:]+")]and BL.poseIdle(s)
 if pi then
-sU(BL.key(pi,f),e)
+sV(BL.key(pi,f),e)
 end
 end
 end
@@ -18219,10 +18219,10 @@ local bq=xF(k)
 local hi,lo
 local hZ=BL.MOTION[_i(f,"^[^:]+")]
 local HD=C.cfg.fastBL
-if bq and#bq.hi>=(_q(k,1,1)=="*"and(HD and 8 or 10)or(HD and(hZ and 6 or 4)or 5))then
+if bq and#bq.hi>=(_r(k,1,1)=="*"and(HD and 8 or 10)or(HD and(hZ and 6 or 4)or 5))then
 hi,lo=_K(bq.hi),_K(bq.lo)
 else
-if _q(k,1,1)~="*"and not(bq and#bq.hi>0)then
+if _r(k,1,1)~="*"and not(bq and#bq.hi>0)then
 return
 end
 local b=xF("*|"..f)
@@ -18230,7 +18230,7 @@ if not b or#b.hi<(HD and(hZ and 14 or 10)or 15)then
 return
 end
 hi,lo=_K(b.hi),_K(b.lo)
-if bq and _q(k,1,1)~="*"then
+if bq and _r(k,1,1)~="*"then
 for i=1,#bq.hi do
 hi[#hi+1],lo[#lo+1]=bq.hi[i],bq.lo[i]
 end
@@ -18255,7 +18255,7 @@ local hk=(C.cfg.hardBL and aa.hard()and not hZ)and .5 or 1
 return iA+_e(.25*hk*(iA-Cs),.1*hk*_k(iA),kU),iz-_e(.25*hk*(B9-iz),.1*hk*_k(iz),kU),iA
 end
 local wl={a=true,snd=true,face=true,img=true}
-local function mT(t,av)
+local function mU(t,av)
 local p,n,NP,NN=DR(t)
 local ak=_i(t,"^(%w+):")
 if p==0 and n==0 then
@@ -18265,16 +18265,16 @@ end
 local _,Jf=F3()
 return Jf>=25 and 1 or 0
 end
-local w=oj(math.log(((p+.5)/(NP+1))/((n+.5)/(NN+1))),-3,4)
+local w=oo(math.log(((p+.5)/(NP+1))/((n+.5)/(NN+1))),-3,4)
 if w>0 then
 w=w*_l(1,(p+n)/4)
 if wl[ak]and av then
 local ic=aI.idl and aI.idl[_d(av)]
-local FF=q2(ic,O.learn and O.learn.idl[_d(av)])
+local FF=q3(ic,O.learn and O.learn.idl[_d(av)])
 local nI=FF and FF[2]or 0
 local ti=aI.it and aI.it[_d(av).."|"..t]
 if ti and ti[2]>0 then
-w=_l(w,oj(math.log(((ti[1]+.5)/((ic and ic[1]or 0)+1))/((ti[2]+.5)/((ic and ic[2]or 0)+1))),-3,4))
+w=_l(w,oo(math.log(((ti[1]+.5)/((ic and ic[1]or 0)+1))/((ti[2]+.5)/((ic and ic[2]or 0)+1))),-3,4))
 end
 if nI<3 then
 w=w*nI/3
@@ -18289,7 +18289,7 @@ local cT=FZ(_d(s.idle))
 local shared=s.car and C.carTok and C.carTok[s.car]
 for t in _f(s.tok)do
 local sn=_i(t,"^snd:(.+)")
-local w=_q(t,1,2)~="i:"and not(sn and cT[sn])and mT(t,s.idle)or 0
+local w=_r(t,1,2)~="i:"and not(sn and cT[sn])and mU(t,s.idle)or 0
 if w>0 and shared and(shared[t]or 0)>=2 then
 w=(shared[t]or 0)>=3 and 0 or w*.3
 end
@@ -18302,9 +18302,9 @@ end
 end
 return L,ag
 end
-local function f6()
+local function f7()
 local np=F3()
-return C.Learn and oj(C.cfg.fastLearn and np/5 or(np-2)/8,0,1)or 0
+return C.Learn and oo(C.cfg.fastLearn and np/5 or(np-2)/8,0,1)or 0
 end
 local function lV(s,t)
 local ak,v=_i(t,"^(%w+):(.*)$")
@@ -18329,35 +18329,35 @@ return"the game sent '"..(_i(v,"^[^:]+")or v).."' about it only"
 end
 return t
 end
-local function ue(t)
+local function uf(t)
 local id=_i(t,"^img:rbxthumb://.-[?&]id=(%d+)")
 if id then
 return"img:avatar:"..(_s(id)==LP.UserId and"self"or"other")
 end
 return t
 end
-local function cu(au,av)
+local function cv(au,av)
 if not C.Learn then
 return 1
 end
-local ki=av and q2(aI.ki and aI.ki[_d(av).."|"..au],O.learn and O.learn.ki[_d(av).."|"..au])
-local ic=av and q2(aI.idl and aI.idl[_d(av)],O.learn and O.learn.idl[_d(av)])
+local ki=av and q3(aI.ki and aI.ki[_d(av).."|"..au],O.learn and O.learn.ki[_d(av).."|"..au])
+local ic=av and q3(aI.idl and aI.idl[_d(av)],O.learn and O.learn.idl[_d(av)])
 if ki and ic and ki[2]>=2 then
-return oj(((ki[1]+.5)/(ic[1]+1))/((ki[2]+.5)/(ic[2]+1))/2,0,1)
+return oo(((ki[1]+.5)/(ic[1]+1))/((ki[2]+.5)/(ic[2]+1))/2,0,1)
 end
 local p,n,NP,NN=DR("k:"..au)
 if n<2 then
 return 1
 end
-return oj(((p+.5)/(NP+1))/((n+.5)/(NN+1))/2,0,1)
+return oo(((p+.5)/(NP+1))/((n+.5)/(NN+1))/2,0,1)
 end
-C.ruleTrust=cu
+C.ruleTrust=cv
 function C.Muted()
 local t,aC={},{}
 for _,hV in U({aI.tok,O.learn and O.learn.tok or{}})do
 for tk in _f(hV)do
 local k=_i(tk,"^k:(.+)")
-if k and not aC[k]and cu(k)<.5 then
+if k and not aC[k]and cv(k)<.5 then
 aC[k]=true
 t[#t+1]=(aI.why and aI.why[k])or(O.learn and O.learn.why and O.learn.why[k])or k
 end
@@ -18365,20 +18365,20 @@ end
 end
 return t
 end
-local function kz(dN,f3)
+local function kz(dN,f4)
 aI.why,aI.ki,aI.idl=aI.why or{},aI.ki or{},aI.idl or{}
 aI.it=aI.it or{}
-local f9={}
-if dN and#f3>=2 then
+local ga={}
+if dN and#f4>=2 then
 for t in _f(dN.tok)do
 local c=0
-for _,n in U(f3)do
+for _,n in U(f4)do
 if n.tok[t]then
 c=c+1
 end
 end
-if c*2>=#f3 then
-f9[t]=true
+if c*2>=#f4 then
+ga[t]=true
 end
 end
 end
@@ -18388,7 +18388,7 @@ local ic=aI.idl[av]or{0,0}
 aI.idl[av]=ic
 ic[i]=ic[i]+1
 for t in _f(s.tok)do
-if i==2 or not f9[t]then
+if i==2 or not ga[t]then
 local e=aI.tok[t]or{0,0}
 aI.tok[t]=e
 e[i]=e[i]+1
@@ -18418,7 +18418,7 @@ local nm=cs and(as.caseSeenAt or 0)>=(aa.elimAt or _A)-1 and cs.name
 if nm then
 aI.cname=aI.cname or{}
 for t in _f(dN.tok)do
-if _q(t,1,2)~="i:"and not f9[t]then
+if _r(t,1,2)~="i:"and not ga[t]then
 local ao=aI.cname[t]or{}
 aI.cname[t]=ao
 ao[nm]=(ao[nm]or 0)+1
@@ -18426,7 +18426,7 @@ end
 end
 end
 end
-for _,s in U(f3)do
+for _,s in U(f4)do
 b4(s,2)
 aI.nn=aI.nn+1
 end
@@ -18437,7 +18437,7 @@ local s=bf[m]
 if s and not aa.Rules.Key(m,au,aK)then
 return
 end
-if s and not s.settled and _q(au,1,4)~="attr"and au~="swap"and au~="lunch"and _q(au,1,5)~="prop:"and _q(au,1,4)~="val:"and au~="sndsure"and au~="name"and not(BL.FIRST[au]or BL.STATIC[_i(au,"^bl:([^:]+)")or""])then
+if s and not s.settled and _r(au,1,4)~="attr"and au~="swap"and au~="lunch"and _r(au,1,5)~="prop:"and _r(au,1,4)~="val:"and au~="sndsure"and au~="name"and not(BL.FIRST[au]or BL.STATIC[_i(au,"^bl:([^:]+)")or""])then
 return
 end
 if s and not s.dead then
@@ -18524,12 +18524,12 @@ end
 for f,e in _f(s.f)do
 local kn,lE=_i(f,"^([^:]+):?(.*)$")
 local ak=BL.kind[kn]
-local iB,oW,iA=BL.limits(s.idle,f)
+local iB,oX,iA=BL.limits(s.idle,f)
 local pi=iB and BL.POSE[kn]and BL.poseIdle(s)
 if pi then
 local hA,lA,hm=BL.limits(pi,f)
 if hA then
-iB,oW,iA=_e(iB,hA),_l(oW,lA),_e(iA,hm)
+iB,oX,iA=_e(iB,hA),_l(oX,lA),_e(iA,hm)
 elseif#((xF(BL.key(s.idle,f))or{hi={}}).hi)<12 then
 iB=nil
 end
@@ -18539,14 +18539,14 @@ iB=nil
 end
 if ak and iB and not(kn=="dwell"and iA>=10)and not(JN and not BL.STATIC[kn])then
 local w1=ak[1]~="lo"and e[1]>iB
-local wZ=ak[1]~="hi"and e[2]<oW
+local wZ=ak[1]~="hi"and e[2]<oX
 local fl=BL.FLOOR[kn]
 if fl then
 w1=w1 and(fl.hi==nil or e[1]>fl.hi)
 wZ=wZ and(fl.lo==nil or e[2]<fl.lo)
 end
 local kI=w1 or wZ
-if kI and kn=="grip"and _e(e[1]-iB,oW-e[2])<.3 then
+if kI and kn=="grip"and _e(e[1]-iB,oX-e[2])<.3 then
 kI=false
 end
 s.blh=s.blh or{}
@@ -18568,7 +18568,7 @@ local aD=ak[3](lE)
 if(kn=="faceup"or kn=="faceturn")and s.headCase then
 aD=s.headCase
 end
-if(kn=="grip"and _q(lE,1,3)=="Pen")or(kn=="reach"and e[1]>1.0)then
+if(kn=="grip"and _r(lE,1,3)=="Pen")or(kn=="reach"and e[1]>1.0)then
 cy(s,aD)
 aL(m,"bl:"..f,5,aD)
 else
@@ -18586,8 +18586,8 @@ end
 end
 end
 end
-C.gone=_r({},{__mode="k"})
-local function sB(m)
+C.gone=_q({},{__mode="k"})
+local function sC(m)
 local s=bf[m]
 if s then
 s.goneAt=_g()
@@ -18603,7 +18603,7 @@ end
 bf[m]=nil
 end
 end
-local function qG(d,m)
+local function qH(d,m)
 return d:IsA(_T)and eH[d.Name]and d.Parent==m
 end
 local function i1(d)
@@ -18612,7 +18612,7 @@ end
 local function h8(m)
 return m:GetAttribute(_3)=="Dead"
 end
-local function nT(m)
+local function nU(m)
 if bf[m]or not m:IsA(_Y)or not m:FindFirstChildOfClass("Humanoid")then
 return
 end
@@ -18636,12 +18636,12 @@ b0=d.C0
 return
 end
 local _,gO=(b0:Inverse()*d.C0):ToAxisAngle()
-local lO,cv=_C(gO),(b0.Position-d.C0.Position).Magnitude
+local lO,cq=_C(gO),(b0.Position-d.C0.Position).Magnitude
 s.swing=s.swing or{}
 s.swing[d.Name]=_e(s.swing[d.Name]or 0,lO)
 s.cur=s.cur or{}
 s.cur[d.Name]=d.C0.Position.Y+select(2,d.C0:ToEulerAnglesXYZ())
-if qV[ev()]then
+if qW[ev()]then
 if not s.frzSecs or s.frzAt~=aa.eventAt then
 s.frzAt,s.frzSecs=aa.eventAt,{}
 end
@@ -18657,14 +18657,14 @@ end
 return
 end
 BL.obs(s,"swing:"..d.Name,lO)
-BL.obs(s,"c0off:"..d.Name,cv)
+BL.obs(s,"c0off:"..d.Name,cq)
 s.tw=s.tw or{}
 local j=s.tw[d.Name]or{last=lO,dir=0,flips={}}
 s.tw[d.Name]=j
 local dd=lO-j.last
 if _k(dd)>.5 then
-local rb=dd>0 and 1 or-1
-if j.dir~=0 and rb~=j.dir then
+local re=dd>0 and 1 or-1
+if j.dir~=0 and re~=j.dir then
 local ad=_g()
 _a(j.flips,ad)
 while j.flips[1]and ad-j.flips[1]>2 do
@@ -18672,10 +18672,10 @@ _u(j.flips,1)
 end
 BL.obs(s,"flips:"..d.Name,#j.flips)
 end
-j.dir,j.last=rb,lO
+j.dir,j.last=re,lO
 end
 end)
-elseif qG(d,m)then
+elseif qH(d,m)then
 local sz,tr=d.Size,d.Transparency
 c(d:GetPropertyChangedSignal("Size"),function()
 if _k(d.Size.Magnitude-sz.Magnitude)/sz.Magnitude>.04 then
@@ -18740,7 +18740,7 @@ elseif d:IsA(_T)and d.Name~=_U then
 local sz=d.Size
 c(d:GetPropertyChangedSignal("Size"),function()
 if d.Size.Magnitude>sz.Magnitude*1.03 then
-if d:FindFirstAncestor("Bag")or _q(d.Name,1,3)=="Bag"then
+if d:FindFirstAncestor("Bag")or _r(d.Name,1,3)=="Bag"then
 cy(s,"Bag breathes (Breathing Luggage)")
 aL(m,"bagbreath",5,"Bag breathes (Breathing Luggage)")
 else
@@ -18769,23 +18769,23 @@ end
 elseif d:IsA("Decal")and i1(d)then
 s.tok["face:".._d(d.Texture)]=true
 C.faceSeen=C.faceSeen or{}
-local fs=C.faceSeen[_d(d.Texture)]or _r({},{__mode="k"})
+local fs=C.faceSeen[_d(d.Texture)]or _q({},{__mode="k"})
 C.faceSeen[_d(d.Texture)]=fs
 fs[m]=true
 local tr=d.Transparency
 local function jY(Gh)
-local mP=_d(d.Texture)
-local aC=C.faceSeen[mP]or _r({},{__mode="k"})
-C.faceSeen[mP]=aC
+local mQ=_d(d.Texture)
+local aC=C.faceSeen[mQ]or _q({},{__mode="k"})
+C.faceSeen[mQ]=aC
 aC[m]=true
-C.faceFlick=C.faceFlick or _r({},{__mode="k"})
+C.faceFlick=C.faceFlick or _q({},{__mode="k"})
 local at=_g()
 C.faceFlick[m]=at
 _H(.8,function()
 if s.hit or s.dead or(aa.W[m]and aa.W[m].hit)or h8(m)or ev()~="Off"then
 return
 end
-local ay,oa=0,0
+local ay,oc=0,0
 if Gh then
 for o in _f(C.faceSeen[_d(d.Texture)]or{})do
 if o~=m and o.Parent and bf[o]and bf[o].car==s.car then
@@ -18795,10 +18795,10 @@ end
 end
 for o,t in _f(C.faceFlick)do
 if o~=m and _k(t-at)<2 and o.Parent and bf[o]and bf[o].car==s.car then
-oa=oa+1
+oc=oc+1
 end
 end
-if ay<2 and oa<2 then
+if ay<2 and oc<2 then
 aL(m,"face",2,"Face changes")
 end
 end)
@@ -18813,7 +18813,7 @@ jY(true)
 end)
 end
 end
-s.hs=_r({},{__mode="k"})
+s.hs=_q({},{__mode="k"})
 local function fc(io)
 if s.hs[io]then
 return
@@ -18853,21 +18853,21 @@ local function iC()
 if s.dead or s.hit or h8(m)then
 return
 end
-local aC,o2,nX={},0,0
+local aC,o3,nY={},0,0
 for _,p in U(m:GetDescendants())do
 if p:IsA(_T)and p.Name~=_U then
 if eH[p.Name]then
 aC[p.Name]=(aC[p.Name]or 0)+1
 if aC[p.Name]>1 then
-o2=o2+1
+o3=o3+1
 end
 end
 if p.Transparency>.05 and p.Transparency<.95 then
-nX=nX+1
+nY=nY+1
 end
 end
 end
-if(o2>=2 or nX>=3)and ev()=="Off"then
+if(o3>=2 or nY>=3)and ev()=="Off"then
 cy(s,"See-through copies on the body")
 aL(m,"ghostcopies",5,"See-through copies on the body")
 end
@@ -18935,20 +18935,20 @@ if q:IsA(_T)and q.Name==d.Name then
 dF=dF+1
 end
 end
-local rH=(_q(d.Name,1,4)=="Left"and("Right".._q(d.Name,5)))or(_q(d.Name,1,5)=="Right"and("Left".._q(d.Name,6)))or nil
-local dJ=rH and m:FindFirstChild(rH)
-local p3=_m((_o((_o(d.Name,"^Left","")):gsub("^Right",""),"(%l)(%u)","%1 %2")))
+local rI=(_r(d.Name,1,4)=="Left"and("Right".._r(d.Name,5)))or(_r(d.Name,1,5)=="Right"and("Left".._r(d.Name,6)))or nil
+local dJ=rI and m:FindFirstChild(rI)
+local p4=_m((_o((_o(d.Name,"^Left","")):gsub("^Right",""),"(%l)(%u)","%1 %2")))
 if dF>1 or not eH[d.Name]then
 aL(m,"part",3,"Grows an extra limb (Extra Hand)")
 elseif dJ and dJ~=d and dJ:IsA(_T)and _k(d.Size.Magnitude-dJ.Size.Magnitude)/_e(d.Size.Magnitude,dJ.Size.Magnitude)>.05 then
-aL(m,"uneven",3,"One "..p3.." is longer than the other"..((_b(p3,"arm",1,true)or _b(p3,"hand",1,true))and" (Long Reach)"or" (Uneven)"))
+aL(m,"uneven",3,"One "..p4.." is longer than the other"..((_b(p4,"arm",1,true)or _b(p4,"hand",1,true))and" (Long Reach)"or" (Uneven)"))
 else
 aL(m,"swappart",2,"Its ".._m(d.Name).." was swapped")
 end
 end)
 end
 end)
-local function uH()
+local function uI()
 for k,aK in _f(Dh)do
 local on=m:GetAttribute(k)and not s.dead
 if on and k=="FollowerUp"then
@@ -18985,7 +18985,7 @@ aL(m,"nowatch",5,s.sure)
 end
 end
 _H(1.5,fD)
-uH()
+uI()
 c(m.AttributeChanged,function(k)
 local v=m:GetAttribute(_3)
 if k==_3 then
@@ -19004,12 +19004,12 @@ s.sure="Switched from ".._d(s.idle).." to ".._d(v).." (Idle Swap)"
 aL(m,"swap",5,s.sure)
 end
 elseif Dh[k]then
-_H(.4,uH)
+_H(.4,uI)
 end
 end)
 c(m.AncestryChanged,function()
 if not m:IsDescendantOf(_v)then
-task.defer(sB,m)
+task.defer(sC,m)
 end
 end)
 s.dead=h8(m)
@@ -19038,7 +19038,7 @@ return p>=4 and p>=8*n and p/(NP+1)>=.04
 end
 local function By(s)
 for t in _f(s.tok)do
-if _q(t,1,2)~="i:"and k3(t)then
+if _r(t,1,2)~="i:"and k3(t)then
 return t
 end
 end
@@ -19052,7 +19052,7 @@ C.weak=DN
 local function cU(s)
 local t,ag,bp,iM,sw=0,nil,0,0,0
 for k,iI in _f(s.pts)do
-local v=iI*cu(k,s.idle)
+local v=iI*cv(k,s.idle)
 local wk=C.cfg.weakCap and DN(k)
 if wk and not k3("k:"..k)then
 v=_l(v,1.5)
@@ -19090,10 +19090,10 @@ end
 if s.confirmed or s.sure or s.monster or s.provenT then
 return 100
 end
-local c=f6()
+local c=f7()
 return cU(s)*(1-.6*c)+(s.L or 0)*2*c
 end
-local function s7(t)
+local function s8(t)
 local ao=aI.cname and aI.cname[t]
 local nm,nb,wu=nil,0,0
 for k,v in _f(ao or{})do
@@ -19106,7 +19106,7 @@ if nm and nb>=2 and nb>=.6*wu then
 return nm
 end
 end
-local function o7(s,ax,au)
+local function o8(s,ax,au)
 if not au then
 for k,w in _f(s.whys)do
 if w==ax then
@@ -19115,7 +19115,7 @@ break
 end
 end
 end
-local nm=au and s7("k:"..au)
+local nm=au and s8("k:"..au)
 if not nm then
 return ax
 end
@@ -19124,7 +19124,7 @@ return(_o(ax,"%([^()]+%)%s*$","("..nm..")"))
 end
 return ax.." ("..nm..")"
 end
-local function uz(s)
+local function uA(s)
 if Cq(s)then
 return"The Hitchhiker is in this body right now"
 end
@@ -19132,28 +19132,28 @@ if s.confirmed then
 return"Scanner: ANOMALY"
 end
 if s.sure then
-return o7(s,s.sure)
+return o8(s,s.sure)
 end
 if s.provenT then
-local nm=s7(s.provenT)
+local nm=s8(s.provenT)
 return"Proven in your games · "..lV(s,s.provenT)..(nm and(" ("..nm..")")or"")
 end
 if s.hardProp then
-return o7(s,s.hardProp)
+return o8(s,s.hardProp)
 end
-local c=f6()
+local c=f7()
 local st,ag=cU(s)
-local qH=ag and(s.pts[ag]or 0)*cu(ag,s.idle)or 0
-if c>0 and s.Lbest and(s.L or 0)*2*c>st*(1-.6*c)and(qH<2 or DN(ag))then
-local nm=s7(s.Lbest)
+local qI=ag and(s.pts[ag]or 0)*cv(ag,s.idle)or 0
+if c>0 and s.Lbest and(s.L or 0)*2*c>st*(1-.6*c)and(qI<2 or DN(ag))then
+local nm=s8(s.Lbest)
 return"Learned · "..lV(s,s.Lbest)..(nm and(" ("..nm..")")or"")
 end
-return o7(s,_d(ag and s.whys[ag]or s.why or"odd"),ag)
+return o8(s,_d(ag and s.whys[ag]or s.why or"odd"),ag)
 end
-C.rank,C.whyOf=is,uz
+C.rank,C.whyOf=is,uA
 local function zp()
 for _,m in U(e4())do
-nT(m)
+nU(m)
 local s=bf[m]
 local h=s and m:FindFirstChildOfClass("Humanoid")
 local an=h and h:FindFirstChildOfClass("Animator")
@@ -19188,8 +19188,8 @@ elseif not tr and t.Looped then
 tr=t
 end
 end
-local f7=s.monster or not tr or tr.Speed==0 or(tr.Length or 0)<=0 or(C.cfg.hardView and aa.hard()and _g()-s.t0>2.5)
-if not f7 then
+local f8=s.monster or not tr or tr.Speed==0 or(tr.Length or 0)<=0 or(C.cfg.hardView and aa.hard()and _g()-s.t0>2.5)
+if not f8 then
 local p=tr.TimePosition
 if s.lastTP then
 local dp=p-s.lastTP
@@ -19199,9 +19199,9 @@ end
 s.played=(s.played or 0)+dp
 end
 s.lastTP=p
-f7=(s.played or 0)>=tr.Length
+f8=(s.played or 0)>=tr.Length
 end
-if f7 then
+if f8 then
 s.settled=true
 s.f,s.swing,s.tw,s.spin,s.lastRel,s.movedAt,s.jerk={},nil,nil,nil,nil,nil,nil
 end
@@ -19267,8 +19267,8 @@ elseif ah=="Stand"and ev()=="Off"and A("Phase")=="Watching"then
 cy(s,"Stands up when nobody should")
 aL(m,"aStand",5,"Stands up when nobody should")
 elseif ah then
-aL(m,"a"..ah,uw[ah]or 3,"Tell: "..ah)
-elseif qV[ev()]and _g()-s.t0>2 and tr.IsPlaying and tr.Speed>0 then
+aL(m,"a"..ah,ux[ah]or 3,"Tell: "..ah)
+elseif qW[ev()]and _g()-s.t0>2 and tr.IsPlaying and tr.Speed>0 then
 aL(m,"frz",3,"Moves while everyone is frozen")
 end
 end
@@ -19312,8 +19312,8 @@ local x,y,z=j.Transform:ToEulerAnglesYXZ()
 return _x(_C(x),_C(y),_C(z))
 end
 local function C2(s,f,v)
-local nh=BL.limits(s.idle,f)
-return not nh or v>nh
+local ni=BL.limits(s.idle,f)
+return not ni or v>ni
 end
 local bj=_v.CurrentCamera
 local cD,lT=0,0
@@ -19322,16 +19322,16 @@ local mo=m.Parent and not s.dead and s.mo
 if mo then
 lT=lT+1
 mo.prev=mo.prev or{}
-local be=false
+local a8=false
 for _,j in U(mo.joints)do
 local e=FL(j)
 local p=mo.prev[j.Name]
 if p and(e-p).Magnitude>12 then
-be=true
+a8=true
 end
 mo.prev[j.Name]=e
 end
-if be then
+if a8 then
 cD=cD+1
 end
 end
@@ -19351,7 +19351,7 @@ end
 end
 s.mo=mo
 end
-local ty=0
+local tz=0
 for _,j in U(mo.joints)do
 local e=FL(j)
 if Av[j.Name]then
@@ -19362,7 +19362,7 @@ else
 local d=(e-b0).Magnitude
 BL.obs(s,"pose:"..j.Name,d)
 if(j.Name=="LeftHip"or j.Name=="RightHip")and C2(s,"pose:"..j.Name,d)then
-ty=_e(ty,d)
+tz=_e(tz,d)
 end
 end
 end
@@ -19386,7 +19386,7 @@ if mo.lastNeck then
 local sp=(e-mo.lastNeck).Magnitude
 BL.obs(s,"snap",sp)
 local a0=m:FindFirstChild(_0)
-if sp>25 and a0 and bj and C2(s,"snap",sp)and _C(math.acos(oj(a0.CFrame.LookVector:Dot((bj.CFrame.Position-a0.Position).Unit),-1,1)))<15 then
+if sp>25 and a0 and bj and C2(s,"snap",sp)and _C(math.acos(oo(a0.CFrame.LookVector:Dot((bj.CFrame.Position-a0.Position).Unit),-1,1)))<15 then
 s.snaps=(s.snaps or 0)+1
 if s.snaps>=2 then
 aL(m,"stare",4,"Head snaps toward you (Sudden Stare)")
@@ -19397,7 +19397,7 @@ mo.lastNeck=e
 end
 end
 if m:GetAttribute(_3)=="LegsCrossed"and ev()=="Off"and(m:GetAttribute("GestureUntil")or 0)<=(_v.DistributedGameTime or 0)then
-s.legHits=ty>25 and(s.legHits or 0)+1 or 0
+s.legHits=tz>25 and(s.legHits or 0)+1 or 0
 if s.legHits>=3 then
 aL(m,"legpose",3,"Legs change pose")
 end
@@ -19422,7 +19422,7 @@ end
 end
 end
 local function A7()
-local p6=A("LaneZ")
+local p7=A("LaneZ")
 local jX=ev()=="UpsideDown"or _g()-(aa.eventAt or-99)<3
 local bj=_v.CurrentCamera
 local Ep=LP.Character
@@ -19433,24 +19433,24 @@ if m.Parent and not s.dead and aa.Ready.Old(m,s.t0,1.5)then
 bV[s.car]=bV[s.car]or{}
 _a(bV[s.car],m)
 local hd,ut,dq=m:FindFirstChild(_0),m:FindFirstChild(_W),m:FindFirstChild(_U)
-if dq and p6 and not jX and _k(dq.Position.Z-p6)>2.5 then
-local lW=p6>dq.Position.Z and 1 or-1
+if dq and p7 and not jX and _k(dq.Position.Z-p7)>2.5 then
+local lW=p7>dq.Position.Z and 1 or-1
 if dq.CFrame.LookVector.Z*lW<-.5 then
 aL(m,"back",3,"Faces the wrong way (Wrong Way Round)")
 end
 end
-local aS,o2={},nil
+local aS,o3={},nil
 for _,d in U(m:GetChildren())do
 if d:IsA(_T)and eH[d.Name]then
 aS[d.Name]=(aS[d.Name]or 0)+1
 if aS[d.Name]>1 then
-o2=d.Name
+o3=d.Name
 end
 end
 end
-s.dupN=o2 and(s.dupN or 0)+1 or 0
-if o2 and s.dupN>=2 then
-aL(m,"extra",3,"Has an extra ".._m((_o(o2,"(%l)(%u)","%1 %2"))).." (Extra Hand)")
+s.dupN=o3 and(s.dupN or 0)+1 or 0
+if o3 and s.dupN>=2 then
+aL(m,"extra",3,"Has an extra ".._m((_o(o3,"(%l)(%u)","%1 %2"))).." (Extra Hand)")
 end
 if dq then
 s.p0=not jX and(s.p0 or dq.Position)or nil
@@ -19558,7 +19558,7 @@ cy(s,"Writes your name (Familiar Handwriting)")
 aL(m,"name",6,"Writes your name (Familiar Handwriting)")
 end
 elseif d:IsA("ImageLabel")and d:FindFirstAncestorOfClass("SurfaceGui")then
-s.tok[ue("img:".._d(d.Image))]=true
+s.tok[uf("img:".._d(d.Image))]=true
 if(_b(_d(d.Image),"AvatarHeadShot",1,true)or _b(_d(d.Image),"rbxthumb",1,true))and _s(_i(_d(d.Image),"[?&]id=(%d+)"))==LP.UserId then
 s.sure="Phone shows your own face (Caller ID)"
 aL(m,"myface",5,s.sure)
@@ -19623,13 +19623,13 @@ aL(m,"dopple",6,"Dressed like you (Doppelganger)")
 end
 end
 if ev()=="Birthday"and ad-(aa.eventAt or 0)>4 and ad-s.t0>4 then
-local be=0
+local a8=0
 for j,lO in _f(s.swing or{})do
 if(_b(j,"Shoulder")or _b(j,"Elbow"))and lO>10 then
-be=be+1
+a8=a8+1
 end
 end
-if be==0 then
+if a8==0 then
 aL(m,"noclap",5,"Not clapping (Uninvited)")
 end
 end
@@ -19638,8 +19638,8 @@ aL(m,"sync",5,"Moves both hands together (Off Beat)")
 end
 if hd and ut then
 local lk=hd.CFrame.LookVector
-local fu=_C(math.acos(oj(lk:Dot(ut.CFrame.UpVector),-1,1)))
-local ft=_C(math.acos(oj(lk:Dot(ut.CFrame.LookVector),-1,1)))
+local fu=_C(math.acos(oo(lk:Dot(ut.CFrame.UpVector),-1,1)))
+local ft=_C(math.acos(oo(lk:Dot(ut.CFrame.LookVector),-1,1)))
 local hp=s.headPrev
 s.headPrev={fu,ft}
 if hp then
@@ -19672,8 +19672,8 @@ end
 end
 BL.obs(s,"chest",cg)
 end
-for _,ba in U({"Left","Right"})do
-local ua,la,h2=m:FindFirstChild(ba.."UpperArm"),m:FindFirstChild(ba.."LowerArm"),m:FindFirstChild(ba.."Hand")
+for _,be in U({"Left","Right"})do
+local ua,la,h2=m:FindFirstChild(be.."UpperArm"),m:FindFirstChild(be.."LowerArm"),m:FindFirstChild(be.."Hand")
 if ua and la and h2 then
 BL.obs(s,"reach",(h2.Position-ua.Position).Magnitude/(ua.Size.Y+la.Size.Y))
 end
@@ -19738,18 +19738,18 @@ end
 end
 if dq then
 s.lastRel=s.lastRel or{}
-local be=false
+local a8=false
 for _,pn in U({_0,"LeftHand","RightHand"})do
 local p=m:FindFirstChild(pn)
 if p then
 local gU=dq.CFrame:PointToObjectSpace(p.Position)
 if s.lastRel[pn]and(gU-s.lastRel[pn]).Magnitude>.03 then
-be=true
+a8=true
 end
 s.lastRel[pn]=gU
 end
 end
-if be or not s.movedAt then
+if a8 or not s.movedAt then
 s.movedAt=ad
 end
 BL.obs(s,"still",ad-s.movedAt)
@@ -19867,7 +19867,7 @@ end
 else
 s.noRefl=0
 local f0,IP=yN(m),iq(m)
-local cv=0
+local cq=0
 for _,c in U(ac)do
 for _,k in U(c:GetChildren())do
 if not m:FindFirstChild(k.Name)and aa.Rules.ExtraFace(m,c,k)then
@@ -19881,13 +19881,13 @@ local sh=iq(c)
 if sh and IP then
 for n,d in _f(IP)do
 if sh[n]then
-cv=_e(cv,_k(sh[n]-d))
+cq=_e(cq,_k(sh[n]-d))
 end
 end
 end
 end
 if not aa.Labels.Munches(m)then
-BL.obs(s,"reflpose",cv)
+BL.obs(s,"reflpose",cq)
 end
 end
 end
@@ -19964,7 +19964,7 @@ return
 end
 for _,ac in _f(bV)do
 if#ac>=5 then
-local qn,kV={},{}
+local qo,kV={},{}
 for _,m in U(ac)do
 local s=bf[m]
 if s and s.settled and not s.hit then
@@ -19973,8 +19973,8 @@ local kn=_i(f,"^[^:]+")
 local kd=not BL.MOTION[kn]and BL.kind[kn]
 if kd then
 local g=(BL.GLOBAL[kn]and"*"or _d(s.idle)).."|"..f
-local t=qn[g]or{}
-qn[g]=t
+local t=qo[g]or{}
+qo[g]=t
 t[#t+1]={s=s,m=m,hi=e[1],lo=e[2],kd=kd,f=f}
 end
 end
@@ -19992,14 +19992,14 @@ end
 end
 end
 end
-for _,t in _f(qn)do
+for _,t in _f(qo)do
 if#t>=5 then
-for _,rb in U({"hi","lo"})do
+for _,re in U({"hi","lo"})do
 local kd=t[1].kd
-if kd[1]==rb or kd[1]=="both"then
+if kd[1]==re or kd[1]=="both"then
 local v={}
 for i,x in U(t)do
-v[i]=rb=="hi"and x.hi or x.lo
+v[i]=re=="hi"and x.hi or x.lo
 end
 _t(v)
 local d3=v[_N(#v/2)]
@@ -20018,21 +20018,21 @@ end
 local dK,n=nil,0
 local fl=BL.FLOOR[_i(t[1].f,"^[^:]+")]
 for _,x in U(t)do
-local y=rb=="hi"and x.hi or x.lo
-local EE=not fl or(rb=="hi"and(fl.hi==nil or y>fl.hi))or(rb=="lo"and(fl.lo==nil or y<fl.lo))
-if EE and((rb=="hi"and y>d3+gX)or(rb=="lo"and y<d3-gX))then
+local y=re=="hi"and x.hi or x.lo
+local EE=not fl or(re=="hi"and(fl.hi==nil or y>fl.hi))or(re=="lo"and(fl.lo==nil or y<fl.lo))
+if EE and((re=="hi"and y>d3+gX)or(re=="lo"and y<d3-gX))then
 dK,n=x,n+1
 end
 end
 if n==1 then
-local iB,oW=BL.limits(dK.s.idle,dK.f)
-local y=rb=="hi"and dK.hi or dK.lo
-if iB and((rb=="hi"and y<=iB)or(rb=="lo"and y>=oW))then
+local iB,oX=BL.limits(dK.s.idle,dK.f)
+local y=re=="hi"and dK.hi or dK.lo
+if iB and((re=="hi"and y<=iB)or(re=="lo"and y>=oX))then
 n=0
 end
 end
 if n==1 then
-local ck="crowd:"..dK.f..rb
+local ck="crowd:"..dK.f..re
 dK.s.ch=dK.s.ch or{}
 dK.s.ch[ck]=(dK.s.ch[ck]or 0)+1
 if dK.s.ch[ck]>=(hZ and 3 or 2)then
@@ -20152,7 +20152,7 @@ local cV=Vector3.zero
 for _,v in U(ez)do
 cV=cV+v
 end
-local qq=1
+local qr=1
 if#ez>=3 and cV.Magnitude>.01 then
 local gL=cV.Unit
 local hx=0
@@ -20161,19 +20161,19 @@ if v:Dot(gL)>.8 then
 hx=hx+1
 end
 end
-qq=x.v:Dot(gL)
-dK=hx>=.8*#ez and qq<-.3
+qr=x.v:Dot(gL)
+dK=hx>=.8*#ez and qr<-.3
 end
 x.s.orSince=x.s.orSince or{}
 if dK then
 x.s.orSince[au]=x.s.orSince[au]or ad
 local e7=ad-x.s.orSince[au]
-if e7>=((aa.hard()or(#ez>=5 and qq<-.8))and 1 or 2.5)then
-local pZ=_m(x.name)
-local bX=(_b(pZ,"cup")or _b(pZ,"mug")or _b(pZ,"coffee")or _b(pZ,"tea")or _b(pZ,"cacao")or _b(pZ,"drink"))and"Upside Cup"or(_b(pZ,"phone")and"Wrong Way Up")or"Wrong Way Up?"
+if e7>=((aa.hard()or(#ez>=5 and qr<-.8))and 1 or 2.5)then
+local p3=_m(x.name)
+local bX=(_b(p3,"cup")or _b(p3,"mug")or _b(p3,"coffee")or _b(p3,"tea")or _b(p3,"cacao")or _b(p3,"drink"))and"Upside Cup"or(_b(p3,"phone")and"Wrong Way Up")or"Wrong Way Up?"
 local aK=dS(x.name).." held upside down, unlike everyone else's ("..bX..")"
 aL(x.m,"orient",4,aK)
-if qq<-.8 and#ez>=5 and e7>=4 then
+if qr<-.8 and#ez>=5 and e7>=4 then
 cy(x.s,aK)
 end
 end
@@ -20195,7 +20195,7 @@ if s and m.Parent and not(s.dead or s.hit or s.clean or s.monster)and mk.label a
 local e6=mk.src=="prop"
 if(e6 and(mk.str or 0)>=2)or(mk.str or 0)>=3.3 then
 local nf=e6 and aa.Novel and aa.Novel.flagged[m]
-local au=(e6 and"prop:"or"val:")..(nf and nf.kind or _m(_o(_q(mk.label,1,40),"[%d%.]+","#")))
+local au=(e6 and"prop:"or"val:")..(nf and nf.kind or _m(_o(_r(mk.label,1,40),"[%d%.]+","#")))
 if nf then
 s.tok["pobj:".._d(nf.kind)..":".._m(_d(nf.obj or"?"))]=true
 end
@@ -20216,26 +20216,26 @@ s.vh[x.key]=(s.vh[x.key]or 0)+1
 if c[x.key]==1 then
 if x.prop and x.game then
 if(c["##g"]or 0)<=1 then
-local cq=x.nstr>=aa.Novel.ORANGE
-aL(x.m,x.key..(cq and""or"?"),cq and 4 or 1.2,x.mk.label..(cq and""or" · check it"))
-if cq then
+local cu=x.nstr>=aa.Novel.ORANGE
+aL(x.m,x.key..(cu and""or"?"),cu and 4 or 1.2,x.mk.label..(cu and""or" · check it"))
+if cu then
 s.hardProp=x.mk.label
 end
-if x.nstr>=aa.Novel.RED and s.vh[x.key]>=2 and cu(x.key,s.idle)>=.6 then
+if x.nstr>=aa.Novel.RED and s.vh[x.key]>=2 and cv(x.key,s.idle)>=.6 then
 cy(s,x.mk.label)
 end
 end
 elseif x.prop then
 if(c["#p"]or 0)<=1 and(c["##g"]or 0)==0 and(s.vh[x.key]>=2 or(aa.hard()and x.nstr>=aa.Novel.LIKELY))then
 aL(x.m,x.key,x.hard and 4 or 3,x.hard and x.mk.label or(x.mk.label.." · guess"))
-if x.hard and cu(x.key,s.idle)>=.6 then
+if x.hard and cv(x.key,s.idle)>=.6 then
 s.hardProp=x.mk.label
 end
-if x.nstr>=aa.Novel.RED and s.vh[x.key]>=3 and cu(x.key,s.idle)>=.8 then
+if x.nstr>=aa.Novel.RED and s.vh[x.key]>=3 and cv(x.key,s.idle)>=.8 then
 cy(s,x.mk.label)
 end
 end
-elseif c["#v"]<=1 and s.vh[x.key]>=2 and cu(x.key,s.idle)>=.6 then
+elseif c["#v"]<=1 and s.vh[x.key]>=2 and cv(x.key,s.idle)>=.6 then
 s.tok["k:"..x.key]=true
 s.whys[x.key]=x.mk.label
 if s.vh[x.key]>=3 or cU(s)>=2 or(s.L or 0)>=1 then
@@ -20295,25 +20295,25 @@ return{tier=0,p=.01,why=s.wrong and"Trusted · game said normal"or"Trusted · sc
 end
 local r=is(s)
 if r>=100 then
-return{tier=3,p=.99,why=uz(s),r=r}
+return{tier=3,p=.99,why=uA(s),r=r}
 end
 if r<=.5 then
 return{tier=0,p=.02+_e(0,r)*.05,r=r}
 end
-local c=f6()
+local c=f7()
 local st,ag,iM=cU(s)
 local MK,lw=st*(1-.6*c),(s.L or 0)*2*c
-local nL=MK>.5 and lw>.5 and iM>=1
-local iN=nL or lw>=3 or s.hardProp~=nil or(s.lead and aa.hard()and iM>=1)or(st>=3 and ag and not DN(ag)and(k3("k:"..ag)or(st>=5 and iM>=2)))
+local nM=MK>.5 and lw>.5 and iM>=1
+local iN=nM or lw>=3 or s.hardProp~=nil or(s.lead and aa.hard()and iM>=1)or(st>=3 and ag and not DN(ag)and(k3("k:"..ag)or(st>=5 and iM>=2)))
 s.strongN=iN and(s.strongN or 0)+1 or 0
-local aK=uz(s)
+local aK=uA(s)
 if iN and s.strongN>=2 then
 s.latchWhy=C.cfg.hardView and aK or nil
 end
 if s.latchWhy and not iN then
-return{tier=2,p=_l(.95,r/(r+4)),why=s.latchWhy,r=r,both=nL,latched=true}
+return{tier=2,p=_l(.95,r/(r+4)),why=s.latchWhy,r=r,both=nM,latched=true}
 end
-return{tier=(iN and s.strongN>=2)and 2 or 1,p=_l(.95,r/(r+4)),why=nL and("Suspect + Learned · ".._o(aK,"^Learned · ",""))or aK,r=r,both=nL}
+return{tier=(iN and s.strongN>=2)and 2 or 1,p=_l(.95,r/(r+4)),why=nM and("Suspect + Learned · ".._o(aK,"^Learned · ",""))or aK,r=r,both=nM}
 end
 local D7=C.View
 function C.View(m)
@@ -20370,20 +20370,20 @@ end
 function C.Report()
 local n=0
 for k,v in _f(BL.d)do
-if _q(k,1,1)=="#"then
+if _r(k,1,1)=="#"then
 n=n+(_s(v)or 0)
 end
 end
-local u9=C.Muted()
+local vd=C.Muted()
 return _c("Learned from %d anomalies and %d normal passengers; normal ranges from %d passengers%s.\nMuted false alarms: %s",
-aI.np,aI.nn,n,C.imported and" (started from your other hub's training)"or"",#u9>0 and _q(_h(u9,", "),1,300)or"none yet")
+aI.np,aI.nn,n,C.imported and" (started from your other hub's training)"or"",#vd>0 and _r(_h(vd,", "),1,300)or"none yet")
 end
 function C.RuleReport(n)
 local aQ={}
 for t,e in _f(aI.tok)do
 local k=_i(t,"^k:(.+)")
 if k and e[1]+e[2]>=2 then
-aQ[#aQ+1]={k=k,a=e[1],n=e[2],tr=cu(k)}
+aQ[#aQ+1]={k=k,a=e[1],n=e[2],tr=cv(k)}
 end
 end
 _t(aQ,function(x,y)
@@ -20419,12 +20419,12 @@ local dN=tk and(bf[tk]or C.gone[tk])or nil
 if dN and(dN.learned or dN.monster)then
 dN=nil
 end
-local f3={}
+local f4={}
 for _,k in U(bU or{})do
 local s=bf[k]or C.gone[k]
 if s and k~=tk and not s.learned and not s.monster then
 s.learned=true
-f3[#f3+1]=s
+f4[#f4+1]=s
 if not tk then
 s.clean,s.wrong,s.sure=true,true,nil
 end
@@ -20433,9 +20433,9 @@ end
 if dN then
 dN.learned=true
 end
-if dN or#f3>0 then
-kz(dN,f3)
-for _,n in U(f3)do
+if dN or#f4>0 then
+kz(dN,f4)
+for _,n in U(f4)do
 BL.learn(n)
 C.OrLearn(n)
 aa.Pen.Learn(n.m)
@@ -20443,14 +20443,14 @@ end
 bh:Add("learn",tk and _c("Core: studied anomaly #%d (vs %d normal passengers)",aI.np,aI.nn)or("Core: "..bh:Name(bU[1]).." was normal, the rules that flagged it lose trust"))
 end
 end
-C.passengers,C.watch,C.bump=e4,nT,aL
+C.passengers,C.watch,C.bump=e4,nU,aL
 return C
 end)()
 aa.Reader=(function()
-local R={log={},remotes={},normal={},found=_r({},{__mode="k"}),on=true}
+local R={log={},remotes={},normal={},found=_q({},{__mode="k"}),on=true}
 local J6={"horror","scary","creep","spook","glitch","anomal","cursed","curse","haunt","demon","evil","scream","jumpscare","distort","eerie","ominous","stinger","possess","corrupt","sinister","ghost","fake","imposter","impostor"}
 local zg={}
-for _,c in U(fW)do
+for _,c in U(fX)do
 for _,v in U({c.name,(_o(c.name,"^The ",""))})do
 local k=_m((_o(v,"[^%w]","")))
 if#k>=5 then
@@ -20458,18 +20458,18 @@ zg[k]=c.name
 end
 end
 end
-local function f1(t)
+local function f3(t)
 return _m((_o(_d(t or""),"[^%w]","")))
 end
-local function t3(t)
-local l=f1(t)
+local function t4(t)
+local l=f3(t)
 for k,nm in _f(zg)do
 if _b(l,k,1,true)then
 return nm
 end
 end
 end
-local function o6(t)
+local function o7(t)
 local l=_m(_d(t or""))
 for _,w in U(J6)do
 if _b(l,w,1,true)then
@@ -20478,7 +20478,7 @@ end
 end
 end
 function R.Spooky(ax)
-return o6(ax)~=nil
+return o7(ax)~=nil
 end
 local function xB(Ec)
 local o=_m((_o(_d(Ec or""),"[%d_]+","")))
@@ -20486,9 +20486,9 @@ if#o<3 then
 return nil
 end
 local b6,n=nil,0
-for _,c in U(fW)do
+for _,c in U(fX)do
 local kK=_m(_d(c.clue or""))
-if _b(kK,o,1,true)or(_q(o,-1)=="s"and _b(kK,_q(o,1,-2),1,true))then
+if _b(kK,o,1,true)or(_r(o,-1)=="s"and _b(kK,_r(o,1,-2),1,true))then
 b6,n=c.name,n+1
 end
 end
@@ -20507,15 +20507,15 @@ p=p.Parent
 end
 return"body",false
 end
-local function eV()
+local function eW()
 return ab.Core
 end
 function R.active()
 local C,N=ab.Core,aa.Novel
 return R.on and C and N and N.On and not C.pure and not cJ.lobbyNow()
 end
-local function n6(aP)
-local C=eV()
+local function n7(aP)
+local C=eW()
 local p=_J(aP)==_X and aP or nil
 while p and p~=_v do
 if C and C.sus[p]then
@@ -20539,20 +20539,20 @@ jl[#jl+1]=k
 end
 end)
 for _,t in U(jl)do
-local bX,w=t3(t),o6(t)
+local bX,w=t4(t),o7(t)
 if bX or w then
 local b7,e6=bA(d,m)
-local bM=d.ClassName..":"..f1(t)
+local bM=d.ClassName..":"..f3(t)
 aw[bM]={text=_d(t),cls=d.ClassName,where=b7,isProp=e6,case=bX or xB(b7),direct=bX~=nil,word=w~=nil,obj=d}
 break
 end
 end
 end
 end
-local st=eV()and eV().sus[m]
+local st=eW()and eW().sus[m]
 for ah in _f(st and st.snd or{})do
-local bM="Sound:"..f1(ah)
-local bX,w=t3(ah),o6(ah)
+local bM="Sound:"..f3(ah)
+local bX,w=t4(ah),o7(ah)
 if not aw[bM]and(bX or w)then
 aw[bM]={text=_d(ah),cls="Sound",where="body",isProp=false,case=bX,direct=bX~=nil,word=w~=nil}
 end
@@ -20566,7 +20566,7 @@ local function xA(c)
 return({Sound="a sound",Animation="an animation",Decal="a picture",Texture="a picture",StringValue="a value",ParticleEmitter="an effect"})[c]or("a ".._m(c))
 end
 function R.ScanCars()
-local C,N=eV(),aa.Novel
+local C,N=eW(),aa.Novel
 if not(C and N and R.active())then
 return
 end
@@ -20625,7 +20625,7 @@ end
 end
 end
 function R.Year()
-local C,N=eV(),aa.Novel
+local C,N=eW(),aa.Novel
 if not(C and N and R.active())then
 return
 end
@@ -20643,11 +20643,11 @@ C8[_i(v,"%d+$")or v]=yy
 end
 end
 for _,d in U(pm:GetDescendants())do
-local mP
+local mQ
 _j(function()
-mP=(d:IsA("MeshPart")and d.TextureID)or((d:IsA("Decal")or d:IsA("Texture"))and d.Texture)or(d:IsA(_4)and d.TextureId)or nil
+mQ=(d:IsA("MeshPart")and d.TextureID)or((d:IsA("Decal")or d:IsA("Texture"))and d.Texture)or(d:IsA(_4)and d.TextureId)or nil
 end)
-local cC=mP and C8[_i(_d(mP),"%d+$")or""]
+local cC=mQ and C8[_i(_d(mQ),"%d+$")or""]
 aC=cC or aC
 if cC and cC~=y then
 _j(N.Flag,N,m,"year",pm.Name..":"..cC,_c("Its %s shows %d but the game set it to %d (Wrong Year)",_m(pm.Name),cC,y),N.RED,pm.Name,"texture")
@@ -20662,8 +20662,8 @@ for _,o in U(aa.Rules.Hats(gM))do
 _j(N.Flag,N,o.h.m,"year",o.h.name..":"..o.h.y,_c("Its party hat says %d, it should say %d (Wrong Year)",o.h.y,o.want),o.sure and N.RED or N.LIKELY,o.h.name,"attribute")
 end
 end
-R.cookie=_r({},{__mode="k"})
-R.flash=_r({},{__mode="k"})
+R.cookie=_q({},{__mode="k"})
+R.flash=_q({},{__mode="k"})
 local function zZ(pm,ah)
 local f=R.flash[pm]
 if f then
@@ -20716,7 +20716,7 @@ local ad=_g()
 return(d~=nil and d:IsA(_T)and d.Transparency<.9)or(f.at~=nil and ad-f.at<30)or(f.turn~=nil and ad-f.turn<30)
 end
 function R.Props()
-local C,N=eV(),aa.Novel
+local C,N=eW(),aa.Novel
 if not(C and N and R.active())then
 return
 end
@@ -20760,7 +20760,7 @@ end
 end
 end
 end
-R.fp={ids={},names={},loaded={},n=0,at=-99,sig="",hits=_r({},{__mode="k"})}
+R.fp={ids={},names={},loaded={},n=0,at=-99,sig="",hits=_q({},{__mode="k"})}
 local function dZ(v,aw)
 if _z(v)=="number"then
 if v>=1e6 and v<1e15 and v==_p(v)then
@@ -20849,16 +20849,16 @@ local a6=RS:FindFirstChild("Anomalies")
 if not(a6 and X.getloadedmodules)then
 return
 end
-local nc={}
+local ne={}
 local ok,ac=_j(X.getloadedmodules)
-for _,m7 in U(ok and ac or{})do
-if _J(m7)==_X and m7.Parent==a6 then
-nc[m7]=true
+for _,m8 in U(ok and ac or{})do
+if _J(m8)==_X and m8.Parent==a6 then
+ne[m8]=true
 end
 end
 local bU={}
-for m7 in _f(nc)do
-bU[#bU+1]=m7.Name
+for m8 in _f(ne)do
+bU[#bU+1]=m8.Name
 end
 _t(bU)
 local bM=_h(bU,",")
@@ -20875,18 +20875,18 @@ end
 end
 end)
 local k5={}
-for m7 in _f(nc)do
-local Fu,mA=_j(require,m7)
+for m8 in _f(ne)do
+local Fu,mA=_j(require,m8)
 if Fu then
 local aw={}
 kA(mA,aw,0,{})
-kA(m7,aw,0,{})
+kA(m8,aw,0,{})
 for id in _f(aw)do
 k5[id]=k5[id]or{}
-k5[id][m7.Name]=true
+k5[id][m8.Name]=true
 end
 end
-R.fp.loaded[m7.Name]=true
+R.fp.loaded[m8.Name]=true
 end
 local cT={}
 _j(function()
@@ -20903,10 +20903,10 @@ _j(function()
 dZ(a.AnimationId,cT)
 end)
 end
-for _,m7 in U(a6:GetChildren())do
-if not nc[m7]then
+for _,m8 in U(a6:GetChildren())do
+if not ne[m8]then
 local aw={}
-for _,d in U(m7:GetDescendants())do
+for _,d in U(m8:GetDescendants())do
 for _,dS in U({"SoundId","AnimationId","Texture","TextureID","Image"})do
 local GR,x=_j(function()
 return d[dS]
@@ -20918,26 +20918,26 @@ end
 end
 for id in _f(aw)do
 k5[id]=k5[id]or{}
-k5[id][m7.Name]=true
+k5[id][m8.Name]=true
 end
 end
 end
 end)
-local oX,n={},0
+local oY,n={},0
 for id,hC in _f(k5)do
 local hE,c=nil,0
 for k in _f(hC)do
 hE,c=k,c+1
 end
 if c==1 and not cT[id]and hE~="Follower"and hE~="Ev_Follower"then
-oX[id]=hE
+oY[id]=hE
 n=n+1
 end
 end
-R.fp.ids,R.fp.n=oX,n
+R.fp.ids,R.fp.n=oY,n
 bh:Add("game",_c("Read %d anomaly files the game loaded; %d asset ids belong to exactly one anomaly.",#bU,n))
 end
-local function oE(m)
+local function oF(m)
 local aw={}
 for _,d in U(m:GetDescendants())do
 _j(function()
@@ -20963,7 +20963,7 @@ end
 return aw
 end
 function R.Mods()
-local C,N=eV(),aa.Novel
+local C,N=eW(),aa.Novel
 if not(C and N and R.active())then
 return
 end
@@ -20980,7 +20980,7 @@ for m,st in _f(C.sus)do
 if m.Parent and not st.dead and not st.monster then
 local c=bV[st.car]or{}
 bV[st.car]=c
-c[m]=oE(m)
+c[m]=oF(m)
 end
 end
 for _,c in _f(bV)do
@@ -21007,16 +21007,16 @@ end
 end
 end
 R.ID={by={},n=0,props={},seen={},full=false}
-local v4={Idle=true,IdleAnim=true,Seed=true,GestureUntil=true,Prop=true,Stage=true,Year=true,BaseScale=true,RId=true,Hat=true,Outfit=true,Skin=true}
+local v5={Idle=true,IdleAnim=true,Seed=true,GestureUntil=true,Prop=true,Stage=true,Year=true,BaseScale=true,RId=true,Hat=true,Outfit=true,Skin=true}
 local function i2(v)
 if _z(v)~=_Z or#v<3 then
 return
 end
 local w=_o(v,"^Idle_","")
-R.ID.seen[f1(v)],R.ID.seen[f1(w)]=true,true
+R.ID.seen[f3(v)],R.ID.seen[f3(w)]=true,true
 local aW=_i(w,"^(.*%l)[LR]$")
 if aW then
-R.ID.seen[f1(aW)]=true
+R.ID.seen[f3(aW)]=true
 end
 end
 function R.LearnWords(m)
@@ -21032,10 +21032,10 @@ function R.BuildIds()
 local RS=aa.RS or game:GetService("ReplicatedStorage")
 local by,n,bQ={},0,{}
 local a6=RS:FindFirstChild("Anomalies")
-for _,m7 in U(a6 and a6:GetChildren()or{})do
-local k=f1(m7.Name)
+for _,m8 in U(a6 and a6:GetChildren()or{})do
+local k=f3(m8.Name)
 if#k>=4 and not by[k]then
-by[k]={id=m7.Name,name=m7.Name}
+by[k]={id=m8.Name,name=m8.Name}
 n=n+1
 end
 end
@@ -21043,7 +21043,7 @@ _j(function()
 local aZ=aa.Info()
 for _,e in _f(aZ)do
 if _z(e)==_V and e.Id then
-local k=f1(e.Id)
+local k=f3(e.Id)
 local x=by[k]
 if not x then
 x={id=_d(e.Id)}
@@ -21051,7 +21051,7 @@ by[k]=x
 n=n+1
 end
 x.name=_d(e.Name or e.Id)
-local kn=f1(e.Name)
+local kn=f3(e.Name)
 if#kn>=6 and not by[kn]then
 by[kn]=x
 end
@@ -21061,13 +21061,13 @@ end)
 for _,nm in U({"Props","EventProps"})do
 local f=RS:FindFirstChild(nm)
 for _,c in U(f and f:GetChildren()or{})do
-bQ[f1(c.Name)]=true
+bQ[f3(c.Name)]=true
 R.ID.full=true
 end
 end
 _j(function()
 for _,a in U(RS:GetDescendants())do
-if a:IsA("Animation")and _q(a.Name,1,5)=="Idle_"then
+if a:IsA("Animation")and _r(a.Name,1,5)=="Idle_"then
 i2(a.Name)
 end
 end
@@ -21078,29 +21078,29 @@ local function jR(v,Gx)
 if _z(v)~=_Z or#v<4 or#v>40 then
 return nil
 end
-local k=f1(v)
+local k=f3(v)
 local x=R.ID.by[k]
-if not x or _q(x.id,1,3)=="Ev_"or(Gx and(R.ID.props[k]or R.ID.seen[k]))then
+if not x or _r(x.id,1,3)=="Ev_"or(Gx and(R.ID.props[k]or R.ID.seen[k]))then
 return nil
 end
 return x
 end
 R.idOf=jR
-local function ne(aP)
-local m=n6(aP)
-local C=eV()
+local function ng(aP)
+local m=n7(aP)
+local C=eW()
 local st=m and C and C.sus[m]
 if st and m.Parent and not st.dead and not st.monster then
 return m,st
 end
 end
-R.kinds=_r({},{__mode="k"})
+R.kinds=_q({},{__mode="k"})
 function R.Kind(m,ak)
 local t=R.kinds[m]or{}
 R.kinds[m]=t
 t[ak]=true
 end
-local function qm(m,ak,au,aD,i8)
+local function qn(m,ak,au,aD,i8)
 local N=aa.Novel
 if not(N and R.active())then
 return
@@ -21115,7 +21115,7 @@ local mk=aa.marks[m]
 if mk and i8 and bB[i8]then
 mk.case=i8
 end
-local st=eV()and eV().sus[m]
+local st=eW()and eW().sus[m]
 if st then
 st.tok["gd:"..ak]=true
 end
@@ -21129,7 +21129,7 @@ R.log[#R.log+1]=ak.." · "..m.Name.." · "..aD
 bh:Add("game",aD.." · "..bh:Name(m))
 end
 end
-R.said=_r({},{__mode="k"})
+R.said=_q({},{__mode="k"})
 R.attrNormal={}
 local function EW(m)
 local aw={}
@@ -21148,7 +21148,7 @@ end
 return aw
 end
 function R.Attrs()
-local C=eV()
+local C=eW()
 if not(C and R.active())then
 return
 end
@@ -21181,18 +21181,18 @@ for m,at in _f(cA)do
 local st=C.sus[m]
 for k,v in _f(at)do
 local xG=_i(k,"([^%.]+)$")
-local x=not v4[xG or k]and jR(v,true)
+local x=not v5[xG or k]and jR(v,true)
 if x and wX[k.."=".._d(v)]==1 then
-qm(m,"attr",x.id,_c("The game marked it as %s (%s)",x.name or x.id,x.id),x.name or x.id)
+qn(m,"attr",x.id,_c("The game marked it as %s (%s)",x.name or x.id,x.id),x.name or x.id)
 end
-if aV[k]==1 and not R.attrNormal[k]and not(xG and v4[xG])and st and st.settled then
+if aV[k]==1 and not R.attrNormal[k]and not(xG and v5[xG])and st and st.settled then
 st.tok["at:"..k]=true
 if not R.said[m]then
 R.said[m]="attr "..k
 if#R.log>=300 then
 _u(R.log,1)
 end
-R.log[#R.log+1]="attribute only it has · "..m.Name.." · "..k.."=".._q(_d(v),1,30)
+R.log[#R.log+1]="attribute only it has · "..m.Name.." · "..k.."=".._r(_d(v),1,30)
 end
 end
 end
@@ -21200,7 +21200,7 @@ end
 end
 end
 end
-R.gc={on=X.saved.gameCode~=false,runs=0,wagon=nil,list=nil,i=0,src=_r({},{__mode="k"}),hits=_r({},{__mode="k"}),seen=0,n=0}
+R.gc={on=X.saved.gameCode~=false,runs=0,wagon=nil,list=nil,i=0,src=_q({},{__mode="k"}),hits=_q({},{__mode="k"}),seen=0,n=0}
 local Dj={"PlayerModule","RbxCharacterSounds","CoreGui","CorePackages","ChatScript","BubbleChat","Packages.Icon","PlayerScriptsLoader"}
 local Dy={"Players.","ReplicatedStorage.","ReplicatedFirst.","StarterPlayer.","Workspace.","workspace."}
 local function IE(f)
@@ -21228,7 +21228,7 @@ end
 local function zV(hV)
 local ok=false
 for _,p in U(Dy)do
-if _q(hV,1,#p)==p then
+if _r(hV,1,#p)==p then
 ok=true
 break
 end
@@ -21245,7 +21245,7 @@ return true
 end
 local zd={"Id","ID","Anomaly","AnomalyId","Type","Kind","Case","Name"}
 local xO={_Y,"Passenger","Character","Rig","Target","Npc","NPC"}
-local function qN(cI,x,m,i8)
+local function qO(cI,x,m,i8)
 local e=cI[x.id]or{x=x,ms={},how=i8}
 cI[x.id]=e
 e.ms[m]=true
@@ -21258,8 +21258,8 @@ if not ok or k==nil then
 break
 end
 k0,cK=k,cK+1
-local mk=_J(k)==_X and ne(k)
-local mv=_J(v)==_X and ne(v)
+local mk=_J(k)==_X and ng(k)
+local mv=_J(v)==_X and ng(v)
 if mk then
 local x=jR(v,true)
 if not x and _z(v)==_V then
@@ -21272,18 +21272,18 @@ end
 end
 end
 if x then
-qN(cI,x,mk,_V)
+qO(cI,x,mk,_V)
 end
 elseif mv and _z(k)==_Z then
 local x=jR(k,true)
 if x then
-qN(cI,x,mv,_V)
+qO(cI,x,mv,_V)
 end
 elseif _z(v)==_V then
 local pm
 for _,f in U(xO)do
 local Ja,iv=_j(rawget,v,f)
-pm=Ja and _J(iv)==_X and ne(iv)or nil
+pm=Ja and _J(iv)==_X and ng(iv)or nil
 if pm then
 break
 end
@@ -21293,7 +21293,7 @@ for _,f in U(zd)do
 local Ja,iv=_j(rawget,v,f)
 local x=Ja and jR(iv,true)
 if x then
-qN(cI,x,pm,_V)
+qO(cI,x,pm,_V)
 break
 end
 end
@@ -21307,8 +21307,8 @@ if not hV then
 return
 end
 local yu=_i(hV,"%.Anomalies%.([%w_]+)")
-local x=yu and(R.ID.by[f1(yu)]or{id=yu,name=yu})
-if x and _q(x.id,1,3)=="Ev_"then
+local x=yu and(R.ID.by[f3(yu)]or{id=yu,name=yu})
+if x and _r(x.id,1,3)=="Ev_"then
 return
 end
 if not x and not zV(hV)then
@@ -21319,11 +21319,11 @@ if not ok or _z(Mf)~=_V then
 return
 end
 R.gc.seen=R.gc.seen+1
-local ms,oX={},{}
+local ms,oY={},{}
 for _,v in _f(Mf)do
 local tv=_J(v)
 if tv==_X then
-local m=ne(v)
+local m=ng(v)
 if m then
 ms[m]=true
 end
@@ -21336,7 +21336,7 @@ if not MM or k==nil then
 break
 end
 k0,cK=k,cK+1
-local m=(_J(iv)==_X and ne(iv))or(_J(k)==_X and ne(k))
+local m=(_J(iv)==_X and ng(iv))or(_J(k)==_X and ng(k))
 if m then
 ms[m]=true
 end
@@ -21347,28 +21347,28 @@ end
 elseif tv==_Z and not x then
 local ix=jR(v,true)
 if ix then
-oX[ix.id]=ix
+oY[ix.id]=ix
 end
 end
 end
 if x then
 for m in _f(ms)do
-qN(cI,x,m,"code")
+qO(cI,x,m,"code")
 end
 else
 local n,hY=0,nil
-for _,ix in _f(oX)do
+for _,ix in _f(oY)do
 n,hY=n+1,ix
 end
 if n==1 then
 for m in _f(ms)do
-qN(cI,hY,m,"call")
+qO(cI,hY,m,"call")
 end
 end
 end
 end
 function R.GcFinish(cI)
-local C=eV()
+local C=eW()
 if not C then
 return
 end
@@ -21388,7 +21388,7 @@ if#pc.ms==1 then
 local m,x=pc.ms[1],pc.e.x
 R.gc.hits[m]=x.id
 local aD=pc.e.how=="code"and _c("The game's own %s code is running on it (%s)",x.id,x.name or x.id)or _c("The game's own data lists it as %s (%s)",x.name or x.id,x.id)
-qm(m,"gamecode",x.id,aD,x.name or x.id)
+qn(m,"gamecode",x.id,aD,x.name or x.id)
 elseif#R.log<300 then
 R.log[#R.log+1]=_c("code · %s · on %d passengers (not used)",_d(pc.e.x.id),#pc.ms)
 end
@@ -21438,8 +21438,8 @@ end
 _a(aj,aF.Heartbeat:Connect(function()
 _j(R.GcStep)
 end))
-local function nH(de)
-local C=eV()
+local function nJ(de)
+local C=eW()
 if not C or _z(de)~=_Z or#de<3 then
 return nil
 end
@@ -21455,7 +21455,7 @@ end
 return b6
 end
 local function HR(n)
-local C=eV()
+local C=eW()
 if not C or _z(n)~="number"or n==0 or _k(n)<1000 then
 return nil
 end
@@ -21470,11 +21470,11 @@ end
 end
 return b6
 end
-local function uR(LO,cg,ms,g3)
+local function uS(LO,cg,ms,g3)
 for _,a in U(LO)do
 local t=_J(a)
 if t==_X then
-local m=n6(a)
+local m=n7(a)
 if m then
 ms[m]=true
 end
@@ -21482,7 +21482,7 @@ g3[#g3+1]=a.Name
 elseif t=="Vector3"or t=="CFrame"then
 local dN=t=="CFrame"and a.Position or a
 local ag,bd,aO=nil,_A,_A
-for m,st in _f(eV()and eV().sus or{})do
+for m,st in _f(eW()and eW().sus or{})do
 local h=m.Parent and not st.dead and m:FindFirstChild(_W)
 if h then
 local x=(h.Position-dN).Magnitude
@@ -21502,7 +21502,7 @@ if m then
 ms[m]=true
 end
 elseif t==_Z then
-local m=nH(a)
+local m=nJ(a)
 if m then
 ms[m]=true
 end
@@ -21522,7 +21522,7 @@ if#ac>30 then
 break
 end
 end
-uR(ac,cg+1,ms,g3)
+uS(ac,cg+1,ms,g3)
 end
 end
 end
@@ -21530,7 +21530,7 @@ function R.OnRemote(KZ,...)
 if not R.on then
 return
 end
-local az=R.remotes[KZ]or{name=KZ.Name,n=0,targets=_r({},{__mode="k"}),tn=0,wagon=nil}
+local az=R.remotes[KZ]or{name=KZ.Name,n=0,targets=_q({},{__mode="k"}),tn=0,wagon=nil}
 R.remotes[KZ]=az
 az.n=az.n+1
 local GD=_p(_g())
@@ -21542,10 +21542,10 @@ if az.ps>20 then
 return
 end
 local ms,g3={},{}
-_j(uR,table.pack(...),0,ms,g3)
+_j(uS,table.pack(...),0,ms,g3)
 if az.wagon~=ab.WagonStart then
 az.wagon,az.tn=ab.WagonStart,0
-az.targets=_r({},{__mode="k"})
+az.targets=_q({},{__mode="k"})
 end
 local hY,k=nil,0
 for m in _f(ms)do
@@ -21561,14 +21561,14 @@ end
 do
 local ss={}
 for i=1,_l(4,#g3)do
-ss[i]=_q(_d(g3[i]),1,40)
+ss[i]=_r(_d(g3[i]),1,40)
 end
 R.log[#R.log+1]=_c("%s · %s passengers · %s",az.name,k,_h(ss,", "))
 end
 if ab.Box then
 local ss,aV={},{}
 for i=1,_l(5,#g3)do
-ss[i]=_q(_d(g3[i]),1,30)
+ss[i]=_r(_d(g3[i]),1,30)
 end
 for m in _f(ms)do
 aV[#aV+1]=m.Name
@@ -21585,7 +21585,7 @@ end
 if aa.Signals then
 _j(aa.Signals.Remote,az.name,hY,g3)
 end
-local C,N=eV(),aa.Novel
+local C,N=eW(),aa.Novel
 local st=C and C.sus[hY]
 if st and not _b(az.name,"^Ping")and az.name~="LuckyShot"then
 st.tok["rem:"..az.name]=true
@@ -21598,16 +21598,16 @@ for _,t in U(g3)do
 wv=wv or jR(t,true)
 end
 if wv then
-qm(hY,"attr",wv.id,_c("The game's '%s' named it: %s (%s)",az.name,wv.name or wv.id,wv.id),wv.name or wv.id)
+qn(hY,"attr",wv.id,_c("The game's '%s' named it: %s (%s)",az.name,wv.name or wv.id,wv.id),wv.name or wv.id)
 return
 end
 local bX,w
 for _,t in U(g3)do
-bX=bX or t3(t)
-w=w or o6(t)
+bX=bX or t4(t)
+w=w or o7(t)
 end
-bX=bX or t3(az.name)
-w=w or o6(az.name)
+bX=bX or t4(az.name)
+w=w or o7(az.name)
 if N and(bX or w)then
 R.Kind(hY,"remote")
 local jq=ab.Fuse and ab.Fuse.ReaderLevel("remote")or N.LIKELY
@@ -21617,7 +21617,7 @@ end
 R.found[hY]=az.name
 end
 end
-local xh=_r({},{__mode="k"})
+local xh=_q({},{__mode="k"})
 local function ib(d)
 if xh[d]then
 return
@@ -21638,7 +21638,7 @@ end))
 end)
 end
 end
-local function mS(bF)
+local function mT(bF)
 _j(function()
 for _,d in U(bF:GetDescendants())do
 ib(d)
@@ -21647,13 +21647,13 @@ _a(aj,bF.DescendantAdded:Connect(ib))
 end)
 end
 _j(function()
-mS(game:GetService("ReplicatedStorage"))
-mS(game:GetService("ReplicatedFirst"))
+mT(game:GetService("ReplicatedStorage"))
+mT(game:GetService("ReplicatedFirst"))
 local lp=game:GetService("Players").LocalPlayer
 for _,nm in U({"PlayerScripts","PlayerGui"})do
 local f=lp:FindFirstChild(nm)
 if f then
-mS(f)
+mT(f)
 end
 end
 end)
@@ -21685,7 +21685,7 @@ end
 return R
 end)()
 aa.Food=(function()
-local F={s=_r({},{__mode="k"}),top=_r({},{__mode="k"}),NAME={Gingerbread="Second Helping",Sandwich="Endless Lunch"}}
+local F={s=_q({},{__mode="k"}),top=_q({},{__mode="k"}),NAME={Gingerbread="Second Helping",Sandwich="Endless Lunch"}}
 local function hF(ak)
 local D=ab.Fuse and ab.Fuse.D
 if not D then
@@ -21781,7 +21781,7 @@ F.top[m]=ad
 local pm=kJ(m)
 if pm then
 local lv,sz=dG(pm)
-x={pm=pm,staged=pm:GetAttribute("Stage")~=nil,kind=pm.Name,t0=ad,bites=0,steps=0,lv=lv,sz=sz,max=sz,at=0,bit=DJ,tr=_r({},{__mode="k"}),cons={}}
+x={pm=pm,staged=pm:GetAttribute("Stage")~=nil,kind=pm.Name,t0=ad,bites=0,steps=0,lv=lv,sz=sz,max=sz,at=0,bit=DJ,tr=_q({},{__mode="k"}),cons={}}
 x.small=lv>0
 F.s[m]=x
 end
@@ -21828,27 +21828,27 @@ end
 function F.Judge(ak,k)
 local N=aa.Novel
 local q=hF(ak)
-local aM,vY,ay=0,0,0
+local aM,vZ,ay=0,0,0
 for _,b in U(q)do
 aM=_e(aM,b)
 end
 for _,h in U(k)do
-vY=_e(vY,h.x.max)
+vZ=_e(vZ,h.x.max)
 if h.x.steps>0 or h.x.small then
 ay=ay+1
 end
 end
 local jL=#q>=4 and _e(3,aM+2)or 4
-local qZ=0
+local q1=0
 for _,b in U(q)do
-qZ=qZ+(b>=2 and 1 or 0)
+q1=q1+(b>=2 and 1 or 0)
 end
-local uX=qZ<=.1*#q and(ak=="Gingerbread"or#q>=4)
+local uY=q1<=.1*#q and(ak=="Gingerbread"or#q>=4)
 local b6,jZ=nil,0
 for _,h in U(k)do
 local x=h.x
-local xG=uX and x.staged and x.bites>=2 and _g()-(x.bat or 0)>=.8
-if x.steps==0 and not x.small and x.max>=vY*.97 and(xG or(x.bites>=jL and(ay>=1 or#q>=4 or x.bites>=8)))then
+local xG=uY and x.staged and x.bites>=2 and _g()-(x.bat or 0)>=.8
+if x.steps==0 and not x.small and x.max>=vZ*.97 and(xG or(x.bites>=jL and(ay>=1 or#q>=4 or x.bites>=8)))then
 b6,jZ=h,jZ+1
 end
 end
@@ -21886,18 +21886,18 @@ end))
 return F
 end)()
 aa.Float=(function()
-local W={on=_r({},{__mode="k"}),at=_r({},{__mode="k"})}
-local function eW(m)
+local W={on=_q({},{__mode="k"}),at=_q({},{__mode="k"})}
+local function eX(m)
 for _,p in U(m:GetChildren())do
 local n=(p:IsA(_Y)or p.Name=="Book")and _m(p.Name)
 if n and(_b(n,"book",1,true)or _b(n,"paper",1,true))then
-local vY,v=nil,0
+local vZ,v=nil,0
 for _,d in U(p:GetDescendants())do
 if d:IsA(_T)and d.Transparency<.9 and d.Size.Magnitude>v then
-vY,v=d,d.Size.Magnitude
+vZ,v=d,d.Size.Magnitude
 end
 end
-return p,vY
+return p,vZ
 end
 end
 end
@@ -21911,7 +21911,7 @@ end
 end
 return n>0 and cV/n or f.part.Position
 end
-function W.See(m,av,ez,ad,rz,xn,qc)
+function W.See(m,av,ez,ad,rA,xn,qd)
 local f=W.at[m]
 if not f then
 f={t0=ad,idle=av}
@@ -21921,7 +21921,7 @@ if f.idle~=av then
 f.idle,f.g0,f.t0,f.t,f.g,f.gap0,f.loose,f.own,f.carried=av,nil,ad,nil,nil,nil,nil,nil,nil
 end
 if not f.part or not f.part.Parent then
-f.prop,f.part=eW(m)
+f.prop,f.part=eX(m)
 f.all={}
 for _,d in U(f.prop and f.prop:GetDescendants()or{})do
 if d:IsA(_T)and d.Transparency<.9 and d.Name~="Turning"then
@@ -21934,7 +21934,7 @@ end
 f.g0,f.t,f.gap0,f.loose,f.own=nil,nil,nil,nil,nil
 end
 f.yes,f.no=0,0
-for _,v in U(qc or{})do
+for _,v in U(qd or{})do
 f.yes,f.no=f.yes+(v==1 and 1 or 0),f.no+(v==2 and 1 or 0)
 end
 local ut,l,r=m:FindFirstChild(_W),m:FindFirstChild("LeftHand"),m:FindFirstChild("RightHand")
@@ -21963,7 +21963,7 @@ end
 dK=iO<.15 and dT>.3
 if dK then
 local dl,dr,d9=_A,_A,0
-for _,a in U(rz or{})do
+for _,a in U(rA or{})do
 dl,dr,d9=_l(dl,(b-L-a[1]).Magnitude),_l(dr,(b-R-a[2]).Magnitude),d9+1
 end
 dK=d9>=3 and dl>.25 and dr>.25 or(d9<3 and et)
@@ -21979,8 +21979,8 @@ end
 end
 return ag
 end
-local u7=_l(gX(l),gX(r))
-f.gap0=_l(f.gap0 or u7,u7)
+local u8=_l(gX(l),gX(r))
+f.gap0=_l(f.gap0 or u8,u8)
 local z9=nil
 if xn and#xn>=2 then
 z9=0
@@ -21988,9 +21988,9 @@ for _,v in U(xn)do
 z9=_e(z9,v)
 end
 end
-f.near,f.known=u7,z9~=nil
-f.loose=(u7>f.gap0+.3 or(z9 and u7>z9+.3))and(f.loose or ad)or nil
-if#ez>=3 and#(rz or{})<3 and not dK and f.loose then
+f.near,f.known=u8,z9~=nil
+f.loose=(u8>f.gap0+.3 or(z9 and u8>z9+.3))and(f.loose or ad)or nil
+if#ez>=3 and#(rA or{})<3 and not dK and f.loose then
 local dT,iO=_A,0
 for i,a in U(ez)do
 dT=_l(dT,(g-a).Magnitude)
@@ -22001,7 +22001,7 @@ end
 dK=iO<.15 and dT>.3
 end
 f.own=f.own or{}
-local bq,aC,qY=f.own,0,true
+local bq,aC,qZ=f.own,0,true
 local A8=kL(f)
 local lv,rv=l.CFrame:PointToObjectSpace(A8)/k,r.CFrame:PointToObjectSpace(A8)/k
 local gl,gr=gX(l),gX(r)
@@ -22014,10 +22014,10 @@ end
 for _,o in U(bq)do
 if ad-o[4]>1.2 then
 aC=aC+1
-qY=qY and(b-L-o[1]).Magnitude>.25 and(b-R-o[2]).Magnitude>.25 and((b-o[3]).Magnitude>.2 or f.loose~=nil)
+qZ=qZ and(b-L-o[1]).Magnitude>.25 and(b-R-o[2]).Magnitude>.25 and((b-o[3]).Magnitude>.2 or f.loose~=nil)
 end
 end
-dK=dK or(qY and aC>=16)
+dK=dK or(qZ and aC>=16)
 if f.carried and ad-f.carried<.5 then
 dK=false
 end
@@ -22066,11 +22066,11 @@ q[#q+1]=v
 if#q>8 then
 _u(q,1)
 end
-local e3=0
+local eQ=0
 for _,o in U(q)do
-e3=_e(e3,(o-v).Magnitude)
+eQ=_e(eQ,(o-v).Magnitude)
 end
-et=et or e3<.06
+et=et or eQ<.06
 end
 end
 end
@@ -22078,11 +22078,11 @@ local at=ut.CFrame:PointToObjectSpace(f.part.Position)/k
 if not f.stuck and f.fn>=8 and et then
 local fd={}
 for n,q in _f(f.pos)do
-local e3=0
+local eQ=0
 for _,o in U(q)do
-e3=_e(e3,(o-q[#q]).Magnitude)
+eQ=_e(eQ,(o-q[#q]).Magnitude)
 end
-fd[n]=e3<.03 and q[#q]or nil
+fd[n]=eQ<.03 and q[#q]or nil
 end
 if next(fd)then
 f.stuck,f.home,fy=fd,at,true
@@ -22117,7 +22117,7 @@ end
 return W
 end)()
 aa.Ready=(function()
-local R={st=_r({},{__mode="k"}),at=_r({},{__mode="k"}),acc=0}
+local R={st=_q({},{__mode="k"}),at=_q({},{__mode="k"}),acc=0}
 function R.Step(dt)
 R.acc=R.acc+(dt or 0)
 if R.acc<.15 or not ab.Enabled then
@@ -22208,8 +22208,8 @@ end))
 return R
 end)()
 aa.Burst=(function()
-local W={st=_r({},{__mode="k"}),on=_r({},{__mode="k"}),small=_r({},{__mode="k"}),acc=0}
-local wa={{_0,_W,1},{_W,"LowerTorso",1},{"LeftUpperArm",_W,2},{"RightUpperArm",_W,2},{"LeftLowerArm","LeftUpperArm",2},{"RightLowerArm","RightUpperArm",2},{"LeftUpperLeg","LowerTorso",3},{"RightUpperLeg","LowerTorso",3},{"LeftLowerLeg","LeftUpperLeg",3},{"RightLowerLeg","RightUpperLeg",3}}
+local W={st=_q({},{__mode="k"}),on=_q({},{__mode="k"}),small=_q({},{__mode="k"}),acc=0}
+local wc={{_0,_W,1},{_W,"LowerTorso",1},{"LeftUpperArm",_W,2},{"RightUpperArm",_W,2},{"LeftLowerArm","LeftUpperArm",2},{"RightLowerArm","RightUpperArm",2},{"LeftUpperLeg","LowerTorso",3},{"RightUpperLeg","LowerTorso",3},{"LeftLowerLeg","LeftUpperLeg",3},{"RightLowerLeg","RightUpperLeg",3}}
 local Kk={Brake=true,Krampus=true,ColdSnap=true,UpsideDown=true,SixSeven=true,Birthday=true,Run=true,Red=true,Chase=true,Parasite=true,NoShoot=true}
 local function fH(s)
 for _,q in U(s.j)do
@@ -22220,11 +22220,11 @@ end
 end
 s.b0,s.b1,s.turn,s.odd=nil,nil,0,0
 end
-local function nX(m,ad,gX)
+local function nY(m,ad,gX)
 local s=W.st[m]
 if not s then
 s={t0=ad,j={},pose=m:GetAttribute("IdleAnim")}
-for i in U(wa)do
+for i in U(wc)do
 s.j[i]={t={}}
 end
 W.st[m]=s
@@ -22247,7 +22247,7 @@ end
 end
 local at=s.at
 local n,b3,ak=0,0,{}
-for i,p in U(wa)do
+for i,p in U(wc)do
 local q,a,c=s.j[i],at[p[2]],at[p[1]]
 if a and c then
 local lk,up=a.CFrame:VectorToObjectSpace(c.CFrame.LookVector),a.CFrame:VectorToObjectSpace(c.CFrame.UpVector)
@@ -22296,18 +22296,18 @@ q.lk,q.up,q.dl,q.du=nil,nil,nil,nil
 end
 end
 end
-local cv=Kk[aa.event]or ad-(aa.eventAt or-99)<1
+local cq=Kk[aa.event]or ad-(aa.eventAt or-99)<1
 local ac=ab.Core.passengers()
 local gN,aM,aO=0,0,0
 for _,m in U(ac)do
 if m.Parent and not aa.dead(m)and m.Name~="Chaser"and m.Name~="Crawler"then
-if cv then
+if cq then
 if W.st[m]then
 fH(W.st[m])
 W.st[m].wild,W.st[m].fit,W.st[m].n,W.st[m].all=false,false,0,0
 end
 else
-nX(m,ad,gX)
+nY(m,ad,gX)
 local s=W.st[m]
 gN=gN+((s.n or 0)>=3 and 1 or 0)
 local v=(s.n or 0)>=1 and s.all or 0
@@ -22319,7 +22319,7 @@ end
 end
 end
 end
-for _,m in U(cv and{}or ac)do
+for _,m in U(cq and{}or ac)do
 local s=W.st[m]
 if s and(s.wild or s.fit)and(gN==1 or(s.all==aM and aM>=2*aO))and not aa.dead(m)then
 s.b0,s.b1=s.b0 or ad,ad
@@ -22354,7 +22354,7 @@ end))
 return W
 end)()
 aa.Pen=(function()
-local W={st=_r({},{__mode="k"}),acc=0}
+local W={st=_q({},{__mode="k"}),acc=0}
 local function hF()
 local D=ab.Fuse and ab.Fuse.D
 if not D then
@@ -22363,8 +22363,8 @@ end
 D.pen=D.pen or{c={},r={}}
 return D.pen
 end
-local function aM(ac,rR)
-local v=rR
+local function aM(ac,rS)
+local v=rS
 for _,x in U(ac)do
 v=_e(v,x)
 end
@@ -22399,9 +22399,9 @@ s.con:Disconnect()
 end
 s={pm=pm,t0=ad,c={},r={},topC=0,topR=0}
 W.st[m]=s
-local function Jv(d,qY)
+local function Jv(d,qZ)
 if d:IsA("Sound")and _b(d.Name,"Click",1,true)then
-if qY then
+if qZ then
 b4(s,_g())
 end
 d.Played:Connect(function()
@@ -22448,7 +22448,7 @@ if not s or not s.n or(aa.event or"Off")~="Off"then
 return 0
 end
 local D=hF()
-local pd=aM(D.c,4)
+local pj=aM(D.c,4)
 local ay,aC=90,#D.r
 for o,x in _f(W.st)do
 if o~=m and o.Parent==m.Parent and x.n then
@@ -22463,9 +22463,9 @@ s.long=s.long or ad-s.fast>=5 or s.n>=5
 else
 s.fast=nil
 end
-if s.n>=_e(10,2*pd)then
+if s.n>=_e(10,2*pj)then
 s.hot={ad,2,"Its pen clicks far more often than a normal pen"}
-elseif s.n>=_e(7,1.5*pd)and not(s.hot and s.hot[2]==2 and ad-s.hot[1]<6)then
+elseif s.n>=_e(7,1.5*pj)and not(s.hot and s.hot[2]==2 and ad-s.hot[1]<6)then
 s.hot={ad,1,"Its pen clicks more often than a normal pen"}
 elseif s.spin>=2.2*ay and aC>=3 then
 s.hot={ad,s.spin>=3*ay and aC>=6 and 2 or 1,"Its pen spins much faster than a normal pen"}
@@ -22516,9 +22516,9 @@ end))
 return W
 end)()
 aa.Copy=(function()
-local W={st=_r({},{__mode="k"}),on=_r({},{__mode="k"}),src={},acc=0,turns=0,k=0,tm={}}
+local W={st=_q({},{__mode="k"}),on=_q({},{__mode="k"}),src={},acc=0,turns=0,k=0,tm={}}
 local Dw=100
-local function sC(q,v)
+local function sD(q,v)
 local k,tm=W.k,W.tm
 local d=q.last and((v-q.last+180)%360)-180 or 0
 q.last,q.y=v,(q.y or 0)+d
@@ -22543,11 +22543,11 @@ end
 q.a,q.way,q.e=q.e,nil,nil
 end
 end
-local function yz(q,s,t,q8)
+local function yz(q,s,t,q9)
 local n,sx,sy=0,0,0
 local a,b=t[1]-5,t[2]+6
 for i=a,b do
-local x,y=q.v[i],s.v[i+q8]
+local x,y=q.v[i],s.v[i+q9]
 if not(x and y)then
 return nil
 end
@@ -22555,34 +22555,34 @@ n,sx,sy=n+1,sx+x,sy+y
 end
 local xx,yy,xy=0,0,0
 for i=a,b do
-local x,y=q.v[i]-sx/n,s.v[i+q8]-sy/n
+local x,y=q.v[i]-sx/n,s.v[i+q9]-sy/n
 xx,yy,xy=xx+x*x,yy+y*y,xy+x*y
 end
 return xy/_Q(_e(xx*yy,1e-6)),xy/_e(xx,1e-6)
 end
-local function rU(c,jL)
+local function rV(c,jL)
 local aM,b3=0,0
 for _,t in U(c)do
 jL=(t.stray and not t.full)and _e(jL,5)or jL
 end
-for q8=0,6 do
-for _,mW in U({1,-1})do
-local cq,n,l,r,lo,hi=0,0,0,0,_A,0
+for q9=0,6 do
+for _,mX in U({1,-1})do
+local cu,n,l,r,lo,hi=0,0,0,0,_A,0
 for _,t in U(c)do
-local z=t[q8]
-if z[1]*mW>=.93 and _k(z[2]*t.by)>=t.need then
-cq,n=cq+1,n+1
+local z=t[q9]
+if z[1]*mX>=.93 and _k(z[2]*t.by)>=t.need then
+cu,n=cu+1,n+1
 l,r=l+(t.by>0 and 1 or 0),r+(t.by<0 and 1 or 0)
 lo,hi=_l(lo,_k(z[2])),_e(hi,_k(z[2]))
-elseif not t.full and cq>0 then
+elseif not t.full and cu>0 then
 n=n+1
 end
 end
-if cq>aM then
-aM,b3=cq,n
+if cu>aM then
+aM,b3=cu,n
 end
-if cq>=jL and cq>=.75*n and l>=1 and r>=1 and hi<=(q8<2 and 2.5 or 1.6)*lo and(q8<2 or(cq>=4 and cq>=.85*n))then
-return cq,n,true
+if cu>=jL and cu>=.75*n and l>=1 and r>=1 and hi<=(q9<2 and 2.5 or 1.6)*lo and(q9<2 or(cu>=4 and cu>=.85*n))then
+return cu,n,true
 end
 end
 end
@@ -22601,10 +22601,10 @@ for m,s in _f(W.st)do
 if m.Parent and not(s.busy and s.busy>t[1]-5)and s.v[t[1]-5]then
 local ao,ok={by=t[3],need=_e(7,3*JQ(s))},true
 local aM,lo,hi=0,_A,-_A
-for q8=0,6 do
-local r,by=yz(q,s,t,q8)
+for q9=0,6 do
+local r,by=yz(q,s,t,q9)
 ok=ok and r~=nil
-ao[q8]={r or 0,by or 0}
+ao[q9]={r or 0,by or 0}
 aM=_e(aM,_k(r or 0))
 end
 if ok then
@@ -22620,7 +22620,7 @@ c[#c+1]=ao
 if#c>14 then
 _u(c,1)
 end
-local k,n,DC=rU(c,q.me and 3 or 4)
+local k,n,DC=rV(c,q.me and 3 or 4)
 if au=="cam"then
 s.k,s.n=k,n
 end
@@ -22638,7 +22638,7 @@ end
 end
 end
 end
-local function tI(s,q,W0)
+local function tJ(s,q,W0)
 local k,a=W.k,W.k-W0+1
 if not q.v[a-9]or(s.busy and s.busy>a-5)then
 return 0,0
@@ -22655,16 +22655,16 @@ if aM-fm<9 then
 return 0,0
 end
 local ag,eJ=0,0
-for q8=0,9 do
+for q9=0,9 do
 for sg=1,-1,-2 do
-local uu,vv,uv,lR,cV,cq,l,r=0,0,0,0,0,0,0,0
+local uu,vv,uv,lR,cV,cu,l,r=0,0,0,0,0,0,0,0
 local function yX()
 if cV>=6 then
-cq,l,r=cq+1,l+(lR>0 and 1 or 0),r+(lR<0 and 1 or 0)
+cu,l,r=cu+1,l+(lR>0 and 1 or 0),r+(lR<0 and 1 or 0)
 end
 end
 for i=a+1,k do
-local u,y=sg*(q.v[i-q8]-q.v[i-q8-1]),s.v[i]
+local u,y=sg*(q.v[i-q9]-q.v[i-q9-1]),s.v[i]
 local v=y-s.v[i-1]
 if _k(v)<1 and((aM>30 and y>=aM-3 and u>0)or(fm<-30 and y<=fm+3 and u<0))then
 u=0
@@ -22681,7 +22681,7 @@ yX()
 if uv>0 and uu>=60 and vv>=40 then
 local c=uv/_Q(uu*vv)
 if c>ag then
-ag,eJ=c,(l>0 and r>0)and cq or _l(cq,1)
+ag,eJ=c,(l>0 and r>0)and cu or _l(cu,1)
 end
 end
 end
@@ -22702,27 +22702,27 @@ if up<8 or EK<8 then
 return
 end
 for _,s in _f(W.st)do
-local r1,h1=tI(s,q,35)
-local r2,h2=tI(s,q,55)
-local r3,h3=tI(s,q,80)
+local r1,h1=tJ(s,q,35)
+local r2,h2=tJ(s,q,55)
+local r3,h3=tJ(s,q,80)
 s.fit=_e(r1,r2)
 s.redN=(h2>=2 and((r1>=.96 and h1>=2)or r2>=.9 or(r3>=.85 and h3>=2)or(r2>=.85 and h2>=3)))and(s.redN or 0)+1 or 0
 s.yes=(r1>=.94 and h1>=2)or(r2>=.85 and h2>=2)
 s.no=(up>40 and EK>40 and s.fit<.3)and(s.no or 0)+1 or 0
 local f=W.on[_]
 if f and not f.again and W.k-f.at>=20 then
-local r,h=tI(s,q,_l(80,W.k-f.at))
+local r,h=tJ(s,q,_l(80,W.k-f.at))
 f.again=r>=.85 and h>=1
 end
 end
 for m,s in _f(W.st)do
 local f=W.on[m]
 if s.yes then
-local eX=true
+local eY=true
 for o,x in _f(W.st)do
-eX=eX and(o==m or(x.fit or 0)<.6 or o.Parent~=m.Parent)
+eY=eY and(o==m or(x.fit or 0)<.6 or o.Parent~=m.Parent)
 end
-if eX then
+if eY then
 if not f then
 f={me=true,k=2,key="flow",at=W.k}
 W.on[m]=f
@@ -22742,7 +22742,7 @@ local function b4(au,v,me)
 if v then
 local q=W.src[au]or{v={},todo={},me=me}
 W.src[au],aC[au]=q,true
-sC(q,_k(v.Y)<.9 and _C(_M(v.X,v.Z))or q.last or 0)
+sD(q,_k(v.Y)<.9 and _C(_M(v.X,v.Z))or q.last or 0)
 end
 end
 b4("cam",bj and bj.CFrame.LookVector,true)
@@ -22815,7 +22815,7 @@ return W
 end)()
 aa.Blueprint=(function()
 local hB=game:GetService("HttpService")
-local B={On=X.saved.bpOn~=false,sus=_r({},{__mode="k"}),t={a=0,b=0,c=0},file="FindTheAnomalyHub/blueprint.json",
+local B={On=X.saved.bpOn~=false,sus=_q({},{__mode="k"}),t={a=0,b=0,c=0},file="FindTheAnomalyHub/blueprint.json",
 kfs={},stats={kfsOk=0,kfsFail=0,notes=0},last=nil,sess={ok={},bad={}}}
 local bf=B.sus
 local function cF()
@@ -22840,12 +22840,12 @@ end
 end
 end)
 B.D=D
-local pG=-99
+local pH=-99
 function B.Save(mp)
-if not X.writefile or(not mp and _g()-pG<20)then
+if not X.writefile or(not mp and _g()-pH<20)then
 return
 end
-pG=_g()
+pH=_g()
 _j(function()
 if X.makefolder and X.isfolder and not X.isfolder(_1)then
 X.makefolder(_1)
@@ -22864,10 +22864,10 @@ NoWatch="Phantom Watch",FloatBook="Weightless Read",NoShrink="Endless Lunch",End
 UpsidePaper="Topsy-Turvy",ReversedPen="Wrong End",NameNotebook="Familiar Handwriting",LiveFeed="Live Feed",PhoneFace="Caller ID",NoReflection="No Reflection",BackFace="Back of the Head",
 ReflectionLook="Watching Glass",UprightReflection="Straight Reflection",ReflectionFace="Glass Face",ArmsThrough="Through and Through",DeepBag="Bottomless Bag"}
 aa.IdName=wp
-local ou={}
+local ov={}
 local function BT(id)
 local R=aa.Reader
-return id and(ou[id]or(R and R.fp and R.fp.names[id])or wp[id]or _i(aa.Result and aa.Result.TIPS or"","%f[%w_]"..id.."|([^|]+)|"))or nil
+return id and(ov[id]or(R and R.fp and R.fp.names[id])or wp[id]or _i(aa.Result and aa.Result.TIPS or"","%f[%w_]"..id.."|([^|]+)|"))or nil
 end
 local function eP(ax,id)
 local n=BT(id)
@@ -22902,7 +22902,7 @@ return"Color3"
 end
 return _V
 end
-local function oD(cf)
+local function oE(cf)
 local _,_,_,a,b,c,d,e,f,g,h,i=cf:GetComponents()
 local tr=a+e+i
 local x,y,z,w
@@ -22924,7 +22924,7 @@ x,y,z,w=-x,-y,-z,-w
 end
 return{x,y,z,w}
 end
-local function mY(p,q)
+local function mZ(p,q)
 local d=_k(p[1]*q[1]+p[2]*q[2]+p[3]*q[3]+p[4]*q[4])
 return _C(2*math.acos(_l(1,d)))
 end
@@ -22955,7 +22955,7 @@ local sn=math.sin(th)
 local ka,kb=math.sin((1-t)*th)/sn,sg*math.sin(t*th)/sn
 return{ka*p[1]+kb*q[1],ka*p[2]+kb*q[2],ka*p[3]+kb*q[3],ka*p[4]+kb*q[4]}
 end
-B.quat,B.qang=oD,mY
+B.quat,B.qang=oE,mZ
 local function bM(v)
 local t=vt(v)
 if t=="number"then
@@ -22967,14 +22967,14 @@ return _c("%d,%d,%d",_p(v.R*255+.5),_p(v.G*255+.5),_p(v.B*255+.5))
 elseif t=="EnumItem"then
 return _d(v.Name)
 elseif t=="CFrame"then
-local p,q=v.Position,oD(v)
+local p,q=v.Position,oE(v)
 return _c("%.2f,%.2f,%.2f/%.1f,%.1f,%.1f",p.X,p.Y,p.Z,q[1],q[2],q[3])
 elseif t==_Z then
 return EX(v)or v
 end
 return _d(v)
 end
-local function qs(a,b)
+local function qt(a,b)
 local t=vt(a)
 if t~=vt(b)then
 return 1
@@ -22989,7 +22989,7 @@ elseif t=="Color3"then
 local d=_k(a.R-b.R)+_k(a.G-b.G)+_k(a.B-b.B)
 return d>.09 and d or 0
 elseif t=="CFrame"then
-local dp,da=(a.Position-b.Position).Magnitude,mY(oD(a),oD(b))
+local dp,da=(a.Position-b.Position).Magnitude,mZ(oE(a),oE(b))
 return(dp>.05 or da>4)and _e(dp,da/90)or 0
 elseif t==_Z then
 return(EX(a)or a)~=(EX(b)or b)and 1 or 0
@@ -22998,7 +22998,7 @@ return a.Name~=b.Name and 1 or 0
 end
 return a~=b and 1 or 0
 end
-B.differ=qs
+B.differ=qt
 local function en(v)
 if v==nil then
 return nil
@@ -23024,7 +23024,7 @@ end)
 end
 local xM={Humanoid=true,Animator=true,Highlight=true,BillboardGui=true,SelectionBox=true,BoxHandleAdornment=true,SurfaceAppearance=true,Script=true,LocalScript=true,
 ModuleScript=true,Sound=true,Attachment=true,Animation=true,ProximityPrompt=true,ClickDetector=true}
-local wf={Weld=true,WeldConstraint=true,Motor6D=true,ManualWeld=true,Snap=true}
+local mO={Weld=true,WeldConstraint=true,Motor6D=true,ManualWeld=true,Snap=true}
 local function aE(bF,e6)
 local aw,bQ={},{}
 local function az(aP,bD)
@@ -23034,7 +23034,7 @@ if xM[xA]or _b(c.Name,"FTAHub",1,true)then
 bQ.skipped=(bQ.skipped or 0)+1
 elseif aP==bF and not e6 and(c:IsA(_Y)or c:IsA("Accessory")or c:IsA("Tool")or c:IsA("Folder"))then
 bQ[#bQ+1]=c
-elseif not(e6 and wf[xA])then
+elseif not(e6 and mO[xA])then
 local p=bD==""and c.Name or(bD.."/"..c.Name)
 if aw[p]then
 p=p.."#"..xA
@@ -23071,7 +23071,7 @@ o.Image=d.Image
 end
 return o
 end
-local function uF(aX,e6)
+local function uG(aX,e6)
 local fO=aE(aX,e6)
 local t={s={},n=0}
 for p,d in _f(fO)do
@@ -23081,17 +23081,17 @@ t.n=t.n+1
 end
 return t
 end
-local sf,xN,Ff=nil,{},-99
+local si,xN,Ff=nil,{},-99
 local function EH()
 local r=RS()
 local a=r and r:FindFirstChild("Assets")
 local p=a and a:FindFirstChild("Passenger")
 if p and p:IsA(_Y)then
-sf=uF(p,false)
-B.tplN,B.tplFrom=sf.n,"game"
+si=uG(p,false)
+B.tplN,B.tplFrom=si.n,"game"
 end
 end
-local function r6(ac)
+local function r7(ac)
 local ek,cP,n={},{},#ac
 for _,t in U(ac)do
 for bD,x in _f(t.s)do
@@ -23133,23 +23133,24 @@ if#ac<4 or ad-(B.madeAt or-99)<15 then
 return
 end
 B.madeAt=ad
-local nM,bQ={},{}
+local nN,bQ={},{}
 for _,s in U(ac)do
-nM[#nM+1]=uF(s.m,false)
+nN[#nN+1]=uG(s.m,false)
 for _,c in U(s.m:GetChildren())do
 if c:IsA(_Y)and not _b(c.Name,"FTAHub",1,true)then
-bQ[c.Name]=bQ[c.Name]or{}
-_a(bQ[c.Name],uF(c,true))
+local nm=(c.Name=="Coffee"and c:FindFirstChild("Mug"))and"Cocoa"or c.Name
+bQ[nm]=bQ[nm]or{}
+_a(bQ[nm],uG(c,true))
 end
 end
 end
-if not sf or B.tplFrom=="passengers"then
-sf=r6(nM)
-B.tplN,B.tplFrom=sf.n,"passengers"
+if not si or B.tplFrom=="passengers"then
+si=r7(nN)
+B.tplN,B.tplFrom=si.n,"passengers"
 end
 for nm,l in _f(bQ)do
 if not xN[nm]and#l>=4 and not aa.Food.NAME[nm]then
-xN[nm]=r6(l)
+xN[nm]=r7(l)
 B.ownProps=(B.ownProps or 0)+1
 end
 end
@@ -23165,16 +23166,16 @@ local r=RS()
 local a6=r and r:FindFirstChild(f)
 local m=a6 and a6:FindFirstChild(ah)
 if m then
-xN[ah]=uF(m,true)
+xN[ah]=uG(m,true)
 break
 end
 end
 return xN[ah]or nil
 end
-local Nb={["P:Sandwich"]=true,["P:Gingerbread"]=true,["P:Cocoa"]=true,["P:Notebook/Ink"]=true,["P:Newspaper"]="|Text",["P:Ticket"]="|Text"}
-local function rB(au)
+local Nb={["P:Sandwich"]=true,["P:Gingerbread"]=true,["P:Cocoa"]=true,["P:Notebook/Ink"]=true,["P:Newspaper"]="|Text",["P:Paper"]="|Text",["P:Ticket"]="|Text"}
+local function rC(au)
 for BF,v in _f(Nb)do
-if _q(au,1,#BF)==BF and(v==true or _b(au,v,1,true))then
+if _r(au,1,#BF)==BF and(v==true or _b(au,v,1,true))then
 return true
 end
 end
@@ -23187,19 +23188,19 @@ end
 if es~="Cubic"and es~="CubicV2"then
 return a
 end
-local rb=ed
+local re=ed
 if es=="Cubic"then
-rb=(ed=="In"and"Out")or(ed=="Out"and"In")or ed
+re=(ed=="In"and"Out")or(ed=="Out"and"In")or ed
 end
-if rb=="In"then
+if re=="In"then
 return a*a*a
-elseif rb=="Out"then
+elseif re=="Out"then
 local b=1-a
 return 1-b*b*b
 end
 return a<.5 and 4*a*a*a or 1-((-2*a+2)^3)/2
 end
-local function vW(Be)
+local function vX(Be)
 local eO,cE={},0
 for _,kf in U(Be:GetChildren())do
 if kf:IsA("Keyframe")then
@@ -23209,7 +23210,7 @@ for _,p in U(kf:GetDescendants())do
 if p:IsA("Pose")and(p.Weight==nil or p.Weight>0)and p.CFrame then
 local tr=eO[p.Name]or{}
 eO[p.Name]=tr
-tr[#tr+1]={t=t,q=oD(p.CFrame),p=p.CFrame.Position,es=en(p.EasingStyle),ed=en(p.EasingDirection)}
+tr[#tr+1]={t=t,q=oE(p.CFrame),p=p.CFrame.Position,es=en(p.EasingStyle),ed=en(p.EasingDirection)}
 end
 end
 end
@@ -23221,7 +23222,7 @@ end)
 end
 return{tr=eO,len=cE}
 end
-B.buildKfs=vW
+B.buildKfs=vX
 local function BH(tr,t)
 local n=#tr
 if n==0 then
@@ -23269,7 +23270,7 @@ end)
 end
 local ok,mA=false,nil
 if Be and Be.IsA and Be:IsA("KeyframeSequence")then
-ok,mA=_j(vW,Be)
+ok,mA=_j(vX,Be)
 end
 if ok and _z(mA)==_V and next(mA.tr)then
 B.kfs[id]=mA
@@ -23282,12 +23283,12 @@ B.kfsBusy=false
 end)
 return nil
 end
-local function Iq(nQ,fa)
-local k=nQ.."|"..fa
+local function Iq(nR,fa)
+local k=nR.."|"..fa
 local v=D.val[k]
 local ok=(v and v.ok or 0)+(B.sess.ok[k]and B.sess.ok[k].n or 0)
-local gj=v and v.bad or 0
-if gj>=3 and ok<=gj then
+local fW=v and v.bad or 0
+if fW>=3 and ok<=fW then
 return-1
 end
 local sb=B.sess.bad[k]
@@ -23314,8 +23315,8 @@ end
 B.trustN,B.trustAt=n,_g()
 return n>=6
 end
-local function zn(nQ,fa,tp)
-local t=D.tab[nQ]
+local function zn(nR,fa,tp)
+local t=D.tab[nR]
 local j=t and t[fa]
 local b=j and j["b".._p(tp/.4)]
 if not b or b[5]<3 then
@@ -23323,15 +23324,15 @@ return nil
 end
 return Bx({b[1],b[2],b[3],b[4]}),_e(25,(b[6]or 0)+12),b[5]
 end
-local Ia=_r({},{__mode="k"})
+local Ia=_q({},{__mode="k"})
 B.LIVE=Ia
-local function w9(s,nQ,fa,tp,tq,ad)
+local function w9(s,nR,fa,tp,tq,ad)
 if not s.car then
 return nil
 end
 local cA=Ia[s.car]or{}
 Ia[s.car]=cA
-local k=nQ.."|"..fa.."|".._p(tp/.4)
+local k=nR.."|"..fa.."|".._p(tp/.4)
 local b=cA[k]or{list={},own={},mem={},cnt=0}
 cA[k]=b
 local bq=b.own[s.m]
@@ -23343,7 +23344,7 @@ b.cnt=0
 for _,x in U(b.list)do
 local hF,c={},0
 for _,y in U(b.list)do
-if mY(x.q,y.q)<18 then
+if mZ(x.q,y.q)<18 then
 hF[y.m],c=true,c+1
 end
 end
@@ -23357,7 +23358,7 @@ if ay>=2 and ay>=.6*(#b.list-1)then
 return b.best,30,2
 end
 if ad-bq.t>1 then
-return bq.q,35,mY(tq,bq.q)>45 and 2 or 1
+return bq.q,35,mZ(tq,bq.q)>45 and 2 or 1
 end
 return nil
 end
@@ -23365,11 +23366,11 @@ local function iw(aR,bj)
 if not(aR and bj)then
 return false
 end
-local ok,uD=_j(function()
+local ok,uE=_j(function()
 local _,on=bj:WorldToViewportPoint(aR.Position)
 return on and(aR.Position-bj.CFrame.Position).Magnitude<90
 end)
-return ok and uD or false
+return ok and uE or false
 end
 local function hv()
 return aa.darkEvent and aa.darkEvent()or false
@@ -23377,7 +23378,7 @@ end
 local function cw()
 return(aa.event=="Off"and _g()-(aa.eventAt or-99)>3)or hv()
 end
-local v5={Pole=true,WindowLean=true}
+local v6={Pole=true,WindowLean=true}
 local Ic={HeadTurnL="HeadTurn",HeadTurnR="HeadTurn",LongNeck="LongNeck",ArmBend="ArmBend",Folded="Folded"}
 local DB={LeanL=true,LeanR=true,FaintL=true,FaintR=true}
 local gx={Head=_0,UpperTorso="Upper body",LowerTorso="Whole body",RightUpperArm="Right arm",LeftUpperArm="Left arm",RightLowerArm="Right elbow",LeftLowerArm="Left elbow",
@@ -23410,7 +23411,7 @@ return e
 end
 B.ev,B.lab=ev,eP
 function B.Gone(k)
-if _q(k,1,4)~="chg:"or _q(k,1,6)=="chg:P:"or not _b(k,"|Transparency",1,true)then
+if _r(k,1,4)~="chg:"or _r(k,1,6)=="chg:P:"or not _b(k,"|Transparency",1,true)then
 return false
 end
 return _b(k,"Hand",1,true)~=nil or _b(k,"Arm",1,true)~=nil or _b(k,"Leg",1,true)~=nil or _b(k,"Suit",1,true)~=nil
@@ -23435,7 +23436,7 @@ n=n+k
 end
 return c>=2 or n<60
 end
-local function nT(m,ad)
+local function nU(m,ad)
 local s=bf[m]
 if s then
 return s
@@ -23444,7 +23445,7 @@ s={m=m,t0=ad,ev={},car=m.Parent,jo={},js={},jv={},chg={},cur={},base={},cons={},
 bf[m]=s
 return s
 end
-B.gone=_r({},{__mode="k"})
+B.gone=_q({},{__mode="k"})
 local function lD(m,s)
 for _,c in U(s.cons)do
 _j(function()
@@ -23469,8 +23470,8 @@ end
 s.motors=t
 return t
 end
-local function s4(s,au,rq,ad)
-local sg=rq
+local function s5(s,au,ru,ad)
+local sg=ru
 local hX=s.cur[au]
 if hX==nil then
 s.cur[au],s.base[au]=sg,sg
@@ -23528,8 +23529,8 @@ local function CY(s,m,ad)
 local fO,bQ=aE(m,false)
 local mw={}
 for p,d in _f(fO)do
-local t=sf.s[p]
-if not t and s.idle=="Read"and(p=="Book"or _q(p,1,5)=="Book/")then
+local t=si.s[p]
+if not t and((s.idle=="Read"and(p=="Book"or(_r(p,1,5)=="Book/"and(mO[d.ClassName]or _b(p,"^Book/Cover")or _b(p,"^Book/Pages")))))or(s.idle=="Pole"and(p=="Pole"or(_r(p,1,5)=="Pole/"and mO[d.ClassName]))))then
 s.ownBook=true
 elseif not t then
 mw["extra:"..p]={kind="extra",path=p,inst=d,sig=d.ClassName,mag=1}
@@ -23537,10 +23538,10 @@ elseif t.cls==d.ClassName then
 local ok,pr=_j(iX,d)
 if ok then
 for k,v in _f(t.props)do
-local mg=qs(v,pr[k])
+local mg=qt(v,pr[k])
 local au=p.."|"..k
 local sg=mg>0 and bM(pr[k])or"T"
-s4(s,au,sg,ad)
+s5(s,au,sg,ad)
 if mg>0 then
 mw["tpl:"..au]={kind="tpl",path=p,prop=k,mag=mg,sig=sg,val=pr[k],ref=v,inst=d}
 end
@@ -23548,8 +23549,8 @@ end
 end
 end
 end
-for p in _f(sf.s)do
-if not fO[p]and not sf.s[p].opt then
+for p in _f(si.s)do
+if not fO[p]and not si.s[p].opt then
 mw["miss:"..p]={kind="miss",path=p,sig="missing",mag=1}
 end
 end
@@ -23560,7 +23561,7 @@ end
 return mw,bQ
 end
 local function BC(s,p,ad,mw)
-local ah=p.Name
+local ah=(p.Name=="Coffee"and p:FindFirstChild("Mug"))and"Cocoa"or p.Name
 local t=yk(ah)
 if not t then
 return
@@ -23571,7 +23572,7 @@ local BF="P:"..ah.."/"
 for bD,d in _f(fO)do
 local tt=t.s[bD]
 if not tt then
-if not wf[d.ClassName]then
+if not mO[d.ClassName]then
 mw["pextra:"..ah.."/"..bD]={kind="pextra",path=bD,prop=ah,inst=d,sig=d.ClassName,mag=1}
 end
 elseif tt.cls==d.ClassName then
@@ -23582,10 +23583,10 @@ local ir=v
 if k=="Size"and sc~=1 then
 ir=v*sc
 end
-local mg=qs(ir,pr[k])
+local mg=qt(ir,pr[k])
 local au=BF..bD.."|"..k
 local sg=mg>0 and bM(pr[k])or"T"
-s4(s,au,sg,ad)
+s5(s,au,sg,ad)
 if mg>0 then
 mw["ptpl:"..au]={kind="ptpl",path=bD,prop=ah,field=k,mag=mg,sig=sg,val=pr[k],ref=ir,inst=d}
 end
@@ -23593,7 +23594,7 @@ end
 end
 end
 end
-s.phook=s.phook or _r({},{__mode="k"})
+s.phook=s.phook or _q({},{__mode="k"})
 if not s.phook[p]then
 s.phook[p]=true
 yG(s,fO,BF)
@@ -23609,7 +23610,7 @@ for _,b in U(ac)do
 local au,d,pr=b[1],b[2],b[3]
 local ir
 local bD,cR=_i(au,"^(.-)|(%w+)$")
-if _q(au,1,2)=="P:"then
+if _r(au,1,2)=="P:"then
 local nm,dQ=_i(bD,"^P:([^/]+)/(.+)$")
 local t=nm and yk(nm)
 local tt=t and t.s[dQ]
@@ -23623,7 +23624,7 @@ if ir and cR=="Size"and sc~=1 then
 ir=ir*sc
 end
 else
-local tt=sf and sf.s[bD]
+local tt=si and si.s[bD]
 ir=tt and tt.props[cR]
 end
 if ir~=nil then
@@ -23631,7 +23632,7 @@ local ok,v=_j(function()
 return d[pr]
 end)
 if ok then
-s4(s,au,qs(ir,v)>0 and bM(v)or"T",ad)
+s5(s,au,qt(ir,v)>0 and bM(v)or"T",ad)
 end
 end
 end
@@ -23642,16 +23643,16 @@ local av=s.idle
 if dv.kind=="extra"then
 local d=dv.inst
 if d and d:IsA(_T)then
-local nh=_b(d.Name,"Arm")or _b(d.Name,"Hand")
-if not nh and d:IsA("MeshPart")then
-for _,t in _f(sf.s)do
-if t.props.MeshId and qs(t.props.MeshId,d.MeshId)==0 and _b(_d(t.props.MeshId),"%d")then
-nh=true
+local ni=_b(d.Name,"Arm")or _b(d.Name,"Hand")
+if not ni and d:IsA("MeshPart")then
+for _,t in _f(si.s)do
+if t.props.MeshId and qt(t.props.MeshId,d.MeshId)==0 and _b(_d(t.props.MeshId),"%d")then
+ni=true
 break
 end
 end
 end
-if nh then
+if ni then
 return eP("Has an extra arm or hand","ThirdArm"),"ThirdArm"
 end
 return"Has an extra part ("..d.Name..")"
@@ -23722,7 +23723,7 @@ return"Its "..ei.." is a different size"
 end
 return"Its "..ei.." ".._d(k).." is different"
 end
-local function u8(dv)
+local function u9(dv)
 local nm,f,ei=dv.prop,dv.field,_i(dv.path or"","([^/]+)$")or""
 if dv.kind=="pextra"then
 local d=dv.inst
@@ -23762,7 +23763,7 @@ end)
 return ok and r or nil
 end
 local function BB(m,p)
-local Im,gU,vq,yH
+local Im,gU,vr,yH
 for _,d in U(p:GetDescendants())do
 if d:IsA(_T)then
 yH=true
@@ -23776,12 +23777,12 @@ elseif p1 and p1.Parent==m then
 bx,bq=p1,p0
 end
 if bx and bq and bq:IsDescendantOf(p)then
-Im,vq=bx.Name,bq.Name
+Im,vr=bx.Name,bq.Name
 gU=IU(bx,bq)
 end
 end
 end
-return Im or(yH and"none"or nil),gU,vq
+return Im or(yH and"none"or nil),gU,vr
 end
 local function Da(s,m,ad,bj)
 local an=s.an
@@ -23797,21 +23798,21 @@ local ok,eO=_j(an.GetPlayingAnimationTracks,an)
 if not ok or _z(eO)~=_V then
 return
 end
-local i7,vE,h9,ay=nil,0,nil,0
+local i7,vF,h9,ay=nil,0,nil,0
 local HZ={}
 for _,tr in U(eO)do
 local a=tr.Animation
 local id=a and EX(a.AnimationId)
 local nm=id and AA[id]
 local w=tr.WeightCurrent or 1
-if nm and _q(nm,1,5)=="Idle_"then
-if w>vE then
-i7,vE,h9=tr,w,id
+if nm and _r(nm,1,5)=="Idle_"then
+if w>vF then
+i7,vF,h9=tr,w,id
 end
 elseif w>.05 then
 ay=ay+1
-if nm and _q(nm,1,4)=="Act_"then
-HZ[#HZ+1]=_q(nm,5)
+if nm and _r(nm,1,4)=="Act_"then
+HZ[#HZ+1]=_r(nm,5)
 elseif id and not nm and not D.animOK[id]then
 s.unk=id
 local EI=Cy(id)
@@ -23821,14 +23822,14 @@ end
 end
 s.inm=i7 and AA[h9]or nil
 s.idleId=h9
-local uD=iw(m:FindFirstChild(_0),bj)
-if s.vis and not uD then
+local uE=iw(m:FindFirstChild(_0),bj)
+if s.vis and not uE then
 s.offAt,s.offClean=ad,not s.anyOff
-elseif uD and not s.vis and s.offAt then
+elseif uE and not s.vis and s.offAt then
 s.backAt=ad
 end
 local Gf=s.vis
-s.vis=uD
+s.vis=uE
 for _,a in U(HZ)do
 if not DB[a]then
 local id=Ic[a]
@@ -23842,13 +23843,13 @@ ev(s,"act:"..a,2,eP("Plays the game's "..a.." move",id),id,2)
 end
 end
 end
-if s.inm and vE>=.9 and ad-s.t0>2.5 then
+if s.inm and vF>=.9 and ad-s.t0>2.5 then
 local d7=m:GetAttribute("IdleAnim")
 local au=_d(s.idle).."|"..s.inm
 if _z(d7)==_Z and xX[d7]and d7~=s.inm and(D.idleAnim[au]or 0)<1 then
 s.mis=(s.mis or 0)+.1
 if s.mis>=2 then
-ev(s,"idle",2,_c("Plays the %s pose, but the game gave it the %s pose",_q(s.inm,6),_q(d7,6)),nil,2)
+ev(s,"idle",2,_c("Plays the %s pose, but the game gave it the %s pose",_r(s.inm,6),_r(d7,6)),nil,2)
 end
 else
 s.mis=0
@@ -23865,7 +23866,7 @@ local hb=i7.Length or 0
 if s.ltr~=i7 then
 s.ltr,s.ltp=i7,nil
 end
-if s.ltp and Gf and uD and hb>.5 and vE>=.9 and KV>.05 then
+if s.ltp and Gf and uE and hb>.5 and vF>=.9 and KV>.05 then
 local CG=s.ltp+(ad-s.ltpAt)*KV
 local ht=_k(tp-CG)
 if i7.Looped~=false then
@@ -23876,7 +23877,7 @@ s.skip=ad
 end
 end
 s.ltp,s.ltpAt=tp,ad
-if ay>0 or vE<.95 or ad-s.t0<2.5 or ad-(B.lagAt or-99)<.6 then
+if ay>0 or vF<.95 or ad-s.t0<2.5 or ad-(B.lagAt or-99)<.6 then
 return
 end
 if(_s(m:GetAttribute("GestureUntil"))or 0)>(_v.DistributedGameTime or 0)then
@@ -23886,7 +23887,7 @@ if ad-(s.gestAt or-99)<1.5 then
 s.jo={}
 return
 end
-if not uD then
+if not uE then
 return
 end
 local mA=Hi(h9)
@@ -23899,7 +23900,7 @@ local GQ,TF=_j(function()
 return mo.Transform
 end)
 if GQ and TF then
-wA=_e(wA,mY(oD(TF),{0,0,0,1}))
+wA=_e(wA,mZ(oE(TF),{0,0,0,1}))
 end
 end
 end
@@ -23914,12 +23915,12 @@ local GQ,TF=_j(function()
 return mo.Transform
 end)
 if GQ and TF then
-local tq=oD(TF)
+local tq=oE(TF)
 local eq,ep,DE,jq
 if mA and mA.tr[ah]then
 local xq,xp=BH(mA.tr[ah],tp)
-if xq and mY(xq,{0,0,0,1})>15 then
-local dX=mY(tq,xq)
+if xq and mZ(xq,{0,0,0,1})>15 then
+local dX=mZ(tq,xq)
 local pv=s.pv[ah]or{n=0,good=0,bad=0}
 s.pv[ah]=pv
 pv.n=pv.n+1
@@ -23932,7 +23933,7 @@ if pv.n==12 then
 local to=pv.good>=10 and B.sess.ok or(pv.bad>=10 and B.sess.bad)or nil
 if to then
 local k=h9.."|"..ah
-local so=to[k]or{n=0,who=_r({},{__mode="k"})}
+local so=to[k]or{n=0,who=_q({},{__mode="k"})}
 to[k]=so
 if not so.who[s.m]then
 so.who[s.m]=true
@@ -23960,7 +23961,7 @@ sp[ah]=jn
 jn[_p(tp/.4)]=tq
 end
 if eq then
-local dA=mY(tq,eq)
+local dA=mZ(tq,eq)
 local dP=ep and(TF.Position-ep).Magnitude or 0
 hD[ah]={dA=dA,dP=dP,tq=tq,eq=eq,ep=ep,T=TF,lvl=jq,tol=DE}
 Fb=_e(Fb,dA)
@@ -24047,19 +24048,19 @@ return
 end
 local av=s.idle
 for ah,r in _f(hD)do
-local cv=r.dA>(r.tol or 25)or r.dP>.3
+local cq=r.dA>(r.tol or 25)or r.dP>.3
 if(r.lvl or 1)>=2 then
 s.near=s.near or{}
-if not cv and not xC and r.dA>.55*(r.tol or 25)then
+if not cq and not xC and r.dA>.55*(r.tol or 25)then
 s.near[ah]=(s.near[ah]or 0)+1
 if s.near[ah]%12==0 then
 ev(s,"subtle:"..ah,1,(gx[ah]or ah).." is slightly out of its pose the whole time",nil,r.dA/30)
 end
-elseif not cv then
+elseif not cq then
 s.near[ah]=_e(0,(s.near[ah]or 0)-2)
 end
 end
-if cv and not xC then
+if cq and not xC then
 s.jo[ah]=(s.jo[ah]or 0)+1
 if s.jo[ah]==3 then
 local aD,id=Cg(s,ah,r)
@@ -24081,8 +24082,8 @@ if ad-t<12 then
 c=c+1
 end
 end
-local mQ=_b(ah,"Arm")or _b(ah,"Hand")
-if c>=((r.lvl or 1)>=2 and not mQ and 2 or 4)then
+local mR=_b(ah,"Arm")or _b(ah,"Hand")
+if c>=((r.lvl or 1)>=2 and not mR and 2 or 4)then
 ev(s,"twitch",r.lvl or 1,eP((gx[ah]or ah).." twitches out of its pose","Twitch"),"Twitch",c)
 end
 end
@@ -24121,10 +24122,10 @@ s.root0=gU
 return
 end
 local dv=gU.Position-s.root0.Position
-local JS=mY(oD(gU),oD(s.root0))
-local uD=iw(m:FindFirstChild(_0),bj)
-local Bg=uD and s.rvis
-s.rvis=uD
+local JS=mZ(oE(gU),oE(s.root0))
+local uE=iw(m:FindFirstChild(_0),bj)
+local Bg=uE and s.rvis
+s.rvis=uE
 s.moved=nil
 if dv.Magnitude>.3 or JS>15 then
 s.moved={d=dv,a=JS,vis=Bg}
@@ -24150,9 +24151,9 @@ s.root0=s.rel
 s.moved=nil
 end
 local function Am(ac,ad)
-local dE,pX={},{}
+local dE,pY={},{}
 for _,s in U(ac)do
-if s.rel and not v5[s.idle]and ad-s.t0>3 then
+if s.rel and not v6[s.idle]and ad-s.t0>3 then
 dE[#dE+1]=s
 end
 end
@@ -24160,7 +24161,7 @@ if#dE>=5 then
 local ys={}
 for i,s in U(dE)do
 ys[i]=s.rel.Position.Y
-pX[i]=s.rel.LookVector
+pY[i]=s.rel.LookVector
 end
 _t(ys)
 local d3=ys[_N(#ys/2)]
@@ -24178,7 +24179,7 @@ end
 local cV=_x(0,0,0)
 for j,o in U(dE)do
 if o~=s then
-cV=cV+pX[j]
+cV=cV+pY[j]
 end
 end
 local Il=cV/(#dE-1)
@@ -24188,23 +24189,23 @@ if o~=s then
 De=De+(s.rel.Position-o.rel.Position):Dot(Il)/(#dE-1)
 end
 end
-if Il.Magnitude>=.8 and pX[i]:Dot(Il.Unit)<-.5 and De<1.2 then
+if Il.Magnitude>=.8 and pY[i]:Dot(Il.Unit)<-.5 and De<1.2 then
 ev(s,"back",1,eP("Faces the other way from every seat","Backwards"),"Backwards",2)
 end
 end
 end
 end
 local function zu(s,m)
-local oX={}
+local oY={}
 for _,d in U(m:GetDescendants())do
 if d:IsA("Sound")and d.IsPlaying then
 local id=EX(d.SoundId)
 if id then
-oX[id]=true
+oY[id]=true
 end
 end
 end
-s.snd=oX
+s.snd=oY
 end
 local function Bq(ac,bj)
 for _,s in U(ac)do
@@ -24248,9 +24249,9 @@ return _h(t,",")
 end
 local bq=h and ef(h)
 local aW=bq
-if sf then
+if si then
 local t={}
-for p,e in _f(sf.s)do
+for p,e in _f(si.s)do
 if e.cls=="Decal"and _i(p,"^Head/[^/]+$")then
 t[#t+1]=_d(EX(e.props.Texture)).."@".._d(en(e.props.Face))
 end
@@ -24282,8 +24283,8 @@ local ok,a,b=_j(function()
 return ch.CFrame.LookVector:Dot((bj.CFrame.Position-ch.Position).Unit),h.CFrame.LookVector:Dot((bj.CFrame.Position-h.Position).Unit)
 end)
 local u,v=hr.CFrame:VectorToObjectSpace(h.CFrame.LookVector),cr.CFrame:VectorToObjectSpace(ch.CFrame.LookVector)
-local sC=_k(_k(_C(_M(u.X,-u.Z)))-_k(_C(_M(v.X,-v.Z))))
-if ok and a>.9 and b<.5 and sC>25 then
+local sD=_k(_k(_C(_M(u.X,-u.Z)))-_k(_C(_M(v.X,-v.Z))))
+if ok and a>.9 and b<.5 and sD>25 then
 s.reflLook=(s.reflLook or 0)+1
 if s.reflLook>=2 then
 ev(s,"refl:look",1,eP("Its reflection looks at you","ReflectionLook"),"ReflectionLook",2)
@@ -24308,7 +24309,7 @@ end
 end
 end
 end
-local function uK(ac,ad)
+local function uL(ac,ad)
 local CV={}
 for _,s in U(ac)do
 for k,dv in _f(s.devs or{})do
@@ -24318,13 +24319,13 @@ e.n=e.n+1
 e.same[dv.sig]=(e.same[dv.sig]or 0)+1
 end
 end
-local f7=0
+local f8=0
 for _,s in U(ac)do
 if s.devs then
-f7=f7+1
+f8=f8+1
 end
 end
-if f7<3 and(D.wagons<3 or B.tplFrom~="game")then
+if f8<3 and(D.wagons<3 or B.tplFrom~="game")then
 return
 end
 for _,s in U(ac)do
@@ -24332,11 +24333,11 @@ for k,dv in _f(s.devs or{})do
 local au=_i(k,"^%a+:(.+)$")or k
 local e=CV[k]
 local cT=aa.Blueprint.Usual(D.norm[au.."="..dv.sig])or e.same[dv.sig]>=2 or e.n>=2
-local MZ=aa.Blueprint.Usual(D.dyn[au])or rB(au)
+local MZ=aa.Blueprint.Usual(D.dyn[au])or rC(au)
 if not cT and not s.chg[au]and(s.dn and s.dn[k]or 0)>=2 and(dv.kind~="miss"or(s.dn[k]>=3 and not aE(s.m,false)[dv.path]))then
 local cd=0
 if dv.kind=="tpl"or dv.kind=="miss"or dv.kind=="extra"then
-cd=f7-e.n
+cd=f8-e.n
 else
 for _,o in U(ac)do
 if o~=s and o.propNames and o.propNames[dv.prop]then
@@ -24346,21 +24347,21 @@ end
 end
 local aD,id
 if dv.kind=="ptpl"or dv.kind=="pextra"then
-aD,id=u8(dv)
+aD,id=u9(dv)
 else
 aD,id=yq(dv,s)
 end
-local q9=D.wagons>=2
+local ra=D.wagons>=2
 if dv.kind=="ptpl"or dv.kind=="pextra"then
 local Bf=0
 for kk,n in _f(D.idleProp)do
-if _q(kk,1,#dv.prop+1)==dv.prop.."|"then
+if _r(kk,1,#dv.prop+1)==dv.prop.."|"then
 Bf=Bf+n
 end
 end
-q9=Bf>=3
+ra=Bf>=3
 end
-local jq=((cd>=2 or q9)and not MZ)and 2 or 1
+local jq=((cd>=2 or ra)and not MZ)and 2 or 1
 if dv.kind=="ptpl"and dv.field=="Text"then
 jq=1
 end
@@ -24370,7 +24371,7 @@ end
 end
 end
 for au,c in _f(s.chg)do
-if ad-(c.t or 0)<30 and not((D.dyn[au]or 0)>=2 or rB(au))then
+if ad-(c.t or 0)<30 and not((D.dyn[au]or 0)>=2 or rC(au))then
 local ay=0
 for _,o in U(ac)do
 if o~=s and o.chg[au]then
@@ -24379,7 +24380,7 @@ end
 end
 if ay==0 and c.n>=1 then
 local bD,cR=_i(au,"^(.-)|(%w+)$")
-local Ln=_q(au,1,2)=="P:"
+local Ln=_r(au,1,2)=="P:"
 local nm=Ln and _i(bD,"^P:([^/]+)/")or nil
 local ei=_i(bD or"","([^/]+)$")or"?"
 local aD,id
@@ -24398,7 +24399,7 @@ else
 local dv=s.devs and(s.devs["tpl:"..au]or s.devs["ptpl:"..au])
 if dv then
 if dv.kind=="ptpl"then
-aD,id=u8(dv)
+aD,id=u9(dv)
 else
 aD,id=yq(dv,s)
 end
@@ -24416,104 +24417,104 @@ end
 end
 end
 local function zG(ac,ad)
-local ny,oY,Bp={},{},{}
+local nA,oZ,Bp={},{},{}
 for _,s in U(ac)do
 local av=_d(s.idle)
-ny[av]=(ny[av]or 0)+1
+nA[av]=(nA[av]or 0)+1
 for nm,aZ in _f(s.propInfo or{})do
 local k=nm.."|"..av
-oY[k]=(oY[k]or 0)+1
+oZ[k]=(oZ[k]or 0)+1
 if aZ.rel and aZ.att~="none"then
 local rk=nm.."|"..aZ.att.."|".._d(aZ.main).."|"..av
 local r=Bp[rk]or{}
 Bp[rk]=r
-r[#r+1]={s=s,q=oD(aZ.rel),p=aZ.rel.Position}
+r[#r+1]={s=s,q=oE(aZ.rel),p=aZ.rel.Position}
 end
 end
 end
 for _,s in U(ac)do
 local av=_d(s.idle)
 if aa.Ready.Old(s.m,s.t0,4)and s.propNames then
-local q9=D.idleN[av]or 0
+local ra=D.idleN[av]or 0
 for k,n in _f(D.idleProp)do
 local nm,Lp=_i(k,"^([^|]+)|(.+)$")
-if Lp==av and q9>=4 and n/q9>=.9 and not s.propNames[nm]then
-local cd=oY[nm.."|"..av]or 0
+if Lp==av and ra>=4 and n/ra>=.9 and not s.propNames[nm]then
+local cd=oZ[nm.."|"..av]or 0
 ev(s,"pmiss:"..nm,cd>=1 and 2 or 1,nm=="Watch"and eP("Checks the time with no watch","NoWatch")or("Has no ".._m(nm)..", but everyone in this pose holds one"),nm=="Watch"and"NoWatch"or nil,2)
 end
 end
-for k,ek in _f(oY)do
+for k,ek in _f(oZ)do
 local nm,Lp=_i(k,"^([^|]+)|(.+)$")
-if Lp==av and ek>=2 and ek==(ny[av]or 0)-1 and not s.propNames[nm]and q9<4 then
+if Lp==av and ek>=2 and ek==(nA[av]or 0)-1 and not s.propNames[nm]and ra<4 then
 ev(s,"pmiss:"..nm,1,nm=="Watch"and eP("Checks the time with no watch","NoWatch")or("Has no ".._m(nm)..", unlike the others in its pose"),nm=="Watch"and"NoWatch"or nil,1)
 end
 end
 end
 for nm,aZ in _f(s.propInfo or{})do
 local k=nm.."|"..av
-local qt={}
+local qu={}
 for a,n in _f(D.attach[k]or{})do
-qt[a]=(qt[a]or 0)+n
+qu[a]=(qu[a]or 0)+n
 end
 for _,o in U(ac)do
 local oi=o~=s and _d(o.idle)==av and o.propInfo and o.propInfo[nm]
 if oi then
-qt[oi.att]=(qt[oi.att]or 0)+1
+qu[oi.att]=(qu[oi.att]or 0)+1
 end
 end
-local ag,op,wu=nil,0,0
-for a,n in _f(qt)do
+local ag,oq,wu=nil,0,0
+for a,n in _f(qu)do
 wu=wu+n
-if n>op then
-ag,op=a,n
+if n>oq then
+ag,oq=a,n
 end
 end
-if ag and ag~=aZ.att and not s.stood and op>=2 and op>=.8*wu then
+if ag and ag~=aZ.att and not s.stood and oq>=2 and oq>=.8*wu then
 local e7=_b(ag,"Hand")~=nil
-local eW=nm=="Notebook"or nm=="Newspaper"or _b(_m(nm),"book")~=nil
-ev(s,"pattach:"..nm,2,(e7 and eW)and eP("Its ".._m(nm).." floats with nothing holding it","FloatBook")or("Its ".._m(nm).." isn't held the way everyone holds it"),(e7 and eW)and"FloatBook"or nil,2)
+local eX=nm=="Notebook"or nm=="Newspaper"or nm=="Paper"or _b(_m(nm),"book")~=nil
+ev(s,"pattach:"..nm,2,(e7 and eX)and eP("Its ".._m(nm).." floats with nothing holding it","FloatBook")or("Its ".._m(nm).." isn't held the way everyone holds it"),(e7 and eX)and"FloatBook"or nil,2)
 end
 if aZ.rel and aZ.att~="none"and not s.stood and ad-(s.gestAt or-99)>2 then
 local rk=nm.."|"..aZ.att.."|".._d(aZ.main).."|"..av
-local q,dN=oD(aZ.rel),aZ.rel.Position
-local ez,q9=0,0
-local e3=_A
+local q,dN=oE(aZ.rel),aZ.rel.Position
+local ez,ra=0,0
+local eQ=_A
 for _,r in U(Bp[rk]or{})do
 if r.s~=s then
 ez=ez+1
-e3=_l(e3,mY(q,r.q)+((dN-r.p).Magnitude>.6 and 90 or 0))
+eQ=_l(eQ,mZ(q,r.q)+((dN-r.p).Magnitude>.6 and 90 or 0))
 end
 end
 for _,h in U(D.rel[rk]or{})do
 ez=ez+1
-q9=q9+1
-e3=_l(e3,mY(q,{h[1],h[2],h[3],h[4]})+((dN-_x(h[5],h[6],h[7])).Magnitude>.6 and 90 or 0))
+ra=ra+1
+eQ=_l(eQ,mZ(q,{h[1],h[2],h[3],h[4]})+((dN-_x(h[5],h[6],h[7])).Magnitude>.6 and 90 or 0))
 end
-if ez>=1 and e3>50 then
+if ez>=1 and eQ>50 then
 local id=nil
 if nm=="Phone"then
 id=(av=="PhoneCall")and"UpsideCall"or"BackwardPhone"
 elseif nm=="Coffee"or nm=="Cocoa"then
 id="UpsideCoffee"
-elseif nm=="Newspaper"then
+elseif nm=="Newspaper"or nm=="Paper"then
 id="UpsidePaper"
 elseif nm=="Pen"then
 id="ReversedPen"
 end
-ev(s,"prel:"..nm,(ez>=2 or q9>=1)and nm~="Coffee"and nm~="Cocoa"and 2 or 1,eP("Holds its ".._m(nm).." a different way round from everyone",id),id,e3/45)
+ev(s,"prel:"..nm,(ez>=2 or ra>=1)and nm~="Coffee"and nm~="Cocoa"and 2 or 1,eP("Holds its ".._m(nm).." a different way round from everyone",id),id,eQ/45)
 end
 end
 end
 if s.propStage then
 for nm,st in _f(s.propStage)do
-local be,et=0,ad-(st.t or ad)
+local a8,et=0,ad-(st.t or ad)
 for _,o in U(ac)do
 local GP=o~=s and o.propStage and o.propStage[nm]
 if GP and GP.n>=1 then
-be=be+1
+a8=a8+1
 end
 end
-if st.n==0 and be>=1 and et>20 and not aa.Food.NAME[nm]then
+if st.n==0 and a8>=1 and et>20 and not aa.Food.NAME[nm]then
 ev(s,"shrink:"..nm,1,"Its ".._m(nm).." never changes, everyone else's does",nil,2)
 end
 end
@@ -24531,7 +24532,7 @@ ev(s,"nowatch",2,eP("Checks the time with no watch","NoWatch"),"NoWatch",2)
 end
 local g=aa.Signals and aa.Signals.sus[s.m]
 for k in _f(g and g.keys or{})do
-for _,q in U(_q(k,1,4)=="snd:"and L9 or{})do
+for _,q in U(_r(k,1,4)=="snd:"and L9 or{})do
 if _b(k,q[1],1,true)then
 ev(s,"heard",2,q[3]and eP(q[2],q[3])or q[2],q[3],2)
 end
@@ -24543,27 +24544,27 @@ local function xo(ac,ad)
 D.flo2=_z(D.flo2)==_V and D.flo2 or{}
 for _,s in U(ac)do
 if not s.stood and aa.Ready.Old(s.m,s.t0,2)then
-local av,ez,rz,xn,qc=_d(s.idle),{},{},{},{}
+local av,ez,rA,xn,qd=_d(s.idle),{},{},{},{}
 for _,h in U(D.flo2[av]or{})do
 ez[#ez+1]=_x(h[1]/100,h[2]/100,h[3]/100)
-qc[#qc+1]=h[11]
+qd[#qd+1]=h[11]
 xn[#xn+1]=h[10]and h[10]/100 or nil
 if h[9]then
-rz[#rz+1]={_x(h[4]/100,h[5]/100,h[6]/100),_x(h[7]/100,h[8]/100,h[9]/100)}
+rA[#rA+1]={_x(h[4]/100,h[5]/100,h[6]/100),_x(h[7]/100,h[8]/100,h[9]/100)}
 end
 end
-if aa.Float.See(s.m,av,ez,ad,rz,xn,qc)then
+if aa.Float.See(s.m,av,ez,ad,rA,xn,qd)then
 ev(s,"float",2,eP("Its book or paper floats away from its hands","FloatBook"),"FloatBook",3)
 end
 end
 end
 end
 local function Ap(ac,ad)
-local t5={}
+local t6={}
 for _,s in U(ac)do
 if s.inm and s.spd then
-local t=t5[s.inm]or{}
-t5[s.inm]=t
+local t=t6[s.inm]or{}
+t6[s.inm]=t
 t[#t+1]=s.spd
 end
 end
@@ -24593,7 +24594,7 @@ end
 if s.inm and s.spd then
 local h=D.speed[s.inm]
 local cd={}
-for _,v in U(t5[s.inm]or{})do
+for _,v in U(t6[s.inm]or{})do
 cd[#cd+1]=v
 end
 local lo,hi,n=h and h[1]or _A,h and h[2]or-_A,h and h[3]or 0
@@ -24613,26 +24614,26 @@ end
 end
 end
 if(s.noAnim or 0)>=3 and ad-s.t0>5 then
-local nP=0
+local nQ=0
 for _,o in U(ac)do
 if o~=s and(o.noAnim or 0)==0 and o.inm then
-nP=nP+1
+nQ=nQ+1
 end
 end
-if nP>=3 then
+if nQ>=3 then
 ev(s,"noanim",1,"Stopped animating while everyone else moves",nil,1)
 end
 end
 end
-local pC={}
+local pD={}
 for _,s in U(ac)do
 for id in _f(s.snd or{})do
-pC[id]=(pC[id]or 0)+1
+pD[id]=(pD[id]or 0)+1
 end
 end
 for _,s in U(ac)do
 for id in _f(s.snd or{})do
-if pC[id]==1 and(D.snd[_d(s.idle).."|"..id]or 0)<1 then
+if pD[id]==1 and(D.snd[_d(s.idle).."|"..id]or 0)<1 then
 local EI=Cy(id)
 ev(s,"snd:"..id,EI and 2 or 1,EI and eP("Plays a sound from the game's anomaly file",EI)or"Makes a sound nobody else here makes",EI,1)
 end
@@ -24649,7 +24650,7 @@ if id then
 ev(s,"game",2,eP("Carries an asset from the game's own anomaly file",id),id,3)
 end
 end
-local function tO(k)
+local function tP(k)
 local f=_i(k,"^(%a+)")or k
 if f=="pose"or f=="act"or f=="refl"then
 return k
@@ -24659,7 +24660,7 @@ return f..":"..(_i(k,"|(%w+)$")or"")
 end
 return f
 end
-B.fam=tO
+B.fam=tP
 local M4={{.4,4},{1.2,2.4},{3,2}}
 local DA=-2.1972
 local H4={2,2.2}
@@ -24693,7 +24694,7 @@ end
 local aC=_l(nn,400)+_l(cd,25)
 return _B(math.log(.04*(aC+25)/((K and K.w or 0)+1)),0,1.4)
 end
-local function tF(s)
+local function tG(s)
 local ad=_g()
 local K7,mw,bQ=_j(CY,s,s.m,ad)
 if K7 then
@@ -24726,9 +24727,9 @@ end
 local dn={}
 local w5=false
 for k,dv in _f(mw)do
-local ot=dv.kind~="miss"or(ad-s.t0>=2.5 and ad-(s.missAt or-99)>=1.4)
-dn[k]=(s.dn and s.dn[k]or 0)+(ot and 1 or 0)
-w5=w5 or(ot and dv.kind=="miss")
+local ou=dv.kind~="miss"or(ad-s.t0>=2.5 and ad-(s.missAt or-99)>=1.4)
+dn[k]=(s.dn and s.dn[k]or 0)+(ou and 1 or 0)
+w5=w5 or(ou and dv.kind=="miss")
 end
 s.missAt=w5 and ad or s.missAt
 s.devs,s.dn=mw,dn
@@ -24753,7 +24754,7 @@ local ag={}
 for k,e in _f(s.ev)do
 e.c=_e(e.c or 1,ek[k])
 if ek[k]<=2 and e.lvl>=1 and not B.Leave(k,e,s.idle)then
-local f=tO(k)
+local f=tP(k)
 local pr,bC=B.Prec(f,e.lvl,s.idle,(e.id and(e.mag or 0)>=2)or B.Gone(k))
 local L=pr>0 and _e(0,math.log(pr/_e(1-pr,.01))-DA)or 0
 if ek[k]==2 then
@@ -24816,15 +24817,15 @@ if TT.a>.35 then
 B.lagAt=ad
 end
 TT.a=0
-if(not sf or B.tplFrom=="passengers")and ad-Ff>10 then
+if(not si or B.tplFrom=="passengers")and ad-Ff>10 then
 Ff=ad
 EH()
-if not next(ou)then
+if not next(ov)then
 _j(function()
 local aZ=aa.Info()
 for _,e in _f(aZ)do
 if _z(e)==_V and e.Id then
-ou[_d(e.Id)]=_d(e.Name or e.Id)
+ov[_d(e.Id)]=_d(e.Name or e.Id)
 end
 end
 end)
@@ -24841,7 +24842,7 @@ local ok=cw()
 local aC,bV={},{}
 for _,m in U(ac)do
 if m.Name~="Chaser"and m.Name~="Crawler"then
-local s=nT(m,ad)
+local s=nU(m,ad)
 aC[m]=true
 local av=m:GetAttribute(_3)
 if av~=nil and av~="Dead"then
@@ -24876,16 +24877,16 @@ end
 end
 if ok then
 for _,cl in _f(bV)do
-local pP=0
+local pQ=0
 for _,s in U(cl)do
 if s.pendingPose and s.anyOff then
-pP=pP+1
+pQ=pQ+1
 end
 end
 for _,s in U(cl)do
 if s.pendingPose then
 if not s.stood then
-_j(zI,s,s.pendingPose,ad,pP>=3)
+_j(zI,s,s.pendingPose,ad,pQ>=3)
 end
 s.pendingPose=nil
 end
@@ -24898,10 +24899,10 @@ for _,cl in _f(bV)do
 _j(xo,cl,ad)
 end
 end
-if ok and sf then
+if ok and si then
 for m,s in _f(bf)do
 if aC[m]and not s.hooked and not s.dead and aa.Ready.Old(m,s.t0,1)then
-tF(s)
+tG(s)
 s.hooked=true
 break
 end
@@ -24928,15 +24929,15 @@ end
 return
 end
 for _,cl in _f(bV)do
-local be=0
+local a8=0
 for _,s in U(cl)do
 _j(Bl,s,s.m,bj)
 if s.moved then
-be=be+1
+a8=a8+1
 end
 end
 for _,s in U(cl)do
-if be>=3 then
+if a8>=3 then
 s.root0,s.moved=s.rel,nil
 else
 zB(s)
@@ -24958,18 +24959,18 @@ end
 end
 local jZ=0
 for _,s in U(b3)do
-if jZ<2 and aa.Hot(s.m,ad)and aa.Ready.Old(s.m,s.t0,2)and sf then
+if jZ<2 and aa.Hot(s.m,ad)and aa.Ready.Old(s.m,s.t0,2)and si then
 jZ=jZ+1
 s.sawAt=ad
-tF(s)
+tG(s)
 end
 end
 local K1=_e(1,_N(#b3/3))
 for _=1,K1 do
 rr=rr%_e(1,#b3)+1
 local s=b3[rr]
-if s and s.sawAt~=ad and aa.Ready.Old(s.m,s.t0,2)and sf then
-tF(s)
+if s and s.sawAt~=ad and aa.Ready.Old(s.m,s.t0,2)and si then
+tG(s)
 end
 end
 if TT.c>=1 then
@@ -24977,7 +24978,7 @@ TT.c=0
 _j(Bq,b3,bj)
 end
 for _,cl in _f(bV)do
-_j(uK,cl,ad)
+_j(uL,cl,ad)
 _j(zG,cl,ad)
 _j(Ap,cl,ad)
 _j(Aa,cl)
@@ -25046,16 +25047,16 @@ D.attach[k]=D.attach[k]or{}
 D.attach[k][aZ.att]=(D.attach[k][aZ.att]or 0)+1
 if aZ.rel and aZ.att~="none"then
 local rk=nm.."|"..aZ.att.."|".._d(aZ.main).."|"..av
-local q,p=oD(aZ.rel),aZ.rel.Position
+local q,p=oE(aZ.rel),aZ.rel.Position
 local ac=D.rel[rk]or{}
 D.rel[rk]=ac
-local o2=false
+local o3=false
 for _,h in U(ac)do
-if mY(q,{h[1],h[2],h[3],h[4]})<8 then
-o2=true
+if mZ(q,{h[1],h[2],h[3],h[4]})<8 then
+o3=true
 end
 end
-if not o2 and#ac<6 then
+if not o3 and#ac<6 then
 ac[#ac+1]={_p(q[1]*1000)/1000,_p(q[2]*1000)/1000,_p(q[3]*1000)/1000,_p(q[4]*1000)/1000,_p(p.X*100)/100,_p(p.Y*100)/100,_p(p.Z*100)/100}
 end
 end
@@ -25089,10 +25090,10 @@ end
 end
 end
 end
-for nQ,hg in _f(s.samp)do
-if _z(B.kfs[nQ])~=_V then
-local t=D.tab[nQ]or{}
-D.tab[nQ]=t
+for nR,hg in _f(s.samp)do
+if _z(B.kfs[nR])~=_V then
+local t=D.tab[nR]or{}
+D.tab[nR]=t
 for fa,bs in _f(hg)do
 local j=t[fa]or{}
 t[fa]=j
@@ -25105,7 +25106,7 @@ local gL=Bx({e[1],e[2],e[3],e[4]})
 if gL[1]*q[1]+gL[2]*q[2]+gL[3]*q[3]+gL[4]*q[4]<0 then
 sg=-1
 end
-e[6]=_l(45,_e((e[6]or 0)*.9,mY(q,gL)))
+e[6]=_l(45,_e((e[6]or 0)*.9,mZ(q,gL)))
 end
 if e[5]>=50 then
 for i=1,4 do
@@ -25123,7 +25124,7 @@ end
 end
 end
 function B.Teach(tk,cz)
-local function o1(k)
+local function o2(k)
 return k and(bf[k]or B.gone[k])
 end
 local function aL(s,cR,by)
@@ -25131,7 +25132,7 @@ by=by or 1
 local aC={}
 for k,e in _f(s.ev)do
 if e.lvl>=1 and(e.c or 1)<=2 and e.t0<s.cut then
-local f=tO(k)
+local f=tP(k)
 if not aC[f]or e.lvl>aC[f]then
 aC[f]=e.lvl
 end
@@ -25148,7 +25149,7 @@ end
 end
 return next(aC)~=nil
 end
-local ts=o1(tk)
+local ts=o2(tk)
 if ts and not ts.taught then
 ts.taught,ts.cut=true,ab.Ledger.Cut(tk)
 local mG=aL(ts,"r")
@@ -25156,7 +25157,7 @@ B.last=mG and("The anomaly was ".._d(tk.Name)..": Blueprint had "..(ts.view and 
 D.wagons=D.wagons+1
 end
 for _,k in U(cz or{})do
-local s=o1(k)
+local s=o2(k)
 if s and not s.taught and k~=tk then
 s.taught,s.cut=true,ab.Ledger.Cut(k)
 aL(s,"w",tk and 1 or 1.5)
@@ -25168,7 +25169,7 @@ B.stats.notes=0
 end
 function B.Report()
 local aG={}
-aG[#aG+1]=_c("Passenger template: %s · prop templates read: %d · game animations known: %d",sf and(sf.n.." parts")or"not found yet (it loads in a run)",(function()
+aG[#aG+1]=_c("Passenger template: %s · prop templates read: %d · game animations known: %d",si and(si.n.." parts")or"not found yet (it loads in a run)",(function()
 local n=0
 for _,v in _f(xN)do
 if v then
@@ -25192,21 +25193,21 @@ end
 aG[#aG+1]=_c("Exact animation blueprints read: %d (failed %d) · joints confirmed against real passengers: %d · learned from %d answered wagons",B.stats.kfsOk,B.stats.kfsFail,vn,D.wagons)
 local Fq,hq=B.stats.poses or 0,B.stats.flat or 0
 aG[#aG+1]="Pose check: "..(Fq==0 and"no passengers watched yet"or(hq>Fq*.8 and"OFF, this executor or game does not show joint angles"or(iD()and"exact, using the game's own animations"or"comparing passengers with each other (the game's own animations are not confirmed yet)")))
-local cq,gj={},{}
+local cu,fW={},{}
 for f,K in _f(D.kind)do
 local nm=_o(_o(f,":2$",""),":[13]$",function(x)
 return x==":1"and" (weak)"or" (sure)"
 end)
 if K.r>=2 and K.r>=2*K.w then
-cq[#cq+1]=_c("%s %d/%d",nm,_p(K.r+.5),_p(K.r+K.w+.5))
+cu[#cu+1]=_c("%s %d/%d",nm,_p(K.r+.5),_p(K.r+K.w+.5))
 elseif K.w>=3 and K.w>2*K.r then
-gj[#gj+1]=_c("%s (%d wrong)",nm,_p(K.w+.5))
+fW[#fW+1]=_c("%s (%d wrong)",nm,_p(K.w+.5))
 end
 end
-_t(cq)
-_t(gj)
-aG[#aG+1]="Clue types that proved right in your games: "..(#cq>0 and _h(cq,", ")or"none yet")
-aG[#aG+1]="Clue types it stopped trusting: "..(#gj>0 and _h(gj,", ")or"none")
+_t(cu)
+_t(fW)
+aG[#aG+1]="Clue types that proved right in your games: "..(#cu>0 and _h(cu,", ")or"none yet")
+aG[#aG+1]="Clue types it stopped trusting: "..(#fW>0 and _h(fW,", ")or"none")
 if B.last then
 aG[#aG+1]="Last: "..B.last
 end
@@ -25218,13 +25219,13 @@ B.D=D
 B.sess.ok,B.sess.bad,B.trustN={},{},nil
 B.Save(true)
 end
-B.snap,B.tplOf,B.propsOf,B.TPL=aE,uF,iX,function()
-return sf
+B.snap,B.tplOf,B.propsOf,B.TPL=aE,uG,iX,function()
+return si
 end
 return B
 end)()
 aa.wakes={}
-aa.focus=_r({},{__mode="k"})
+aa.focus=_q({},{__mode="k"})
 aa.Hot=function(m,ad)
 return ad-(aa.focus[m]or-99)<4
 end
@@ -25245,7 +25246,7 @@ return JP
 end
 aa.Signals=(function()
 local hB=game:GetService("HttpService")
-local G={On=X.saved.sigOn~=false,file="FindTheAnomalyHub/signals.json",sus=_r({},{__mode="k"}),gone=_r({},{__mode="k"}),cars=_r({},{__mode="k"}),log={},t=0}
+local G={On=X.saved.sigOn~=false,file="FindTheAnomalyHub/signals.json",sus=_q({},{__mode="k"}),gone=_q({},{__mode="k"}),cars=_q({},{__mode="k"}),log={},t=0}
 local bf=G.sus
 local function cF()
 return{v=1,N=0,A=0,novN=0,novA=0,n={},a={},u={},pose={},pk={},keys=0,rt={0,0},fr={}}
@@ -25264,12 +25265,12 @@ end
 end
 end)
 G.D=D
-local pG=-99
+local pH=-99
 function G.Save(mp)
-if not X.writefile or not G.dirty or(not mp and _g()-pG<15)then
+if not X.writefile or not G.dirty or(not mp and _g()-pH<15)then
 return
 end
-pG,G.dirty=_g(),false
+pH,G.dirty=_g(),false
 _j(function()
 if X.makefolder and X.isfolder and not X.isfolder(_1)then
 X.makefolder(_1)
@@ -25280,20 +25281,20 @@ end
 local function ej(v,n)
 local s=_o(_d(v),"[%d%.]+","#")
 s=_o(s,"[%c|~]","_")
-return _q(s,1,n or 28)
+return _r(s,1,n or 28)
 end
 G.clip=ej
 local function cj()
 local e=aa.event or"Off"
 return e=="Off"and""or(e.."~")
 end
-local function uW(s)
+local function uX(s)
 local m,ad,ls,ts=s.m,_g(),aa.lastShot,aa.teamShot
 return aa.dead(m)or(ls and ls.m==m and ad-ls.t<30)or(ts and ts.m==m and ad-ts.t<30)or(aa.lostAt and ad-aa.lostAt<12 and s.t0<aa.lostAt)or(aa.elimAt and ad-aa.elimAt<12 and s.t0<aa.elimAt)or false
 end
 local function j0(s,au,ax,Ge)
 local ad=_g()
-if s.closed or uW(s)or(aa.eventAt and ad-aa.eventAt<1.5)or(cJ.lobbyNow and cJ.lobbyNow())then
+if s.closed or uX(s)or(aa.eventAt and ad-aa.eventAt<1.5)or(cJ.lobbyNow and cJ.lobbyNow())then
 return
 end
 local k=cj()..au
@@ -25308,7 +25309,7 @@ end
 e.t=ad
 return
 end
-local xz=_q(au,1,5)=="deep:"
+local xz=_r(au,1,5)=="deep:"
 if xz and(s.dk or 0)>=40 or s.nk>=160 then
 return
 end
@@ -25347,7 +25348,7 @@ end)
 end
 return kj[id]
 end
-local v6={Stage=true,GestureUntil=true,Seed=true}
+local v7={Stage=true,GestureUntil=true,Seed=true}
 local Dn={Idle=true,IdleAnim=true,Seed=true,GestureUntil=true,Prop=true,BaseScale=true,RId=true,Stage=true,Year=true,Year2027=true,Year2028=true,Hat=true,Outfit=true,Skin=true}
 local function A8(d,m)
 local p=d.Parent
@@ -25364,7 +25365,7 @@ return"body"
 end
 function G.Wake(s,k)
 aa.focus[s.m]=_g()
-if not s.hot and aa.event=="Off"and not uW(s)then
+if not s.hot and aa.event=="Off"and not uX(s)then
 s.hot=_g()
 end
 aa.Wake(0)
@@ -25402,10 +25403,10 @@ end)
 end)
 yo(s,d)
 end
-local function m6(d)
+local function m7(d)
 return _b(d.Name,"FTAHub",1,true)~=nil or d:IsA("Highlight")or d:IsA("SelectionBox")or d:IsA("BillboardGui")
 end
-local function rW(s,d,b7)
+local function rX(s,d,b7)
 local cE={}
 for k,v in _f(d:GetAttributes())do
 cE[k]=v
@@ -25414,7 +25415,7 @@ j0(s,"has:"..b7.."."..ej(k)..(v==true and"=true"or""),_c("Has the attribute '%s'
 end
 end
 ib(s,d.AttributeChanged,function(k)
-if v6[k]then
+if v7[k]then
 return
 end
 local v,KG=d:GetAttribute(k),cE[k]~=nil
@@ -25422,8 +25423,8 @@ cE[k]=v
 if v=="Dead"then
 return
 end
-local rq=(_z(v)=="boolean"or _z(v)==_Z)and("="..ej(v,20))or""
-j0(s,"attr:"..b7.."."..ej(k)..(KG and"~"or"+")..rq,_c("The game changed its '%s' and nobody else's",k),1.15)
+local ru=(_z(v)=="boolean"or _z(v)==_Z)and("="..ej(v,20))or""
+j0(s,"attr:"..b7.."."..ej(k)..(KG and"~"or"+")..ru,_c("The game changed its '%s' and nobody else's",k),1.15)
 end)
 end
 local function dI(m)
@@ -25462,24 +25463,24 @@ end
 end
 return false
 end
-local function nT(m)
+local function nU(m)
 local s=bf[m]
 if s then
 return s
 end
-s={m=m,t0=_g(),car=m.Parent,keys={},nk=0,cons={},seenTr=_r({},{__mode="k"})}
-local eX=true
+s={m=m,t0=_g(),car=m.Parent,keys={},nk=0,cons={},seenTr=_q({},{__mode="k"})}
+local eY=true
 for o,q in _f(bf)do
 if o~=m and q.car==s.car and o.Parent==s.car then
-eX=false
+eY=false
 break
 end
 end
-if eX then
+if eY then
 G.cars[s.car]=nil
 end
 bf[m]=s
-_j(rW,s,m,"")
+_j(rX,s,m,"")
 _j(function()
 s.base={}
 s.rig=dI(m)
@@ -25488,15 +25489,15 @@ s.base[n]=d.C0
 end
 end)
 for _,d in U(m:GetDescendants())do
-if not m6(d)then
+if not m7(d)then
 if d:IsA("Sound")then
 _j(fc,s,d)
 elseif d:IsA(_Y)or d.Parent==m then
-_j(rW,s,d,ej(d.Name))
+_j(rX,s,d,ej(d.Name))
 elseif d:IsA(_T)and(s.parts or 0)<60 then
 s.parts=(s.parts or 0)+1
 ib(s,d.AttributeChanged,function(k)
-if not v6[k]then
+if not v7[k]then
 j0(s,"deep:attr."..ej(d.Name).."."..ej(k),_c("The game changed '%s' on its %s only",k,d.Name))
 end
 end)
@@ -25504,7 +25505,7 @@ end
 end
 end
 ib(s,m.DescendantAdded,function(d)
-if m6(d)then
+if m7(d)then
 return
 end
 if d:IsA("Sound")then
@@ -25529,7 +25530,7 @@ s.did=v or s.did
 end)
 end)
 ib(s,m.DescendantRemoving,function(d)
-if not aa.Ready.Old(m,s.t0,1)or m6(d)or d:IsA("JointInstance")or d:IsA("Attachment")or not m.Parent or d:IsA("Sound")then
+if not aa.Ready.Old(m,s.t0,1)or m7(d)or d:IsA("JointInstance")or d:IsA("Attachment")or not m.Parent or d:IsA("Sound")then
 return
 end
 local sp=A8(d,m)
@@ -25572,7 +25573,7 @@ for _,t in U(g3 or{})do
 t=_d(t)
 if#t>=2 and#t<=40 and t~=m.Name and not aa.BODY[t]and n<3 then
 n=n+1
-j0(s,k..":"..ej(t,24),_c("The game sent '%s %s' about it only",ah,_q(t,1,24)),1.25)
+j0(s,k..":"..ej(t,24),_c("The game sent '%s %s' about it only",ah,_r(t,1,24)),1.25)
 end
 end
 end
@@ -25591,7 +25592,7 @@ if s and G.On then
 j0(s,"chg:"..ej(au,60),"Its ".._o(_o(au,"^P:",""),"|"," ").." changed, nobody else's did")
 end
 end
-local y2=_r({},{__mode="k"})
+local y2=_q({},{__mode="k"})
 local function Ew(a6)
 local cA=a6 and a6.Parent
 if not cA or y2[cA]then
@@ -25600,7 +25601,7 @@ end
 y2[cA]=true
 local t0=_g()
 _a(aj,cA.DescendantAdded:Connect(function(d)
-if not G.On or _g()-t0<3 or aa.event~="Off"or m6(d)or d:IsDescendantOf(a6)then
+if not G.On or _g()-t0<3 or aa.event~="Off"or m7(d)or d:IsDescendantOf(a6)then
 return
 end
 if not(d:IsA(_T)or d:IsA("Sound")or d:IsA(_2)or d:IsA("Light"))then
@@ -25675,10 +25676,10 @@ return hg.a,hg.n
 end
 local E8={Neck="Its head sits wrong on its neck",Waist="Its upper body is twisted",Root="Its whole body leans the wrong way",Shoulder="Its %s arm is bent strangely at the shoulder",Elbow="Its %s elbow is bent strangely",Wrist="Its %s hand is twisted",Hip="Its %s leg is bent strangely at the hip",Knee="Its %s knee is bent strangely",Ankle="Its %s foot is twisted"}
 local Kn={Neck="Its head has moved away from its body",Shoulder="Its %s arm is out of its shoulder",Elbow="Its %s arm is too long",Wrist="Its %s hand is away from its arm",Hip="Its %s leg is out of place",Knee="Its %s leg is too long",Ankle="Its %s foot is away from its leg"}
-local uk={Head="head",UpperTorso="body",LowerTorso="body",HumanoidRootPart="body"}
+local um={Head="head",UpperTorso="body",LowerTorso="body",HumanoidRootPart="body"}
 for _,sd in U({"Left","Right"})do
 for _,q in U({{"UpperArm","arm"},{"LowerArm","arm"},{"Hand","arm"},{"UpperLeg","leg"},{"LowerLeg","leg"},{"Foot","leg"}})do
-uk[sd..q[1]]=q[2]
+um[sd..q[1]]=q[2]
 end
 end
 local LX={["chg:head:Scale"]=2,["chg:head:Transparency"]=3,["chg:arm:Size"]=2,["chg:arm:Transparency"]=2,["add:Part:self"]=11,["add:Frame:self"]=6,["chg:head:Color"]=3}
@@ -25695,11 +25696,11 @@ end
 local at,dS=_i(k,"^chg:P?:?(.+)_(%u%a+)$")
 if at then
 local cY=_i(at,"^[^/]+")
-return"chg:"..(uk[cY]or cY)..":"..dS,cY
+return"chg:"..(um[cY]or cY)..":"..dS,cY
 end
 local xA,on=_i(k,"^add:(%a+):([^/]+)/")
 if xA and xA~="Sound"and xA~=_Y and xA~="WeldConstraint"and xA~="EqualizerSoundEffect"and xA~="Decal"then
-return"add:"..xA..":"..((uk[on]or on=="body")and"self"or on),on
+return"add:"..xA..":"..((um[on]or on=="body")and"self"or on),on
 end
 end
 local fT={at=-1,a={},n={}}
@@ -25742,7 +25743,7 @@ if f and not Ms[f]and(n[f]or 0)==0 and(a[f]or 0)>=1 and(c.cnt[k]or 1)==1 and _g(
 local v=(a[f]>=2 and 2.3 or 1.3)+(KM[f]and .05 or 0)
 if not ag or v>ag[1]or(v==ag[1]and f<au)then
 local fE=_m(_d(b7))
-ag,au={v,G.Say(k)or KM[f]or(uk[b7]and _c("Something about its %s changed",uk[b7]))or(_q(f,1,4)=="add:"and _c("Something new appeared on its %s",fE))or _c("Its %s changed",fE),"kind:"..f},f
+ag,au={v,G.Say(k)or KM[f]or(um[b7]and _c("Something about its %s changed",um[b7]))or(_r(f,1,4)=="add:"and _c("Something new appeared on its %s",fE))or _c("Its %s changed",fE),"kind:"..f},f
 end
 end
 end
@@ -25755,10 +25756,10 @@ if not(j and j.Parent)then
 s.rig=nil
 return nil
 end
-local c,lO,cv=j.C0,0,0
+local c,lO,cq=j.C0,0,0
 local b=s.base and s.base[ah]
 if b then
-lO,cv=gX(b,c)
+lO,cq=gX(b,c)
 end
 local nd,no=_A,_A
 for _,o in _f(bf)do
@@ -25771,22 +25772,22 @@ nd,no=_l(nd,d),_l(no,p)
 end
 end
 end
-lO,cv=_e(lO,nd<_A and nd or 0),_e(cv,no<_A and no or 0)
+lO,cq=_e(lO,nd<_A and nd or 0),_e(cq,no<_A and no or 0)
 s.most=s.most or{}
 local w=s.most[ah]or{0,0}
 s.most[ah]=w
-w[1],w[2]=_e(w[1],lO),_e(w[2],cv)
-local m9=0
+w[1],w[2]=_e(w[1],lO),_e(w[2],cq)
+local na=0
 for k in _f(s.keys)do
-m9=m9+(G.Joint(k)and 1 or 0)
+na=na+(G.Joint(k)and 1 or 0)
 end
-if w[1]<(m9>=3 and 15 or 25)and w[2]<.22 then
+if w[1]<(na>=3 and 15 or 25)and w[2]<.22 then
 return nil
 end
-local ba=_i(ah,"^Left")and"left"or"right"
+local be=_i(ah,"^Left")and"left"or"right"
 local aR=_o(_o(ah,"^Left",""),"^Right","")
 local t=w[1]<25 and Kn[aR]or E8[aR]or Kn[aR]
-return t and _c(t,ba),w[1]/25+w[2]/.22
+return t and _c(t,be),w[1]/25+w[2]/.22
 end
 function G.Fact(s)
 local m=s.m
@@ -25798,10 +25799,10 @@ local c=G.cars[s.car]or{cnt={}}
 if aa.event~="Off"then
 return nil
 end
-local sJ,fa,bq=0,nil,nil
+local sK,fa,bq=0,nil,nil
 for k,e in _f(s.keys)do
 if(c.cnt[k]or 1)==1 and _g()-e.t0>.4 then
-sJ=sJ+((k=="chg:Head_Color"or k=="chg:LeftHand_Color"or k=="chg:RightHand_Color")and 1 or 0)
+sK=sK+((k=="chg:Head_Color"or k=="chg:LeftHand_Color"or k=="chg:RightHand_Color")and 1 or 0)
 fa=fa or G.Joint(k)
 if(D.n[k]or 0)+(D.u[k]or 0)==0 then
 bq=(_i(k,"^add:Model:.+/Model$")and{2.3,"Something was put into its things (Carry-On)",k})or(_i(k,"^add:ViewportFrame:Phone/")and{2.6,"You are on its phone screen (Live Feed)",k})or bq
@@ -25822,18 +25823,18 @@ return 2.6,"It repeats the same sound over and over",k.."*"
 end
 end
 end
-if sJ>=2 then
+if sK>=2 then
 return 2.3,"Its skin changed colour (Cold Skin)","skin"
 end
 if fa then
 local a,n=G.Joints()
-local aC,e3=nil,0
+local aC,eQ=nil,0
 for k in _f(a>=3 and n==0 and s.keys or{})do
 local j=(c.cnt[k]or 1)==1 and G.Joint(k)
 if j then
 local ax,v=G.Bent(s,j)
-if ax and(v>e3 or(v==e3 and ax<aC))then
-aC,e3=ax,v
+if ax and(v>eQ or(v==eQ and ax<aC))then
+aC,eQ=ax,v
 end
 end
 end
@@ -25975,8 +25976,8 @@ local ac={}
 for k,e in _f(s.keys)do
 local ek=c and c.cnt[k]or 1
 if ek==1 and G.Counts(k)then
-local v,pQ=MV(k)
-if pQ then
+local v,pR=MV(k)
+if pR then
 v=v*_l(1,D.N/30)
 if _b(k,"rem:",1,true)or _b(k,"attr:",1,true)then
 v=_e(v,_b(k,"rem:",1,true)and(D.N<15 and .8 or 1.3)or .6)
@@ -26020,14 +26021,14 @@ end
 end
 end
 end
-local pO=false
+local pP=false
 for _,x in U(ac)do
 for w in _F(_m(x.k),"%w+")do
-pO=pO or(G.ids~=nil and G.ids[w]==true)
+pP=pP or(G.ids~=nil and G.ids[w]==true)
 end
 end
 L=_l(L,k3 and 4.6 or 2.6)
-return{L=L,why=G.Say(aM.k,aM.e.text),seen=aM.a,key=aM.k,proven=k3,n=#ac,official=pO}
+return{L=L,why=G.Say(aM.k,aM.e.text),seen=aM.a,key=aM.k,proven=k3,n=#ac,official=pP}
 end
 local function xc(s)
 local c,aw=s.c or G.cars[s.car],{}
@@ -26047,22 +26048,22 @@ end
 KA[k]=(KA[k]or 0)+1
 end
 function G.Teach(tk,cz)
-local function o1(m)
+local function o2(m)
 return m and(bf[m]or G.gone[m])
 end
 for _,m in U(cz or{})do
-local s=o1(m)
+local s=o2(m)
 if s and not s.taught and m~=tk then
 s.taught=true
 for ak in _f(s.said or{})do
 D.fr[ak]=D.fr[ak]or{0,0}
 D.fr[ak][2]=D.fr[ak][2]+1
 end
-local pQ=false
+local pR=false
 for k,ek in _f(xc(s))do
 local n,a,u=iV(k)
 if ek==1 and n+a+u==0 then
-pQ=true
+pR=true
 end
 end
 local ps=G.Pose(m)
@@ -26078,30 +26079,30 @@ end
 end
 D.pose=D.pose or{}
 D.pose[ps]=(D.pose[ps]or 0)+1
-D.N,D.novN=D.N+1,D.novN+(pQ and 1 or 0)
+D.N,D.novN=D.N+1,D.novN+(pR and 1 or 0)
 end
 end
-local s=o1(tk)
+local s=o2(tk)
 if s and not s.taught then
 s.taught=true
-local pQ=false
-local nF=ab.Ledger and ab.Ledger.Cut(tk)or _A
+local pR=false
+local nG=ab.Ledger and ab.Ledger.Cut(tk)or _A
 for ak,at in _f(s.said or{})do
-if at<nF then
+if at<nG then
 D.fr[ak]=D.fr[ak]or{0,0}
 D.fr[ak][1]=D.fr[ak][1]+1
 end
 end
 for k,ek in _f(xc(s))do
 local n,a,u=iV(k)
-if ek==1 and n+a+u==0 and s.keys[k].t0<nF then
-pQ=true
+if ek==1 and n+a+u==0 and s.keys[k].t0<nG then
+pR=true
 end
-if ek==1 and s.keys[k].t0<nF then
+if ek==1 and s.keys[k].t0<nG then
 b4(D.a,k)
 end
 end
-D.A,D.novA=D.A+1,D.novA+(pQ and 1 or 0)
+D.A,D.novA=D.A+1,D.novA+(pR and 1 or 0)
 end
 G.dirty=true
 G.Save(true)
@@ -26138,7 +26139,7 @@ s.pos0,s.off,s.upAt=nil,nil,nil
 end
 end
 for _,l in _f(cS)do
-local xs,zs,ys,be,z1={},{},{},{},{}
+local xs,zs,ys,a8,z1={},{},{},{},{}
 for _,s in U(l)do
 local p=s.hrp.Position
 if aa.event~="Off"then
@@ -26158,7 +26159,7 @@ local dx,dz,y=lj(xs),lj(zs),lj(ys)
 for _,s in U(l)do
 local p=s.hrp.Position
 if s.pos0 and#xs>=3 and _x(p.X-s.pos0.X-dx,0,p.Z-s.pos0.Z-dz).Magnitude>(s.up and 2.6 or 1.3)then
-be[#be+1]=s
+a8[#a8+1]=s
 else
 s.off=nil
 end
@@ -26168,8 +26169,8 @@ else
 s.upAt=nil
 end
 end
-if#be==1 then
-local s=be[1]
+if#a8==1 then
+local s=a8[1]
 s.off=s.off or ad
 if ad-s.off>=.6 then
 s.seat="moved"
@@ -26184,18 +26185,18 @@ end
 end
 end
 end
-local xZ,fY=_r({},{__mode="k"}),{n=0}
+local xZ,fZ=_q({},{__mode="k"}),{n=0}
 local function wF(b7,au,v)
 if not G.On or not aa.inRun()then
 return
 end
 local cA=ab.WagonStart
-if fY.car~=cA then
-fY={car=cA,n=0}
+if fZ.car~=cA then
+fZ={car=cA,n=0}
 end
 local id=b7.."."..ej(au)
-local n=(fY[id]or 0)+1
-fY[id]=n
+local n=(fZ[id]or 0)+1
+fZ[id]=n
 if n>4 then
 return
 end
@@ -26212,8 +26213,8 @@ end
 if hY then
 j0(hY,"ref:"..id,"The game points at it only ("..au..")")
 end
-if fY.n<80 and ab.Film and ab.Film.World then
-fY.n=fY.n+1
+if fZ.n<80 and ab.Film and ab.Film.World then
+fZ.n=fZ.n+1
 ab.Film.World(id,_J(v)==_X and v.Name or v)
 end
 end
@@ -26299,7 +26300,7 @@ local aC={}
 for _,m in U(C and C.passengers and C.passengers()or{})do
 if m.Name~="Chaser"and m.Name~="Crawler"then
 aC[m]=true
-local s=nT(m)
+local s=nU(m)
 Ew(s.car)
 local an=s.an
 if not(an and an.Parent)then
@@ -26311,7 +26312,7 @@ _j(function()
 ib(s,an.AnimationPlayed,function(tr)
 local id=tr.Animation and _i(_d(tr.Animation.AnimationId),"%d%d%d%d+")
 local nm=id and mI(id)
-if nm and _q(nm,1,4)=="Act_"and not s.seenTr[tr]then
+if nm and _r(nm,1,4)=="Act_"and not s.seenTr[tr]then
 s.seenTr[tr]=true
 ym(s,tr)
 end
@@ -26375,10 +26376,10 @@ return G
 end)()
 aa.Exp=(function()
 local hB=game:GetService("HttpService")
-local E={On=X.saved.expOn~=false,loops={},gone=_r({},{__mode="k"})}
+local E={On=X.saved.expOn~=false,loops={},gone=_q({},{__mode="k"})}
 local S={Detect=true,Learn=true}
-local wc={}
-local iT=_r({},{__index=function(_,k)
+local we={}
+local iT=_q({},{__index=function(_,k)
 if k=="event"then
 return aa.event or"Off"
 elseif k=="eventAt"then
@@ -26386,7 +26387,7 @@ return aa.eventAt
 elseif k=="lostAt"then
 return aa.lostAt
 elseif k=="parasite"then
-return wc.p
+return we.p
 end
 end})
 local function A(k,d)
@@ -26428,9 +26429,9 @@ F5=_g()
 _j(function()
 for _,a in U((aa.RS or game:GetService("ReplicatedStorage")):GetDescendants())do
 if a:IsA("Animation")then
-if _q(a.Name,1,4)=="Act_"then
-AB[a.AnimationId]=_q(a.Name,5)
-elseif _q(a.Name,1,5)=="Idle_"then
+if _r(a.Name,1,4)=="Act_"then
+AB[a.AnimationId]=_r(a.Name,5)
+elseif _r(a.Name,1,5)=="Idle_"then
 fj[a.AnimationId]=true
 end
 end
@@ -26440,14 +26441,14 @@ end
 local function B4(JK,fn)
 E.loops[#E.loops+1]={every=JK,fn=fn,acc=-.17*#E.loops}
 end
-local uw={FaintL=0,FaintR=0,LeanL=0,LeanR=0,Stand=1}
+local ux={FaintL=0,FaintR=0,LeanL=0,LeanR=0,Stand=1}
 local kg={Chaser=true,Crawler=true}
 local Dh={
 FollowerUp="Waiting to lunge (The Ambush)",SipForever="Drinks without stopping (Bottomless Cup)",CupFlip="Cup held upside down (Upside Cup)",NoReflection="No reflection in the window (No Reflection)",
 ReflectAnim="Reflection moves differently",ReflectLook="Reflection turns to look at you (Watching Glass)",ReflectFace="A face in the window that isn't theirs (Glass Face)",NoFaceMirror="Reflection shows a face on the back of the head (Back of the Head)",
 }
 local hy={BoneCrack="Bones crack",Whisper="Whispers when nobody is talking (The Murmur)",GlitchStinger="Makes a glitch sound"}
-local qV={Frozen=true,Mannequins=true}
+local qW={Frozen=true,Mannequins=true}
 local bf={}
 local function bZ(n)
 for _,w in U({"Neck","Shoulder","Elbow","Wrist","Hip","Knee","Ankle","Waist","Root"})do if n:find(w)then return w end end
@@ -26498,12 +26499,12 @@ function BL.key(av,f)return(BL.GLOBAL[f:match("^[^:]+")]and"*"or _d(av)).."|"..f
 function BL.learn(s)
 local av=_d(s.idle)
 BL.sawFor(s)
-local function sU(k,e)local b=BL.d[k]or{hi={},lo={}}BL.d[k]=b _a(b.hi,r3(e[1]))_a(b.lo,r3(e[2]))if#b.hi>30 then _u(b.hi,1)_u(b.lo,1)end end
+local function sV(k,e)local b=BL.d[k]or{hi={},lo={}}BL.d[k]=b _a(b.hi,r3(e[1]))_a(b.lo,r3(e[2]))if#b.hi>30 then _u(b.hi,1)_u(b.lo,1)end end
 for f,e in _f(s.f)do
 if f~="shrinkwait"or s.ateAt then
 local k=BL.key(av,f)
-sU(k,e)
-if k:sub(1,1)~="*"then sU("*|"..f,e)end
+sV(k,e)
+if k:sub(1,1)~="*"then sV("*|"..f,e)end
 end
 end
 local hC=BL.d["snd|"..av]or{}
@@ -26535,7 +26536,7 @@ function BL.normals()local n=0 for k,v in _f(BL.d)do if k:sub(1,1)=="#"then n=n+
 local xP="FindTheAnomalyHub/exp_learn.json"
 local aI={np=0,nn=0,tok={}}
 if _z(mL.learn)==_V and _z(mL.learn.tok)==_V then aI=mL.learn end
-local function mT(t)
+local function mU(t)
 local e=aI.tok[t]
 local p,n=e and e[1]or 0,e and e[2]or 0
 if p==0 and n==0 then return aI.nn>=25 and 1 or 0 end
@@ -26544,10 +26545,10 @@ end
 local function gA(s)
 local L,ag,bw=0,nil,0
 local cT=BL.d["snd|".._d(s.idle)]or{}
-for t in _f(s.tok)do local sn=t:match("^snd:(.+)")local w=t:sub(1,2)~="i:"and not(sn and cT[sn])and mT(t)or 0 if w>0 then L=L+w if w>bw then ag,bw=t,w end end end
+for t in _f(s.tok)do local sn=t:match("^snd:(.+)")local w=t:sub(1,2)~="i:"and not(sn and cT[sn])and mU(t)or 0 if w>0 then L=L+w if w>bw then ag,bw=t,w end end end
 return L,ag
 end
-local function f6()return S.Learn and _l(1,_e(0,(aI.np-2)/8))or 0 end
+local function f7()return S.Learn and _l(1,_e(0,(aI.np-2)/8))or 0 end
 local function lV(s,t)
 local ak,v=t:match("^(%w+):(.*)$")
 if ak=="k"then return s.whys[v]or v
@@ -26560,12 +26561,12 @@ elseif ak=="sw"or ak=="flip"or ak=="tr"then return(bZ(v:match("^[^:]+")or v)).."
 return t
 end
 local function zA()gT(xP,aI)end
-local function ue(t)
+local function uf(t)
 local id=t:match("^img:rbxthumb://.-[?&]id=(%d+)")
 if id then return"img:avatar:"..(_s(id)==af.UserId and"self"or"other")end
 return t
 end
-local function cu(au,av)
+local function cv(au,av)
 if not S.Learn then return 1 end
 local ki,ic=av and aI.ki and aI.ki[_d(av).."|"..au],av and aI.idl and aI.idl[_d(av)]
 if ki and ic and ki[2]>=2 then return _B(((ki[1]+.5)/(ic[1]+1))/((ki[2]+.5)/(ic[2]+1))/2,0,1)end
@@ -26576,11 +26577,11 @@ return _B(((p+.5)/(aI.np+1))/((n+.5)/(aI.nn+1))/2,0,1)
 end
 local function w4()
 local t={}
-for tk in _f(aI.tok)do local k=tk:match("^k:(.+)")if k and cu(k)<.5 then t[#t+1]=(aI.why and aI.why[k])or k end end
-for ik in _f(aI.ki or{})do local av,k=ik:match("^(.-)|(.+)$")if k and cu(k)>=.5 and cu(k,av)<.5 then t[#t+1]=((aI.why and aI.why[k])or k).." ("..av..")"end end
+for tk in _f(aI.tok)do local k=tk:match("^k:(.+)")if k and cv(k)<.5 then t[#t+1]=(aI.why and aI.why[k])or k end end
+for ik in _f(aI.ki or{})do local av,k=ik:match("^(.-)|(.+)$")if k and cv(k)>=.5 and cv(k,av)<.5 then t[#t+1]=((aI.why and aI.why[k])or k).." ("..av..")"end end
 return t
 end
-local function kz(dN,f3)
+local function kz(dN,f4)
 aI.why=aI.why or{}
 aI.ki,aI.idl=aI.ki or{},aI.idl or{}
 local function b4(s,i)
@@ -26593,7 +26594,7 @@ end
 for k,w in _f(s.whys)do aI.why[k]=w end
 end
 if dN then b4(dN,1)aI.np=aI.np+1 end
-for _,s in U(f3)do b4(s,2)aI.nn=aI.nn+1 end
+for _,s in U(f4)do b4(s,2)aI.nn=aI.nn+1 end
 zA()
 end
 local function aL(m,au,iI,aK)
@@ -26669,15 +26670,15 @@ if iT.event~="Off"or s.monster then return end
 for f,e in _f(s.f)do
 local kn,lE=f:match("^([^:]+):?(.*)$")
 local ak=BL.kind[kn]
-local iB,oW,iA=BL.limits(s.idle,f)
-local pK=false
-if ak and not iB and BL.PEER[kn]and not s.dead then iB,oW,iA=BL.peer(m,s,f,ak[2])pK=iB~=nil end
-if pK and not aa.Stand.Of(m)and((ak[1]~="lo"and e[1]>iB)or(ak[1]~="hi"and e[2]<oW))and(aa.Rules.Pose(m,s,f,kn,lE,e,iB,oW)or not aa.Rules.Mute(m,"bl:"..f))then aL(m,"bl:"..f,2,ak[3](lE))iB=nil elseif pK then iB=nil end
+local iB,oX,iA=BL.limits(s.idle,f)
+local pL=false
+if ak and not iB and BL.PEER[kn]and not s.dead then iB,oX,iA=BL.peer(m,s,f,ak[2])pL=iB~=nil end
+if pL and not aa.Stand.Of(m)and((ak[1]~="lo"and e[1]>iB)or(ak[1]~="hi"and e[2]<oX))and(aa.Rules.Pose(m,s,f,kn,lE,e,iB,oX)or not aa.Rules.Mute(m,"bl:"..f))then aL(m,"bl:"..f,2,ak[3](lE))iB=nil elseif pL then iB=nil end
 if iB and(kn=="still"or kn=="dwell")and not BL.longEnough(m,s,f,e[1])then
 iB=nil
 end
 if ak and iB and not(kn=="dwell"and iA>=10)then
-if((ak[1]~="lo"and e[1]>iB)or(ak[1]~="hi"and e[2]<oW))and(aa.Rules.Pose(m,s,f,kn,lE,e,iB,oW)or not aa.Rules.Mute(m,"bl:"..f))then
+if((ak[1]~="lo"and e[1]>iB)or(ak[1]~="hi"and e[2]<oX))and(aa.Rules.Pose(m,s,f,kn,lE,e,iB,oX)or not aa.Rules.Mute(m,"bl:"..f))then
 if(kn=="grip"and lE:sub(1,3)=="Pen")or(kn=="reach"and e[1]>1.0 and iT.event=="Off")then s.sure=s.sure or ak[3](lE)aL(m,"bl:"..f,5,ak[3](lE))else aL(m,"bl:"..f,3,ak[3](lE))end
 end
 end
@@ -26685,7 +26686,7 @@ end
 local hC,n=BL.d["snd|".._d(s.idle)],BL.d["#".._d(s.idle)]or 0
 if n>=3 then for ah in _f(s.snd)do if not(hC and hC[ah])then aL(m,"snd:"..ah,2,"Sound normal ".._d(s.idle).." passengers don't make (The Murmur)")end end end
 end
-local function sB(m)
+local function sC(m)
 local s=bf[m]
 if not s then return end
 for _,c in U(s.cons)do _j(c.Disconnect,c)end
@@ -26693,9 +26694,9 @@ bf[m]=nil
 end
 local eH={Head=true,UpperTorso=true,LowerTorso=true,LeftUpperArm=true,LeftLowerArm=true,LeftHand=true,RightUpperArm=true,RightLowerArm=true,RightHand=true,
 LeftUpperLeg=true,LeftLowerLeg=true,LeftFoot=true,RightUpperLeg=true,RightLowerLeg=true,RightFoot=true}
-local function qG(d,m)return d:IsA(_T)and eH[d.Name]and d.Parent==m end
+local function qH(d,m)return d:IsA(_T)and eH[d.Name]and d.Parent==m end
 local function i1(d)local h=d:FindFirstAncestor(_0)return h~=nil end
-local function nT(m)
+local function nU(m)
 if bf[m]or not m:IsA(_Y)or not m:FindFirstChildOfClass("Humanoid")then return end
 local s={score=0,keys={},t0=_g(),cons={},kf={},monster=kg[m.Name]==true,tok={},whys={},pts={},f={},snd={},props={},car=m.Parent,idle=m:GetAttribute(_3)}
 bf[m]=s
@@ -26708,36 +26709,36 @@ local b0=d.C0
 c(d:GetPropertyChangedSignal("C0"),function()
 if not s.settled then b0=d.C0 return end
 local _,gO=(b0:Inverse()*d.C0):ToAxisAngle()
-local lO,cv=_C(gO),(b0.Position-d.C0.Position).Magnitude
+local lO,cq=_C(gO),(b0.Position-d.C0.Position).Magnitude
 s.swing=s.swing or{}
 s.swing[d.Name]=_e(s.swing[d.Name]or 0,lO)
 s.cur=s.cur or{}
 s.cur[d.Name]=d.C0.Position.Y+select(2,d.C0:ToEulerAnglesXYZ())
-if qV[iT.event]then
+if qW[iT.event]then
 if not s.frzSecs or s.frzAt~=iT.eventAt then s.frzAt,s.frzSecs=iT.eventAt,{}end
 s.frzSecs[_p(_g())]=true
 if#(function()local t={}for k in _f(s.frzSecs)do t[#t+1]=k end return t end)()>=2 and not s.dead then s.sure="Breathes while everyone is frozen (Still Breathing)"aL(m,"frz",5,s.sure)end
 return
 end
 BL.obs(s,"swing:"..d.Name,lO)
-BL.obs(s,"c0off:"..d.Name,cv)
+BL.obs(s,"c0off:"..d.Name,cq)
 local tw=s.tw or{}
 s.tw=tw
 local j=tw[d.Name]or{last=lO,dir=0,flips={}}
 tw[d.Name]=j
 local dd=lO-j.last
 if _k(dd)>.5 then
-local rb=dd>0 and 1 or-1
-if j.dir~=0 and rb~=j.dir then
+local re=dd>0 and 1 or-1
+if j.dir~=0 and re~=j.dir then
 local ad=_g()
 _a(j.flips,ad)
 while j.flips[1]and ad-j.flips[1]>2 do _u(j.flips,1)end
 BL.obs(s,"flips:"..d.Name,#j.flips)
 end
-j.dir,j.last=rb,lO
+j.dir,j.last=re,lO
 end
 end)
-elseif qG(d,m)then
+elseif qH(d,m)then
 local sz,tr=d.Size,d.Transparency
 c(d:GetPropertyChangedSignal("Size"),function()if _k(d.Size.Magnitude-sz.Magnitude)/sz.Magnitude>.04 then aL(m,"s"..d.Name,3,d.Name.." changes size (Balloon Head)")end end)
 local cX=d:FindFirstChildWhichIsA(_4)
@@ -26787,26 +26788,26 @@ end
 for _,d in U(m:GetDescendants())do if d:IsA("Sound")then fc(d)end end
 local function iC()
 if s.dead or s.hit or m:GetAttribute(_3)=="Dead"then return end
-local aC,o2,nX={},0,0
+local aC,o3,nY={},0,0
 for _,p in U(m:GetDescendants())do
 if p:IsA(_T)and p.Name~=_U then
-if eH[p.Name]then aC[p.Name]=(aC[p.Name]or 0)+1 if aC[p.Name]>1 then o2=o2+1 end end
-if p.Transparency>.05 and p.Transparency<.95 then nX=nX+1 end
+if eH[p.Name]then aC[p.Name]=(aC[p.Name]or 0)+1 if aC[p.Name]>1 then o3=o3+1 end end
+if p.Transparency>.05 and p.Transparency<.95 then nY=nY+1 end
 end
 end
-if(o2>=2 or nX>=3)and iT.event=="Off"then s.sure=s.sure or"See-through copies on the body"aL(m,"ghostcopies",5,"See-through copies on the body")end
+if(o3>=2 or nY>=3)and iT.event=="Off"then s.sure=s.sure or"See-through copies on the body"aL(m,"ghostcopies",5,"See-through copies on the body")end
 end
 _H(1.5,iC)
-local function ro(d)
+local function rq(d)
 if eH[d.Name]or d.Name==_U then return end
 local sz=d.Size
 c(d:GetPropertyChangedSignal("Size"),function()if d.Size.Magnitude<sz.Magnitude*.97 then s.ateAt=s.ateAt or _g()end end)
 local cX=d:FindFirstChildWhichIsA(_4)
 if cX then local ms=cX.Scale c(cX:GetPropertyChangedSignal("Scale"),function()if cX.Scale.Magnitude<ms.Magnitude*.97 then s.ateAt=s.ateAt or _g()end end)end
 end
-for _,d in U(m:GetDescendants())do if d:IsA(_T)and d:FindFirstChildWhichIsA(_4)then ro(d)end end
+for _,d in U(m:GetDescendants())do if d:IsA(_T)and d:FindFirstChildWhichIsA(_4)then rq(d)end end
 c(m.DescendantAdded,function(d)
-if d:IsA(_T)then task.defer(iC)ro(d)end
+if d:IsA(_T)then task.defer(iC)rq(d)end
 if _g()-s.t0<2 then return end
 if d:IsA("Sound")then fc(d)
 elseif d:IsA("SurfaceGui")and d.Name=="NameGui"then do s.sure=s.sure or"Writes your name (Familiar Handwriting)"aL(m,"name",6,"Writes your name (Familiar Handwriting)")end
@@ -26844,7 +26845,7 @@ if k~=_3 or v=="Dead"or s.dead then return end
 if not s.idle then s.idle=v return end
 if v~=s.idle and iT.event=="Off"then s.sure="Switched from ".._d(s.idle).." to ".._d(v).." (Idle Swap)"aL(m,"swap",5,s.sure)end
 end)
-c(m.AncestryChanged,function()if not m:IsDescendantOf(_v)then task.defer(sB,m)end end)
+c(m.AncestryChanged,function()if not m:IsDescendantOf(_v)then task.defer(sC,m)end end)
 s.dead=m:GetAttribute(_3)=="Dead"
 end
 local function e4()
@@ -26861,7 +26862,7 @@ return t
 end
 local function cU(s)
 local t,ag,bp=0,nil,0
-for k,iI in _f(s.pts)do local v=iI*cu(k,s.idle)t=t+v if v>bp then ag,bp=k,v end end
+for k,iI in _f(s.pts)do local v=iI*cv(k,s.idle)t=t+v if v>bp then ag,bp=k,v end end
 return t,ag
 end
 local mN="The Hitchhiker is in this body right now"
@@ -26869,11 +26870,11 @@ local function is(s)
 local p=iT.parasite
 if p and _g()-p.land<10 then return s.sure==mN and 100 or 0 end
 if s.confirmed or s.sure or s.monster then return 100 end
-local c=f6()
+local c=f7()
 return cU(s)*(1-.6*c)+(s.L or 0)*2*c
 end
-local function uz(s)
-local c=f6()
+local function uA(s)
+local c=f7()
 local st,ag=cU(s)
 if c>0 and s.Lbest and(s.L or 0)*2*c>st*(1-.6*c)then return"Learned · "..lV(s,s.Lbest)end
 return _d(ag and s.whys[ag]or s.why or"odd")
@@ -26908,21 +26909,21 @@ end)
 B4(.2,function()
 if not S.Detect then return end
 for _,m in U(e4())do
-nT(m)
+nU(m)
 local s=bf[m]
 if s and not s.settled then
 local h=m:FindFirstChildOfClass("Humanoid")
 local an=h and h:FindFirstChildOfClass("Animator")
 local tr
 for _,t in U(an and an:GetPlayingAnimationTracks()or{})do if t.Animation and fj[t.Animation.AnimationId]then tr=t elseif not tr and t.Looped then tr=t end end
-local f7=s.monster or not tr or tr.Speed==0 or tr.Length<=0
-if not f7 then
+local f8=s.monster or not tr or tr.Speed==0 or tr.Length<=0
+if not f8 then
 local p=tr.TimePosition
 if s.lastTP then local dp=p-s.lastTP if dp<0 then dp=dp+tr.Length end s.played=(s.played or 0)+dp end
 s.lastTP=p
-f7=(s.played or 0)>=tr.Length
+f8=(s.played or 0)>=tr.Length
 end
-if f7 then s.settled=true s.f,s.swing,s.tw,s.spin,s.lastRel,s.movedAt={},nil,nil,nil,nil,nil end
+if f8 then s.settled=true s.f,s.swing,s.tw,s.spin,s.lastRel,s.movedAt={},nil,nil,nil,nil,nil end
 end
 if s and not s.dead and iT.event=="SixSeven"and s.cur then
 local l,r=s.cur.LeftShoulder or s.cur.LeftElbow,s.cur.RightShoulder or s.cur.RightElbow
@@ -26947,8 +26948,8 @@ if s.bites>=2 then s.sure="Bites but the food never shrinks (Endless Lunch)"aL(m
 end)end
 if ah=="Lunge"and((iT.lostAt and _g()-iT.lostAt<12)or A("Down"))then s.lunged=_g()
 elseif ah=="Stand"and iT.event=="Off"and A("Phase")=="Watching"then s.sure=s.sure or"Stands up when nobody should"aL(m,"aStand",5,"Stands up when nobody should")
-elseif ah then aL(m,"a"..ah,(ah=="Stand"and iT.event=="Off")and 3 or uw[ah]or 3,"Tell: "..ah)
-elseif qV[iT.event]and _g()-s.t0>2 and tr.IsPlaying and tr.Speed>0 then aL(m,"frz",3,"Moves while everyone is frozen")end
+elseif ah then aL(m,"a"..ah,(ah=="Stand"and iT.event=="Off")and 3 or ux[ah]or 3,"Tell: "..ah)
+elseif qW[iT.event]and _g()-s.t0>2 and tr.IsPlaying and tr.Speed>0 then aL(m,"frz",3,"Moves while everyone is frozen")end
 end
 end
 end
@@ -26956,7 +26957,7 @@ end
 end)
 B4(1,function()
 if not S.Detect then return end
-local p6=A("LaneZ")
+local p7=A("LaneZ")
 local jX=iT.event=="UpsideDown"or _g()-(iT.eventAt or-99)<3
 local bj=_v.CurrentCamera
 local Ep=af.Character
@@ -26967,8 +26968,8 @@ bV[s.car]=bV[s.car]or{}
 _a(bV[s.car],m)
 local MP,Lz=_j(function()
 local hd,ut,dq=m:FindFirstChild(_0),m:FindFirstChild(_W),m:FindFirstChild(_U)
-if dq and p6 and not jX and _k(dq.Position.Z-p6)>2.5 then
-local lW=p6>dq.Position.Z and 1 or-1
+if dq and p7 and not jX and _k(dq.Position.Z-p7)>2.5 then
+local lW=p7>dq.Position.Z and 1 or-1
 if dq.CFrame.LookVector.Z*lW<-.5 then aL(m,"back",3,"Faces the wrong way (Wrong Way Round)")end
 end
 local aS={}
@@ -26996,7 +26997,7 @@ elseif d:IsA("SurfaceGui")and hd and d.Parent and d.Parent:IsA(_T)and(d.Parent.N
 elseif d:IsA("TextLabel")or d:IsA("TextBox")then
 local tx=d.Text:lower()
 if#tx>2 and(tx:find(af.Name:lower(),1,true)or tx:find(af.DisplayName:lower(),1,true))then do s.sure=s.sure or"Writes your name (Familiar Handwriting)"aL(m,"name",6,"Writes your name (Familiar Handwriting)")end end
-elseif d:IsA("ImageLabel")and d:FindFirstAncestorOfClass("SurfaceGui")then s.tok[ue("img:"..d.Image)]=true
+elseif d:IsA("ImageLabel")and d:FindFirstAncestorOfClass("SurfaceGui")then s.tok[uf("img:"..d.Image)]=true
 if d.Image:find("AvatarHeadShot",1,true)and _s(d.Image:match("[?&]id=(%d+)"))==af.UserId and not s.dead then s.sure="Phone shows your own face (Caller ID)"aL(m,"myface",5,s.sure)end
 elseif d:IsA("ViewportFrame")and d:FindFirstAncestorOfClass("SurfaceGui")then aL(m,"feed",3,"Phone shows you (Live Feed)")
 elseif d:IsA("Light")and d.Enabled and d.Brightness>0 and d.Parent and eH[d.Parent.Name]then aL(m,"glow",3,"Body glows (Afterglow)")
@@ -27021,13 +27022,13 @@ for _,a in U(Ep:GetChildren())do if a:IsA("Accessory")then aN[a.Name]=true end e
 for _,a in U(m:GetChildren())do if a:IsA("Accessory")and aN[a.Name]then dF=dF+1 end end
 local GB,IO=Ep:FindFirstChildOfClass("Shirt"),m:FindFirstChildOfClass("Shirt")
 local I8,I7=Ep:FindFirstChildOfClass("Pants"),m:FindFirstChildOfClass("Pants")
-local tV=GB and IO and I8 and I7 and GB.ShirtTemplate~=""and GB.ShirtTemplate==IO.ShirtTemplate and I8.PantsTemplate==I7.PantsTemplate
-if dF>=2 or tV then aL(m,"dopple",6,"Dressed like you (Doppelganger)")end
+local tW=GB and IO and I8 and I7 and GB.ShirtTemplate~=""and GB.ShirtTemplate==IO.ShirtTemplate and I8.PantsTemplate==I7.PantsTemplate
+if dF>=2 or tW then aL(m,"dopple",6,"Dressed like you (Doppelganger)")end
 end
 if iT.event=="Birthday"and _g()-(iT.eventAt or 0)>4 and _g()-s.t0>4 then
-local be=0
-for j,lO in _f(s.swing or{})do if(j:find("Shoulder")or j:find("Elbow"))and lO>10 then be=be+1 end end
-if be==0 then aL(m,"noclap",5,"Not clapping (Uninvited)")end
+local a8=0
+for j,lO in _f(s.swing or{})do if(j:find("Shoulder")or j:find("Elbow"))and lO>10 then a8=a8+1 end end
+if a8==0 then aL(m,"noclap",5,"Not clapping (Uninvited)")end
 end
 if iT.event=="SixSeven"and(s.sync or 0)>=6 then aL(m,"sync",5,"Moves both hands together (Off Beat)")end
 if hd and ut then
@@ -27041,8 +27042,8 @@ if h2 then local lp=ut.CFrame:PointToObjectSpace(h2.Position)cg=_l(cg,_e(_k(lp.X
 end
 BL.obs(s,"chest",cg)
 end
-for _,ba in U({"Left","Right"})do
-local ua,la,h2=m:FindFirstChild(ba.."UpperArm"),m:FindFirstChild(ba.."LowerArm"),m:FindFirstChild(ba.."Hand")
+for _,be in U({"Left","Right"})do
+local ua,la,h2=m:FindFirstChild(be.."UpperArm"),m:FindFirstChild(be.."LowerArm"),m:FindFirstChild(be.."Hand")
 if ua and la and h2 then BL.obs(s,"reach",(h2.Position-ua.Position).Magnitude/(ua.Size.Y+la.Size.Y))end
 end
 for _,bO in U({"UpperArm","LowerArm","Hand","UpperLeg","LowerLeg","Foot"})do
@@ -27082,9 +27083,9 @@ end
 end
 if dq then
 s.lastRel=s.lastRel or{}
-local be=false
-for _,pn in U({_0,"LeftHand","RightHand"})do local p=m:FindFirstChild(pn)if p then local gU=dq.CFrame:PointToObjectSpace(p.Position)if s.lastRel[pn]and(gU-s.lastRel[pn]).Magnitude>.03 then be=true end s.lastRel[pn]=gU end end
-if be or not s.movedAt then s.movedAt=_g()end
+local a8=false
+for _,pn in U({_0,"LeftHand","RightHand"})do local p=m:FindFirstChild(pn)if p then local gU=dq.CFrame:PointToObjectSpace(p.Position)if s.lastRel[pn]and(gU-s.lastRel[pn]).Magnitude>.03 then a8=true end s.lastRel[pn]=gU end end
+if a8 or not s.movedAt then s.movedAt=_g()end
 BL.obs(s,"still",_g()-s.movedAt)
 end
 if hd and ut and bj then
@@ -27141,14 +27142,14 @@ if not ac then
 if(eo[s.car]or 0)>=2 then aL(m,"norefl",4,"No reflection in the window (No Reflection)")end
 else
 local f0,IP=ef(m),iq(m)
-local cv=0
+local cq=0
 for _,c in U(ac)do
 for _,k in U(c:GetChildren())do if not m:FindFirstChild(k.Name)and aa.Rules.ExtraFace(m,c,k)then aL(m,"reflextra",4,"An extra face in the window (Glass Face)")end end
 if aa.Rules.Held(m,"xrf",ef(c)~=f0,1.5)then aL(m,"reflface",4,"Reflection shows the wrong face (Back of the Head)")end
 local sh=iq(c)
-if sh and IP then for n,d in _f(IP)do if sh[n]then cv=_e(cv,_k(sh[n]-d))end end end
+if sh and IP then for n,d in _f(IP)do if sh[n]then cq=_e(cq,_k(sh[n]-d))end end end
 end
-BL.obs(s,"reflpose",cv)
+BL.obs(s,"reflpose",cq)
 end
 end
 end
@@ -27158,14 +27159,14 @@ end)
 E.sus,E.learn,E.BL=bf,aI,BL
 local function KF()
 local p=aa.parasite
-if p and p.to and wc.src~=p then
-wc.src,wc.p=p,{to=p.to,land=p.land}
+if p and p.to and we.src~=p then
+we.src,we.p=p,{to=p.to,land=p.land}
 elseif not p then
-wc.p,wc.src=nil,nil
+we.p,we.src=nil,nil
 end
-local q=wc.p
+local q=we.p
 if q and _g()-q.land>10 then
-wc.p=nil
+we.p=nil
 q=nil
 end
 local zY=q and _g()>=q.land and q.to or nil
@@ -27233,21 +27234,21 @@ local r=is(s)
 if r<=.5 then
 return nil
 end
-local c=f6()
-local nL=cU(s)*(1-.6*c)>.5 and(s.L or 0)*2*c>.5
+local c=f7()
+local nM=cU(s)*(1-.6*c)>.5 and(s.L or 0)*2*c>.5
 local _,ag=cU(s)
 local t=ag and aI.tok["k:"..ag]
 local wC=0
 for k,iI in _f(s.pts)do
-if iI>=3 and cu(k,s.idle)>=.8 then
+if iI>=3 and cv(k,s.idle)>=.8 then
 wC=wC+1
 end
 end
-nL=nL or(t and t[1]>=2 and t[1]>2*t[2])or wC>=3
-if nL and m~=E.top then
-nL=false
+nM=nM or(t and t[1]>=2 and t[1]>2*t[2])or wC>=3
+if nM and m~=E.top then
+nM=false
 end
-return{tier=nL and 2 or 1,why=(_o(uz(s),"^Learned · ","")),r=r}
+return{tier=nM and 2 or 1,why=(_o(uA(s),"^Learned · ","")),r=r}
 end
 function E.Tick()
 E.top=wE(.5)
@@ -27264,45 +27265,45 @@ s.confirmed=true
 end
 end
 function E.Teach(tk,cz,lQ)
-local function o1(m)
+local function o2(m)
 return m and(bf[m]or E.gone[m])
 end
-local dN,f3=o1(tk),{}
+local dN,f4=o2(tk),{}
 if dN and(dN.learned or dN.monster)then
 dN=nil
 end
 for _,m in U(cz or{})do
-local s=o1(m)
+local s=o2(m)
 if s and m~=tk then
 if lQ and lQ[m]then
 s.clean,s.wrong,s.sure=true,true,nil
 end
 if not s.learned and not s.monster and(not s.dead or(lQ and lQ[m]))then
 s.learned=true
-f3[#f3+1]=s
+f4[#f4+1]=s
 end
 end
 end
-if not dN and#f3==0 then
+if not dN and#f4==0 then
 return
 end
 if dN then
 dN.learned=true
 end
-kz(dN,f3)
-for _,n in U(f3)do
+kz(dN,f4)
+for _,n in U(f4)do
 BL.learn(n)
 end
 BL.save()
 end
 function E.Report()
-local u9=w4()
-return _c("Your original hub engine%s. Learned from %d anomalies and %d normal passengers.\nMuted false alarms: %s",E.imported and" (it started from your own hub's training files, which it never writes to)"or"",aI.np or 0,aI.nn or 0,#u9>0 and _q(_h(u9,", "),1,300)or"none yet")
+local vd=w4()
+return _c("Your original hub engine%s. Learned from %d anomalies and %d normal passengers.\nMuted false alarms: %s",E.imported and" (it started from your own hub's training files, which it never writes to)"or"",aI.np or 0,aI.nn or 0,#vd>0 and _r(_h(vd,", "),1,300)or"none yet")
 end
 return E
 end)()
-aa.Monsters={set=_r({},{__mode="k"}),NAME={Chaser="The Runner",Crawler="Ceiling Crawler"},
-BYEVENT={Decouple="Loose End",Decoupling="Loose End",Brake="Dead Stop",Run="The Runner",Red="The Runner",Chase="The Runner",Empty="Ceiling Crawler"},gui=_r({},{__mode="k"})}
+aa.Monsters={set=_q({},{__mode="k"}),NAME={Chaser="The Runner",Crawler="Ceiling Crawler"},
+BYEVENT={Decouple="Loose End",Decoupling="Loose End",Brake="Dead Stop",Run="The Runner",Red="The Runner",Chase="The Runner",Empty="Ceiling Crawler"},gui=_q({},{__mode="k"})}
 do
 local M=aa.Monsters
 local H3={["The Runner"]="Runs down the aisle",["Ceiling Crawler"]="On the ceiling",["Loose End"]="Stands on the half that is leaving",["Dead Stop"]="Runs at you after the brake"}
@@ -27321,12 +27322,12 @@ if M.NAME[d.Name]and d:IsA(_Y)then
 b4(d,M.NAME[d.Name])
 end
 end
-local pH
+local pI
 local function Cr(r)
-if pH==r then
+if pI==r then
 return
 end
-pH=r
+pI=r
 for _,d in U(r:GetDescendants())do
 gu(d)
 end
@@ -27477,13 +27478,13 @@ local a0=_i(aK,"^%d+ engines.- · ")or _i(aK,"^%u%a+ · ")
 if a0=="Learned · "then
 a0=nil
 end
-local w=a0 and _q(aK,#a0+1)or aK
+local w=a0 and _r(aK,#a0+1)or aK
 local ah=aa.Names.Of(w)
 if ah then
 w=_o(w,"%s*%([^()]+%)%s*$","")
 end
-if ah and _q(w,1,#ah+2)==ah..": "then
-w=_q(w,#ah+3)
+if ah and _r(w,1,#ah+2)==ah..": "then
+w=_r(w,#ah+3)
 end
 local _,KY=aa.Names.Code(w)
 w=KY or w
@@ -27501,16 +27502,16 @@ return nil
 end
 aK=_o(L.Human(_d(aK)),"^%d+ engines.- · ","")
 aK=_o(aK,"^%u%a+ · ","")
-local nq=_i(aK,"^Last seconds, [^:]*: ")
-if nq then
-aK=_o(_o(L.Human(_q(aK,#nq+1)),"^%d+ engines.- · ",""),"^%u%a+ · ","")
+local nr=_i(aK,"^Last seconds, [^:]*: ")
+if nr then
+aK=_o(_o(L.Human(_r(aK,#nr+1)),"^%d+ engines.- · ",""),"^%u%a+ · ","")
 end
 local ah=aa.Names.Of(aK)or(e.case and e.case.name)
 local kK=aa.Names.Of(aK)and _o(aK,"%s*%([^()]+%)%s*$","")or aK
 if kK==ah then
 kK="Something is wrong with it"
 end
-return kK,ah,nq~=nil
+return kK,ah,nr~=nil
 end
 function L.Join(e,kK,ah)
 return(kK or"Something is wrong with it").." • "..(ah and((e.tier or 0)>=3 and ah or"maybe "..ah)or"name not known yet")
@@ -27529,9 +27530,9 @@ local to=_x(h.Position.X-cf.Position.X,0,h.Position.Z-cf.Position.Z)
 if gU.Magnitude>L.FAR or hq.Magnitude<.15 or to.Magnitude<.5 then
 return nil
 end
-local ba=_C(math.acos(_B(hq.Unit:Dot(to.Unit),-1,1)))
+local be=_C(math.acos(_B(hq.Unit:Dot(to.Unit),-1,1)))
 local up=_C(math.asin(_B(cf.LookVector.Y,-1,1)))-_C(_M(h.Position.Y-1-cf.Position.Y,to.Magnitude))
-return ba,_k(up),to.Magnitude
+return be,_k(up),to.Magnitude
 end
 function L.Pick(ad)
 local bj=_v.CurrentCamera
@@ -27542,11 +27543,11 @@ end
 local ag,bs=nil,_A
 for m,e in _f(ab.Entries or{})do
 if(e.tier or 0)>=1 and e.kind=="npc"and _J(m)==_X and m.Parent and not aa.dead(m)then
-local ba,up,e3=AE(e,bj.CFrame)
+local be,up,eQ=AE(e,bj.CFrame)
 local e7=m==L.key
-local ju=_e(L.WIDE,_C(_M(1.6,e3 or 99)))*(e7 and 1.35 or 1)
-if ba and ba<=ju and up<=L.HIGH*(e7 and 1.2 or 1)then
-local v=ba+.15*up-(e7 and 4 or 0)
+local ju=_e(L.WIDE,_C(_M(1.6,eQ or 99)))*(e7 and 1.35 or 1)
+if be and be<=ju and up<=L.HIGH*(e7 and 1.2 or 1)then
+local v=be+.15*up-(e7 and 4 or 0)
 if v<bs then
 ag,bs=e,v
 end
@@ -27619,7 +27620,7 @@ end))
 return L
 end)()
 aa.EvEngine=(function()
-local E={On=X.saved.eeOn~=false,st=_r({},{__mode="k"}),at=nil,acc=0,said=_r({},{__mode="k"}),last={}}
+local E={On=X.saved.eeOn~=false,st=_q({},{__mode="k"}),at=nil,acc=0,said=_q({},{__mode="k"}),last={}}
 E.CAP=3.2
 E.met=_z(X.saved.evMet)==_V and X.saved.evMet or{}
 function E.Met(ev,aC)
@@ -27756,8 +27757,8 @@ end
 if h then
 local lv=Go.CFrame:VectorToObjectSpace(h.CFrame.LookVector)
 if _k(lv.Y)<.9 then
-local fX=_C(_M(-lv.X,-lv.Z))
-x.yawLo,x.yawHi=_l(x.yawLo or fX,fX),_e(x.yawHi or fX,fX)
+local fY=_C(_M(-lv.X,-lv.Z))
+x.yawLo,x.yawHi=_l(x.yawLo or fY,fY),_e(x.yawHi or fY,fY)
 end
 end
 end
@@ -27794,47 +27795,47 @@ end
 end
 return ag
 end
-local function na(ac,rq,jI,G3)
+local function nc(ac,ru,jI,G3)
 if#ac<4 then
 return nil
 end
 local cP={}
 for _,x in U(ac)do
-cP[#cP+1]=rq(x)
+cP[#cP+1]=ru(x)
 end
 _t(cP)
 local d3=cP[_N(#cP/2)]
 for _,x in U(ac)do
-local v=rq(x)
+local v=ru(x)
 if v==cP[#cP]and v>=G3 and v>=d3*jI and cP[#cP-1]<=v*.5 then
 return x
 end
 end
 end
-local function tu(ac,rq,jI)
+local function ty(ac,ru,jI)
 if#ac<4 then
 return nil
 end
 local cP={}
 for _,x in U(ac)do
-cP[#cP+1]=rq(x)
+cP[#cP+1]=ru(x)
 end
 _t(cP)
 local d3=cP[_N(#cP/2)]
 for _,x in U(ac)do
-local v=rq(x)
+local v=ru(x)
 if v==cP[1]and d3>0 and v<=d3*jI and cP[2]>=d3*.6 then
 return x
 end
 end
 end
-local function lU(ac,rq)
+local function lU(ac,ru)
 if#ac<4 then
 return nil
 end
 local ek,of={},{}
 for _,x in U(ac)do
-local v=rq(x)
+local v=ru(x)
 if v~=nil then
 ek[v]=(ek[v]or 0)+1
 of[v]=x
@@ -27934,13 +27935,13 @@ local id=c9(x.anim)
 local n=id and aa.Signals.AnimName(_i(id,"%d%d%d%d+")or id)or id
 return n and _b(n,"Sleep",1,true)and"Sleep"or id
 end),2.9,"Not doing the sleeping animation","Light Sleeper")
-b4(na(ac,iV,3,.15),2.9,"Moves while everyone sleeps","Light Sleeper")
+b4(nc(ac,iV,3,.15),2.9,"Moves while everyone sleeps","Light Sleeper")
 elseif ev=="Frozen"or ev=="Mannequins"then
 local bX=ev=="Mannequins"and"Display Model"or"Still Breathing"
-b4(na(ac,iV,4,.05),3.0,"Moves while everyone is frozen",bX)
+b4(nc(ac,iV,4,.05),3.0,"Moves while everyone is frozen",bX)
 b4(lU(ac,function(x)return c9(x.anim)end),2.9,"Its animation keeps playing",bX)
 elseif ev=="Birthday"then
-b4(tu(ac,iV,.25),3.0,"Not clapping","Uninvited")
+b4(ty(ac,iV,.25),3.0,"Not clapping","Uninvited")
 b4(lU(ac,function(x)return c9(x.anim)end),2.9,"Not doing the clapping animation","Uninvited")
 elseif ev=="SixSeven"then
 b4(lU(ac,function(x)return c9(x.anim)end),2.9,"Different 67 animation","Off Beat")
@@ -27952,19 +27953,19 @@ end
 local c=x.hs/x.hn
 return c>.5 and"together"or(c<-.5 and"alternate"or"mixed")
 end),3.1,"Its hands don't do the 67 like everyone else's","Off Beat")
-b4(tu(ac,function(x)return(x.reach or 0)/_e(x.t,.5)end,.12),2.9,"Barely does the 67 gesture","Off Beat")
+b4(ty(ac,function(x)return(x.reach or 0)/_e(x.t,.5)end,.12),2.9,"Barely does the 67 gesture","Off Beat")
 end
 elseif ev=="Clones"then
 b4(lU(ac,function(x)return x.look0 end),3.1,"A detail differs from the other clones","Misprint")
-b4(na(ac,function(x)return x.look end,4,1.2),2.8,"Keeps looking around","Misprint")
+b4(nc(ac,function(x)return x.look end,4,1.2),2.8,"Keeps looking around","Misprint")
 if bJ>3 then
-b4(na(ac,function(x)return(x.yawHi or 0)-(x.yawLo or 0)end,2.5,25),3.0,"Looks around while the other clones don't","Misprint")
+b4(nc(ac,function(x)return(x.yawHi or 0)-(x.yawLo or 0)end,2.5,25),3.0,"Looks around while the other clones don't","Misprint")
 end
 elseif ev=="Ticket"or ev=="TicketCheck"then
 b4(lU(ac,function(x)return x.ticket end),3.0,"No ticket when everyone has one","Fare Dodger")
-b4(na(ac,iV,3,.2),2.8,"Flinches at the ticket check","Fare Dodger")
+b4(nc(ac,iV,3,.2),2.8,"Flinches at the ticket check","Fare Dodger")
 elseif ev=="Brake"then
-b4(tu(ac,iV,.2),2.7,"Doesn't sway with the brake",nil)
+b4(ty(ac,iV,.2),2.7,"Doesn't sway with the brake",nil)
 elseif ev=="Lights"or ev=="LightsOut"or ev=="Blackout"or ev=="Flashlight"then
 b4(lU(ac,function(x)return x.glow end),3.1,"Glowing eyes in the dark","Night Eyes")
 end
@@ -27988,20 +27989,20 @@ end
 function E.Step(dt)
 if not H0()then
 if E.at then
-E.at,E.st=nil,_r({},{__mode="k"})
+E.at,E.st=nil,_q({},{__mode="k"})
 end
 return
 end
 if E.at~=aa.eventAt then
-E.at,E.st,E.hold=aa.eventAt,_r({},{__mode="k"}),{}
-E.live=_r({},{__mode="k"})
+E.at,E.st,E.hold=aa.eventAt,_q({},{__mode="k"}),{}
+E.live=_q({},{__mode="k"})
 end
 local r,bj=aa.root(),_v.CurrentCamera
-local pL=(r and r.Position)or(bj and bj.CFrame.Position)
-if not pL then
+local pM=(r and r.Position)or(bj and bj.CFrame.Position)
+if not pM then
 return
 end
-E.originY=r and r.Position.Y or(pL.Y-1.5)
+E.originY=r and r.Position.Y or(pM.Y-1.5)
 local cS={}
 local b3,d9={},{}
 for _,m in U(cJ:List())do
@@ -28014,10 +28015,10 @@ end
 end
 for _,m in U(b3)do
 local dq=aa.Monsters.part(m)
-if dq and m.Parent and not aa.dead(m)and(dq.Position-pL).Magnitude<(aa.Monsters.set[m]and 90 or 45)then
+if dq and m.Parent and not aa.dead(m)and(dq.Position-pM).Magnitude<(aa.Monsters.set[m]and 90 or 45)then
 local x=E.st[m]
 if not x then
-x={m=m,joints={},lt=_r({},{__mode="k"}),energy=0,t=0,look=0,speed=0,anim={}}
+x={m=m,joints={},lt=_q({},{__mode="k"}),energy=0,t=0,look=0,speed=0,anim={}}
 for _,d in U(m:GetDescendants())do
 if d:IsA("Motor6D")then
 x.joints[#x.joints+1]=d
@@ -28056,8 +28057,8 @@ for m,t in _f(ok and bM or{})do
 local de=t.fact and t.str or _l(E.CAP,t.str+.15*(t.n-1))
 local aD="Event: "..t.label..(t.n>=2 and(" + "..(t.n-1).." more")or"")
 E.live[m]={label=aD,case=t.case,str=de,t=ad,hold=6,src="event"}
-local e2=aa.marks[m]
-if not(e2 and e2.src~="event"and ad-e2.t<(e2.hold or 20))then
+local e3=aa.marks[m]
+if not(e3 and e3.src~="event"and ad-e3.t<(e3.hold or 20))then
 _j(aa.Mark,aa,m,aD,t.case,de,6,true)
 if aa.marks[m]and aa.marks[m].label==aD then
 aa.marks[m].src="event"
@@ -28089,7 +28090,7 @@ end))
 return E
 end)()
 aa.EvWatch=(function()
-local V={st=_r({},{__mode="k"}),acc=0,sleep=34}
+local V={st=_q({},{__mode="k"}),acc=0,sleep=34}
 local xM={Off=true,NoShoot=true,Krampus=true,Brake=true}
 V.NAME={NightShift="Night Shift",SixSeven="67",Ticket="Ticket Check",TicketCheck="Ticket Check",ColdSnap="Cold Snap",Follower="The Ambush",Decouple="Decoupling",Empty="Empty or not?",Lights="Lights Out",LightsOut="Lights Out",Flashlight="Lights Out",UpsideDown="Upside Down",Frozen="Frozen",Birthday="Birthday",Red="Run"}
 function V.Active()
@@ -28140,9 +28141,9 @@ local lk=ut.CFrame:VectorToObjectSpace(hd.CFrame.LookVector)
 if _k(lk.Y)>.94 then
 return
 end
-local fX=Fa(lk)
-local by=_b(_d(r.m:GetAttribute("IdleAnim")or r.m:GetAttribute(_3)),"Sleep",1,true)and _k(fX)-V.sleep or 0
-if by>5 and _k(fX)<100 then
+local fY=Fa(lk)
+local by=_b(_d(r.m:GetAttribute("IdleAnim")or r.m:GetAttribute(_3)),"Sleep",1,true)and _k(fY)-V.sleep or 0
+if by>5 and _k(fY)<100 then
 r.over=r.over+dt
 if r.over>=.2 then
 r.most=_e(r.most,by)
@@ -28165,7 +28166,7 @@ b=_B(b,-58,58)
 local f=r.fit[pl]or{n=0,b=0,y=0,bb=0,yy=0,by=0}
 r.fit[pl]=f
 local k=.985
-f.n,f.b,f.y,f.bb,f.yy,f.by=f.n*k+1,f.b*k+b,f.y*k+fX,f.bb*k+b*b,f.yy*k+fX*fX,f.by*k+b*fX
+f.n,f.b,f.y,f.bb,f.yy,f.by=f.n*k+1,f.b*k+b,f.y*k+fY,f.bb*k+b*b,f.yy*k+fY*fY,f.by*k+b*fY
 local vb,vy,c=f.bb/f.n-(f.b/f.n)^2,f.yy/f.n-(f.y/f.n)^2,f.by/f.n-f.b*f.y/f.n^2
 f.ok=false
 if f.n>=12 and vb>80 and vy>170 then
@@ -28179,7 +28180,7 @@ end
 end
 end
 end
-local function vd(r,ad,bJ)
+local function ve(r,ad,bJ)
 local a,hd,h=r.p.UpperTorso,r.p.Head,r.p.HumanoidRootPart
 if not(a and h)then
 return
@@ -28234,7 +28235,7 @@ local eH=aa.BODY
 for _,d in U(m:GetDescendants())do
 local up=d.Parent
 local on=up and up~=m and(up.Name.."/"..d.Name)or d.Name
-local m6=_b(d.Name,"FTAHub",1,true)~=nil
+local m7=_b(d.Name,"FTAHub",1,true)~=nil
 if d:IsA("Accessory")then
 t["wears "..d.Name]=1
 elseif d:IsA("Shirt")then
@@ -28249,7 +28250,7 @@ elseif d:IsA(_T)and(eH[d.Name]or(up and eH[up.Name]))then
 t["the colour of its "..on]=q(d.Color)
 t["the size of its "..on]=_c("%.1f %.1f %.1f",d.Size.X,d.Size.Y,d.Size.Z)
 t["how solid its "..on.." is"]=d.Transparency>.5 and 1 or 0
-elseif d:IsA(_T)and not m6 and(up==m or(up and up:IsA("Accessory")))then
+elseif d:IsA(_T)and not m7 and(up==m or(up and up:IsA("Accessory")))then
 t["it has "..on]=1
 t["the colour of "..on]=q(d.Color)
 end
@@ -28294,10 +28295,10 @@ if n==1 then
 return ac[ag],hR[ag]
 end
 end
-local function pW(ac,o1,rR,uP)
+local function pX(ac,o2,rS,uQ)
 local fm,lv,dQ=nil,_A,_A
 for _,r in U(ac)do
-local v=o1(r)
+local v=o2(r)
 if v==nil then
 return nil
 end
@@ -28307,14 +28308,14 @@ else
 dQ=_l(dQ,v)
 end
 end
-if fm and dQ>=rR and lv<=dQ*uP then
+if fm and dQ>=rS and lv<=dQ*uQ then
 return fm,lv,dQ
 end
 end
-local function dK(ac,o1)
+local function dK(ac,o2)
 local ek,fN={},{}
 for _,r in U(ac)do
-local v=o1(r)
+local v=o2(r)
 if v==nil then
 return nil
 end
@@ -28412,7 +28413,7 @@ function lJ.Birthday(ac,bW,ad,bJ)
 if bJ<4 or#ac<3 then
 return
 end
-local r=pW(ac,function(r)
+local r=pX(ac,function(r)
 return r.handT>1.2 and r.hand/r.handT or nil
 end,.4,.12)
 if r and ew(r,"clap",ad,.8)then
@@ -28434,7 +28435,7 @@ if r and ew(r,"hands",ad,.8)then
 bW(r,3.18,"Its hands don't do the 67 like everyone else's","Off Beat")
 return
 end
-r=pW(ac,function(o)
+r=pX(ac,function(o)
 return o.handT>1.2 and o.hand/o.handT or nil
 end,.4,.12)
 if r and ew(r,"still",ad,1.5)then
@@ -28452,7 +28453,7 @@ end
 if V.clone and ew(V.clone,"clone",ad,1.2)then
 local w=_d(V.cloneWhat)
 w=_o(_o(w,"HandMesh","hand"),"[%w_]+/","")
-bW(V.clone,3.18,_b(w,"^wears ")and"It is the only clone that "..w or _b(w,"^it has ")and"Only this clone has ".._q(w,8)or"This clone is different: "..w,"Misprint")
+bW(V.clone,3.18,_b(w,"^wears ")and"It is the only clone that "..w or _b(w,"^it has ")and"Only this clone has ".._r(w,8)or"This clone is different: "..w,"Misprint")
 end
 end
 function lJ.Doppelganger(ac,bW,ad,bJ)
@@ -28593,13 +28594,13 @@ ag=m
 end
 end
 if n>=2 then
-local nu=aw[ag]
+local nv=aw[ag]
 for m,o in _f(aw)do
-if m~=ag and o.str>=nu.str then
+if m~=ag and o.str>=nv.str then
 return{},true
 end
 end
-aw={[ag]=nu}
+aw={[ag]=nv}
 end
 return aw,true
 end
@@ -28612,13 +28613,13 @@ local d=V.acc
 V.acc=0
 if not V.Active()then
 if V.at then
-V.at,V.st,V.clone,V.cond,V.walked=nil,_r({},{__mode="k"}),nil,nil,0
+V.at,V.st,V.clone,V.cond,V.walked=nil,_q({},{__mode="k"}),nil,nil,0
 end
 return
 end
 if V.at~=aa.eventAt then
 V.sleep=34
-V.at,V.st,V.clone,V.cloneAt,V.cond,V.condT,V.walked=aa.eventAt,_r({},{__mode="k"}),nil,nil,nil,nil,0
+V.at,V.st,V.clone,V.cloneAt,V.cond,V.condT,V.walked=aa.eventAt,_q({},{__mode="k"}),nil,nil,nil,nil,0
 end
 local ev,ad=aa.event,_g()
 local bJ=ad-(aa.eventAt or ad)
@@ -28633,7 +28634,7 @@ local r=az(m,ad)
 if Ba and bJ>2 then
 Jw(r,fN,d)
 elseif et then
-vd(r,ad,bJ)
+ve(r,ad,bJ)
 elseif JU then
 Jy(r,d,bJ)
 end
@@ -28650,7 +28651,7 @@ end))
 return V
 end)()
 aa.Rules=(function()
-local R={file="FindTheAnomalyHub/rules.json",quiet=_r({},{__mode="k"}),said=_r({},{__mode="k"}),holds=_r({},{__mode="k"}),muted=0}
+local R={file="FindTheAnomalyHub/rules.json",quiet=_q({},{__mode="k"}),said=_q({},{__mode="k"}),holds=_q({},{__mode="k"}),muted=0}
 local b9=game:GetService("HttpService")
 local D={v=1,k={},years={},hats=0,n=0,moved=false}
 _j(function()
@@ -28680,7 +28681,7 @@ end
 local L1={
 {"yearhat",{year=1}},{"phone",{orient=1,print=1,text=1}},{"pen",{orient=1,spin=1}},
 {"coffee",{orient=1,dwell=1}},{"cocoa",{orient=1,dwell=1}},{"mug",{orient=1,dwell=1}},{"cup",{orient=1,dwell=1}},
-{"newspaper",{orient=1,away=1,spin=1,text=1,print=1}},{"notebook",{away=1,spin=1,text=1,print=1}},
+{"paper",{orient=1,away=1,spin=1,text=1,print=1}},{"notebook",{away=1,spin=1,text=1,print=1}},
 {"page",{away=1,spin=1}},{"book",{away=1,spin=1,text=1,print=1}},{"bag",{size=1,extra=1}},{"snowman",{light=1}},{"watch",{missing=1}},
 }
 function R.Prop(ah,hR)
@@ -28711,8 +28712,8 @@ end
 return true
 end
 function R.Teach(x,cz)
-local nF=x and ab.Ledger.Cut(x)or _A
-local function rU(m,i,Gp)
+local nG=x and ab.Ledger.Cut(x)or _A
+local function rV(m,i,Gp)
 if R.said[m]then
 return
 end
@@ -28726,14 +28727,14 @@ end
 end
 end
 if x then
-rU(x,1,nF)
+rV(x,1,nG)
 end
 for _,m in U(cz or{})do
 if m~=x then
 if not R.said[m]then
 D.n=_l(D.n+1,9999)
 end
-rU(m,2,_A)
+rV(m,2,_A)
 end
 end
 R.Save()
@@ -28757,7 +28758,7 @@ end
 end
 return false
 end
-local function eV(m)
+local function eW(m)
 return ab.Core and ab.Core.sus[m]
 end
 function R.Jerk(h)
@@ -28794,7 +28795,7 @@ return false
 elseif(kn=="flips"or kn=="jitter")and not aa.Body.Real(m,"Twitch")then
 return false
 elseif kn=="flips"or kn=="jitter"then
-local cs=eV(m)
+local cs=eW(m)
 local Ll=kn=="flips"and(e[1]>=4 and((s.swing and s.swing[lE])or 0)>=8)or(cs and cs.jerk and(cs.jerk[lE]or 0)>=3)
 if not Ll then
 return false
@@ -28816,7 +28817,7 @@ return R.Prop(lE,"away")and kI>=.3
 elseif kn=="dwell"then
 return R.Prop(lE,"dwell")and e[1]>=6
 elseif kn=="faceup"or kn=="faceturn"then
-local cs=eV(m)
+local cs=eW(m)
 local c=cs and cs.f[f]
 if kn=="faceturn"then
 return kI>=3 and e[1]>=72 and(not c or c[1]>=68)
@@ -28847,23 +28848,23 @@ return true
 end
 function R.Key(m,au,aK)
 local av=m:GetAttribute(_3)
-local gj=false
+local fW=false
 if _b(au,"^prop[^:]")or au=="shadow"or(au=="colour"and _b(aK,"^Clothes"))then
-gj=true
+fW=true
 elseif au=="hidden"then
-gj=not fR(av,"bag","rummage")
+fW=not fR(av,"bag","rummage")
 elseif _b(au,"^snd:")then
-gj=not(aa.Reader and aa.Reader.Spooky and aa.Reader.Spooky(_q(au,5)))
+fW=not(aa.Reader and aa.Reader.Spooky and aa.Reader.Spooky(_r(au,5)))
 end
-return not(gj and R.Mute(m,au))
+return not(fW and R.Mute(m,au))
 end
 local Ma={year=true,blank=true,text=true,named=true,remote=true,propstate=true,module=true,gamecode=true,attr=true}
-local qS={upright="orient",parts="extra",size="size",print="print"}
+local qT={upright="orient",parts="extra",size="size",print="print"}
 function R.Flag(m,ak,bM,e5)
 if Ma[ak]then
 return true
 end
-if qS[ak]and R.Prop(e5,qS[ak])then
+if qT[ak]and R.Prop(e5,qT[ak])then
 return true
 end
 if ak=="diff"and _b(bM,"MeshPart",1,true)and(_b(bM,"Arm",1,true)or _b(bM,"Hand",1,true))then
@@ -29008,7 +29009,7 @@ break
 end
 end
 end
-R.bent=_r({},{__mode="k"})
+R.bent=_q({},{__mode="k"})
 function R.HeadName(m,aK)
 if not _b(aK,"not on its neck",1,true)then
 return aK
@@ -29038,7 +29039,7 @@ end
 return R
 end)()
 aa.Stand=(function()
-local K={of=_r({},{__mode="k"}),acc=0}
+local K={of=_q({},{__mode="k"}),acc=0}
 local xM={Pole=true,WindowLean=true,Dead=true}
 function K.Up(m)
 local dq,n=m:FindFirstChild(_U),0
@@ -29046,8 +29047,8 @@ if not dq then
 return nil
 end
 local up=dq.CFrame.UpVector
-for _,ba in U({"Left","Right"})do
-local a,b,c=m:FindFirstChild(ba.."UpperLeg"),m:FindFirstChild(ba.."LowerLeg"),m:FindFirstChild(ba.."Foot")
+for _,be in U({"Left","Right"})do
+local a,b,c=m:FindFirstChild(be.."UpperLeg"),m:FindFirstChild(be.."LowerLeg"),m:FindFirstChild(be.."Foot")
 if not(a and b and c)then
 return nil
 end
@@ -29119,7 +29120,7 @@ end)()
 aa.Photo=(function()
 local P={On=X.saved.phOn~=false,file="FindTheAnomalyHub/photo.json",acc=0,rr=0,taken=0}
 local b9=game:GetService("HttpService")
-local bf=_r({},{__mode="k"})
+local bf=_q({},{__mode="k"})
 P.sus=bf
 local D
 local function cF()
@@ -29165,10 +29166,10 @@ end
 end
 return false
 end
-local Kd=_r({},{__mode="k"})
-local Ks={Phone=true,Newspaper=true,Book=true}
+local Kd=_q({},{__mode="k"})
+local Ks={Phone=true,Newspaper=true,Paper=true,Book=true}
 local function IL(s,m,dS)
-local G9,cV,vY,JY=0,_x(0,0,0),nil,-1
+local G9,cV,vZ,JY=0,_x(0,0,0),nil,-1
 local f,ad,q={pieces=0,size=0,pictures=0},_g(),Kd[dS]
 if not q or ad-q.at>1 then
 q={at=ad}
@@ -29191,18 +29192,18 @@ local v=_e(z.X*z.Y+z.Y*z.Z+z.X*z.Z,.001)
 G9,cV=G9+v,cV+d.Position*v
 f.pieces,f.size=f.pieces+1,f.size+z.Magnitude
 if v>JY then
-vY,JY=d,v
+vZ,JY=d,v
 end
 end
 elseif k==2 or(d.Image~=""and d.ImageTransparency<.9)then
 f.pictures=f.pictures+1
 end
 end
-if not vY then
+if not vZ then
 return nil
 end
 s.main=s.main or{}
-local c9=s.main[dS.Name]and dS:FindFirstChild(s.main[dS.Name],true)or vY
+local c9=s.main[dS.Name]and dS:FindFirstChild(s.main[dS.Name],true)or vZ
 s.main[dS.Name]=c9.Name
 f.size=f.size/_e(_s(dS:GetAttribute("BaseScale"))or 1,.05)
 local h4,dq=cV/G9,m:FindFirstChild(_U)
@@ -29285,7 +29286,7 @@ end
 end
 end
 end
-local function n3(hF,k)
+local function n4(hF,k)
 if not hF then
 return nil
 end
@@ -29295,17 +29296,17 @@ end
 local v=_K(hF.v)
 _t(v)
 local n=#v
-local nF=n>=20 and 2 or(n>=10 and 1)or 0
+local nG=n>=20 and 2 or(n>=10 and 1)or 0
 local lo,hi=v[1],v[n]
-if nF>0 then
-local a,b=v[1+nF],v[n-nF]
+if nG>0 then
+local a,b=v[1+nG],v[n-nG]
 local l6=(k=="size"and zf.size*_e(_k(b),.1)or zf[k])*.6
 lo,hi=_e(lo,a-l6),_l(hi,b+l6)
 end
 return lo,hi,n
 end
-P.Range=n3
-local function oT(k,x,lo,hi)
+P.Range=n4
+local function oU(k,x,lo,hi)
 local fl=zf[k]
 if k=="size"then
 fl=fl*_e(_k(hi),.1)
@@ -29319,13 +29320,13 @@ local function aD(m,nm,k,x,ir)
 local n,av=fm(nm),_d(m:GetAttribute(_3))
 local eP=aa.Blueprint.lab
 if k=="gap"then
-local eW=_b(n,"book",1,true)or _b(n,"paper",1,true)
+local eX=_b(n,"book",1,true)or _b(n,"paper",1,true)
 if x>ir then
-return eW and eP("Its "..n.." isn't in its hands","FloatBook")or("Its "..n.." is further from its hands than everyone else's")
+return eX and eP("Its "..n.." isn't in its hands","FloatBook")or("Its "..n.." is further from its hands than everyone else's")
 end
 return"Its "..n.." is held closer than everyone else's"
 elseif k=="tilt"then
-local id=(n=="phone"and av=="PhoneCall"and"UpsideCall")or((n=="coffee"or n=="cocoa")and"UpsideCoffee")or(n=="newspaper"and"UpsidePaper")or nil
+local id=(n=="phone"and av=="PhoneCall"and"UpsideCall")or((n=="coffee"or n=="cocoa")and"UpsideCoffee")or((n=="newspaper"or n=="paper")and"UpsidePaper")or nil
 return id and eP("Its "..n.." is upside down",id)or("Its "..n.." is tilted unlike everyone else's")
 elseif k=="face"or k=="front"then
 return(n=="phone"and av~="PhoneCall")and eP("Its phone faces the wrong way","BackwardPhone")or("Its "..n.." faces another way than everyone else's")
@@ -29345,9 +29346,9 @@ end
 local function shared(k)
 return(k=="red"or k=="green"or k=="blue")and"colour"or k
 end
-local qS={gap="away",tilt="orient",face="orient",front="orient",size="size",wobble="size",pieces="extra",pictures="print",glow="light"}
+local qT={gap="away",tilt="orient",face="orient",front="orient",size="size",wobble="size",pieces="extra",pictures="print",glow="light"}
 local function B3(s,m,nm,k,x,ir,ad,AV)
-if not aa.Rules.Prop(nm,qS[k]or"colour")and aa.Rules.Mute(m,"photo:"..shared(k).."|"..nm)then
+if not aa.Rules.Prop(nm,qT[k]or"colour")and aa.Rules.Mute(m,"photo:"..shared(k).."|"..nm)then
 return
 end
 local au=shared(k)..(AV and"+"or"").."|"..nm
@@ -29359,7 +29360,7 @@ s.ev[au]=e
 end
 e.t=ad
 end
-local function rU(ac,ad)
+local function rV(ac,ad)
 local bz={}
 for _,x in U(ac)do
 for nm,fO in _f(x.s.now)do
@@ -29373,12 +29374,12 @@ local EC=aa.Food.NAME[g.nm]~=nil
 for k in _f(zf)do
 if not(EC and not Av[k])then
 local hF=D.mem[gk.."|"..k]
-local Lf,Li,mn=n3(hF,k)
-local aw,be={},{}
+local Lf,Li,mn=n4(hF,k)
+local aw,a8={},{}
 for i,a in U(g)do
 local v=a.cur[k]
-local nV=Av[k]and aa.Stand.Of(a.x.m)
-if v and not nV then
+local nW=Av[k]and aa.Stand.Of(a.x.m)
+if v and not nW then
 local o={}
 for j,b in U(g)do
 if j~=i and b.cur[k]then
@@ -29387,8 +29388,8 @@ end
 end
 _t(o)
 local dm=hF~=nil and mn>=5
-local gj,ir=false,0
-if#o>=3 or(#o>=1 and dm)or(#o==2 and not oT(k,o[1],o[2],o[2]))then
+local fW,ir=false,0
+if#o>=3 or(#o>=1 and dm)or(#o==2 and not oU(k,o[1],o[2],o[2]))then
 local lo,hi=o[1],o[#o]
 if#o>=5 and not dm then
 lo,hi=o[2],o[#o-1]
@@ -29396,17 +29397,17 @@ end
 if dm then
 lo,hi=_l(lo,Lf),_e(hi,Li)
 end
-gj,ir=oT(k,v,lo,hi),o[_N(#o/2)]
+fW,ir=oU(k,v,lo,hi),o[_N(#o/2)]
 elseif dm then
-gj,ir=oT(k,v,Lf,Li),(Lf+Li)/2
+fW,ir=oU(k,v,Lf,Li),(Lf+Li)/2
 end
-if gj then
+if fW then
 aw[#aw+1]={a=a,v=v,ref=ir,sure=dm and k~="gap"}
 end
-if F7[k]and a.first and a.first[k]and oT(k,v,a.first[k],a.first[k])then
-be[#be+1]=a
+if F7[k]and a.first and a.first[k]and oU(k,v,a.first[k],a.first[k])then
+a8[#a8+1]=a
 end
-if not gj then
+if not fW then
 a.x.s.odd[g.nm..k]=0
 end
 end
@@ -29420,8 +29421,8 @@ if ad-s.odd[ok]>=(Av[k]and not o.sure and 1.9 or .9)then
 B3(s,o.a.x.m,g.nm,k,o.v,o.ref,ad)
 end
 end
-if#be==1 and#g>=2 then
-B3(be[1].x.s,be[1].x.m,g.nm,k,0,0,ad,true)
+if#a8==1 and#g>=2 then
+B3(a8[1].x.s,a8[1].x.m,g.nm,k,0,0,ad,true)
 end
 end
 end
@@ -29496,7 +29497,7 @@ c[#c+1]={s=s,m=m}
 end
 end
 for _,c in _f(cS)do
-rU(c,ad)
+rV(c,ad)
 end
 for m,s in _f(bf)do
 if not m.Parent then
@@ -29511,9 +29512,9 @@ end
 function P.Teach(x,cz)
 local function aL(m,i)
 local s,aC=bf[m],{}
-local nF=ab.Ledger.Cut(m)
+local nG=ab.Ledger.Cut(m)
 for _,e in _f(s.ev)do
-if not aC[e.kind]and e.t0<nF then
+if not aC[e.kind]and e.t0<nG then
 aC[e.kind]=true
 local K=D.kind[e.kind]or{0,0}
 D.kind[e.kind]=K
@@ -29579,7 +29580,7 @@ end
 return P
 end)()
 aa.Body=(function()
-local B={On=X.saved.phOn~=false,file="FindTheAnomalyHub/body.json",acc=0,sus=_r({},{__mode="k"}),cars=_r({},{__mode="k"})}
+local B={On=X.saved.phOn~=false,file="FindTheAnomalyHub/body.json",acc=0,sus=_q({},{__mode="k"}),cars=_q({},{__mode="k"})}
 local b9=game:GetService("HttpService")
 local bf=B.sus
 local D={v=1,k={},r={},n={}}
@@ -29630,7 +29631,7 @@ B.Drop(c)
 end
 end})
 local Kk={UpsideDown=true,Parasite=true,Brake=true,Krampus=true,NoShoot=true,Red=true,Run=true,Chase=true,SixSeven=true,Birthday=true,Mannequins=true,Doppelganger=true,Clones=true}
-local v5={WindowLean=true}
+local v6={WindowLean=true}
 local function gO(a,b)
 return _C(math.acos(_B(a:Dot(b),-1,1)))
 end
@@ -29659,19 +29660,19 @@ bf[m]=s
 local hd=m:FindFirstChild(_0)
 for _,d in U(hd and hd:GetDescendants()or{})do
 if d:IsA("Decal")then
-local aW,bJ,cv=_d(d.Texture),ad,nil
+local aW,bJ,cq=_d(d.Texture),ad,nil
 s.con[#s.con+1]=d:GetPropertyChangedSignal("Texture"):Connect(function()
-local at,mP=_g(),_d(d.Texture)
+local at,mQ=_g(),_d(d.Texture)
 s.faceN=(s.faceN or 0)+1
-if mP==aW then
-if cv and at-cv<1.2 and cv-bJ>1.5 and not aa.dead(m)then
+if mQ==aW then
+if cq and at-cq<1.2 and cq-bJ>1.5 and not aa.dead(m)then
 s.flash=at
 end
-cv=nil
-elseif not cv then
-cv=at
-elseif at-cv>1.2 then
-aW,bJ,cv=mP,at,nil
+cq=nil
+elseif not cq then
+cq=at
+elseif at-cq>1.2 then
+aW,bJ,cq=mQ,at,nil
 end
 end)
 end
@@ -29741,32 +29742,32 @@ r.c0,r.c1=nk.C0.Position,nk.C1.Position
 local sm=hd:FindFirstChildWhichIsA(_4)
 r.hh,r.hw=hd.Size.Y*(sm and sm.Scale.Y or 1),hd.Size.X*(sm and sm.Scale.X or 1)
 end
-for _,ba in U({"Left","Right"})do
+for _,be in U({"Left","Right"})do
 for _,a in U(KN)do
-local d,up=s.p[ba..a[1]],s.p[a[3]==_W and a[3]or ba..a[3]]
-local j=fa(s,ba..a[1],ba..a[2])
+local d,up=s.p[be..a[1]],s.p[a[3]==_W and a[3]or be..a[3]]
+local j=fa(s,be..a[1],be..a[2])
 if d and up and j then
-r.gap[ba..a[1]]={j.C0.Position,j.C1.Position,d,up}
+r.gap[be..a[1]]={j.C0.Position,j.C1.Position,d,up}
 end
 end
 for _,n in U({"UpperArm","LowerArm","UpperLeg","LowerLeg"})do
-local d=s.p[ba..n]
-r.len[ba..n]=d and d.Size.Y or nil
+local d=s.p[be..n]
+r.len[be..n]=d and d.Size.Y or nil
 end
 end
 return r
 end
-local function gJ(ac,o1)
+local function gJ(ac,o2)
 local v={}
 for _,s in U(ac)do
-local x=o1(s)
+local x=o2(s)
 if x then
 v[#v+1]=x
 end
 end
 return v
 end
-local function tf(v)
+local function tj(v)
 local x,y,z={},{},{}
 for i,q in U(v)do
 x[i],y[i],z[i]=q.X,q.Y,q.Z
@@ -29774,7 +29775,7 @@ end
 return _x(d3(x),d3(y),d3(z))
 end
 local function HE(s,hd,ad)
-local lk,e3,mP=hd.CFrame.LookVector,0,{}
+local lk,eQ,mQ=hd.CFrame.LookVector,0,{}
 local b3=hd:GetDescendants()
 for _,c in U(s.m:GetChildren())do
 if c:IsA(_T)and s.p[c.Name]~=c and(c.Position-hd.Position).Magnitude<.6 then
@@ -29785,12 +29786,12 @@ end
 end
 for _,d in U(b3)do
 if d:IsA("Decal")and d.Transparency<.9 and d.Parent:IsA(_T)then
-e3=_e(e3,gO(d.Parent.CFrame:VectorToWorldSpace(Vector3.FromNormalId(d.Face)),lk))
-mP[#mP+1]=d.Name.."=".._d(d.Texture)
+eQ=_e(eQ,gO(d.Parent.CFrame:VectorToWorldSpace(Vector3.FromNormalId(d.Face)),lk))
+mQ[#mQ+1]=d.Name.."=".._d(d.Texture)
 end
 end
-_t(mP)
-local bM=_h(mP,",")
+_t(mQ)
+local bM=_h(mQ,",")
 if ad-s.t0>1.5 then
 s.face0=s.face0 or bM
 s.faceNew=bM~=s.face0
@@ -29798,21 +29799,21 @@ end
 if s.flash and ad-s.flash<3 then
 b6(s,"Flash",2.6,"Its face flashed for a moment",ad,false)
 end
-if e3>150 then
+if eQ>150 then
 b6(s,"BackFace",3.4,"Has a face on the back of its head",ad)
-elseif e3>22 then
+elseif eQ>22 then
 b6(s,"FaceSlide",3.2,"Its face slid off the front of its head",ad)
 end
-return e3
+return eQ
 end
 local Ko={{_0,_W,15,"head"},{_W,"LowerTorso",15,"body"},{"LeftUpperArm",_W,24,"left arm"},{"RightUpperArm",_W,24,"right arm"},
 {"LeftLowerArm","LeftUpperArm",28,"left arm"},{"RightLowerArm","RightUpperArm",28,"right arm"},{"LeftUpperLeg","LowerTorso",18,"left leg"},{"RightUpperLeg","LowerTorso",18,"right leg"}}
-local function uI(a,b)
+local function uJ(a,b)
 local l,u=b[2]-a[2],b[3]-a[3]
 local b3=.2*(l.Magnitude+u.Magnitude)
 return u.Magnitude<b3 or _k(l.Y)+_k(u.Y)<b3 or _k(l.X)+_k(u.X)<b3
 end
-local function se(a,b)
+local function sf(a,b)
 return _e(gO(a[2],b[2]),gO(a[3],b[3]))
 end
 local function Hk(s,ad)
@@ -29842,17 +29843,17 @@ while#h>2 and ad-h[2][1]>.13 do
 _u(h,1)
 end
 local o=h[1]
-local by=#h>1 and ad-o[1]<=.24 and se(o,e)or 0
+local by=#h>1 and ad-o[1]<=.24 and sf(o,e)or 0
 local k=s.jo[i]
 if k and ad-k.t>.7 then
 k,s.jo[i]=nil,nil
 end
 if k then
-k.amp=_e(k.amp,se(k.ref,e))
-if se(k.ref,e)>=.5*k.amp and not uI(k.ref,e)then
+k.amp=_e(k.amp,sf(k.ref,e))
+if sf(k.ref,e)>=.5*k.amp and not uJ(k.ref,e)then
 k.bent=true
 end
-if se(k.ref,e)<=.35*k.amp and by>=.6*j[3]then
+if sf(k.ref,e)<=.35*k.amp and by>=.6*j[3]then
 s.jo[i]=nil
 s.tw=s.tw or{}
 local cE=s.tw[#s.tw]
@@ -29887,7 +29888,7 @@ for q=#h,1,-1 do
 if ad-h[q][1]>.17 then
 _u(h,q)
 else
-local d=se(h[q],e)
+local d=sf(h[q],e)
 if d>by then
 by,eb=d,h[q]
 end
@@ -29897,8 +29898,8 @@ h[#h+1]=e
 B.Peak(s,"flick"..i,0)
 local k,aW=s.fo[i],s.fb[i]or 0
 if k then
-local d=se(k.ref,e)
-if d>=.5*k.amp and not uI(k.ref,e)then
+local d=sf(k.ref,e)
+if d>=.5*k.amp and not uJ(k.ref,e)then
 k.bent=true
 end
 k.amp=_e(k.amp,d)
@@ -29969,18 +29970,18 @@ end
 n[s]=c
 end
 for _,s in U(ac)do
-local f4=0
+local f5=0
 for _,o in U(ac)do
 if o~=s then
-f4=_e(f4,(o.anim==s.anim and 2 or 1)*n[o])
+f5=_e(f5,(o.anim==s.anim and 2 or 1)*n[o])
 end
 end
 local c,x=n[s],aM[s]
-if x and c>2*f4 and not aa.Burst.Other(s.m)and not s.dance and not(s.quick and ad-s.quick<40)then
+if x and c>2*f5 and not aa.Burst.Other(s.m)and not s.dance and not(s.quick and ad-s.quick<40)then
 if c>=2 or bz[s]>=3 then
 s.twitchy=true
 b6(s,"Twitch",c>=3 and 2.7 or 2.1,"Its "..x.part.." twitches",ad)
-elseif x.amp>=11 and f4==0 then
+elseif x.amp>=11 and f5==0 then
 b6(s,"Twitch1",1.2,"Its "..x.part.." twitched once",ad,"Twitch")
 end
 end
@@ -29994,9 +29995,9 @@ end
 local gX=B.jacc
 B.jacc=0
 local ad=_g()
-local cv=gX>.16 or Kk[aa.event]or ad-(aa.eventAt or-99)<2 or ad-(B.lag or-99)<.5
+local cq=gX>.16 or Kk[aa.event]or ad-(aa.eventAt or-99)<2 or ad-(B.lag or-99)<.5
 for m,s in _f(bf)do
-if cv or not m.Parent or aa.dead(m)then
+if cq or not m.Parent or aa.dead(m)then
 s.jr,s.jo,s.fh,s.fo=nil,nil,nil,nil
 else
 Hk(s,ad)
@@ -30013,9 +30014,9 @@ j=j+1
 lo,hi=_l(lo,tw[j].amp),_e(hi,tw[j].amp)
 g0,g1=_l(g0,tw[j].t-tw[j-1].t),_e(g1,tw[j].t-tw[j-1].t)
 end
-local sZ=j>i and ad-tw[j].t<.9
+local s3=j>i and ad-tw[j].t<.9
 ew=ew or(j-i>=4 and tw[j].t-tw[i].t>2)
-eh[#eh+1]={i,j,sZ and(j==i+1 or hi-lo<=.12*hi or g1-g0<=.15*g1)}
+eh[#eh+1]={i,j,s3 and(j==i+1 or hi-lo<=.12*hi or g1-g0<=.15*g1)}
 i=j+1
 end
 ew=ew and aa.Burst.on[s.m]==nil
@@ -30056,10 +30057,10 @@ n[s]=k
 fN=fN+(k>0 and 1 or 0)
 end
 for _,s in U(ac)do
-local k,f4,LQ,aR=n[s],0,0,nil
+local k,f5,LQ,aR=n[s],0,0,nil
 for _,o in U(ac)do
 if o~=s then
-f4=_e(f4,(o.anim==s.anim and 2 or 1)*n[o])
+f5=_e(f5,(o.anim==s.anim and 2 or 1)*n[o])
 end
 end
 for _,x in U(s.tw or{})do
@@ -30067,7 +30068,7 @@ if not x.shared and not x.beat and not x.line and x.amp>LQ then
 LQ,aR=x.amp,x.part
 end
 end
-s.twitchy=k>=2 and k>f4 and fN<=3
+s.twitchy=k>=2 and k>f5 and fN<=3
 if aa.Burst.Other(s.m)then
 s.twitchy,k=false,0
 s.ev.Twitch,s.ev.Twitch1=nil,nil
@@ -30076,7 +30077,7 @@ if s.twitchy and not(s.quick and ad-s.quick<40)then
 b6(s,"Twitch",k>=3 and 3.2 or 2.7,"Its "..aR.." jerks suddenly and snaps back",ad)
 elseif s.dance and k==0 then
 s.ev.Twitch,s.ev.Twitch1=nil,nil
-elseif k==1 and f4==0 and LQ>=30 and ad-s.tw[#s.tw].t>.9 then
+elseif k==1 and f5==0 and LQ>=30 and ad-s.tw[#s.tw].t>.9 then
 b6(s,"Twitch1",1.2,"Its "..aR.." jerked once",ad,"Twitch")
 end
 end
@@ -30103,18 +30104,18 @@ local hd,ut=s.p.Head,s.p.UpperTorso
 if not(hd and ut)then
 return
 end
-local e3=HE(s,hd,ad)
+local eQ=HE(s,hd,ad)
 local lk,up=ut.CFrame:VectorToObjectSpace(hd.CFrame.LookVector),ut.CFrame:VectorToObjectSpace(hd.CFrame.UpVector)
-local fX=_C(_M(-lk.X,-lk.Z))
+local fY=_C(_M(-lk.X,-lk.Z))
 local A9=_b(s.idle..s.anim,"Sleep",1,true)~=nil
 s.upY=up.Y
 if cw then
-B.Peak(s,"yaw",up.Y>.3 and _k(fX)or 0)
+B.Peak(s,"yaw",up.Y>.3 and _k(fY)or 0)
 B.Peak(s,"tip",1-up.Y)
-s.upMin,s.yawMax=_l(s.upMin or 1,up.Y),_e(s.yawMax or 0,up.Y>.3 and _k(fX)or 0)
+s.upMin,s.yawMax=_l(s.upMin or 1,up.Y),_e(s.yawMax or 0,up.Y>.3 and _k(fY)or 0)
 end
-local uX=s.quick and ad-s.quick<1 and up.Y>.5 and _k(fX)<=85
-if uX then
+local uY=s.quick and ad-s.quick<1 and up.Y>.5 and _k(fY)<=85
+if uY then
 b6(s,"HeadTurn",2.4,"Its head turned right round for a moment",ad)
 end
 if cw and 1-up.Y>B.Lim(s,"tip",.7,.12)then
@@ -30124,19 +30125,19 @@ b6(s,"CeilingBend",Fh and 3.2 or 2.4,"Its head is bent right back",ad)
 elseif up.Z<-.5 then
 b6(s,A9 and"SleepDrop"or"HeadDown",Fh and 3.0 or 2.0,"Its head dropped much too far",ad,A9 and"SleepDrop"or false)
 end
-elseif up.Y>.5 and _k(fX)>B.Lim(s,"yaw",85,12)and(cw or _k(fX)>150)and e3<22 then
+elseif up.Y>.5 and _k(fY)>B.Lim(s,"yaw",85,12)and(cw or _k(fY)>150)and eQ<22 then
 local nk=fa(s,_0,"Neck")
 local HP=nk and s.c00 and gO((s.c00:Inverse()*nk.C0).LookVector,_x(0,0,-1))or 0
-local qZ=s.slowTurn and HP>40
-local t=_c("%s",_k(fX)>150 and"Its head is turned to face its own back"or"Its head is turned ".._p(_k(fX)).."° round")
-if qZ then
+local q1=s.slowTurn and HP>40
+local t=_c("%s",_k(fY)>150 and"Its head is turned to face its own back"or"Its head is turned ".._p(_k(fY)).."° round")
+if q1 then
 b6(s,"FaceSlide",3.0,"Its face drifted round to the side of its head",ad)
 else
-b6(s,"HeadTurn",_k(fX)>100 and 3.2 or 2.0,t,ad)
+b6(s,"HeadTurn",_k(fY)>100 and 3.2 or 2.0,t,ad)
 end
 end
 local h=s.yaw
-h[#h+1]={ad,fX,hd.CFrame.LookVector}
+h[#h+1]={ad,fY,hd.CFrame.LookVector}
 if#h>40 then
 _u(h,1)
 end
@@ -30147,22 +30148,22 @@ KS=h[i][1]
 break
 end
 end
-if _k(fX)>80 and not s.turned then
+if _k(fY)>80 and not s.turned then
 s.turned,s.slowTurn=true,KS~=nil and ad-KS>1.4
-elseif _k(fX)<30 then
+elseif _k(fY)<30 then
 s.turned=nil
 end
 if bj and cw then
 local to=bj.CFrame.Position-hd.Position
 local d=to.Magnitude
 local on=d>1 and d<45 and hd.CFrame.LookVector:Dot(to.Unit)>.94
-local q1=h[#h-2]
-if on and q1 and not s.onYou and gO(q1[3],hd.CFrame.LookVector)>30 and ut.CFrame.LookVector:Dot(to.Unit)<.85 then
+local q2=h[#h-2]
+if on and q2 and not s.onYou and gO(q2[3],hd.CFrame.LookVector)>30 and ut.CFrame.LookVector:Dot(to.Unit)<.85 then
 if ad-(s.snapAt or-99)>1.5 then
 s.snaps,s.snapAt=s.snaps+1,ad
 end
 end
-if q1 and not on and gO(q1[3],hd.CFrame.LookVector)>30 and ad-(s.elseAt or-99)>1.5 and ad-(s.snapAt or-99)>1.5 and not s.onYou then
+if q2 and not on and gO(q2[3],hd.CFrame.LookVector)>30 and ad-(s.elseAt or-99)>1.5 and ad-(s.snapAt or-99)>1.5 and not s.onYou then
 s.elsew,s.elseAt=(s.elsew or 0)+1,ad
 end
 s.onYou=on
@@ -30173,11 +30174,11 @@ end
 end
 if aW.c0 and r.c0 then
 local k=r.k or 1
-local cv=(ut.CFrame:PointToObjectSpace((hd.CFrame*CFrame.new(aW.c1*k)).Position)-aW.c0*k)/k
-local hq=_x(cv.X,0,cv.Z).Magnitude
-if _e(_k(cv.Y),hq)>.3 then
-if cv.Y>.25 and cv.Y>=hq then
-b6(s,"LongNeck",cv.Y>.45 and 3.2 or 2.6,"Its neck is stretched",ad)
+local cq=(ut.CFrame:PointToObjectSpace((hd.CFrame*CFrame.new(aW.c1*k)).Position)-aW.c0*k)/k
+local hq=_x(cq.X,0,cq.Z).Magnitude
+if _e(_k(cq.Y),hq)>.3 then
+if cq.Y>.25 and cq.Y>=hq then
+b6(s,"LongNeck",cq.Y>.45 and 3.2 or 2.6,"Its neck is stretched",ad)
 elseif hq>.3 then
 b6(s,"NeckJut",hq>.45 and 3.2 or 2.6,"Its head is off its neck",ad)
 end
@@ -30206,11 +30207,11 @@ end
 local dK={}
 for bO,js in _f({arm={{"LowerArm","Elbow"},{"Hand","Wrist"}},leg={{"LowerLeg","Knee"},{"Foot","Ankle"}}})do
 local cV,n={Left=0,Right=0},0
-for ba in _f(cV)do
+for be in _f(cV)do
 for _,j in U(js)do
-local mo=fa(s,ba..j[1],ba..j[2])
+local mo=fa(s,be..j[1],be..j[2])
 if mo then
-cV[ba],n=cV[ba]+mo.C0.Position.Magnitude+mo.C1.Position.Magnitude,n+1
+cV[be],n=cV[be]+mo.C0.Position.Magnitude+mo.C1.Position.Magnitude,n+1
 end
 end
 end
@@ -30250,10 +30251,10 @@ else
 b6(s,"LongLimbs",2.4,"One leg is longer than the other",ad)
 end
 end
-for _,ba in U({"Left","Right"})do
+for _,be in U({"Left","Right"})do
 local cV=0
 for _,a in U(KN)do
-local g,b=r.gap[ba..a[1]],aW.gap[ba..a[1]]
+local g,b=r.gap[be..a[1]],aW.gap[be..a[1]]
 if g and b then
 local k=r.k or 1
 cV=cV+((g[3].CFrame*CFrame.new(b[2]*k)).Position-(g[4].CFrame*CFrame.new(b[1]*k)).Position).Magnitude/k
@@ -30264,25 +30265,25 @@ local id=(_b(s.idle,"HeadInHands",1,true)and"HandsStretch")or(_b(s.idle,"Rummage
 b6(s,id,cV>.8 and 3.2 or 2.4,id=="DeepBag"and"Its arm goes far too deep into the bag"or"Its arm stretches past its joints",ad)
 end
 if cw then
-local ul,ll,ua,la=s.p[ba.."UpperLeg"],s.p[ba.."LowerLeg"],s.p[ba.."UpperArm"],s.p[ba.."LowerArm"]
+local ul,ll,ua,la=s.p[be.."UpperLeg"],s.p[be.."LowerLeg"],s.p[be.."UpperArm"],s.p[be.."LowerArm"]
 if ul and ll then
 local v=ul.CFrame:VectorToObjectSpace(-ll.CFrame.UpVector)
 B.Peak(s,"knee",-v.Z)
 if-v.Z>B.Lim(s,"knee",.45,.12)then
-b6(s,"BackKnees",2.9,"Its ".._m(ba).." knee bends the wrong way",ad)
+b6(s,"BackKnees",2.9,"Its ".._m(be).." knee bends the wrong way",ad)
 end
 end
 if ua and la then
 local v=ua.CFrame:VectorToObjectSpace(-la.CFrame.UpVector)
 B.Peak(s,"elbow",_k(v.X)<.6 and v.Z or 0)
 if v.Z>B.Lim(s,"elbow",.5,.12)and _k(v.X)<.6 then
-b6(s,"ArmBend",s.alone and 1.7 or 2.8,"Its ".._m(ba).." arm bends backwards",ad)
+b6(s,"ArmBend",s.alone and 1.7 or 2.8,"Its ".._m(be).." arm bends backwards",ad)
 end
 end
-local Cu=s.p[ba.."Hand"]
+local Cu=s.p[be.."Hand"]
 if Cu and la then
-local fw,h=la.CFrame:VectorToObjectSpace(Cu.CFrame.LookVector),s.spin[ba]or{}
-s.spin[ba]=h
+local fw,h=la.CFrame:VectorToObjectSpace(Cu.CFrame.LookVector),s.spin[be]or{}
+s.spin[be]=h
 h[#h+1]=fw
 if#h>16 then
 _u(h,1)
@@ -30303,7 +30304,7 @@ end
 end
 end
 local lt,lf,rf=s.p.LowerTorso,s.p.LeftFoot,s.p.RightFoot
-if cw and lt and lf and rf and not v5[s.idle]then
+if cw and lt and lf and rf and not v6[s.idle]then
 local a,b=lt.CFrame:PointToObjectSpace(lf.Position).Y,lt.CFrame:PointToObjectSpace(rf.Position).Y
 if a>.35 and b>.35 then
 b6(s,"Folded",3.0,"Its legs are folded up off the floor",ad)
@@ -30322,23 +30323,23 @@ end
 local ut=s.p.UpperTorso
 if AD and ut then
 s.cupV=ut.CFrame:VectorToObjectSpace(AD.CFrame.UpVector)
-local e3,dT,ir=0,0,nil
+local eQ,dT,ir=0,0,nil
 for _,o in U(ac)do
 if o~=s and o.cupV and o.anim==s.anim then
 ir=ir or o.cupV
-e3,dT=e3+(gO(o.cupV,s.cupV)>120 and 1 or 0),dT+((gO(o.cupV,s.cupV)<=120 or gO(o.cupV,ir)>60)and 1 or 0)
+eQ,dT=eQ+(gO(o.cupV,s.cupV)>120 and 1 or 0),dT+((gO(o.cupV,s.cupV)<=120 or gO(o.cupV,ir)>60)and 1 or 0)
 end
 end
-if e3>=2 and dT==0 then
+if eQ>=2 and dT==0 then
 b6(s,"UpsideCoffee",2.8,"Its cup is upside down",ad)
 end
 end
 if KC and HT then
-local n,fx,sK=0,0,HT.Transparency<.9
+local n,fx,sL=0,0,HT.Transparency<.9
 for _,d in U(pm:GetDescendants())do
 if d:IsA(_T)then
 n=n+1
-sK=sK or(_b(d.Name,"Bubble",1,true)~=nil and d.Transparency<.9)
+sL=sL or(_b(d.Name,"Bubble",1,true)~=nil and d.Transparency<.9)
 elseif d:IsA(_2)and d.Enabled then
 fx=fx+1
 end
@@ -30355,19 +30356,19 @@ elseif ad-(c.movedAt or ad)>4 then
 c.moves=0
 end
 c.sig,c.fx,c.has,c.n=bM,fx,true,n
-local ay,nW,f4=0,0,c.n0
+local ay,nX,f5=0,0,c.n0
 for _,o in U(ac)do
 if o~=s and o.cup.has then
 ay=ay+1
-nW=nW+(o.cup.fx>0 and 1 or 0)
-f4=_e(f4,o.cup.n or 0)
+nX=nX+(o.cup.fx>0 and 1 or 0)
+f5=_e(f5,o.cup.n or 0)
 end
 end
-if sK or n>f4 then
+if sL or n>f5 then
 b6(s,"BoilingCup",3.4,"Its cocoa is bubbling, still boiling",ad)
 elseif(c.moves or 0)>=4 then
 b6(s,"BoilingCup",2.8,"Its cocoa is moving, still boiling",ad)
-elseif fx>0 and nW==0 and ay>=1 then
+elseif fx>0 and nX==0 and ay>=1 then
 b6(s,"BoilingCup",2.8,"Its cocoa steams like it is boiling",ad)
 end
 end
@@ -30516,14 +30517,14 @@ if aa.Frost.of[s.m]then
 b6(s,"FrostTouch",3.2,aa.Frost.of[s.m],ad)
 end
 s.frost,s.frostN=(s.frost or 0)+(cA.own[s]or 0),(s.frostN or 0)+((cA.own[s]or 0)>0 and 1 or 0)
-local f4,b3,z7=0,0,0
+local f5,b3,z7=0,0,0
 for _,o in U(ac)do
-f4,b3=_e(f4,o~=s and o.frost or 0),b3+(cA.own[o]or 0)
+f5,b3=_e(f5,o~=s and o.frost or 0),b3+(cA.own[o]or 0)
 end
 for d in _f(cA.frost)do
 z7=z7+((d.Parent and d.Transparency<.9)and 1 or 0)
 end
-if s.frostN>=2 and s.frost>=2*f4 and z7-b3<=b3 and aa.event~="ColdSnap"then
+if s.frostN>=2 and s.frost>=2*f5 and z7-b3<=b3 and aa.event~="ColdSnap"then
 b6(s,"FrostTouch",3.0,"Frost spreads from where it holds on",ad)
 end
 end
@@ -30581,8 +30582,8 @@ if jA==nil then
 s.seat,s.pos0=at,q
 else
 s.seat,s.pos0=jA,s.pos0 or q
-local cv=_Q((q.X-s.pos0.X-mx)^2+(q.Z-s.pos0.Z-mz)^2)
-if(at>0 and jA>0 and at~=jA and(cv>.8 or s.pos0==q))or cv>(v5[s.idle]and 1.2 or 1.8)then
+local cq=_Q((q.X-s.pos0.X-mx)^2+(q.Z-s.pos0.Z-mz)^2)
+if(at>0 and jA>0 and at~=jA and(cq>.8 or s.pos0==q))or cq>(v6[s.idle]and 1.2 or 1.8)then
 cD[#cD+1]=s
 end
 end
@@ -30604,7 +30605,7 @@ end
 local function wL(ac,ad)
 local dE={}
 for _,s in U(ac)do
-if s.p.HumanoidRootPart and not v5[s.idle]and not(aa.Stand and aa.Stand.Of(s.m))then
+if s.p.HumanoidRootPart and not v6[s.idle]and not(aa.Stand and aa.Stand.Of(s.m))then
 dE[#dE+1]=s
 end
 end
@@ -30615,7 +30616,7 @@ local h4,ys=xJ,{}
 for i,s in U(dE)do
 h4,ys[i]=h4+s.p.HumanoidRootPart.Position/#dE,s.p.HumanoidRootPart.Position.Y
 end
-local y0,dF,xa,cq=d3(ys),0,0,0
+local y0,dF,xa,cu=d3(ys),0,0,0
 for _,s in U(dE)do
 local h=s.p.HumanoidRootPart
 dF=dF+(_k(h.Position.Y-y0)<.12 and 1 or 0)
@@ -30623,19 +30624,19 @@ xa=xa+(_k(h.CFrame.LookVector.X)>.7 and 1 or-1)
 end
 local function gB(s)
 local h=s.p.HumanoidRootPart
-local cv,l=h4-h.Position,h.CFrame.LookVector
-local a,b=xa>0 and cv.X or cv.Z,xa>0 and l.X or l.Z
+local cq,l=h4-h.Position,h.CFrame.LookVector
+local a,b=xa>0 and cq.X or cq.Z,xa>0 and l.X or l.Z
 return _k(a)>1.2 and b*(a>0 and 1 or-1)or 0
 end
 for _,s in U(dE)do
-cq=cq+(gB(s)>.7 and 1 or 0)
+cu=cu+(gB(s)>.7 and 1 or 0)
 end
 for _,s in U(dE)do
 local dy=s.p.HumanoidRootPart.Position.Y-y0
 if dy>.28 and dy<3 and dF>=_e(4,.6*(#dE-1))then
 b6(s,"Hover",dy>.4 and 3.0 or 2.3,"Sits above its seat",ad)
 end
-if gB(s)<-.7 and cq>=_e(4,.7*(#dE-1))then
+if gB(s)<-.7 and cu>=_e(4,.7*(#dE-1))then
 b6(s,"Backwards",3.1,"Faces the wrong way in its seat",ad)
 end
 end
@@ -30653,7 +30654,7 @@ end
 return L
 end
 local L3={Twitch=true,BackFace=true,FaceSlide=true,BoilingCup=true,HeadFollow=true,Watcher=true,Mirror=true,WristSpin=true,FrostTouch=true,BalloonHead=true}
-local function sL(s,ad,ek)
+local function sM(s,ad,ek)
 for id,x in _f(s.raw)do
 if x.t==ad then
 local o=s.on[id]
@@ -30681,18 +30682,18 @@ end
 local function EB(cA)
 local c=B.cars[cA]
 if not c then
-c={frost=_r({},{__mode="k"})}
+c={frost=_q({},{__mode="k"})}
 B.cars[cA]=c
-local function nX(d)
+local function nY(d)
 if d:IsA(_T)and _b(_m(d.Name),"frost",1,true)then
 c.frost[d]=true
 end
 end
 for _,d in U(cA:GetDescendants())do
-nX(d)
+nY(d)
 end
 c.con={cA.DescendantAdded:Connect(function(d)
-_j(nX,d)
+_j(nY,d)
 end)}
 end
 return c
@@ -30732,20 +30733,20 @@ end
 if#ac>=3 then
 local a=gJ(ac,function(s)return az[s].c0 end)
 if#a>=3 then
-aW.c0,aW.c1=tf(a),tf(gJ(ac,function(s)return az[s].c1 end))
+aW.c0,aW.c1=tj(a),tj(gJ(ac,function(s)return az[s].c1 end))
 aW.hh,aW.hw=d3(gJ(ac,function(s)return az[s].hh end)),d3(gJ(ac,function(s)return az[s].hw end))
 end
-for _,ba in U({"Left","Right"})do
+for _,be in U({"Left","Right"})do
 for _,n in U({"UpperArm","LowerArm","Hand"})do
-local k=ba..n
+local k=be..n
 local x=gJ(ac,function(s)return az[s].gap[k]end)
 if#x>=3 then
-aW.gap[k]={tf(gJ(ac,function(s)return az[s].gap[k]and az[s].gap[k][1]end)),tf(gJ(ac,function(s)return az[s].gap[k]and az[s].gap[k][2]end))}
+aW.gap[k]={tj(gJ(ac,function(s)return az[s].gap[k]and az[s].gap[k][1]end)),tj(gJ(ac,function(s)return az[s].gap[k]and az[s].gap[k][2]end))}
 end
 end
 for _,n in U({"UpperArm","LowerArm","UpperLeg","LowerLeg"})do
-local x=gJ(ac,function(s)return az[s].len[ba..n]end)
-aW.len[ba..n]=#x>=3 and d3(x)or nil
+local x=gJ(ac,function(s)return az[s].len[be..n]end)
+aW.len[be..n]=#x>=3 and d3(x)or nil
 end
 end
 end
@@ -30830,7 +30831,7 @@ ek[id]=(ek[id]or 0)+((x.t==ad or s.ev[id])and 1 or 0)
 end
 end
 for _,s in U(ac)do
-sL(s,ad,ek)
+sM(s,ad,ek)
 end
 end
 if B.n%25==0 then
@@ -30881,7 +30882,7 @@ local e=ag.e
 return{L=_l(ag.L+.2*aO,3.8),why=e.name and aa.Blueprint.lab(e.text,e.name)or e.text}
 end
 local Kq={HeadTurn="Owl Neck",CeilingBend="Look Up",SleepDrop="Dead Asleep",FaceSlide="Wandering Face",BackFace="Back of the Head",LongNeck="The Stretcher",NeckJut="Neck Out",TallHead="Tall Order",BalloonHead="Balloon Head"}
-local uk={LongArm="Long Reach",LongLimbs="Uneven",DeepBag="Bottomless Bag",HandsStretch="Long Grief"}
+local um={LongArm="Long Reach",LongLimbs="Uneven",DeepBag="Bottomless Bag",HandsStretch="Long Grief"}
 local Dl={"FaceSlide","BackFace","BalloonHead","TallHead","SleepDrop","CeilingBend","HeadTurn","LongNeck","NeckJut"}
 local Kg={["Owl Neck"]="HeadTurn",["Look Up"]="CeilingBend",["Dead Asleep"]="SleepDrop",["Sudden Stare"]="HeadFollow",["The Stretcher"]="LongNeck",["Neck Out"]="NeckJut",["The Twitcher"]="Twitch"}
 function B.Name(m,aK)
@@ -30929,7 +30930,7 @@ return hC[id]~=ah and aa.Blueprint.lab(e.text,id)or nil
 end
 end
 end
-return DW(Kq,Dl)or DW(uk,{"LongLimbs","DeepBag","HandsStretch","LongArm"})or aK
+return DW(Kq,Dl)or DW(um,{"LongLimbs","DeepBag","HandsStretch","LongArm"})or aK
 end
 function B.Real(m,id)
 local s=bf[m]
@@ -30952,7 +30953,7 @@ return(s.big or 0)>.12
 end
 return true
 end
-local Bc=_r({},{__mode="k"})
+local Bc=_q({},{__mode="k"})
 function B.Scale(m)
 local c=Bc[m]
 if c and _g()-c[2]<4 then
@@ -31048,7 +31049,7 @@ if not s or s.taught then
 return
 end
 s.taught=true
-local nF=ab.Ledger.Cut(m)
+local nG=ab.Ledger.Cut(m)
 if i==2 and s.sp and(aa.event or"Off")=="Off"then
 local v=D.r["*|speed"]or{}
 D.r["*|speed"]=v
@@ -31081,7 +31082,7 @@ e.m[j]=o or r
 end
 end
 for id,e in _f(s.ev)do
-if e.t0<nF then
+if e.t0<nG then
 for _,k in U({id.."|"..s.idle,id.."|*"})do
 local q=D.k[k]or{0,0}
 D.k[k]=q
@@ -31106,7 +31107,7 @@ end
 function B.Report()
 local a,n=0,0
 for k,e in _f(D.k)do
-if _q(k,-2)=="|*"then
+if _r(k,-2)=="|*"then
 a,n=a+e[1],n+e[2]
 end
 end
@@ -31115,7 +31116,7 @@ end
 return B
 end)()
 aa.Index=(function()
-local I={On=X.saved.ixOn~=false,file="FindTheAnomalyHub/index.json",sus=_r({},{__mode="k"}),cars=_r({},{__mode="k"}),fast=0,slow=0,n=0,pace=.12}
+local I={On=X.saved.ixOn~=false,file="FindTheAnomalyHub/index.json",sus=_q({},{__mode="k"}),cars=_q({},{__mode="k"}),fast=0,slow=0,n=0,pace=.12}
 local hB=game:GetService("HttpService")
 local bf=I.sus
 local function cF()
@@ -31162,15 +31163,15 @@ D.again=1
 I.stale=true
 I.Save()
 end
-local eY={}
+local eZ={}
 for id,ah in _F(aa.Result.TIPS,"([^|]+)|([^|]+)|[^|]+|")do
-eY[id]=ah
+eZ[id]=ah
 end
-eY.BlankNotebook="Blank Notebook"
-eY.Bones,eY.Puff,eY.HeadSound,eY.OtherPose="name not known","name not known","name not known","name not known"
-I.NAME=eY
+eZ.BlankNotebook="Blank Notebook"
+eZ.Bones,eZ.Puff,eZ.HeadSound,eZ.OtherPose="name not known","name not known","name not known","name not known"
+I.NAME=eZ
 for id in _f(D.new)do
-if eY[id]then
+if eZ[id]then
 D.new[id]=nil
 end
 end
@@ -31184,7 +31185,7 @@ _a(Do.ArmBend,id)
 end
 I.OVER=Do
 local AB={HeadTurnL="HeadTurn",HeadTurnR="HeadTurn",LongNeck="LongNeck",ArmBend="ArmBend",Folded="Folded"}
-local qP={WindowLean=true}
+local qQ={WindowLean=true}
 local zc={Run=true,Red=true,Chase=true,Empty=true,Brake=true,Decouple=true,Decoupling=true,Parasite=true,Krampus=true,NoShoot=true,UpsideDown=true}
 local xJ=_x(0,0,0)
 local function gO(a,b)
@@ -31200,7 +31201,7 @@ end
 local function aC(d)
 return d.Transparency<.9
 end
-local function m6(d)
+local function m7(d)
 return _b(d.Name,"FTAHub",1,true)~=nil or d:IsA("Highlight")or d:IsA("SelectionBox")or d:IsA("BillboardGui")
 end
 local function gW(m)
@@ -31220,7 +31221,7 @@ q[k]=x
 end
 return x
 end
-local function tz(cO,k)
+local function tA(cO,k)
 local au=Jp(cO,k)
 local q=LS[au]
 if not q then
@@ -31242,7 +31243,7 @@ s.held[k]=x
 s.peak[k]=_e(s.peak[k]or-_A,x)
 end
 local function ee(s,ac,k,aW,l6)
-local v,aM=tz(s.pose,k),aW
+local v,aM=tA(s.pose,k),aW
 if v[1]>=4 then
 aM=_e(aM,v[3]+l6)
 end
@@ -31257,7 +31258,7 @@ local DK={yaw={"head",28},up={"head",24},down={"head",24},roll={"head",20},lift=
 arm={"arm",.1},elbow={"arm",.3},shoulder={"arm",.3},leg={"leg",.1},knee={"leg",.3},feet={"leg",.3},lean={"body",22},seat={"body",.25},item={"prop",.35},itemturn={"prop",50},itemsize={"prop",.12},
 reach={"arm",.08},stride={"leg",.08},hip={"leg",16},shin={"leg",18},foot={"leg",25},upper={"arm",28},fore={"arm",28},wrist={"arm",45},waist={"body",18},often={"sound",3},uneaten={"prop",1.2}}
 local LW={Cocoa=true,Coffee=true,Sandwich=true,Gingerbread=true}
-local um={yaw="head turned further than",up="head tipped back further than",down="head hangs lower than",roll="head tilted further than",lift="neck longer than",jut="head further out than",tall="head taller than",wide="head wider than",
+local un={yaw="head turned further than",up="head tipped back further than",down="head hangs lower than",roll="head tilted further than",lift="neck longer than",jut="head further out than",tall="head taller than",wide="head wider than",
 arm="one arm longer than",elbow="elbow bent unlike",shoulder="shoulder bent unlike",leg="one leg longer than",knee="knee bent unlike",feet="feet higher than",lean="body leans further than",seat="sits higher than",item="item moved further than",itemturn="item turned further than",itemsize="item changed size unlike",
 reach="arms longer than",stride="legs longer than",hip="legs held unlike",shin="knee bent unlike",foot="foot turned unlike",upper="arm held unlike",fore="elbow bent unlike",wrist="hand turned unlike",waist="body twisted unlike",often="sound repeats more than",uneaten="food lasts longer than"}
 local H2={LeftUpperLeg={"LowerTorso","hip"},RightUpperLeg={"LowerTorso","hip"},LeftLowerLeg={"LeftUpperLeg","shin"},RightLowerLeg={"RightUpperLeg","shin"},LeftFoot={"LeftLowerLeg","foot"},RightFoot={"RightLowerLeg","foot"},
@@ -31290,7 +31291,7 @@ aM,n=_e(aM,w),n+1
 end
 end
 end
-local l=tz(s.pose,Ax[k])
+local l=tA(s.pose,Ax[k])
 aM,n=_e(aM,l[2]),n+l[1]
 if(n>=3 and v>aM+g[2])or(n<3 and mG>-_A and v>_e(mG,aM)+2*g[2])then
 aw[k]=(v-_e(aM,n<3 and mG or aM))/g[2]
@@ -31298,14 +31299,14 @@ end
 end
 end
 if D.seen>=40 then
-for oL,at in _f(s.tok)do
-if(D.tk[oL]or 0)==0 then
-local eX=true
+for oM,at in _f(s.tok)do
+if(D.tk[oM]or 0)==0 then
+local eY=true
 for _,o in U(ac)do
-eX=eX and(o==s or not o.tok[oL])
+eY=eY and(o==s or not o.tok[oM])
 end
-if eX then
-aw["tok:"..oL]=at>3 and 1 or .5
+if eY then
+aw["tok:"..oM]=at>3 and 1 or .5
 end
 end
 end
@@ -31321,7 +31322,7 @@ end
 local function HU()
 return"ArmBend"
 end
-local qS={reach=B7,arm=B7,stride=function()return"LongLimbs"end,leg=function()return"LongLimbs"end,lift=function()return"LongNeck"end,jut=function()return"NeckJut"end,tall=function()return"TallHead"end,
+local qT={reach=B7,arm=B7,stride=function()return"LongLimbs"end,leg=function()return"LongLimbs"end,lift=function()return"LongNeck"end,jut=function()return"NeckJut"end,tall=function()return"TallHead"end,
 up=function(s)return s.f.pitch>55 and"CeilingBend"or nil end,down=function(s)return s.f.pitch<-40 and _b(s.idle..s.pose,"Sleep",1,true)and"SleepDrop"or nil end,
 knee=Jn,shin=Jn,hip=function(s)return(s.idle=="LegsCrossed"and"LegSwap")or(s.cur["feet"]and s.cur["feet"]>-.4 and"Folded")or nil end,feet=function(s)return(s.cur.shin or 0)>40 and(s.cur.hip or 0)<20 and"BackKnees"or"Folded"end,elbow=HU,shoulder=HU,upper=HU,wrist=function()return"WristSpin"end,
 often=function(s)return(s.props.pen and(aa.Pen.Of(s.m)>0 and"PenSpin"or false))or((s.props.paper or s.props.book)and"PageTurn")or(s.props.headphones and"HeadphoneScream")or nil end,uneaten=function(s)return s.props.cookie and"Gingerbread"or"NoShrink"end}
@@ -31335,10 +31336,10 @@ end
 local gB=q.on>=.5*q.n
 return((s.copy or 0)>.55 and"Mirror")or(gB and s.snaps>=(q.hid and 2 or 1)and s.elsew<=s.snaps and"HeadFollow")or(q.hid and(gB or q.n>=8)and"Watcher")or nil
 end
-return qS[k]and qS[k](s)
+return qT[k]and qT[k](s)
 end
 local function dm(s,k)
-return tz(s.pose,k)[1]
+return tA(s.pose,k)[1]
 end
 local function bW(s,id,w,fy,ax,ad,ml)
 local h=s.hold[id]
@@ -31381,7 +31382,7 @@ for _,b in U({"UpperArm","LowerArm","Hand","UpperLeg","LowerLeg","Foot"})do
 eH[a..b]=true
 end
 end
-local function uZ(n)
+local function u0(n)
 n=fm(n)
 if _b(n,"headphone",1,true)then
 return"headphones"
@@ -31412,7 +31413,7 @@ return"hat"
 end
 return n
 end
-local E2=_r({},{__mode="k"})
+local E2=_q({},{__mode="k"})
 local function wK(d)
 local k=E2[d]
 if not k then
@@ -31422,32 +31423,32 @@ end
 return k
 end
 local LR={sound="sound ",puff="effect ",decal="picture ",light="light ",part="object ",model="object "}
-local ou={}
+local ov={}
 local function x6(s,k,d,ih)
-local w=ou[k]
+local w=ov[k]
 if not w then
 w={}
-ou[k]=w
+ov[k]=w
 end
 local n=d.Name
-local oL=w[n]
-if not oL then
-oL=LR[k].._o(n,"%d+","#")
-w[n]=oL
+local oM=w[n]
+if not oM then
+oM=LR[k].._o(n,"%d+","#")
+w[n]=oM
 end
-s.tok[oL]=s.tok[oL]or ih
+s.tok[oM]=s.tok[oM]or ih
 end
 local LU={_W,"LowerTorso","LeftUpperArm","RightUpperArm","LeftLowerArm","RightLowerArm","LeftUpperLeg","RightUpperLeg","LeftLowerLeg","RightLowerLeg",_0,"LeftHand","RightHand"}
 local function I2(s,ad)
 local ih=ad-s.t0
 s.scanAt=ad
 for k in _f(s.m:GetAttributes())do
-local oL=ou[k]
-if _z(oL)~=_Z then
-oL="attribute ".._o(k,"%d+","#")
-ou[k]=oL
+local oM=ov[k]
+if _z(oM)~=_Z then
+oM="attribute ".._o(k,"%d+","#")
+ov[k]=oM
 end
-s.tok[oL]=s.tok[oL]or ih
+s.tok[oM]=s.tok[oM]or ih
 end
 for _,d in U(s.snds)do
 if d.IsPlaying then
@@ -31538,7 +31539,7 @@ s.text[#s.text+1]=d
 elseif k=="show"and pr then
 pr.shows[#pr.shows+1]=d
 end
-if k=="decal"or((k=="part"or k=="model")and not eH[d.Name]and not m6(d))then
+if k=="decal"or((k=="part"or k=="model")and not eH[d.Name]and not m7(d)and not(k=="part"and((s.idle=="Read"and(d.Name=="Book"or d.Parent.Name=="Book"))or(s.idle=="Pole"and d.Name=="Pole"and d.Parent==m))))then
 x6(s,k,d,ih)
 end
 end
@@ -31546,14 +31547,14 @@ end
 jB(Hh)
 for _,d in U(Hh)do
 local k=wK(d)
-local pr=(k=="model"or d:IsA("Accessory"))and not m6(d)and{m=d,list={},shows={},puffs={},big=0}or nil
+local pr=(k=="model"or d:IsA("Accessory"))and not m7(d)and{m=d,list={},shows={},puffs={},big=0}or nil
 jB(d:GetDescendants(),pr,d==p.Head or(k=="part"and p[d.Name]~=d and p.Head~=nil and d.Size.Magnitude<4*p.Head.Size.Magnitude and(d.Position-p.Head.Position).Magnitude<.6))
 if pr and#pr.list>0 then
-local ak=uZ(d.Name)
-local e2=s.pr[ak]
-pr.main=e2 and e2.m==d and e2.main or pr.top
+local ak=u0(d.Name)
+local e3=s.pr[ak]
+pr.main=e3 and e3.m==d and e3.main or pr.top
 bQ[ak],s.pr[ak]=pr,pr
-elseif k=="part"and p[d.Name]~=d and not m6(d)and(_b(d.Name,"Arm",1,true)or _b(d.Name,"Hand",1,true))then
+elseif k=="part"and p[d.Name]~=d and not m7(d)and(_b(d.Name,"Arm",1,true)or _b(d.Name,"Hand",1,true))then
 s.spare[#s.spare+1]=d
 end
 end
@@ -31567,8 +31568,8 @@ if s.hd~=p.Head and p.Head then
 s.hd=p.Head
 for _,d in U(s.decs)do
 s.cons[#s.cons+1]=d:GetPropertyChangedSignal("Texture"):Connect(function()
-local at,mP=_g(),_d(d.Texture)
-if s.common and mP~=s.common then
+local at,mQ=_g(),_d(d.Texture)
+if s.common and mQ~=s.common then
 s.offFace=s.offFace or at
 elseif s.offFace then
 if at-s.offFace<1.5 and at-s.t0>3 and not aa.dead(m)then
@@ -31624,16 +31625,16 @@ I2(s,ad)
 end
 return s
 end
-local function rE(d,j,aO)
+local function rF(d,j,aO)
 return d.CFrame*(aO and j.C1.Position or j.C0.Position)
 end
-local function bO(s,ba,a)
-local up,lo,ed=s.p[ba..a[1]],s.p[ba..a[2]],s.p[ba..a[3]]
-local j1,j2,j3,bF=s.j[ba..a[4]],s.j[ba..a[5]],s.j[ba..a[6]],s.p[a[7]]
+local function bO(s,be,a)
+local up,lo,ed=s.p[be..a[1]],s.p[be..a[2]],s.p[be..a[3]]
+local j1,j2,j3,bF=s.j[be..a[4]],s.j[be..a[5]],s.j[be..a[6]],s.p[a[7]]
 if not(up and lo and ed and j1 and j2 and j3 and bF)then
 return nil
 end
-local a1,a2,b1,b2,c1,c2=rE(bF,j1),rE(up,j1,true),rE(up,j2),rE(lo,j2,true),rE(lo,j3),rE(ed,j3,true)
+local a1,a2,b1,b2,c1,c2=rF(bF,j1),rF(up,j1,true),rF(up,j2),rF(lo,j2,true),rF(lo,j3),rF(ed,j3,true)
 return(a1-a2).Magnitude+(a2-b1).Magnitude+(b1-b2).Magnitude+(b2-c1).Magnitude+(c1-c2).Magnitude,up.Size.Y+lo.Size.Y
 end
 local KN={"UpperArm","LowerArm","Hand","Shoulder","Elbow","Wrist",_W}
@@ -31644,7 +31645,7 @@ if not s.p then
 return false
 end
 local p,f=s.p,(aN or not s.f)and{}or s.f
-local dU,e2=f~=s.f,s.f
+local dU,e3=f~=s.f,s.f
 s.f=f
 local ut,hd,lt=p.UpperTorso,p.Head,p.LowerTorso
 if not(ut and hd)then
@@ -31666,24 +31667,24 @@ end
 local sm=hd:FindFirstChildWhichIsA(_4)
 f.hh,f.hw=hd.Size.Y*(sm and sm.Scale.Y or 1),hd.Size.X*(sm and sm.Scale.X or 1)
 s.lap=(s.lap or 0)+1
-local ot=s.lap%2==0 and e2 and e2.arm and s.fullAt==s.limbAt
+local ou=s.lap%2==0 and e3 and e3.arm and s.fullAt==s.limbAt
 s.limbAt=s.fullAt
-f.arm,f.leg,f.armS,f.legS=ot and e2.arm or{},ot and e2.leg or{},ot and e2.armS or{},ot and e2.legS or{}
-for _,ba in U(ot and L4 or F9)do
-f.arm[ba],f.armS[ba]=bO(s,ba,KN)
-f.leg[ba],f.legS[ba]=bO(s,ba,M9)
+f.arm,f.leg,f.armS,f.legS=ou and e3.arm or{},ou and e3.leg or{},ou and e3.armS or{},ou and e3.legS or{}
+for _,be in U(ou and L4 or F9)do
+f.arm[be],f.armS[be]=bO(s,be,KN)
+f.leg[be],f.legS[be]=bO(s,be,M9)
 end
 f.skin=hd.Color
-local mP,e3,n={},0,0
+local mQ,eQ,n={},0,0
 for _,d in U(s.decs)do
 if d.Transparency<.9 and d.Parent and d.Parent:IsA(_T)then
 n=n+1
-mP[#mP+1]=_d(d.Texture)
-e3=_e(e3,gO(d.Parent.CFrame:VectorToWorldSpace(Vector3.FromNormalId(d.Face)),hd.CFrame.LookVector))
+mQ[#mQ+1]=_d(d.Texture)
+eQ=_e(eQ,gO(d.Parent.CFrame:VectorToWorldSpace(Vector3.FromNormalId(d.Face)),hd.CFrame.LookVector))
 end
 end
-_t(mP)
-f.face,f.far,f.faces=_h(mP,","),e3,n
+_t(mQ)
+f.face,f.far,f.faces=_h(mQ,","),eQ,n
 f.puff=false
 for _,d in U(s.puffs)do
 f.puff=f.puff or(d.Parent~=nil and d.Enabled)
@@ -31693,10 +31694,10 @@ f.fl,f.fr=lt.CFrame:PointToObjectSpace(p.LeftFoot.Position),lt.CFrame:PointToObj
 end
 return true
 end
-local function ez(ac,o1)
+local function ez(ac,o2)
 local v={}
 for _,s in U(ac)do
-local x=o1(s)
+local x=o2(s)
 if x then
 v[#v+1]=x
 end
@@ -31744,9 +31745,9 @@ return b
 end
 local function z2(s,ac,b,ad,cw)
 local f,hd=s.f,s.p.Head
-local fX=_k(f.yaw)
+local fY=_k(f.yaw)
 if cw then
-iu(s,"yaw",f.upY>.3 and fX or 0)
+iu(s,"yaw",f.upY>.3 and fY or 0)
 iu(s,"up",f.pitch)
 iu(s,"down",-f.pitch)
 end
@@ -31755,11 +31756,11 @@ bW(s,"BackFace",1,.2,"Has a face on the back of its head",ad)
 elseif f.far>22 then
 bW(s,"FaceSlide",1,.2,"Its face isn't on the front of its head",ad)
 end
-if cw and f.upY>.45 and fX>ee(s,ac,"yaw",88,12)then
-if(f.turn or 0)>40 and fX<150 then
+if cw and f.upY>.45 and fY>ee(s,ac,"yaw",88,12)then
+if(f.turn or 0)>40 and fY<150 then
 bW(s,"FaceSlide",.9,1.5,"Its face drifted to the side of its head",ad)
 else
-bW(s,"HeadTurn",fX>100 and 1 or .85,fX>100 and .25 or .9,_c("Its head is turned %d°",_p(fX)),ad)
+bW(s,"HeadTurn",fY>100 and 1 or .85,fY>100 and .25 or .9,_c("Its head is turned %d°",_p(fY)),ad)
 end
 end
 if s.quick and ad-s.quick<1 then
@@ -31778,10 +31779,10 @@ bW(s,"Odd",1,1,"Its head is far out of this pose",ad)
 end
 if b.c0 and f.c0 then
 local k=b.size and f.size/b.size or 1
-local cv=(s.p.UpperTorso.CFrame:PointToObjectSpace((hd.CFrame*CFrame.new(b.c1*k)).Position)-b.c0*k)/k
-local hq=_x(cv.X,0,cv.Z).Magnitude
-if cv.Y>.28 and cv.Y>=hq then
-bW(s,"LongNeck",cv.Y>.42 and 1 or .85,.4,"Its neck is stretched",ad)
+local cq=(s.p.UpperTorso.CFrame:PointToObjectSpace((hd.CFrame*CFrame.new(b.c1*k)).Position)-b.c0*k)/k
+local hq=_x(cq.X,0,cq.Z).Magnitude
+if cq.Y>.28 and cq.Y>=hq then
+bW(s,"LongNeck",cq.Y>.42 and 1 or .85,.4,"Its neck is stretched",ad)
 elseif hq>.32 then
 bW(s,"NeckJut",hq>.45 and 1 or .85,.4,"Its head isn't on top of its neck",ad)
 end
@@ -31847,13 +31848,13 @@ end
 local function Ls(s,ac,ad)
 local f,ag=s.f,0
 s.len0=s.len0 or{}
-for _,ba in U(F9)do
-local j,v=s.j[ba.."Wrist"],f.arm and f.arm[ba]
+for _,be in U(F9)do
+local j,v=s.j[be.."Wrist"],f.arm and f.arm[be]
 if j and j.Parent and v then
 v=(v+j.C1.Position.Magnitude)/f.size
-local o=s.len0[ba]
+local o=s.len0[be]
 if not o or o[2]~=j then
-s.len0[ba]={v,j,ad}
+s.len0[be]={v,j,ad}
 elseif ad-o[3]<.5 then
 o[1]=_e(o[1],v)
 else
@@ -31900,41 +31901,41 @@ s.wr,s.legs=nil,nil
 return
 end
 s.wr=s.wr or{}
-for _,ba in U({"Left","Right"})do
-local ut,ua,la,h,ul,ll=p.UpperTorso,p[ba.."UpperArm"],p[ba.."LowerArm"],p[ba.."Hand"],p[ba.."UpperLeg"],p[ba.."LowerLeg"]
+for _,be in U({"Left","Right"})do
+local ut,ua,la,h,ul,ll=p.UpperTorso,p[be.."UpperArm"],p[be.."LowerArm"],p[be.."Hand"],p[be.."UpperLeg"],p[be.."LowerLeg"]
 if ua and la then
 local e,q=ua.CFrame:VectorToObjectSpace(-la.CFrame.UpVector),ut.CFrame:VectorToObjectSpace(-ua.CFrame.UpVector)
-local oH=_k(e.X)<.6 and e.Z or 0
-local e0,q0=ba=="Right"and s.held.elbow or-9,ba=="Right"and s.held.shoulder or-9
-iu(s,"elbow",oH)
+local oI=_k(e.X)<.6 and e.Z or 0
+local e0,q0=be=="Right"and s.held.elbow or-9,be=="Right"and s.held.shoulder or-9
+iu(s,"elbow",oI)
 iu(s,"shoulder",q.Z)
-s.held.elbow,s.held.shoulder=_e(oH,e0),_e(q.Z,q0)
-if oH>ee(s,ac,"elbow",.5,.15)then
-bW(s,"ArmBend",.9,.5,"Its ".._m(ba).." elbow bends backwards",ad)
+s.held.elbow,s.held.shoulder=_e(oI,e0),_e(q.Z,q0)
+if oI>ee(s,ac,"elbow",.5,.15)then
+bW(s,"ArmBend",.9,.5,"Its ".._m(be).." elbow bends backwards",ad)
 elseif q.Z>ee(s,ac,"shoulder",.72,.15)then
-bW(s,"ArmBend",.85,.6,"Its ".._m(ba).." shoulder bends backwards",ad)
+bW(s,"ArmBend",.85,.6,"Its ".._m(be).." shoulder bends backwards",ad)
 end
 end
 if ul and ll then
 local v=-ul.CFrame:VectorToObjectSpace(-ll.CFrame.UpVector).Z
-local k0=ba=="Right"and s.held.knee or-9
+local k0=be=="Right"and s.held.knee or-9
 iu(s,"knee",v)
 s.held.knee=_e(v,k0)
 if v>ee(s,ac,"knee",.42,.15)then
-bW(s,"BackKnees",1,.5,"Its ".._m(ba).." knee bends the wrong way",ad)
+bW(s,"BackKnees",1,.5,"Its ".._m(be).." knee bends the wrong way",ad)
 end
 end
 if h and la then
 local v=la.CFrame:VectorToObjectSpace(h.CFrame.LookVector)
-local w=s.wr[ba]or{t=ad,sum=0}
-s.wr[ba]=w
+local w=s.wr[be]or{t=ad,sum=0}
+s.wr[be]=w
 if _k(v.Y)<.8 then
 local a=_C(_M(v.X,v.Z))
-local uJ=w.a and((a-w.a+180)%360)-180 or 0
-if _k(uJ)<3 or uJ*w.sum<0 then
+local uK=w.a and((a-w.a+180)%360)-180 or 0
+if _k(uK)<3 or uK*w.sum<0 then
 w.sum=w.sum*.8
 end
-w.sum,w.a=w.sum+uJ,a
+w.sum,w.a=w.sum+uK,a
 if _k(w.sum)>330 then
 bW(s,"WristSpin",1,.1,"Its hand spins all the way round",ad)
 end
@@ -31983,7 +31984,7 @@ end
 end
 end
 local Kt={phone=function(s)return s.idle=="PhoneCall"and"UpsideCall"or"BackwardPhone"end,cup=function()return"UpsideCoffee"end,paper=function()return"UpsidePaper"end,pen=function()return"ReversedPen"end}
-local mO={UpsideCall="Its phone is upside down",BackwardPhone="Its phone screen faces away",UpsideCoffee="Its cup is upside down",UpsidePaper="Its newspaper is upside down",ReversedPen="Its pen is the wrong way round"}
+local mP={UpsideCall="Its phone is upside down",BackwardPhone="Its phone screen faces away",UpsideCoffee="Its cup is upside down",UpsidePaper="Its newspaper is upside down",ReversedPen="Its pen is the wrong way round"}
 local function zF(s,ac,ad,cw)
 local p,ut=s.p,s.p.UpperTorso
 local hd=p.Head
@@ -31994,25 +31995,25 @@ local id=Kt[ak](s)
 local u,l=ut.CFrame:VectorToObjectSpace(d.CFrame.UpVector),ut.CFrame:VectorToObjectSpace(d.CFrame.LookVector)
 s.ori=s.ori or{}
 s.ori[ak]={u.X,u.Y,u.Z,l.X,l.Y,l.Z}
-local e3,dT=0,0
-local function vS(o)
-local pq=_e(gO(u,_x(o[1],o[2],o[3])),gO(l,_x(o[4],o[5],o[6])))
-if pq>120 then
-e3=e3+1
-elseif pq<75 then
+local eQ,dT=0,0
+local function vT(o)
+local pu=_e(gO(u,_x(o[1],o[2],o[3])),gO(l,_x(o[4],o[5],o[6])))
+if pu>120 then
+eQ=eQ+1
+elseif pu<75 then
 dT=dT+1
 end
 end
 for _,o in U(ac)do
 if o~=s and o.pose==s.pose and o.ori and o.ori[ak]then
-vS(o.ori[ak])
+vT(o.ori[ak])
 end
 end
 for _,o in U(D.o[s.pose.."|"..ak]or{})do
-vS(o)
+vT(o)
 end
-if e3>=(ak=="pen"and 4 or 2)and dT*(ak=="pen"and 99 or 5)<=e3 then
-bW(s,id,.9,ak=="pen"and 1.5 or .8,mO[id],ad)
+if eQ>=(ak=="pen"and 4 or 2)and dT*(ak=="pen"and 99 or 5)<=eQ then
+bW(s,id,.9,ak=="pen"and 1.5 or .8,mP[id],ad)
 end
 end
 if ak=="phone"then
@@ -32021,28 +32022,28 @@ if cw and aM and MC and s.idle=="PhoneCall"then
 local v=(aM.Position-MC.Position)
 iu(s,"callflip",v.Magnitude>.1 and-v.Unit.Y or 0)
 if v.Magnitude>.1 and-v.Unit.Y>ee(s,ac,"callflip",.55,.2)then
-bW(s,"UpsideCall",1,.8,mO.UpsideCall,ad)
+bW(s,"UpsideCall",1,.8,mP.UpsideCall,ad)
 end
 elseif cw and KW and bj and s.idle=="Phone"then
 local v,to=KW.Position-bj.Position,hd.Position-KW.Position
-local v1=(v.Magnitude>.005 and to.Magnitude>.1)and-v.Unit:Dot(to.Unit)or 0
-iu(s,"away",v1)
-if v1>ee(s,ac,"away",.45,.2)then
-bW(s,"BackwardPhone",1,.8,mO.BackwardPhone,ad)
+local v2=(v.Magnitude>.005 and to.Magnitude>.1)and-v.Unit:Dot(to.Unit)or 0
+iu(s,"away",v2)
+if v2>ee(s,ac,"away",.45,.2)then
+bW(s,"BackwardPhone",1,.8,mP.BackwardPhone,ad)
 end
 end
-local u1={}
+local u2={}
 for _,x in U(pr.shows)do
 if x:IsA("ViewportFrame")then
-u1[#u1+1]="view"
+u2[#u2+1]="view"
 elseif(x:IsA("ImageLabel")and x.ImageTransparency<.9 and x.Image~="")then
-u1[#u1+1]=_d(x.Image)
+u2[#u2+1]=_d(x.Image)
 elseif x:IsA("Decal")and x.Transparency<.9 then
-u1[#u1+1]=_d(x.Texture)
+u2[#u2+1]=_d(x.Texture)
 end
 end
-_t(u1)
-s.pics=_h(u1,",")
+_t(u2)
+s.pics=_h(u2,",")
 local dF,b3=0,0
 for _,o in U(ac)do
 if o~=s and o.pics then
@@ -32064,7 +32065,7 @@ local aM=kJ(pr,"Coffee_Lid")or kJ(pr,"Surface")
 if AD and aM then
 local v=aM.Position-AD.Position
 if v.Magnitude>.05 and v.Unit.Y<-.5 then
-bW(s,"UpsideCoffee",1,.7,mO.UpsideCoffee,ad)
+bW(s,"UpsideCoffee",1,.7,mP.UpsideCoffee,ad)
 end
 end
 if AD and hd then
@@ -32097,18 +32098,18 @@ s.bsig=bM
 if s.boil>=3 then
 bW(s,"BoilingCup",.9,0,"The surface of its drink keeps moving",ad)
 end
-local nW,ay=false,0
+local nX,ay=false,0
 for _,x in U(pr.puffs)do
-nW=nW or x.Enabled
+nX=nX or x.Enabled
 end
-s.steam=nW
+s.steam=nX
 local HJ=0
 for _,o in U(ac)do
 if o~=s and o.props.cup then
 HJ,ay=HJ+1,ay+(o.steam and 1 or 0)
 end
 end
-if nW and ay==0 and HJ>=2 then
+if nX and ay==0 and HJ>=2 then
 bW(s,"BoilingCup",.85,1,"Only its drink is steaming",ad)
 end
 elseif(ak=="book"or ak=="paper")and d and p.LeftHand and p.RightHand then
@@ -32247,7 +32248,7 @@ bW(s,wm[ah][1],1,0,wm[ah][2],ad,1)
 elseif not shared then
 local pr,u=nil,d.Parent
 while u and u~=s.m do
-pr=(u.Parent==s.m and u:IsA(_Y))and uZ(u.Name)or pr
+pr=(u.Parent==s.m and u:IsA(_Y))and u0(u.Name)or pr
 u=u.Parent
 end
 local n=fm(ah)
@@ -32263,7 +32264,7 @@ local function AS(a,b)
 return _e(_k(a.R-b.R),_k(a.G-b.G),_k(a.B-b.B))
 end
 local function zw(s,ac,ad)
-local fH,dT,e3,cd=0,0,0,0
+local fH,dT,eQ,cd=0,0,0,0
 for _,d in U(s.skin)do
 fH=fH+((d.Transparency>.1 and d.Transparency<.97)and 1 or 0)
 end
@@ -32272,7 +32273,7 @@ for _,o in U(ac)do
 if o~=s then
 if o.f and o.f.skin then
 if AS(o.f.skin,s.f.skin)>.06 then
-e3=e3+1
+eQ=eQ+1
 else
 dT=dT+1
 end
@@ -32283,7 +32284,7 @@ end
 if fH>=3 and cd==0 and#ac>=3 then
 bW(s,"Translucent",1,.6,"You can see through its body",ad)
 end
-if dT==0 and e3>=3 then
+if dT==0 and eQ>=3 then
 local hx,a=0,nil
 for _,o in U(ac)do
 if o~=s and o.f and o.f.skin then
@@ -32291,12 +32292,12 @@ a=a or o.f.skin
 hx=hx+(AS(a,o.f.skin)<.06 and 1 or 0)
 end
 end
-if hx>=.7*e3 then
+if hx>=.7*eQ then
 bW(s,"Pale",1,1.5,"Its skin has a different colour",ad)
 end
 end
 end
-local Ki=_r({},{__mode="k"})
+local Ki=_q({},{__mode="k"})
 local function I6(r,ad)
 local q=Ki[r]
 if not q then
@@ -32324,12 +32325,12 @@ local a6=bj and bj:FindFirstChild("Reflections")
 if not a6 then
 return
 end
-local aN,d9,pd=a6:FindFirstChild(s.m.Name),0,{}
+local aN,d9,pj=a6:FindFirstChild(s.m.Name),0,{}
 for _,o in U(ac)do
 local r=o~=s and a6:FindFirstChild(o.m.Name)
 if r then
 d9=d9+1
-pd[#pd+1]=I6(r,ad).n
+pj[#pj+1]=I6(r,ad).n
 end
 end
 if not aN then
@@ -32338,19 +32339,19 @@ bW(s,"NoReflection",1,1.5,"Has no reflection in the window",ad)
 end
 return
 end
-local n,e3=0,0
+local n,eQ=0,0
 local hd,hr=aN:FindFirstChild(_0),aN:FindFirstChild(_U)
 for _,d in U(I6(aN,ad).decs)do
 if d.Parent and d.Transparency<.9 then
 n=n+1
 if hd and wK(d.Parent)=="part"then
-e3=_e(e3,gO(d.Parent.CFrame:VectorToWorldSpace(Vector3.FromNormalId(d.Face)),hd.CFrame.LookVector))
+eQ=_e(eQ,gO(d.Parent.CFrame:VectorToWorldSpace(Vector3.FromNormalId(d.Face)),hd.CFrame.LookVector))
 end
 end
 end
-if#pd>=2 and n>d3(pd)and(aa.Labels.Glass(s.m)or not(aa.Labels.Hears(s.m,"Whisper")or aa.Body.FaceNew(s.m)))then
+if#pj>=2 and n>d3(pj)and(aa.Labels.Glass(s.m)or not(aa.Labels.Hears(s.m,"Whisper")or aa.Body.FaceNew(s.m)))then
 bW(s,"ReflectionFace",.9,.6,"Another face shows in its reflection",ad)
-elseif e3>150 and s.f.far<150 then
+elseif eQ>150 and s.f.far<150 then
 bW(s,"BackFace",1,.5,"Its reflection has a face on the back",ad)
 end
 if hd and hr and s.p.HumanoidRootPart then
@@ -32423,11 +32424,11 @@ end
 local E1={mid=1360.36,half=5.44,y=9.55}
 local function wT(s,ac,c,ad)
 local h=s.p.HumanoidRootPart
-if h and s.pos and not s.moving and(s.calmQ or 0)>=4 and not qP[s.idle]then
+if h and s.pos and not s.moving and(s.calmQ or 0)>=4 and not qQ[s.idle]then
 local q=h.Position
-local ba,up=q.Z-E1.mid,q.Y-E1.y
-if _k(_k(ba)-E1.half)<.12 and up>-.06 and up<3 then
-if h.CFrame.LookVector.Z*ba>.7*E1.half then
+local be,up=q.Z-E1.mid,q.Y-E1.y
+if _k(_k(be)-E1.half)<.12 and up>-.06 and up<3 then
+if h.CFrame.LookVector.Z*be>.7*E1.half then
 bW(s,"Backwards",1,.4,"Sits the wrong way round",ad)
 end
 if up>.25 and not aa.darkEvent()then
@@ -32441,7 +32442,7 @@ end
 if s.pos and c.dx and not s.moving then
 local d=h.Position-s.pos-_x(c.dx,0,c.dz)
 local hq=_x(d.X,0,d.Z).Magnitude
-if hq>(qP[s.idle]and 2.6 or 1.15)then
+if hq>(qQ[s.idle]and 2.6 or 1.15)then
 if c.moved>=3 then
 s.pos=nil
 else
@@ -32449,7 +32450,7 @@ bW(s,"Teleport",c.moved==1 and 1 or .6,.5,"It is sitting somewhere else now",ad)
 end
 end
 end
-if qP[s.idle]or not c.y then
+if qQ[s.idle]or not c.y then
 return
 end
 local up,ay=h.Position.Y-c.y,#c.seated-1
@@ -32483,7 +32484,7 @@ end
 if s.pos then
 dx[#dx+1],dz[#dz+1]=q.X-s.pos.X,q.Z-s.pos.Z
 end
-if not qP[s.idle]then
+if not qQ[s.idle]then
 c.seated[#c.seated+1]=s
 ys[#ys+1]=q.Y
 end
@@ -32508,8 +32509,8 @@ xa=xa+(_k(h.CFrame.LookVector.X)>.7 and 1 or-1)
 end
 for _,s in U(c.seated)do
 local h=s.p.HumanoidRootPart
-local cv,l=h4-h.Position,h.CFrame.LookVector
-local a,v=xa>0 and cv.X or cv.Z,xa>0 and l.X or l.Z
+local cq,l=h4-h.Position,h.CFrame.LookVector
+local a,v=xa>0 and cq.X or cq.Z,xa>0 and l.X or l.Z
 s.facing=_k(a)>1.2 and v*(a>0 and 1 or-1)or nil
 c.good=c.good+((s.facing or 0)>.7 and 1 or 0)
 end
@@ -32584,24 +32585,24 @@ for i=2,#h do
 dx[i],dy[i]=((h[i][1]-h[i-1][1]+180)%360)-180,((h[i][2]-h[i-1][2]+180)%360)-180
 xx,yy=xx+dx[i]^2,yy+dy[i]^2
 end
-for q8=0,3 do
+for q9=0,3 do
 local xy=0
-for i=2+q8,#h do
-xy=xy+dx[i-q8]*dy[i]
+for i=2+q9,#h do
+xy=xy+dx[i-q9]*dy[i]
 end
 local r=_k(xy)/_Q(_e(xx*yy,1))
 if r>.5 then
-local FR,h4=0,2+q8
-for i=2+q8,#h do
-local w=_k(dx[i-q8]*dy[i])
+local FR,h4=0,2+q9
+for i=2+q9,#h do
+local w=_k(dx[i-q9]*dy[i])
 if w>FR then
 FR,h4=w,i
 end
 end
 local a,b,c=0,0,0
-for i=2+q8,#h do
+for i=2+q9,#h do
 if _k(i-h4)>2 then
-a,b,c=a+dx[i-q8]^2,b+dy[i]^2,c+dx[i-q8]*dy[i]
+a,b,c=a+dx[i-q9]^2,b+dy[i]^2,c+dx[i-q9]*dy[i]
 end
 end
 r=(a>60 and b>25 and c*xy>0)and _l(r,_k(c)/_Q(a*b)+.1)or _l(r,.5)
@@ -32739,27 +32740,27 @@ else
 s.lit=s.trId
 end
 end
-local function na(ac,o1,z1,jI,rR)
+local function nc(ac,o2,z1,jI,rS)
 if#ac<4 then
 return nil
 end
 local v={}
 for i,s in U(ac)do
-v[i]={o1(s),s}
+v[i]={o2(s),s}
 end
 _t(v,function(a,b)
 return a[1]>b[1]
 end)
 local h4=v[_N(#v/2)][1]
 if z1 then
-return(v[1][1]>=rR and v[1][1]>=h4*jI and v[2][1]<=v[1][1]*.5)and v[1][2]or nil
+return(v[1][1]>=rS and v[1][1]>=h4*jI and v[2][1]<=v[1][1]*.5)and v[1][2]or nil
 end
-return(h4>=rR and v[#v][1]<=h4*jI and v[#v-1][1]>=h4*.5)and v[#v][2]or nil
+return(h4>=rS and v[#v][1]<=h4*jI and v[#v-1][1]>=h4*.5)and v[#v][2]or nil
 end
-local function hE(ac,o1)
+local function hE(ac,o2)
 local ek,fN={},{}
 for _,s in U(ac)do
-local k=o1(s)
+local k=o2(s)
 if k==nil then
 return nil
 end
@@ -32804,17 +32805,17 @@ b6(hE(ac,function(o)
 local h=o.hs
 return(h and h.n>=8)and(h.v/h.n>.4 and 1 or(h.v/h.n<-.4 and-1 or 0))or nil
 end),"Ev_SixSeven",1,"Its hands don't do the 67 like everyone else")
-b6(na(ac,iV,false,.2,.3),"Ev_SixSeven",.85,"Barely does the 67")
+b6(nc(ac,iV,false,.2,.3),"Ev_SixSeven",.85,"Barely does the 67")
 end
 elseif bJ<2 then
 return
 elseif ev=="Birthday"then
-b6(na(ac,iV,false,.25,.3),"Ev_Birthday",.9,"Isn't clapping")
+b6(nc(ac,iV,false,.25,.3),"Ev_Birthday",.9,"Isn't clapping")
 elseif ev=="Frozen"or ev=="Mannequins"then
-b6(na(ac,iV,true,4,.05),ev=="Frozen"and"Ev_Frozen"or"Ev_Mannequins",.9,"It still moves")
+b6(nc(ac,iV,true,4,.05),ev=="Frozen"and"Ev_Frozen"or"Ev_Mannequins",.9,"It still moves")
 elseif ev=="NightShift"then
-b6(na(ac,function(o)return o.yr and o.yr[2]-o.yr[1]or 0 end,true,3,12),"Ev_NightShift",.95,"Its head moves while everyone sleeps")
-b6(na(ac,iV,true,3,.15),"Ev_NightShift",.9,"Moves while everyone sleeps")
+b6(nc(ac,function(o)return o.yr and o.yr[2]-o.yr[1]or 0 end,true,3,12),"Ev_NightShift",.95,"Its head moves while everyone sleeps")
+b6(nc(ac,iV,true,3,.15),"Ev_NightShift",.9,"Moves while everyone sleeps")
 b6(hE(ac,function(o)return o.f.face end),"Ev_NightShift",.9,"Its face is awake")
 elseif ev=="Clones"or ev=="Doppelganger"then
 b6(hE(ac,function(o)
@@ -32831,8 +32832,8 @@ _t(t)
 return _h(t,"|")
 end),ev=="Clones"and"Ev_Clones"or"Ev_Doppelganger",.95,ev=="Clones"and"One detail differs from the others"or"Looks different from everyone")
 if ev=="Clones"then
-b6(na(ac,function(o)return o.yr and o.yr[2]-o.yr[1]or 0 end,true,3,20),"Ev_Clones",.9,"Looks around while the other clones don't")
-b6(na(ac,iV,true,3,.3),"Ev_Clones",.85,"Moves while the other clones don't")
+b6(nc(ac,function(o)return o.yr and o.yr[2]-o.yr[1]or 0 end,true,3,20),"Ev_Clones",.9,"Looks around while the other clones don't")
+b6(nc(ac,iV,true,3,.3),"Ev_Clones",.85,"Moves while the other clones don't")
 end
 elseif ev=="Ticket"or ev=="TicketCheck"then
 local s,fR=hE(ac,function(o)return o.props.ticket~=nil end)
@@ -32842,8 +32843,8 @@ end
 end
 end
 function I.Trust(id,cO)
-if _q(id,1,2)=="L:"then
-local q=D.r[_q(id,3)]or{0,0}
+if _r(id,1,2)=="L:"then
+local q=D.r[_r(id,3)]or{0,0}
 return q[1]>=2 and(q[1]+.4)/(q[1]+q[2]+1.6)or .35,q[1]>=5 and q[2]==0
 end
 if id=="Odd"then
@@ -32861,12 +32862,12 @@ return(a[1]+r)/(a[1]+a[2]+r+w),a[1]>=3 and a[2]==0
 end
 local M7={0,0}
 local function ca(ac,ad)
-local ek,f4={},{}
+local ek,f5={},{}
 for _,s in U(ac)do
 for id,e in _f(s.ev)do
 ek[id]=(ek[id]or 0)+1
-local q=f4[id]or{0,0}
-f4[id]=e.w>q[1]and{e.w,q[1]}or{q[1],_e(q[2],e.w)}
+local q=f5[id]or{0,0}
+f5[id]=e.w>q[1]and{e.w,q[1]}or{q[1],_e(q[2],e.w)}
 end
 end
 local aQ={}
@@ -32876,19 +32877,19 @@ for id in _f(s.ev)do
 for _,x in U(Do[id]or{})do
 fS[x]=true
 end
-local l,n=_q(id,1,2)=="L:",D.new[id]~=nil
+local l,n=_r(id,1,2)=="L:",D.new[id]~=nil
 if id~="Odd"and I.Trust(id,s.pose)>=.3 then
 fS.Odd=true
 if not l and not n then
 for x in _f(s.ev)do
-fS[x]=fS[x]or(x~=id and(_q(x,1,2)=="L:"or D.new[x]~=nil))
+fS[x]=fS[x]or(x~=id and(_r(x,1,2)=="L:"or D.new[x]~=nil))
 end
 end
 end
 end
 local ag,bc,cy,fQ=nil,0,false,0
 for id,e in _f(s.ev)do
-if(ek[id]==1 or(id=="Teleport"and ek[id]==2)or(e.w==f4[id][1]and f4[id][1]>=1.5*f4[id][2]))and not fS[id]then
+if(ek[id]==1 or(id=="Teleport"and ek[id]==2)or(e.w==f5[id][1]and f5[id][1]>=1.5*f5[id][2]))and not fS[id]then
 local t,l9=I.Trust(id,s.pose)
 if e.hard and t>0 then
 local a=D.k[id.."|*"]or M7
@@ -32918,7 +32919,7 @@ for _,r in U(aQ)do
 local t=(r.c>=.5 and k6==0)and((r.sure and r.c>=.75)and 3 or 2)or(r.c>=.2 and kS<2 and 1 or 0)
 k6,kS=k6+(t>=2 and 1 or 0),kS+(t==1 and 1 or 0)
 if t>0 then
-r.s.view={tier=t,p=r.c,id=r.id,why=r.s.ev[r.id].text..(r.id=="Odd"and" (unknown)"or(D.new[r.id]and not D.new[r.id].keys and" (maybe "..eY[r.id]..")")or(" ("..(eY[r.id]or r.id)..")"))}
+r.s.view={tier=t,p=r.c,id=r.id,why=r.s.ev[r.id].text..(r.id=="Odd"and" (unknown)"or(D.new[r.id]and not D.new[r.id].keys and" (maybe "..eZ[r.id]..")")or(" ("..(eZ[r.id]or r.id)..")"))}
 end
 end
 end
@@ -32928,8 +32929,8 @@ return I.On and s and s.view or nil
 end
 local Md={{1,2,12},{2,3,12},{4,2,20},{5,2,20},{6,4,24},{7,5,24}}
 local L3={}
-local wa={_0,_W,"LowerTorso","LeftUpperArm","RightUpperArm","LeftLowerArm","RightLowerArm"}
-local function uX(s,ad,dt,bj,cv)
+local wc={_0,_W,"LowerTorso","LeftUpperArm","RightUpperArm","LeftLowerArm","RightLowerArm"}
+local function uY(s,ad,dt,bj,cq)
 local p=s.p
 if not p or not p.UpperTorso then
 return
@@ -32948,16 +32949,16 @@ s.bites=(s.bites or 0)+1
 end
 local Eh=_k(tp-s.tp-sp*dt)
 Eh=_l(Eh,_k(Eh-hb))
-if not cv and Eh>.3 and ad-(s.skipAt or-99)>.4 and ad-s.t0>3 then
+if not cq and Eh>.3 and ad-(s.skipAt or-99)>.4 and ad-s.t0>3 then
 s.skipAt=ad
 s.sk[#s.sk+1]=ad
 end
 end
 s.tp=tp
 end
-local cV,C,m9=0,L3,0
-for i=1,#wa do
-local d=p[wa[i]]
+local cV,C,na=0,L3,0
+for i=1,#wc do
+local d=p[wc[i]]
 C[i]=d and d.CFrame
 end
 for i,j in U(Md)do
@@ -32967,16 +32968,16 @@ local l,u=a:VectorToObjectSpace(c.LookVector),a:VectorToObjectSpace(c.UpVector)
 local k=s.jk[i]
 if k then
 local d1,d2=l-k.l,u-k.u
-local s8=_C(_Q(_e(d1:Dot(d1),d2:Dot(d2))))
-cV=cV+s8
-m9=m9+((s8/dt>32 and s8>.9)and 1 or 0)
-if cw and not cv then
+local s9=_C(_Q(_e(d1:Dot(d1),d2:Dot(d2))))
+cV=cV+s9
+na=na+((s9/dt>32 and s9>.9)and 1 or 0)
+if cw and not cq then
 if k.hit and ad-k.hit.t<.6 then
-if k.hit.d1:Dot(d1)+k.hit.d2:Dot(d2)<-.3*k.hit.sq and s8>=j[3]*.6 then
+if k.hit.d1:Dot(d1)+k.hit.d2:Dot(d2)<-.3*k.hit.sq and s9>=j[3]*.6 then
 s.tw[#s.tw+1]=ad
 k.hit=nil
 end
-elseif s8>=j[3]and s8/dt>170 then
+elseif s9>=j[3]and s9/dt>170 then
 k.hit={t=ad,d1=d1,d2=d2,sq=d1:Dot(d1)+d2:Dot(d2)}
 else
 k.hit=nil
@@ -32990,7 +32991,7 @@ s.jk[i]={l=l,u=u}
 end
 end
 end
-s.many=m9>=4 and(s.many or 0)+dt or 0
+s.many=na>=4 and(s.many or 0)+dt or 0
 if s.many>.15 then
 s.soft=ad
 end
@@ -33006,7 +33007,7 @@ h.n,h.v=h.n+1,h.v+(x*y>0 and 1 or-1)
 end
 h.a,h.b=a,b
 end
-if hd and not cv then
+if hd and not cq then
 local l,u,hc=s.jk[1].l,s.jk[1].u,C[1]
 if cw and u.Y>.5 and _k(_C(_M(-l.X,-l.Z)))>108 then
 s.farAt=s.farAt or ad
@@ -33073,20 +33074,20 @@ end
 local function CU(a6)
 local c=I.cars[a6]
 if not c then
-c={frost=_r({},{__mode="k"}),cons={},ghosts={}}
+c={frost=_q({},{__mode="k"}),cons={},ghosts={}}
 I.cars[a6]=c
 local cA=a6.Parent
-local function nX(d)
+local function nY(d)
 if d:IsA(_T)and _b(fm(d.Name),"frost",1,true)then
 c.frost[d]=true
 end
 end
 for _,d in U(cA and cA:GetDescendants()or{})do
-nX(d)
+nY(d)
 end
 if cA then
 c.cons[1]=cA.DescendantAdded:Connect(function(d)
-_j(nX,d)
+_j(nY,d)
 end)
 end
 end
@@ -33100,12 +33101,12 @@ local ut,lt,k=s.p.UpperTorso,s.p.LowerTorso,b.size and f.size and f.size/b.size 
 fG(s,"yaw",f.upY>.3 and _k(f.yaw)or 0)
 fG(s,"up",f.pitch)
 fG(s,"down",-f.pitch)
-local ba=ut.CFrame:VectorToObjectSpace(s.p.Head.CFrame.RightVector)
-fG(s,"roll",_k(_C(math.asin(_B(ba.Y,-1,1)))))
+local be=ut.CFrame:VectorToObjectSpace(s.p.Head.CFrame.RightVector)
+fG(s,"roll",_k(_C(math.asin(_B(be.Y,-1,1)))))
 if b.c0 and f.c0 then
-local cv=(ut.CFrame:PointToObjectSpace((s.p.Head.CFrame*CFrame.new(b.c1*k)).Position)-b.c0*k)/k
-fG(s,"lift",cv.Y)
-fG(s,"jut",_x(cv.X,0,cv.Z).Magnitude)
+local cq=(ut.CFrame:PointToObjectSpace((s.p.Head.CFrame*CFrame.new(b.c1*k)).Position)-b.c0*k)/k
+fG(s,"lift",cq.Y)
+fG(s,"jut",_x(cq.X,0,cq.Z).Magnitude)
 end
 if b.hh then
 fG(s,"tall",f.hh/b.hh/k)
@@ -33149,7 +33150,7 @@ if bF and lt then
 local l=bF.CFrame:VectorToObjectSpace(ut.CFrame.UpVector)
 fG(s,"lean",_C(math.acos(_B(l.Y,-1,1))))
 local c=I.cars[s.car]
-if c and c.y and not qP[s.idle]then
+if c and c.y and not qQ[s.idle]then
 fG(s,"seat",bF.Position.Y-c.y)
 end
 end
@@ -33170,22 +33171,22 @@ end
 end
 end
 end
-local f4=0
+local f5=0
 for _,h in _f(s.beats)do
 local c=0
 for _,t in U(h)do
 c=c+((ad-t<3)and 1 or 0)
 end
-f4=_e(f4,c)
+f5=_e(f5,c)
 end
-fG(s,"often",f4)
+fG(s,"often",f5)
 if s.props.sandwich or s.props.cookie then
 fG(s,"uneaten",s.eaten and 0 or s.bites or 0)
 end
 if not aa.Ready.Old(s.m,s.t0,2)then
 return
 end
-local st,vY=wI(s,ac,true),nil
+local st,vZ=wI(s,ac,true),nil
 local ha=s.f.pitch or 0
 if not s.rest or _k(ha-s.rest[1])>4 then
 s.rest={ha,ad}
@@ -33217,11 +33218,11 @@ elseif cw and(s.cur.yaw or 0)<20 and s.away==nil and s.oy and s.oy.hid==false th
 s.oy=nil
 end
 for k,v in _f(st)do
-local n=DK[k]and tz(s.pose,Ax[k])[1]or 0
+local n=DK[k]and tA(s.pose,Ax[k])[1]or 0
 local id=(n>=6 or(k=="often"and D.seen>=40)or(n>=2 and v>=2.5 and k~="uneaten"and k~="often"))and FV(s,k)
 if id and v>=1 then
 local w=M2[k]
-w=_z(w)==_V and w[id]or w or("Its "..um[k].." the others")
+w=_z(w)==_V and w[id]or w or("Its "..un[k].." the others")
 local q=D.r[k]
 local aR=DK[k][1]=="arm"or DK[k][1]=="leg"
 local iN=v>=1.6 or(not aR and q and q[1]>=2 and q[1]>4*q[2])
@@ -33231,7 +33232,7 @@ end
 for k,v in _f(st)do
 local q=D.r[k]
 local Gc=DK[k]and DK[k][1]or"any"
-local hR=um[k]and("Its "..um[k].." the others")or("Only it has: ".._o(k,"^tok:",""))
+local hR=un[k]and("Its "..un[k].." the others")or("Only it has: ".._o(k,"^tok:",""))
 if q and q[1]>=1 and q[1]>4*q[2]then
 local nm,bn=nil,0
 for w,c in _f(D.rn[k]or{})do
@@ -33242,7 +33243,7 @@ end
 if _b(k,"BoneCrack",1,true)or _b(k,"NearEq",1,true)then
 nm=nil
 end
-eY["L:"..k]=nm or"seen on anomalies in your games"
+eZ["L:"..k]=nm or"seen on anomalies in your games"
 bW(s,"L:"..k,1,.4,hR,ad)
 end
 for id,e in _f(D.new)do
@@ -33251,12 +33252,12 @@ if(e.keys and e.keys[k])or(not e.keys and b6)or(not e.keys and e.zones and(e.zon
 bW(s,id,(b6 or e.keys)and 1.2 or 1,.8,hR,ad)
 end
 end
-if DK[k]and v>=2 and(not vY or v>vY[1])then
-vY={v,k=="g:seat"and"Sits at a different height"or hR,k}
+if DK[k]and v>=2 and(not vZ or v>vZ[1])then
+vZ={v,k=="g:seat"and"Sits at a different height"or hR,k}
 end
 end
-if vY then
-bW(s,vY[3]=="g:seat"and"Hover"or"Odd",1,2,vY[2],ad)
+if vZ then
+bW(s,vZ[3]=="g:seat"and"Hover"or"Odd",1,2,vZ[2],ad)
 end
 end
 local Me={["object AfterglowShell"]={"DarkVisible","See-through copies of its body"},["picture BackFace"]={"BackFace","A face on the back of its head"},["picture BackFace#"]={"BackFace","A face on the back of its head"},["attribute CupFlip"]={"UpsideCoffee","Its cup is upside down"}}
@@ -33276,8 +33277,8 @@ if s.tinted>.06 and ay<.03 then
 bW(s,"Pale",1,.5,"Its skin changed colour",ad)
 end
 end
-for oL,q in _f(Me)do
-if s.tok[oL]then
+for oM,q in _f(Me)do
+if s.tok[oM]then
 bW(s,q[1],1,0,q[2],ad,1)
 end
 end
@@ -33293,11 +33294,11 @@ end
 for _,n in U({_0,_W})do
 for _,d in U(s.p[n]and s.p[n]:GetChildren()or{})do
 if d:IsA(_2)and d.Enabled and not s.f.puff and aa.event=="Off"then
-local eX=true
+local eY=true
 for _,o in U(ac)do
-eX=eX and(o==s or not(o.p[n]and o.p[n]:FindFirstChild(d.Name)))
+eY=eY and(o==s or not(o.p[n]and o.p[n]:FindFirstChild(d.Name)))
 end
-if eX then
+if eY then
 bW(s,"Puff",1,1,"Something comes off its body",ad)
 end
 end
@@ -33306,12 +33307,12 @@ end
 local id=s.tr and s.tr.Animation and _i(_d(s.tr.Animation.AnimationId),"%d%d%d%d+")
 local nm=id and aa.Signals.AnimName and aa.Signals.AnimName(id)
 local bq=_d(s.m:GetAttribute("IdleAnim"))
-if nm and _q(nm,1,5)=="Idle_"and nm~="Idle_Still"and _q(bq,1,5)=="Idle_"and nm~=bq and ad-s.t0>3 then
-bW(s,"OtherPose",1,1,"Moves like someone in another pose (".._q(nm,6)..")",ad)
+if nm and _r(nm,1,5)=="Idle_"and nm~="Idle_Still"and _r(bq,1,5)=="Idle_"and nm~=bq and ad-s.t0>3 then
+bW(s,"OtherPose",1,1,"Moves like someone in another pose (".._r(nm,6)..")",ad)
 end
 end
 local MH={"sandwich","ginger","cookie","bubble","steam","crumb","bite","food","hat"}
-local uf={"scribble","ink","line","text","writing","word","margin"}
+local ug={"scribble","ink","line","text","writing","word","margin"}
 local function fR(n,ac)
 n=fm(n)
 for _,w in U(ac)do
@@ -33324,7 +33325,7 @@ end
 local function kt(n)
 return(_o(_d(n),"%d+","#"))
 end
-local function uN(d)
+local function uO(d)
 if d:IsA(_T)or d:IsA("Decal")then
 return d.Transparency<.95
 elseif d:IsA("TextLabel")then
@@ -33346,14 +33347,14 @@ end
 q.at=ad
 local dH,hC={},{}
 for _,c in U(s.m:GetChildren())do
-if c:IsA(_T)and not eH[c.Name]and not m6(c)and uN(c)then
+if c:IsA(_T)and not eH[c.Name]and not m7(c)and uO(c)then
 dH[kt(c.Name)]=true
-elseif(c:IsA(_Y)or c:IsA("Tool"))and not m6(c)and not fR(c.Name,MH)then
+elseif(c:IsA(_Y)or c:IsA("Tool"))and not m7(c)and not fR(c.Name,MH)then
 local au=kt(c.Name)
 local fO=hC[au]or{}
 hC[au]=fO
 for _,d in U(c:GetDescendants())do
-if uN(d)and not fR(d.Name,MH)and not m6(d)then
+if uO(d)and not fR(d.Name,MH)and not m7(d)then
 fO[kt(d.Name)]=true
 if d:IsA(_T)then
 dH[kt(d.Name)]=true
@@ -33397,25 +33398,25 @@ end
 for au,r in _f(q.props)do
 local n,ih=D.pc.n[au]or 0,ad-r.t0
 if n>=8 and(ih>5 or(ih>.8 and aa.Ready.at[s.m]))then
-local vr,k0=0,nil
+local vw,k0=0,nil
 for k,c in _f(D.pc.c[au]or{})do
 local dU=au.."/"..k
 if c==n and not r.cur[k]and(r.first[k]and(r.gone[k]and not D.pc.gone[dU])or(not r.first[k]and ih>(D.pc.late[dU]or 0)+((aa.Ready.at[s.m]and(D.pc.late[dU]or 0)<1.5)and .8 or 3)))then
-local eX=true
+local eY=true
 for _,o in U(ac)do
 local z=o~=s and o.pc and o.pc.props[au]
-eX=eX and not(z and not z.cur[k])
+eY=eY and not(z and not z.cur[k])
 end
-if eX then
-vr,k0=vr+1,(k0==nil or fR(k,uf)or(not fR(k0,uf)and k<k0))and k or k0
+if eY then
+vw,k0=vw+1,(k0==nil or fR(k,ug)or(not fR(k0,ug)and k<k0))and k or k0
 end
 end
 end
-if s.ev.BlankNotebook and _b(fm(au),"note",1,true)and vr==0 then
+if s.ev.BlankNotebook and _b(fm(au),"note",1,true)and vw==0 then
 s.ev.BlankNotebook,s.hold.BlankNotebook=nil,nil
 end
-if vr>0 then
-if fR(k0,uf)and(_b(fm(au),"note",1,true)or _b(fm(au),"book",1,true)or _b(fm(au),"paper",1,true))then
+if vw>0 then
+if fR(k0,ug)and(_b(fm(au),"note",1,true)or _b(fm(au),"book",1,true)or _b(fm(au),"paper",1,true))then
 bW(s,"BlankNotebook",1,.35,"Its "..fm(au).." has no writing, it always does",ad)
 end
 end
@@ -33468,7 +33469,7 @@ dark=function(s,x)if x.plain and I.n%3==0 then Ag(s,x.list,x.now,x.dark)end end,
 local cj,Ku={},{fact=true,act=true,piece=true}
 function I.Tick(ad)
 local bj,cS=_v.CurrentCamera,{}
-local ev,sC=aa.event or"Off",0
+local ev,sD=aa.event or"Off",0
 I.scans=0
 if I.stale then
 LS,I.stale={},nil
@@ -33484,8 +33485,8 @@ for _,m in U(ab.Core.passengers())do
 local gw=aa.W and aa.W[m]
 if m.Parent and m.Name~="Chaser"and m.Name~="Crawler"and not aa.dead(m)and not(gw and gw.hit)then
 local s=dG(m,ad)
-sC=sC+1
-s.turn=(sC+I.n)%2==0
+sD=sD+1
+s.turn=(sD+I.n)%2==0
 if xm(s,s.turn)then
 cS[s.car]=cS[s.car]or{}
 _a(cS[s.car],s)
@@ -33497,7 +33498,7 @@ if zc[ev]or ad-(I.lagAt or-99)<.5 then
 return
 end
 local hv=aa.darkEvent()
-local eU=ev=="Off"or hv
+local eV=ev=="Off"or hv
 for a6,ac in _f(cS)do
 local c=CU(a6)
 if not c.b or c.b.n~=#ac or I.n%2==0 then
@@ -33527,14 +33528,14 @@ end
 end
 end
 for _,s in U(ac)do
-if not eU and bJ>2 then
+if not eV and bJ>2 then
 s.yr=s.yr or{s.f.yaw,s.f.yaw}
 s.yr[1],s.yr[2]=_l(s.yr[1],s.f.yaw),_e(s.yr[2],s.f.yaw)
 end
-if ad-s.t0>.6 and bJ>(eU and .5 or 1.5)and s.fullAt then
+if ad-s.t0>.6 and bJ>(eV and .5 or 1.5)and s.fullAt then
 s.began=s.began or(aa.Ready.Old(s.m,s.t0,1.2)and ad or nil)
 local cw=not gW(s.m)and ad-_e(s.gest or-99,(s.soft or-99)+.6)>1 and ad-(s.loadAt or-99)>1 and not(hv and s.ev.StandDark)
-cj.list,cj.b,cj.c,cj.now,cj.calm,cj.cam,cj.dark,cj.plain,cj.ev=ac,b,c,ad,cw,bj,hv,eU,ev
+cj.list,cj.b,cj.c,cj.now,cj.calm,cj.cam,cj.dark,cj.plain,cj.ev=ac,b,c,ad,cw,bj,hv,eV,ev
 for _,k in U(Kb)do
 local ok,ht=true,nil
 if Ku[k]or s.began then
@@ -33550,7 +33551,7 @@ end
 end
 end
 end
-if eU then
+if eV then
 _j(shared,ac,ad)
 if I.n%4==0 then
 _j(zi,ac,ad)
@@ -33598,11 +33599,11 @@ if gX>.2 then
 I.lagAt=ad
 end
 local KI=bj and bj.CFrame.Position or xJ
-local cv=gX>.16 or ad-(I.lagAt or-99)<.5 or zc[aa.event]or ad-(aa.eventAt or-99)<1.5
+local cq=gX>.16 or ad-(I.lagAt or-99)<.5 or zc[aa.event]or ad-(aa.eventAt or-99)<1.5
 for m,s in _f(bf)do
 if m.Parent and not aa.dead(m)then
 s.eye=KI
-uX(s,ad,gX,bj,cv)
+uY(s,ad,gX,bj,cq)
 end
 end
 if I.slow>=.12 then
@@ -33611,7 +33612,7 @@ I.slow=0
 I.Tick(ad)
 end
 end
-local function uT(q,i)
+local function uU(q,i)
 q[i]=q[i]+1
 if q[1]+q[2]>24 then
 q[1],q[2]=q[1]/2,q[2]/2
@@ -33619,7 +33620,7 @@ end
 end
 function I.Teach(x,cz)
 local sx=x and bf[x]
-local nV={}
+local nW={}
 if sx and not sx.taught then
 local ac={sx}
 for _,m in U(cz or{})do
@@ -33629,7 +33630,7 @@ end
 end
 if#ac>=3 and(aa.event or"Off")=="Off"then
 for _,s in U(ac)do
-nV[s]=wI(s,ac)
+nW[s]=wI(s,ac)
 end
 end
 end
@@ -33639,19 +33640,19 @@ if not s or s.taught then
 return nil
 end
 s.taught=true
-local nF=ab.Ledger.Cut(m)
+local nG=ab.Ledger.Cut(m)
 for id,e in _f(s.ev)do
-if e.t0<nF and _q(id,1,2)~="L:"and not(i==1 and D.new[id])then
+if e.t0<nG and _r(id,1,2)~="L:"and not(i==1 and D.new[id])then
 for _,k in U({id.."|"..s.pose,id.."|*"})do
 D.k[k]=D.k[k]or{0,0}
-uT(D.k[k],i)
+uU(D.k[k],i)
 end
 end
 end
-for k in _f(nV[s]or{})do
+for k in _f(nW[s]or{})do
 if i==1 or D.r[k]then
 D.r[k]=D.r[k]or{0,0}
-uT(D.r[k],i)
+uU(D.r[k],i)
 end
 end
 return s
@@ -33660,7 +33661,7 @@ local s=x and aL(x,1)
 if s then
 D.wagons=D.wagons+1
 local bU={}
-for k in _f(nV[s]or{})do
+for k in _f(nW[s]or{})do
 bU[#bU+1]=k
 end
 _t(bU)
@@ -33708,8 +33709,8 @@ end
 r[1]=r[1]+1
 end
 end
-for oL in _f(s.tok)do
-D.tk[oL]=_l((D.tk[oL]or 0)+1,9)
+for oM in _f(s.tok)do
+D.tk[oM]=_l((D.tk[oM]or 0)+1,9)
 end
 for ak,o in _f(s.ori or{})do
 local l=D.o[s.pose.."|"..ak]or{}
@@ -33736,7 +33737,7 @@ function I.Named(ah,cy,r)
 local l=I.last
 if cy and r and(not l or l.r~=r)and I.lostRow~=r then
 I.lostRow=r
-local sQ,ac={},{}
+local sR,ac={},{}
 for m in _f(r.ms)do
 ac[#ac+1]=bf[m]
 end
@@ -33745,7 +33746,7 @@ local q,Ha={},fm(ah)
 local d7=(_b(Ha,"neck",1,true)and{"g:jut","g:lift","g:yaw"})or(_b(Ha,"fold",1,true)and{"g:feet","g:knee","g:lean"})or{}
 for _,k in U(d7)do
 local v=s.peak[k]
-q[#q+1]=(v and v>-_A)and _c("%s %.2f",_q(k,3),v)or nil
+q[#q+1]=(v and v>-_A)and _c("%s %.2f",_r(k,3),v)or nil
 end
 for k in _f(wI(s,ac))do
 q[#q+1]="odd "..k
@@ -33756,9 +33757,9 @@ end
 if _b(Ha,"copy",1,true)then
 _a(q,1,aa.Copy.Note(s.m))
 end
-sQ[#sQ+1]=_o(s.pose,"^Idle_","").."(".._h(q," ",1,_l(#q,5))..")"
+sR[#sR+1]=_o(s.pose,"^Idle_","").."(".._h(q," ",1,_l(#q,5))..")"
 end
-_a(D.missed,1,{name=ah,pose=#sQ.." passengers",event=r.event,keys=_q(_h(sQ," "),1,420)})
+_a(D.missed,1,{name=ah,pose=#sR.." passengers",event=r.event,keys=_r(_h(sR," "),1,420)})
 while#D.missed>14 do
 _u(D.missed)
 end
@@ -33775,16 +33776,16 @@ if not l.credited then
 l.credited=true
 for _,k in U({id.."|"..l.pose,id.."|*"})do
 D.k[k]=D.k[k]or{0,0}
-uT(D.k[k],1)
+uU(D.k[k],1)
 end
-local e2,nL,mG=e.keys,{},false
+local e3,nM,mG=e.keys,{},false
 for _,k in U(l.keys)do
-if not e2 or e2[k]then
-nL[k],mG=true,true
+if not e3 or e3[k]then
+nM[k],mG=true,true
 end
 end
 if mG then
-e.keys=nL
+e.keys=nM
 end
 end
 end
@@ -33820,9 +33821,9 @@ while#D.duel>xK do
 _u(D.duel,1)
 end
 if ci then
-uT(D.tp[_B(d4,1,3)],1)
+uU(D.tp[_B(d4,1,3)],1)
 elseif aM>=1 then
-uT(D.tp[_B(aM,1,3)],2)
+uU(D.tp[_B(aM,1,3)],2)
 end
 local jA=D.voter==true
 local n,a,b,c,d=I.Tally()
@@ -33834,7 +33835,7 @@ end
 I.Save()
 end
 function I.Gap(aK,av)
-local k=_q(_o(_o(_d(aK or"?"),"%d+","#"),"Idle_",""),1,70).." in ".._o(_d(av),"^Idle_","")
+local k=_r(_o(_o(_d(aK or"?"),"%d+","#"),"Idle_",""),1,70).." in ".._o(_d(av),"^Idle_","")
 D.gap=D.gap or{}
 _a(D.gap,1,k)
 while#D.gap>16 do
@@ -33901,10 +33902,10 @@ return
 end
 I.read=true
 for id,e in _f(ad)do
-local ev=_q(id,1,3)=="Ev_"
-if eY[id]and e.text~=""then
-eY[id]=e.name
-elseif not eY[id]and not ev then
+local ev=_r(id,1,3)=="Ev_"
+if eZ[id]and e.text~=""then
+eZ[id]=e.name
+elseif not eZ[id]and not ev then
 local ec,E9,n=" ".._o(fm(e.name.." "..e.text),"[^%a]+"," ").." ",{},0
 for Gc,ac in _f(J5)do
 for _,w in U(ac)do
@@ -33918,13 +33919,13 @@ if not D.new[id]then
 I.News("new anomaly in the game: "..e.name..". It is followed from now on, yellow only until your games prove it.")
 end
 D.new[id]={name=e.name,text=e.text,zones=n>0 and E9 or nil,key=#id>=4 and id or nil,keys=D.new[id]and D.new[id].keys or nil}
-elseif not eY[id]and not D.had[id]then
+elseif not eZ[id]and not D.had[id]then
 I.News("new event in the game: "..e.name..".")
 end
 D.had[id]=1
 end
 for id,e in _f(D.new)do
-eY[id],y9[id]=e.name,true
+eZ[id],y9[id]=e.name,true
 end
 local Ip=0
 _j(function()
@@ -33951,7 +33952,7 @@ end
 function I.Notes()
 local aw={"INDEX UPDATE LIST (game version ".._d(D.ver)..")"}
 for id,e in _f(D.new)do
-aw[#aw+1]=_c("NEW %s | %s | %s",id,_d(e.name),_q(_d(e.text),1,140))
+aw[#aw+1]=_c("NEW %s | %s | %s",id,_d(e.name),_r(_d(e.text),1,140))
 end
 for i,e in U(D.missed)do
 if i<=10 then
@@ -33971,39 +33972,39 @@ if i<=4 then
 aw[#aw+1]="NEWS "..l
 end
 end
-return _q(_h(aw,"\n"),1,4600)
+return _r(_h(aw,"\n"),1,4600)
 end
 I.D=function()
 return D
 end
 function I.Report()
-local cq,gj={},{}
+local cu,fW={},{}
 for k,q in _f(D.k)do
 local id=_i(k,"^(.-)|%*$")
 if id and q[1]>=q[2]then
-cq[#cq+1]=_c("%s %d/%d",eY[id]or id,_p(q[1]+.5),_p(q[2]+.5))
+cu[#cu+1]=_c("%s %d/%d",eZ[id]or id,_p(q[1]+.5),_p(q[2]+.5))
 elseif id then
-gj[#gj+1]=_c("%s %d/%d",eY[id]or id,_p(q[1]+.5),_p(q[2]+.5))
+fW[#fW+1]=_c("%s %d/%d",eZ[id]or id,_p(q[1]+.5),_p(q[2]+.5))
 end
 end
-_t(cq)
-_t(gj)
-local az,qY={},{}
+_t(cu)
+_t(fW)
+local az,qZ={},{}
 for k,q in _f(D.r)do
 if q[1]>=1 and q[1]>4*q[2]then
 az[#az+1]=_c("%s %d/%d",k,_p(q[1]+.5),_p(q[2]+.5))
 end
 end
 for id,e in _f(D.new)do
-qY[#qY+1]=_d(e.name or id).." ["..id.."]"
+qZ[#qZ+1]=_d(e.name or id).." ["..id.."]"
 end
 _t(az)
-_t(qY)
+_t(qZ)
 local ht={}
 for k,e in _f(I.errs or{})do
-ht[#ht+1]=k..": ".._q(e,1,90)
+ht[#ht+1]=k..": ".._r(e,1,90)
 end
-return I.Rank().._c("\nNew anomalies it follows: %s.\nTells it found by itself: %s.\n",#qY>0 and _h(qY,", ")or"none",#az>0 and _h(az,", ",1,_l(#az,12))or"none yet").._c("Learned from %d wagons (right/wrong).\nGood checks: %s.\nChecks that were wrong: %s.%s",D.wagons,#cq>0 and _h(cq,", ")or"none yet",#gj>0 and _h(gj,", ")or"none",#ht>0 and(" ERRORS ".._h(ht," / "))or"")
+return I.Rank().._c("\nNew anomalies it follows: %s.\nTells it found by itself: %s.\n",#qZ>0 and _h(qZ,", ")or"none",#az>0 and _h(az,", ",1,_l(#az,12))or"none yet").._c("Learned from %d wagons (right/wrong).\nGood checks: %s.\nChecks that were wrong: %s.%s",D.wagons,#cu>0 and _h(cu,", ")or"none yet",#fW>0 and _h(fW,", ")or"none",#ht>0 and(" ERRORS ".._h(ht," / "))or"")
 end
 return I
 end)()
@@ -34023,10 +34024,10 @@ end
 return av,fQ or(_s(m:GetAttribute("GestureUntil"))or 0)>(_v.DistributedGameTime or 0)
 end
 aa.Head=(function()
-local H={t=0,of=_r({},{__mode="k"})}
-local v7={Ceiling={44,51,-5,11},Coffee={-9,3,-4,5},Headphones={-9,7,-10,14},LegsCrossed={-8,3,-8,16},Newspaper={-21,-16,-4,13},Notebook={-41,-26,-8,18},Pen={-16,-11,-8,7},Phone={-36,-27,-26,6},Pole={-2,5,0,21},
+local H={t=0,of=_q({},{__mode="k"})}
+local v8={Ceiling={44,51,-5,11},Coffee={-9,3,-4,5},Headphones={-9,7,-10,14},LegsCrossed={-8,3,-8,16},Newspaper={-21,-16,-4,13},Notebook={-41,-26,-8,18},Pen={-16,-11,-8,7},Phone={-36,-27,-26,6},Pole={-2,5,0,21},
 Read={-39,-21,-17,9},Rummage={-2,5,-16,4},Sandwich={-7,4,-5,5},SleepL={-46,-15,-34,0},SleepR={-46,-15,0,34},Still={-11,7,-11,14},TalkL={-6,1,-57,0},TalkR={-7,1,0,54}}
-local Nd={-46,51,-57,54}
+local Ne={-46,51,-57,54}
 local function kG(a)
 return(a+180)%360-180
 end
@@ -34054,45 +34055,45 @@ return
 end
 local a,c=ut.CFrame,hd.CFrame
 local lk,up,rt=a:VectorToObjectSpace(c.LookVector),a:VectorToObjectSpace(c.UpVector),a:VectorToObjectSpace(c.RightVector)
-local ha,fX=_C(_M(lk.Y,up.Y)),_C(_M(-rt.Z,rt.X))
+local ha,fY=_C(_M(lk.Y,up.Y)),_C(_M(-rt.Z,rt.X))
 s.n=s.n+1
-local r=v7[cO]or Nd
-local ey=_e(r[3]-fX,fX-r[4],0)
+local r=v8[cO]or Ne
+local ey=_e(r[3]-fY,fY-r[4],0)
 local eu,ed=_e(ha-r[2],0),_e(r[1]-ha,0)
-s.now,s.yaw=_e(ey,eu,ed),fX
+s.now,s.yaw=_e(ey,eu,ed),fY
 b3[#b3+1]=s
-s.q={ey,eu,ed,fX}
+s.q={ey,eu,ed,fY}
 local bj=_v.CurrentCamera
 local to=bj and bj.CFrame.Position-hd.Position
 s.face=to and to.Magnitude>2 and _C(math.acos(_B(c.LookVector:Dot(to.Unit),-1,1)))or nil
 if cO=="Ceiling"and ey>=31 then
 s.far=s.far or ad
 if ad-s.far>=.8 then
-s.owl=_e(s.owl or 0,_k(fX))
+s.owl=_e(s.owl or 0,_k(fY))
 end
 else
 s.far=nil
 end
 local l=s.last
-s.jump=l and ad-l[3]<=.35 and _e(_k(kG(fX-l[1])),_k(kG(ha-l[2])))or 0
+s.jump=l and ad-l[3]<=.35 and _e(_k(kG(fY-l[1])),_k(kG(ha-l[2])))or 0
 if l and s.jump>=18 and s.jump/_e(ad-l[3],.03)>170 then
 s.fastAt=ad
 end
 local pk=s.pk
 if pk then
-local d=_k(kG(fX-pk.y))
+local d=_k(kG(fY-pk.y))
 pk.top=_e(pk.top,d)
 if ad-pk.t>1.8 then
 s.pk=nil
-elseif d<=12 and pk.top>=28 and l and ad-l[3]<=.35 and _k(kG(fX-l[1]))>=14 then
+elseif d<=12 and pk.top>=28 and l and ad-l[3]<=.35 and _k(kG(fY-l[1]))>=14 then
 s.back,s.pk=ad,nil
 end
-elseif l and ad-l[3]<=.35 and _k(kG(fX-l[1]))>=14 then
-s.pk={t=ad,y=s.rest or l[1],top=_k(kG(fX-(s.rest or l[1])))}
+elseif l and ad-l[3]<=.35 and _k(kG(fY-l[1]))>=14 then
+s.pk={t=ad,y=s.rest or l[1],top=_k(kG(fY-(s.rest or l[1])))}
 else
-s.rest=s.rest and s.rest+kG(fX-s.rest)*.2 or fX
+s.rest=s.rest and s.rest+kG(fY-s.rest)*.2 or fY
 end
-s.last={fX,ha,ad}
+s.last={fY,ha,ad}
 end
 local k1=-99
 local function cw(ad)
@@ -34128,17 +34129,17 @@ if m.Parent and not aa.dead(m)then
 dG(m,ad,b3)
 end
 end
-local e3,Ce,C5={},0,0
+local eQ,Ce,C5={},0,0
 for _,s in U(b3)do
 if s.now>=12 then
-e3[s.pose]=(e3[s.pose]or 0)+1
+eQ[s.pose]=(eQ[s.pose]or 0)+1
 end
 Ce=Ce+(s.jump>=38 and 1 or 0)
 C5=C5+(s.back==ad and 1 or 0)
 end
 for _,s in U(b3)do
 local q=s.q
-if s.now>=12 and e3[s.pose]<3 then
+if s.now>=12 and eQ[s.pose]<3 then
 s.on=s.on or ad
 s.held=_e(s.held or 0,ad-s.on)
 if ad-s.on>=.15 then
@@ -34218,7 +34219,7 @@ return 0
 elseif s.n<8 then
 return 0
 end
-local r=v7[s.pose]
+local r=v8[s.pose]
 if ak=="turn"then
 local d=_k(s.deg or 0)
 if d>=80 then
@@ -34257,25 +34258,25 @@ end
 return H
 end)()
 aa.Blink=(function()
-local W={t=0,of=_r({},{__mode="k"})}
+local W={t=0,of=_q({},{__mode="k"})}
 local H2={{"LowerTorso",_W,"Its body jerked and went straight back (The Twitcher)"},{"RightLowerArm","RightHand","Its hand spun for a moment (Loose Wrist)"},{"LeftLowerArm","LeftHand","Its hand spun for a moment (Loose Wrist)"},{"LowerTorso","RightUpperLeg","Its leg jerked and went straight back (The Twitcher)"},{"LowerTorso","LeftUpperLeg","Its leg jerked and went straight back (The Twitcher)"}}
 local LV={"LeftLowerArm","RightLowerArm","LeftLowerLeg","RightLowerLeg","LeftUpperArm","RightUpperArm"}
-local function sC(a,b)
+local function sD(a,b)
 local q=a:Inverse()*b
 local _,v=q:ToAxisAngle()
 return _C(_k(v))
 end
-local function pu(s,au,cv,e3,dT,ad,i5)
+local function px(s,au,cq,eQ,dT,ad,i5)
 local q=s.q[au]
 if not q then
 q={}
 s.q[au]=q
 end
-if cv>=e3 then
+if cq>=eQ then
 if not q.on and q.calm and ad-q.calm<=.4 then
 q.on=ad
 end
-elseif cv<=dT then
+elseif cq<=dT then
 local b6=q.on and ad-q.on<=i5
 q.on,q.calm=nil,ad
 return b6
@@ -34311,13 +34312,13 @@ if a and b then
 local c=a.CFrame:ToObjectSpace(b.CFrame)
 c=c-c.Position
 local r=s.rest[i]or c
-local cv=sC(r,c)
+local cq=sD(r,c)
 local I5=(i==2 or i==3)and(_b(cO,"Newspaper",1,true)or _b(cO,"Read",1,true)or _b(cO,"Notebook",1,true))
-local b6,vr=pu(s,i,cv,(i==2 or i==3)and _b(cO,"Rummage",1,true)and 45 or(I5 and 35 or 20),10,ad,.8)
+local b6,vw=px(s,i,cq,(i==2 or i==3)and _b(cO,"Rummage",1,true)and 45 or(I5 and 35 or 20),10,ad,.8)
 if b6 then
 eJ[#eJ+1]={m,1,j[3]}
 end
-if vr or cv<=6 then
+if vw or cq<=6 then
 s.rest[i]=c
 else
 s.rest[i]=r
@@ -34325,12 +34326,12 @@ end
 end
 end
 local p,r=bF.Position,s.rest.root
-local cv=r and(p-r).Magnitude or 0
-local b6,vr=pu(s,"root",cv,.8,.2,ad,2)
+local cq=r and(p-r).Magnitude or 0
+local b6,vw=px(s,"root",cq,.8,.2,ad,2)
 if b6 then
 eJ[#eJ+1]={m,2,"It jumped out of its place and straight back (Seat Thief)"}
 end
-if not r or vr or cv<=.1 then
+if not r or vw or cq<=.1 then
 s.rest.root=p
 end
 for _,n in U(LV)do
@@ -34339,7 +34340,7 @@ d=d and d:FindFirstChildWhichIsA("MeshPart")or d
 if d and d:IsA(_T)then
 local y,w=d.Size.Y,s.rest[n]
 local k=w and w>0 and _k(y/w-1)or 0
-local aC,fS=pu(s,n,k,.15,.03,ad,2)
+local aC,fS=px(s,n,k,.15,.03,ad,2)
 if aC then
 eJ[#eJ+1]={m,2,"Its "..(_b(n,"Arm",1,true)and"arm"or"leg").." changed length for a moment (Uneven)"}
 end
@@ -34385,10 +34386,10 @@ end
 return W
 end)()
 aa.Frost=(function()
-local K={t=0,of=_r({},{__mode="k"})}
-local st=_r({},{__mode="k"})
+local K={t=0,of=_q({},{__mode="k"})}
+local st=_q({},{__mode="k"})
 local L7={Ice=true,Glacier=true,Snow=true}
-local function qc(m)
+local function qd(m)
 return _b(_d(m:GetAttribute(_3)).._d(m:GetAttribute("IdleAnim")),"Pole",1,true)~=nil
 end
 local function AU(d)
@@ -34401,7 +34402,7 @@ local q=d.CFrame:PointToObjectSpace(at)
 local z=d.Size/2
 return _x(_e(_k(q.X)-z.X,0),_e(_k(q.Y)-z.Y,0),_e(_k(q.Z)-z.Z,0)).Magnitude
 end
-local function rD(m,d)
+local function rE(m,d)
 local ag=99
 for _,n in U({"LeftHand","RightHand"})do
 local h=m:FindFirstChild(n)
@@ -34410,18 +34411,18 @@ end
 return ag
 end
 local function aN(m,d,r)
-local bq=rD(m,d)
+local bq=rE(m,d)
 if bq>r then
 return false
 end
 for _,o in U(m.Parent and m.Parent:GetChildren()or{})do
-if o~=m and o:IsA(_Y)and not aa.dead(o)and rD(o,d)<bq then
+if o~=m and o:IsA(_Y)and not aa.dead(o)and rE(o,d)<bq then
 return false
 end
 end
 return true
 end
-local function uN(d)
+local function uO(d)
 return d:IsA(_T)and d.Transparency<.9
 end
 local function dG(d)
@@ -34440,8 +34441,8 @@ local function LL(d)
 local c,n=d.Color,_m(d.Name)
 return L7[d.Material.Name]or _b(n,"frost",1,true)or _b(n,"ice",1,true)==1 or(c.B>.7 and c.B>=c.R+.04)
 end
-local function rx(m,cA,a6,ad)
-local s={t=ad,had=_r({},{__mode="k"}),poles={},rods={}}
+local function rz(m,cA,a6,ad)
+local s={t=ad,had=_q({},{__mode="k"}),poles={},rods={}}
 st[m]=s
 for _,d in U(m:GetDescendants())do
 if d:IsA(_T)and d.Name=="Pole"then
@@ -34464,7 +34465,7 @@ local cA=a6 and a6.Parent
 if not cA then
 return
 end
-local s=st[m]or rx(m,cA,a6,ad)
+local s=st[m]or rz(m,cA,a6,ad)
 if K.of[m]or ad-s.t<.6 then
 return
 end
@@ -34496,12 +34497,12 @@ end
 end
 local n=0
 for _,d in U(cA:GetDescendants())do
-if uN(d)and(s.had[d]==nil or s.had[d]>=.9)and not d:IsDescendantOf(a6)and LL(d)and d.Size.Magnitude<12 then
+if uO(d)and(s.had[d]==nil or s.had[d]>=.9)and not d:IsDescendantOf(a6)and LL(d)and d.Size.Magnitude<12 then
 n=n+(aN(m,d,1.4)and 1 or 0)
 end
 end
 for _,d in U(m:GetDescendants())do
-if uN(d)and _b(_m(d.Name),"frost",1,true)then
+if uO(d)and _b(_m(d.Name),"frost",1,true)then
 n=n+1
 end
 end
@@ -34521,7 +34522,7 @@ return
 end
 local ac={}
 for _,m in U(ab.Core.passengers())do
-if m.Parent and not aa.dead(m)and qc(m)then
+if m.Parent and not aa.dead(m)and qd(m)then
 ac[#ac+1]=m
 _j(K.Check,m,_g())
 end
@@ -34534,6 +34535,59 @@ if b3>=2 then
 for _,m in U(ac)do
 K.of[m]=nil
 st[m]=nil
+end
+end
+end
+return K
+end)()
+aa.Lag=(function()
+local K={of=_q({},{__mode="k"})}
+local st=_q({},{__mode="k"})
+local Nd={Brake=true,Krampus=true,Run=true,Red=true,Parasite=true,Clones=true,UpsideDown=true}
+local function eQ(a,b)
+return(a.Position-b.Position).Magnitude+math.acos(_B(a.LookVector:Dot(b.LookVector),-1,1))*.6
+end
+function K.Step()
+if not ab.Enabled then
+return
+end
+local ad,ac,a8=_g(),{},0
+local fW=Nd[aa.event]or ad-(aa.eventAt or-99)<1
+for _,m in U(ab.Core.passengers())do
+local h=m.Parent and m:FindFirstChild(_U)
+if h and not aa.dead(m)then
+local s=st[m]
+if not s or fW or s.car~=m.Parent then
+s={t=ad,car=m.Parent,home=h.CFrame,last=h.CFrame,n=0,at=-99,first=ad}
+st[m]=s
+end
+local cf=h.CFrame
+s.step=eQ(cf,s.last)
+s.last=cf
+if s.step>.06 then
+a8=a8+1
+end
+ac[#ac+1]={m=m,s=s,cf=cf}
+end
+end
+for _,q in U(ac)do
+local s=q.s
+local cq=eQ(q.cf,s.home)
+if s.step>.06 then
+if a8>1 or ad-s.t<1 or cq>1.6 then
+s.t,s.home,s.n,s.back=ad,q.cf,0,nil
+else
+if ad-s.at>2.5 then
+s.n,s.back=0,nil
+end
+s.n,s.at=s.n+1,ad
+s.back=s.back or cq<.03
+end
+if s.n>=3 and s.back and not K.of[q.m]then
+K.of[q.m]="Its whole body skips like a glitch"
+end
+elseif cq>.03 and ad-s.at>1.5 then
+s.home,s.n,s.back=q.cf,0,nil
 end
 end
 end
@@ -34575,6 +34629,9 @@ end
 aw[#aw+1]={k=k,id=id,text=ax,name=ah}
 end
 end
+if aa.Lag.of[m]then
+aw[#aw+1]={k="Lag",id="Stutter",text=aa.Lag.of[m],name="Lag"}
+end
 if aa.Frost.of[m]then
 aw[#aw+1]={k="Frost",id="FrostTouch",text=aa.Frost.of[m],name="Frost Touch"}
 end
@@ -34587,7 +34644,7 @@ function K.Shape(m)
 local v=aa.Index.View(m)
 return v and Dk[v.id]
 end
-local function qd(m,d7)
+local function qe(m,d7)
 for _,d in U(m:GetDescendants())do
 if d:IsA("Sound")and _b(d.Name,d7,1,true)then
 return true
@@ -34601,13 +34658,13 @@ end
 function K.Glass(m)
 return m:GetAttribute("ReflectFace")and true or m:FindFirstChild("ReflectFaceDecal",true)~=nil
 end
-K.Hears=qd
+K.Hears=qe
 function K.Fix(m,aK)
 if _J(m)~=_X then
 return aK
 end
 if(_b(aK,"(Glass Face)",1,true)or _b(aK,"nother face shows in its reflection",1,true))and not K.Glass(m)then
-if qd(m,"Whisper")or qd(m,"Murmur")then
+if qe(m,"Whisper")or qe(m,"Murmur")then
 aK="Whispers when nobody is talking (The Murmur)"
 elseif aa.Body.FaceNew(m)then
 aK="Its face changed"
@@ -34615,10 +34672,10 @@ end
 end
 if _b(aK,"eflection moves differently",1,true)and not _b(aK,"(Watching Glass)",1,true)then
 aK=K.Sleeps(m)and"It sleeps, but its reflection is awake (Straight Reflection)"or"Its reflection moves differently (Watching Glass)"
-elseif _b(aK,"(The Murmur)",1,true)and not qd(m,"Whisper")and not qd(m,"Murmur")then
-if qd(m,"BoneCrack")then
+elseif _b(aK,"(The Murmur)",1,true)and not qe(m,"Whisper")and not qe(m,"Murmur")then
+if qe(m,"BoneCrack")then
 aK="Bones crack"
-elseif qd(m,"PageTurn")then
+elseif qe(m,"PageTurn")then
 aK="Its pages turn by themselves (Self-Reading Paper)"
 end
 elseif _b(aK,"(Idle Swap)",1,true)then
@@ -34637,11 +34694,11 @@ end
 return K
 end)()
 aa.Names=(function()
-local N,v7,H5={},{},{["The Runner"]=true,["Light Sleeper"]=true}
+local N,v8,H5={},{},{["The Runner"]=true,["Light Sleeper"]=true}
 for id,ah in _F(aa.Result.TIPS,"([^|]+)|([^|]+)|[^|]+|")do
-v7[ah],H5[ah]=id,true
+v8[ah],H5[ah]=id,true
 end
-local uk={HeadInHands="HandsStretch",Rummage="DeepBag",ArmsCrossed="ArmsThrough"}
+local um={HeadInHands="HandsStretch",Rummage="DeepBag",ArmsCrossed="ArmsThrough"}
 local wm={Headphones="HeadphoneScream",Pen="PenSpin",Newspaper="PageTurn",Read="PageTurn"}
 local H3={HandsStretch="Its hands stretch away from its head",DeepBag="Its arm goes far too deep into the bag",ArmsThrough="Its folded arms go through its body"}
 local KM={HeadTurn="It turns its head all the way round",ArmBend="Its arm bends the wrong way"}
@@ -34654,7 +34711,7 @@ end
 local id=_i(aK,"[Tt]ell:? (%u%a+)$")or _i(aK,"animation Act_(%a+)")
 id=id and _o(id,"^HeadTurn[LR]$","HeadTurn")
 local ah=id and aa.Index and aa.Index.NAME[id]
-if ah and v7[ah]==id then
+if ah and v8[ah]==id then
 return ah,KM[id]or"It makes a move no normal passenger makes"
 end
 end
@@ -34673,7 +34730,7 @@ end
 return aK
 end
 local function KH(m,id,ax)
-local to=id=="LongArm"and uk[_d(m:GetAttribute(_3))]
+local to=id=="LongArm"and um[_d(m:GetAttribute(_3))]
 if to then
 return to,H3[to]
 end
@@ -34701,7 +34758,7 @@ for id,e in _f(i and i.ev or{})do
 if id=="OtherPose"and ad-e.t<25 and i.dark then
 b4("DarkPose",.45,e.text)
 end
-if v7[aa.Index.NAME[id]or""]==id and ad-e.t<25 then
+if v8[aa.Index.NAME[id]or""]==id and ad-e.t<25 then
 local t=aa.Index.Trust(id,i.pose)
 if t>=.3 then
 b4(id,_l(e.w,1)*(.55+.6*t),e.text)
@@ -34744,7 +34801,7 @@ end
 end
 return nil
 end
-local bU,kn,e7={},0,_r({},{__mode="k"})
+local bU,kn,e7={},0,_q({},{__mode="k"})
 function N.Key(aK)
 local k=bU[aK]
 if not k then
@@ -34753,7 +34810,7 @@ bU,kn={},0
 end
 k=_o(_o(aK,"^%d+ engines.- · ",""),"^%u%a+ · ","")
 k=_o(_o(k,"^Suspect %+ Learned · ",""),"%s*%([^()]+%)%s*$","")
-k=_q(_o(_m(k),"[%d%.]+","#"),1,60)
+k=_r(_o(_m(k),"[%d%.]+","#"),1,60)
 bU[aK],kn=k,kn+1
 end
 return k
@@ -34770,12 +34827,12 @@ if not ag or v>c[ag]then
 ag=n
 end
 end
-if ag and v7[ag]and c[ag]>=2 and c[ag]>=.7*b3 then
+if ag and v8[ag]and c[ag]>=2 and c[ag]>=.7*b3 then
 return ag,c[ag]
 end
 end
 function N.Learn(m,ah)
-if not v7[ah]or not e7[m]then
+if not v8[ah]or not e7[m]then
 return
 end
 local D,bo=hF(),0
@@ -34854,7 +34911,7 @@ return N
 end)()
 aa.Closer=(function()
 local K={sec=_s(X.saved.lastSec)or 5,pick=nil,since=0}
-local nQ,k1=_r({},{__mode="k"}),-99
+local nR,k1=_q({},{__mode="k"}),-99
 local LT={"shivers","slightly out of its pose","missing or extra object","neck bends further","hand inside the body","not in the hands","keeps changing","reflection looks at you","a different way round from everyone","changes pose","faces the other way from every seat","at the face too long","keeps looking at you","pen held the wrong","pen is held the wrong","holds its pen a different"}
 local eH={"head","neck","elbow","shoulder","knee","hip","arm","hand","wrist","body","pose","lean"}
 local function fR(aK,ac)
@@ -34909,9 +34966,9 @@ if _J(m)~=_X then
 return false
 end
 local v=_d(m:GetAttribute("IdleAnim"))
-local a=nQ[m]
+local a=nR[m]
 if not a then
-nQ[m]={v=v,t=-99}
+nR[m]={v=v,t=-99}
 elseif a.v~=v then
 a.v,a.t=v,ad
 end
@@ -34920,7 +34977,7 @@ if _z(q)==_V and q.t then
 k1=_e(k1,q.t)
 end
 end
-return ad-nQ[m].t<3 or ad-k1<2.5
+return ad-nR[m].t<3 or ad-k1<2.5
 end
 function K.Careful(ao,jA)
 local m,ad=ao.e.key,_g()
@@ -34963,12 +35020,12 @@ if hl then
 ao.s,ao.swhy=hl==0 and 0 or(hl==1 and _l(ao.s,.9)or ao.s),hw
 end
 local GM=_J(m)==_X and aa.Head.Peek(m)or 0
-local oa,JA=0,nil
+local oc,JA=0,nil
 if _J(m)==_X then
-oa,JA=aa.Blink.Of(m)
+oc,JA=aa.Blink.Of(m)
 end
-if _e(GM,oa)>ao.x then
-ao.x,ao.xwhy=_e(GM,oa),GM>=oa and"Its head snapped aside and straight back (Sudden Stare)"or JA
+if _e(GM,oc)>ao.x then
+ao.x,ao.xwhy=_e(GM,oc),GM>=oc and"Its head snapped aside and straight back (Sudden Stare)"or JA
 ao.peek=true
 end
 local Mn=_J(m)==_X and ao.x<2 and(aa.Head.Owl(m)or aa.Head.Stare(m))
@@ -35040,18 +35097,18 @@ if not d5 or d5>K.sec or d5<0 or GZ()then
 K.pick,K.text=nil,nil
 return
 end
-local ac,qx={},false
+local ac,qy={},false
 for _,ao in U(aQ)do
 local t=ao.v.final or 0
 if t==3 then
 K.pick,K.text=nil,nil
 return
 end
-qx=qx or t>0
+qy=qy or t>0
 end
 for _,ao in U(aQ)do
 local iv=aa.Index.View(ao.e.key)
-if not ao.clean and((ao.v.final or 0)>0 or(not qx and iv and iv.tier>=2))then
+if not ao.clean and((ao.v.final or 0)>0 or(not qy and iv and iv.tier>=2))then
 ac[#ac+1]={row=ao,v=bK(ao),iv=iv}
 end
 end
@@ -35095,10 +35152,10 @@ end
 return K
 end)()
 ab.Ledger=(function()
-local L={cars=_r({},{__mode="k"}),of=_r({},{__mode="k"}),list={},WINDOW=8}
-local oz={"f","t","x","b","s","i"}
-L.ENG=oz
-local function qy(r)
+local L={cars=_q({},{__mode="k"}),of=_q({},{__mode="k"}),list={},WINDOW=8}
+local oA={"f","t","x","b","s","i"}
+L.ENG=oA
+local function qz(r)
 if r.closed then
 return
 end
@@ -35126,7 +35183,7 @@ _j(ab.Film.Close,r)
 end
 end
 local function Cz(r)
-qy(r)
+qz(r)
 for m in _f(r.ms)do
 if L.of[m]==r then
 L.of[m]=nil
@@ -35189,7 +35246,7 @@ end)
 return r,p
 end
 function L.Fresh(ad)
-L.begun=L.begun or _r({},{__mode="k"})
+L.begun=L.begun or _q({},{__mode="k"})
 for cA,r in _f(L.cars)do
 if not L.begun[cA]and not r.x and not next(r.wrong)then
 L.begun[cA]=true
@@ -35235,7 +35292,7 @@ if r and not r.x then
 aS[r]=(aS[r]or 0)+1
 if not p.deadAt and not p.truth then
 local ch=false
-for _,k in U(oz)do
+for _,k in U(oA)do
 if(p.last[k]or 0)~=(z[k]or 0)then
 ch=true
 end
@@ -35246,7 +35303,7 @@ p.h[#p.h+1]={ad,z.f or 0,z.t or 0,z.x or 0,z.b or 0,z.s or 0,z.i or 0}
 end
 p.feat=z.feat
 p.photo,p.hush=p.photo or z.photo,p.hush or z.hush
-for _,k in U(oz)do
+for _,k in U(oA)do
 if z.why and z.why[k]and(z[k]or 0)>=((p.wt or{})[k]or 1)then
 p.why,p.wt=p.why or{},p.wt or{}
 p.why[k],p.wt[k]=z.why[k],z[k]
@@ -35313,7 +35370,7 @@ end
 end
 return ag,bt
 end
-local function uO(m,p)
+local function uP(m,p)
 local ad,ls,ts=_g(),aa.lastShot,aa.teamShot
 if ls and ls.m==m and ad-ls.t<8 then
 return ls.t
@@ -35336,7 +35393,7 @@ end
 end
 return ag
 end
-function L.Elim(x,i8,nq,cy)
+function L.Elim(x,i8,nr,cy)
 local r=x and L.of[x]
 if not r or r.x then
 return nil
@@ -35345,7 +35402,7 @@ local p=r.ms[x]
 if p.truth=="N"then
 return nil
 end
-local t=uO(x,p)
+local t=uP(x,p)
 local cz={}
 for m,q in _f(r.ms)do
 if m~=x then
@@ -35356,13 +35413,13 @@ end
 if ab.Box then
 _j(ab.Box.Parts,r)
 end
-p.truth,r.x,r.how,r.tShot,r.doneAt,r.late="A",x,i8,t,_g(),nq
+p.truth,r.x,r.how,r.tShot,r.doneAt,r.late="A",x,i8,t,_g(),nr
 _j(aa.Closer.Judge,r,x,true)
 _j(aa.EvEngine.Met,r.event,L.At(p,"f",t)>=1)
 if ab.Score then
 _j(ab.Score.Judge,ab.Score,r,x,t)
 end
-if not nq and cy~=false then
+if not nr and cy~=false then
 _j(ab.Fuse.Judge,r,x,t)
 _j(ab.Judge.Learn,r,x,t)
 for _,ea in U({ab.Core,aa.Blueprint,aa.Exp,aa.Signals,aa.Photo,aa.Novel,aa.Rules,aa.Body,aa.Index})do
@@ -35373,7 +35430,7 @@ end
 end
 end
 _H(1.5,function()
-qy(r)
+qz(r)
 end)
 return r,p,t
 end
@@ -35383,7 +35440,7 @@ local p=r and r.ms[y]
 if not p or p.truth=="A"or r.wrong[y]or(p.deadAt and not r.x)then
 return nil
 end
-local t=uO(y,p)
+local t=uP(y,p)
 p.truth,p.how,p.tShot="N",i8,t
 r.wrong[y]=true
 _j(aa.Closer.Judge,r,y,false)
@@ -35429,7 +35486,7 @@ end
 cI=0
 for _,r in U(L.list)do
 if not r.closed and r~=L.cur and r.seenAt and _g()-r.seenAt>20 then
-qy(r)
+qz(r)
 end
 end
 if aa.inRun()then
@@ -35474,8 +35531,8 @@ end)()
 ab.Judge=(function()
 local hB=game:GetService("HttpService")
 local J={On=X.saved.jgOn~=false,file="FindTheAnomalyHub/judge.json"}
-local oz={"t","x","b","s","i"}
-local eY={t="tuned",x="Experimental",b="Blueprint",s="Signals",i="Index"}
+local oA={"t","x","b","s","i"}
+local eZ={t="tuned",x="Experimental",b="Blueprint",s="Signals",i="Index"}
 local function cF()
 return{v=1,e={},vs={},mix={},n=0}
 end
@@ -35487,16 +35544,16 @@ if _z(t)==_V and t.v==1 and _z(t.e)==_V and _z(t.vs)==_V then
 J.D=t
 t.mix=_z(t.mix)==_V and t.mix or{}
 t.n=_s(t.n)or 0
-local function q2(c)
+local function q3(c)
 return _z(c)==_V and _z(c[1])=="number"and _z(c[2])=="number"
 end
 for k,c in _f(t.e)do
-if not(_z(k)==_Z and eY[_i(k,"^(%a)|")or""]and q2(c))then
+if not(_z(k)==_Z and eZ[_i(k,"^(%a)|")or""]and q3(c))then
 t.e[k]=nil
 end
 end
 for k,c in _f(t.vs)do
-if not(_z(k)==_Z and eY[_q(k,1,1)]and eY[_q(k,2,2)]and q2(c))then
+if not(_z(k)==_Z and eZ[_r(k,1,1)]and eZ[_r(k,2,2)]and q3(c))then
 t.vs[k]=nil
 end
 end
@@ -35552,10 +35609,10 @@ end
 end
 return n==1 and aM or nil
 end
-local function im(o1)
+local function im(o2)
 local k=""
-for _,e in U(oz)do
-k=k..(o1(e)>=2 and e or"")
+for _,e in U(oA)do
+k=k..(o2(e)>=2 and e or"")
 end
 return#k>=2 and k or nil
 end
@@ -35583,13 +35640,13 @@ _a(cS[cA],ao)
 end
 for _,ac in _f(cS)do
 local at={}
-for _,k in U(oz)do
+for _,k in U(oA)do
 at[k]=c8(ac,k)
 end
-for i=1,#oz do
-for j=i+1,#oz do
-local a,b=at[oz[i]],at[oz[j]]
-local c=a and b and a~=b and J.D.vs[oz[i]..oz[j]]
+for i=1,#oA do
+for j=i+1,#oA do
+local a,b=at[oA[i]],at[oA[j]]
+local c=a and b and a~=b and J.D.vs[oA[i]..oA[j]]
 if c and c[1]+c[2]>=5 and _e(a.L,b.L)>.3 then
 local by=_B(.5*iy((c[1]+1.5)/(c[1]+c[2]+3)),-.5,.5)
 a.L,b.L=a.L>0 and _e(0,a.L+_l(0,by))or a.L,b.L>0 and _e(0,b.L-_e(0,by))or b.L
@@ -35604,7 +35661,7 @@ return
 end
 r.jdone=true
 local L,at=ab.Ledger,{}
-for _,k in U(oz)do
+for _,k in U(oA)do
 local n,fN=0,nil
 for m,p in _f(r.ms)do
 if L.At(p,k,t)>=2 and not p.jw then
@@ -35624,11 +35681,11 @@ if k then
 b4(J.D.mix,k,m==x and 1 or 2)
 end
 end
-for i=1,#oz do
-for j=i+1,#oz do
-local a,b=at[oz[i]],at[oz[j]]
+for i=1,#oA do
+for j=i+1,#oA do
+local a,b=at[oA[i]],at[oA[j]]
 if a and b and a~=b and(a==x or b==x)then
-b4(J.D.vs,oz[i]..oz[j],a==x and 1 or 2)
+b4(J.D.vs,oA[i]..oA[j],a==x and 1 or 2)
 end
 end
 end
@@ -35640,7 +35697,7 @@ if p.jw then
 return
 end
 p.jw=true
-for _,k in U(oz)do
+for _,k in U(oA)do
 if ab.Ledger.At(p,k,t)>=2 then
 b4(J.D.e,k.."|*",2)
 b4(J.D.e,k.."|".._d(p.anim),2)
@@ -35649,34 +35706,34 @@ end
 J.Save()
 end
 function J.Report()
-local cq,gj={},{}
+local cu,fW={},{}
 for au,c in _f(J.D.e)do
 local k,cO=_i(au,"^(%a)|(.+)$")
 local b3=k and cO~="*"and J.D.e[k.."|*"]
 if b3 and c[1]+c[2]>=4 then
 local d=c[1]/(c[1]+c[2])-b3[1]/_e(1,b3[1]+b3[2])
 if _k(d)>=.12 then
-_a(d>0 and cq or gj,_c("%s in %s %d/%d",eY[k]or k,_o(cO,"Idle_",""),_p(c[1]+.5),_p(c[2]+.5)))
+_a(d>0 and cu or fW,_c("%s in %s %d/%d",eZ[k]or k,_o(cO,"Idle_",""),_p(c[1]+.5),_p(c[2]+.5)))
 end
 end
 end
-_t(cq)
-_t(gj)
+_t(cu)
+_t(fW)
 local vs={}
 for au,c in _f(J.D.vs)do
-vs[#vs+1]=_c("%s %d : %d %s",eY[_q(au,1,1)],_p(c[1]+.5),_p(c[2]+.5),eY[_q(au,2,2)])
+vs[#vs+1]=_c("%s %d : %d %s",eZ[_r(au,1,1)],_p(c[1]+.5),_p(c[2]+.5),eZ[_r(au,2,2)])
 end
 _t(vs)
-return _c("Learned from %d wagons. Trusts more: %s. Trusts less: %s. When two disagreed: %s.",J.D.n,#cq>0 and _h(cq,", ",1,_l(#cq,12))or"nobody yet",#gj>0 and _h(gj,", ",1,_l(#gj,12))or"nobody yet",#vs>0 and _h(vs,", ",1,_l(#vs,14))or"not yet")
+return _c("Learned from %d wagons. Trusts more: %s. Trusts less: %s. When two disagreed: %s.",J.D.n,#cu>0 and _h(cu,", ",1,_l(#cu,12))or"nobody yet",#fW>0 and _h(fW,", ",1,_l(#fW,12))or"nobody yet",#vs>0 and _h(vs,", ",1,_l(#vs,14))or"not yet")
 end
 return J
 end)()
 ab.Fuse=(function()
 local hB=game:GetService("HttpService")
-local F={file="FindTheAnomalyHub/together.json",st=_r({},{__mode="k"})}
+local F={file="FindTheAnomalyHub/together.json",st=_q({},{__mode="k"})}
 local DA=-2.1972
 local Kh={t={{1,4},{3,2},{8,1}},x={{.8,4},{3,2},{7,1}}}
-local eY={t="My engine",x="Experimental",b="Blueprint",s="Signal",e="Event",i="Index"}
+local eZ={t="My engine",x="Experimental",b="Blueprint",s="Signal",e="Event",i="Index"}
 F.DEF={b=.85,s=1,o=.42,y=.13}
 function F.Clean()
 local M6={"flips","jitter","faceup","faceturn","grip","prophand","pose","spin","still","dwell","reflextra","reflface","nparts","chest"}
@@ -35767,9 +35824,9 @@ local b,g=fA.b*(z.b or 0),fA.s*(z.s or 0)
 if z.j then
 lt,lx,b,g=_e(0,lt+z.j.t),_e(0,lx+z.j.x),_e(0,b+z.j.b),_e(0,g+z.j.s)
 end
-local s8=_e(lt,lx)+((z.j and z.j.apart)and .55 or .3)*_l(lt,lx)
+local s9=_e(lt,lx)+((z.j and z.j.apart)and .55 or .3)*_l(lt,lx)
 local mr=_e(b,g)+.35*_l(b,g)
-return _e(s8,mr)+.75*_l(s8,mr)+(z.e or 0),lt,lx,b,g
+return _e(s9,mr)+.75*_l(s9,mr)+(z.e or 0),lt,lx,b,g
 end
 F.PRIOR1,F.QUIET,F.CROWD=.1,.4,7
 F.NEED={
@@ -35779,13 +35836,13 @@ F.NEED={
 ["Breathing Luggage"]={"bag","rummage"},["Bottomless Bag"]={"bag","rummage"},["Carry-On"]={"bag","rummage"},["Phantom Watch"]={"watch"},
 ["Long Grief"]={"headinhands"},["Straight Reflection"]={"sleep"},
 }
-local JG=_r({},{__mode="k"})
+local JG=_q({},{__mode="k"})
 F.PART={{"It has a different number of MeshPart on its","Has more or fewer parts than usual on its"},{"MeshPart","part"},{_4,"shape"},{_2,"particles"},{"PointLight","light"},{"SurfaceAppearance","surface"},
 {"PhoneBody","phone"},{"Phone_Body","phone"},{"PhoneScreen","phone screen"},{"FaceLines","face"},{"HandMesh","hand"},{"SuitUp","jacket"},{"SuitLo","jacket"},
 {"RArmUp","right arm"},{"LArmUp","left arm"},{"RArmLo","right forearm"},{"LArmLo","left forearm"},{"RLegUp","right leg"},{"LLegUp","left leg"},{"RLegLo","right shin"},{"LLegLo","left shin"},
 {"RightUpperArm","right arm"},{"LeftUpperArm","left arm"},{"RightLowerArm","right forearm"},{"LeftLowerArm","left forearm"},{"RightHand","right hand"},{"LeftHand","left hand"},
 {"RightUpperLeg","right leg"},{"LeftUpperLeg","left leg"},{"RightLowerLeg","right shin"},{"LeftLowerLeg","left shin"},{"RightFoot","right foot"},{"LeftFoot","left foot"},{_W,"chest"},{"LowerTorso","hips"}}
-local function nA(m)
+local function nB(m)
 local hd,ut=m:FindFirstChild(_0),m:FindFirstChild(_W)
 if not(hd and ut)then
 return nil
@@ -35794,22 +35851,22 @@ local r=ut.CFrame:PointToObjectSpace(hd.Position)
 local sm=hd:FindFirstChildWhichIsA(_4)
 return{up=r.Y,out=_x(r.X,0,r.Z).Magnitude,tall=hd.Size.Y/_e(hd.Size.X,.05)*(sm and sm.Scale.Y/_e(sm.Scale.X,.05)or 1)}
 end
-local function qf(m)
-local me,b3=nA(m),{}
+local function qg(m)
+local me,b3=nB(m),{}
 for _,o in U(me and m.Parent and m.Parent:GetChildren()or{})do
-local h=o~=m and o:IsA(_Y)and not aa.dead(o)and o:GetAttribute("IdleAnim")==m:GetAttribute("IdleAnim")and nA(o)
+local h=o~=m and o:IsA(_Y)and not aa.dead(o)and o:GetAttribute("IdleAnim")==m:GetAttribute("IdleAnim")and nB(o)
 b3[#b3+1]=h or nil
 end
 if#b3<1 then
 for _,o in U(me and m.Parent and m.Parent:GetChildren()or{})do
-local h=o~=m and o:IsA(_Y)and not aa.dead(o)and nA(o)
+local h=o~=m and o:IsA(_Y)and not aa.dead(o)and nB(o)
 b3[#b3+1]=h or nil
 end
 end
 if#b3<1 then
 return nil
 end
-local function cv(k)
+local function cq(k)
 local v={}
 for i,h in U(b3)do
 v[i]=h[k]
@@ -35817,7 +35874,7 @@ end
 _t(v)
 return me[k]-v[_N(#v/2)]
 end
-local hT,up,aw=cv("tall")/.12,cv("up")/.15,cv("out")/.15
+local hT,up,aw=cq("tall")/.12,cq("up")/.15,cq("out")/.15
 if hT>=1 and hT>=aw then
 return"Tall Order"
 elseif _e(up,aw)>=1 then
@@ -35831,9 +35888,9 @@ for _,n in U(aV)do
 fR[n]=true
 end
 if fR["Tall Order"]or(fR["Neck Out"]and fR["Stretcher"])then
-return qf(m)
+return qg(m)
 elseif fR["Neck Out"]and fR["Long Reach"]then
-return _b(fm,"neck",1,true)and(qf(m)or"The Stretcher")or((_b(fm,"shoulder",1,true)or _b(fm,"elbow",1,true)or _b(fm,"wrist",1,true))and"Long Reach")or nil
+return _b(fm,"neck",1,true)and(qg(m)or"The Stretcher")or((_b(fm,"shoulder",1,true)or _b(fm,"elbow",1,true)or _b(fm,"wrist",1,true))and"Long Reach")or nil
 elseif fR["Dead Asleep"]then
 if _b(av,"sleep",1,true)then
 return"Dead Asleep"
@@ -35872,12 +35929,12 @@ function F.Gate(m,aK)
 if not aK then
 return nil
 end
-local nV=aa.Stand and aa.Stand.Text(m)
-if nV or _b(aK,"^Tell: Stand")or _b(aK,"^Stands up when")then
+local nW=aa.Stand and aa.Stand.Text(m)
+if nW or _b(aK,"^Tell: Stand")or _b(aK,"^Stands up when")then
 local w=_m(aK)
 for _,x in U(F.MOVED)do
 if _b(w,x,1,true)then
-aK=nV or(aa.darkEvent()and"Stood up in the dark (Night Stand)"or"Stood up from its seat")
+aK=nW or(aa.darkEvent()and"Stood up in the dark (Night Stand)"or"Stood up from its seat")
 break
 end
 end
@@ -35887,7 +35944,7 @@ if _b(aK,"Its reflection has a different face",1,true)and aa.Body.FaceNew(m)then
 aK="Its face changed"
 end
 if _b(aK,"Head mesh is the wrong size",1,true)then
-aK=qf(m)=="Tall Order"and"Its head is too tall (Tall Order)"or"Its head is a different size"
+aK=qg(m)=="Tall Order"and"Its head is too tall (Tall Order)"or"Its head is a different size"
 end
 for _,r in U(F.PART)do
 aK=_o(aK,"%f[%w_]"..r[1].."%f[^%w_]",r[2])
@@ -35895,9 +35952,9 @@ end
 if _b(aK,"(Wrong End)",1,true)then
 aK=F.Turned(m,aK)
 end
-local m9=_i(aK,"%(([^()]+ / [^()]+)%)%s*$")
-if m9 then
-local aV=_D(m9," / ")
+local na=_i(aK,"%(([^()]+ / [^()]+)%)%s*$")
+if na then
+local aV=_D(na," / ")
 local hY=Eb(m,aK,aV)
 aK=_o(aK,"%s*%([^()]+%)%s*$","")..(hY and(" ("..hY..")")or"")
 end
@@ -35933,7 +35990,7 @@ return nil
 end
 aK=_o(_o(aK,"^%d+ engines.- · ",""),"^%a+ · ","")
 local ah=_i(aK,"%(([^()]+)%)%s*$")
-return ah or _q(_o(_m(aK),"[%d%.]+","#"),1,60)
+return ah or _r(_o(_m(aK),"[%d%.]+","#"),1,60)
 end
 function F.CaseL(aK,ea)
 local au=aK and F.CaseKey(aK)
@@ -35953,12 +36010,12 @@ return .3*_l(c[1]-c[2],3)
 end
 return 0
 end
-local function uV(m,aK)
+local function uW(m,aK)
 local k=F.CaseKey(aK)
 return k and(_d(_J(m)==_X and m:GetAttribute("IdleAnim")or"?").."|"..k)or nil
 end
 function F.Quiet(m,aK)
-local c=aK and D.quiet and D.quiet[uV(m,aK)]
+local c=aK and D.quiet and D.quiet[uW(m,aK)]
 return c~=nil and c[2]>=2 and(c[1]+.5)/(c[2]+.5)<.5
 end
 local function wQ(p,m,t,i)
@@ -35969,7 +36026,7 @@ p.qjudged=true
 D.quiet=D.quiet or{}
 local aC={}
 for _,k in U({"b","s"})do
-local au=ab.Ledger.At(p,k,t)>0 and p.why and p.why[k]and uV(m,F.Gate(m,p.why[k]))
+local au=ab.Ledger.At(p,k,t)>0 and p.why and p.why[k]and uW(m,F.Gate(m,p.why[k]))
 if au and not aC[au]then
 aC[au]=true
 local c=D.quiet[au]or{0,0}
@@ -35981,7 +36038,7 @@ end
 end
 end
 end
-local function r8(p,m,t,i,ip)
+local function r9(p,m,t,i,ip)
 wQ(p,m,t,i)
 if p.cjudged then
 return
@@ -36076,13 +36133,13 @@ if not(h and b)then
 return false
 end
 local l=b.CFrame:VectorToObjectSpace(h.CFrame.LookVector)
-local fX=_k(_C(_M(l.X,-l.Z)))
-if fX<70 then
+local fY=_k(_C(_M(l.X,-l.Z)))
+if fY<70 then
 st.owlAt=nil
 return true
 end
 st.owlAt=st.owlAt or ad
-st.owl=fX>=103 or ad-st.owlAt>=1.5
+st.owl=fY>=103 or ad-st.owlAt>=1.5
 return not st.owl
 end
 local Ar={s="Signal",b="Blueprint",i="Index",x="Experimental",t="Tuned",e="Event"}
@@ -36097,7 +36154,7 @@ end
 local fQ=#aw-2
 return _h(aw,", ",1,_l(2,#aw))..(fQ>0 and(" +"..fQ)or"")
 end
-function F.Merge(cp,f8)
+function F.Merge(cp,f9)
 local C,fA=ab.Core,D.cfg
 local aQ,xw={},{}
 if aa.Exp then
@@ -36158,18 +36215,18 @@ ao.sure=(st and st.confirmed)or(aa.Monsters and aa.Monsters.set[e.key])or(st and
 local lr=ab.Ledger.of[e.key]
 local lp=lr and lr.ms[e.key]
 if lp then
-lp.mute=(v.clean and"core")or(ao.xclean and"exp")or(f8 and f8[e.key]and"dismissed")or lp.mute
+lp.mute=(v.clean and"core")or(ao.xclean and"exp")or(f9 and f9[e.key]and"dismissed")or lp.mute
 end
-ao.clean=v.clean or ao.xclean or(f8 and f8[e.key])or aa.dead(e.key)or(lr and lr.wrong[e.key])or false
+ao.clean=v.clean or ao.xclean or(f9 and f9[e.key])or aa.dead(e.key)or(lr and lr.wrong[e.key])or false
 aQ[#aQ+1]=ao
 end
 end
 local I1=C and C.pure
 local GY=aa.event=="NoShoot"or aa.event=="Krampus"
-local m5=aa.event=="Parasite"and aa.EvWatch.Active()and aa.parasite or nil
-if m5 and m5.to and m5.to.Parent and not aa.dead(m5.to)then
+local m6=aa.event=="Parasite"and aa.EvWatch.Active()and aa.parasite or nil
+if m6 and m6.to and m6.to.Parent and not aa.dead(m6.to)then
 for _,ao in U(aQ)do
-if(ao.e.key~=m5.to or _g()<m5.land)and not ao.sure then
+if(ao.e.key~=m6.to or _g()<m6.land)and not ao.sure then
 ao.clean=true
 end
 end
@@ -36211,21 +36268,21 @@ ao.s,ao.hush=0,true
 end
 aa.Closer.Careful(ao,F.st[au]and F.st[au].tier)
 local z={t=ao.t,x=ao.x,b=ao.b,s=ao.s,e=ao.ev}
-local function qM(l,aK,ea)
+local function qN(l,aK,ea)
 if l<=0 then
 return 0
 end
 local c,q=F.CaseL(aK,ea),ab.Judge.Adj(ea,au,ea=="b"and ao.bt or(ea=="s"and(l>=1.8 and 2 or 1))or l)
 return c+(c>0 and _e(0,q)or q)
 end
-z.j={apart=_l(ao.t,ao.x)>0 and _e(ao.t,ao.x)>=2 and F.CaseKey(ao.ownWhy)~=F.CaseKey(ao.xwhy),t=qM(ao.t,ao.ownWhy,"t"),x=qM(ao.x,ao.xwhy,"x"),b=qM(ao.b,ao.bwhy,"b"),s=(ao.body and ao.photo)and _e(0,qM(ao.s,ao.swhy,"s"))or qM(ao.s,ao.swhy,"s")}
+z.j={apart=_l(ao.t,ao.x)>0 and _e(ao.t,ao.x)>=2 and F.CaseKey(ao.ownWhy)~=F.CaseKey(ao.xwhy),t=qN(ao.t,ao.ownWhy,"t"),x=qN(ao.x,ao.xwhy,"x"),b=qN(ao.b,ao.bwhy,"b"),s=(ao.body and ao.photo)and _e(0,qN(ao.s,ao.swhy,"s"))or qN(ao.s,ao.swhy,"s")}
 local fN=X.saved.who
 local AJ=z
 if fN then
 AJ={t=0,x=fN=="x"and z.x or 0,b=fN=="b"and z.b or 0,s=0,e=z.e,j=z.j}
 ao.t,ao.photo=0,nil
 end
-local q4,lt,lx,lb,lg=F.Combine(AJ,fA)
+local q5,lt,lx,lb,lg=F.Combine(AJ,fA)
 z.j=nil
 if fN then
 ao.bt,ao.solo=fN=="b"and ao.bt or 0,fN=="x"and z.x==3
@@ -36241,9 +36298,9 @@ iv=nil
 end
 ao.i,ao.iwhy=iv and iv.tier or 0,iv and iv.why
 local li=(ao.i>0 and((not fN and aa.Index.Votes())or fN=="i"))and aa.Index.L(ao.i)or 0
-ao.L0=q4
+ao.L0=q5
 if li>0 then
-q4=_e(q4,li)+.45*_l(q4,li)
+q5=_e(q5,li)+.45*_l(q5,li)
 else
 ao.i=0
 end
@@ -36258,15 +36315,15 @@ if w and not fN and not Is then
 if rv.Rank()==3 then
 local l=rv.L(w.tier)
 ao.rv[#ao.rv+1]={rv.key,l,w.why}
-q4=_e(q4,l)+.3*_l(q4,l)
+q5=_e(q5,l)+.3*_l(q5,l)
 end
 ao.back=ao.back+((rv.Rank()>=2 and w.tier>=2)and 1 or 0)
 end
 end
 if ao.flies and not fN then
-q4=_e(q4,2.5)
+q5=_e(q5,2.5)
 end
-ao.L,ao.z=q4,z
+ao.L,ao.z=q5,z
 if GY and not(ao.sure and aa.event=="Krampus")then
 ao.clean=true
 end
@@ -36328,7 +36385,7 @@ w=DW or w
 if n>=2 then
 w=n.." engines ("..F.Who(hV,ao.photo and not ao.sig)..") · "..w
 elseif dj[1]~="t"and dj[1]~="e"then
-w=(dj[1]=="s"and ao.photo and"Photo"or eY[dj[1]]).." · "..w
+w=(dj[1]=="s"and ao.photo and"Photo"or eZ[dj[1]]).." · "..w
 end
 end
 ao.why=aa.Look.Human(w)
@@ -36423,8 +36480,8 @@ elseif p>=fA.y-(jA==1 and x9 or 0)then
 t=1
 end
 local mr=(ao.bt>=2 and 1 or 0)+(ao.s>=1.8 and 1 or 0)
-local vd=(ao.t>=2 and 1 or 0)+(ao.x>=2 and 1 or 0)+(ao.i>=2 and 1 or 0)
-if t==2 and mr>=1 and mr+vd>=3 and not X.saved.who then
+local ve=(ao.t>=2 and 1 or 0)+(ao.x>=2 and 1 or 0)+(ao.i>=2 and 1 or 0)
+if t==2 and mr>=1 and mr+ve>=3 and not X.saved.who then
 t=3
 end
 if t==3 and(l9>=1 or ao.bad)and not ao.sure then
@@ -36464,7 +36521,7 @@ end
 if t==2 and(ao.i or 0)>0 and not ao.sure and not X.saved.who and ao.t==0 and ao.x==0 and ao.b==0 and ao.s<.3 and ao.ev<.3 and(_b(ao.iwhy or""," unlike the others",1,true)or _b(ao.iwhy or"","further than the others",1,true)or _b(ao.iwhy or"","drifted to the side",1,true))then
 t=1
 end
-if t==2 and not ao.sure and not X.saved.who and ao.ev<.3 and mr+vd<=1 and ao.bt<2 and _e(ao.t,ao.x,ao.i)<3 and ao.back==0 and(ao.s<1.8 or(ao.photo and ao.s<4))and(mr+vd==0 or aa.Closer.Loose(ao.t>=2 and ao.ownWhy or(ao.x>=2 and ao.xwhy)or(ao.i>=2 and ao.iwhy)or ao.swhy))then
+if t==2 and not ao.sure and not X.saved.who and ao.ev<.3 and mr+ve<=1 and ao.bt<2 and _e(ao.t,ao.x,ao.i)<3 and ao.back==0 and(ao.s<1.8 or(ao.photo and ao.s<4))and(mr+ve==0 or aa.Closer.Loose(ao.t>=2 and ao.ownWhy or(ao.x>=2 and ao.xwhy)or(ao.i>=2 and ao.iwhy)or ao.swhy))then
 t=1
 end
 if t==1 and not ao.clean and ao.x>=1 and ao.xwhy and(_b(ao.xwhy,"Its head snapped straight at you",1,true)or _b(ao.xwhy,"Its body jerked and went straight back",1,true))then
@@ -36484,14 +36541,14 @@ end
 t=hE and ao.ev<.3 and 1 or t
 end
 if t==2 and not ao.sure and not X.saved.who and ao.ev<.3 and(ao.i or 0)==0 and ao.back==0 then
-local n,gj=0,0
+local n,fW=0,0
 for _,w in U({{"t",ao.t,ao.ownWhy},{"x",ao.x,ao.xwhy},{"b",ao.b,ao.bwhy},{ao.photo and"photo"or"s",ao.s>.3 and ao.s or 0,ao.swhy}})do
 if w[2]>0 then
 n=n+1
-gj=gj+(w[3]and ab.Score:Bad(w[1],w[3])and 1 or 0)
+fW=fW+(w[3]and ab.Score:Bad(w[1],w[3])and 1 or 0)
 end
 end
-t=n>0 and gj==n and 1 or t
+t=n>0 and fW==n and 1 or t
 end
 if t==3 and not ao.sure and not X.saved.who and aa.Float.on[ao.e.key]and ao.e.key:GetAttribute(_3)=="Read"and ao.ev<.3 and not(ao.t>=1 and ao.x>=1 and _b(ao.ownWhy or"","not in the hands",1,true)and _b(ao.xwhy or"","not in the hands",1,true))then
 local hE=true
@@ -36539,7 +36596,7 @@ end
 local function Bk(v)
 return _p((v or 0)*100+.5)/100
 end
-local function tR(fA)
+local function tS(fA)
 local iI=0
 for _,w in U(D.hist)do
 local ag,bp,b6,tp,ac=false,0,false,0,{}
@@ -36568,13 +36625,13 @@ function F.Tune()
 if#D.hist<20 then
 return
 end
-local aW,fO=tR(F.DEF),tR(D.cfg)
+local aW,fO=tS(F.DEF),tS(D.cfg)
 local ag,bs=nil,_e(aW+3,fO+1)
 for _,b in U({.4,.85,1.2})do
 for _,s in U({.5,1,1.3})do
 for _,o in U({.34,.42,.52})do
 local c={b=b,s=s,o=o,y=F.DEF.y}
-local v=tR(c)
+local v=tS(c)
 if v>=bs+(ag and .01 or 0)then
 ag,bs=c,v
 end
@@ -36599,7 +36656,7 @@ if c[1]+c[2]>80 then
 c[1],c[2]=c[1]*.5,c[2]*.5
 end
 end
-local function nZ(m,i)
+local function n3(m,i)
 local R=aa.Reader
 for ak in _f(R and R.kinds and R.kinds[m]or{})do
 local r=D.reader[ak]or{0,0}
@@ -36613,8 +36670,8 @@ local p=r.ms[y]
 p.fjudged=true
 aS("t",L.At(p,"t",t),2)
 aS("x",L.At(p,"x",t),2)
-nZ(y,2)
-r8(p,y,t,2,true)
+n3(y,2)
+r9(p,y,t,2,true)
 F.Save()
 end
 function F.Judge(r,x,t)
@@ -36627,9 +36684,9 @@ p.fjudged=true
 local i=DH and 1 or 2
 aS("t",L.At(p,"t",t),i)
 aS("x",L.At(p,"x",t),i)
-nZ(m,i)
+n3(m,i)
 end
-r8(p,m,t,DH and 1 or 2)
+r9(p,m,t,DH and 1 or 2)
 local z=p.feat
 if z and(DH or z.t>0 or z.x>0 or z.b>0 or z.s>0 or z.e>0)then
 w[#w+1]={z.t,z.x,Bk(z.b),Bk(z.s),Bk(z.e),DH and 1 or 0}
@@ -36670,8 +36727,8 @@ return F
 end)()
 ab.Score=(function()
 local S={log={},file="FindTheAnomalyHub/scorecard2.json"}
-local oz={"f","t","x","b","s","i"}
-local eY={f="All together",t="My engine (tuned)",x="Experimental (my original)",b="Blueprint",s="Signals, body check and screenshot",i="Index"}
+local oA={"f","t","x","b","s","i"}
+local eZ={f="All together",t="My engine (tuned)",x="Experimental (my original)",b="Blueprint",s="Signals, body check and screenshot",i="Index"}
 local function kQ()
 return{wagons=0,red=0,orange=0,yellow=0,missed=0,wrong=0,wrongRed=0,clean=0,falseAlarm=0,tOrange=0,nOrange=0,best=0}
 end
@@ -36710,12 +36767,12 @@ X.writefile(self.file,game:GetService("HttpService"):JSONEncode({st=self.st,log=
 end
 end)
 end
-local function nJ(ea,ml)
+local function nK(ea,ml)
 local k=ea..(ml and"_hard"or"_normal")
 S.st[k]=S.st[k]or kQ()
 return S.st[k]
 end
-S.bucket=nJ
+S.bucket=nK
 local function b4(cQ)
 _a(S.log,1,cQ)
 while#S.log>60 do
@@ -36761,14 +36818,14 @@ end
 end
 if m~=x and aM>=2 and not aa.left[m]then
 local at,ad,e=L.First(p,"f",2),L.At(p,"f",t),{}
-for _,k in U(oz)do
+for _,k in U(oA)do
 local v,w=L.At(p,k,t),p.why and p.why[k]
 if k~="f"and v>=1 then
-e[#e+1]=_c("%s%d=%s",k,v,_q(_d(w or"?"),1,60))
+e[#e+1]=_c("%s%d=%s",k,v,_r(_d(w or"?"),1,60))
 end
 end
 local o=aa.Body.Out(m)
-_a(ac,1,_c("#%s %s %s highest %s @%.1f, at the shot %s | said=%s | %s%s | the real one: %s %s [%s]",_d(r.no or"?"),_d(r.event or"Off"),cO(p),({"yellow","orange","red"})[aM],(at or t)-r.t0,({[0]="nothing","yellow","orange","red"})[ad],_q(_d(p.why and p.why.f or"?"),1,80),#e>0 and _h(e," ; ")or"no engine still said it",o and(" | moved: "..o)or"",cO(r.ms[x]),_d(r.case or"?"),d0[1][1]))
+_a(ac,1,_c("#%s %s %s highest %s @%.1f, at the shot %s | said=%s | %s%s | the real one: %s %s [%s]",_d(r.no or"?"),_d(r.event or"Off"),cO(p),({"yellow","orange","red"})[aM],(at or t)-r.t0,({[0]="nothing","yellow","orange","red"})[ad],_r(_d(p.why and p.why.f or"?"),1,80),#e>0 and _h(e," ; ")or"no engine still said it",o and(" | moved: "..o)or"",cO(r.ms[x]),_d(r.case or"?"),d0[1][1]))
 end
 end
 while#ac>24 do
@@ -36826,7 +36883,7 @@ end
 for _,k in U({"t","x","b","s"})do
 local aK=L.At(p,k,t)>=1 and p.why and p.why[k]
 if aK then
-aL(self.clue,(k=="s"and p.photo and"photo"or k).." ".._q(_o(_d(aK),"[%d%.]+","#"),1,60),i)
+aL(self.clue,(k=="s"and p.photo and"photo"or k).." ".._r(_o(_d(aK),"[%d%.]+","#"),1,60),i)
 end
 end
 if i==2 then
@@ -36840,14 +36897,14 @@ end
 end
 end
 function S:Good(k,aK)
-local c=self.clue[k.." ".._q(_o(aK,"[%d%.]+","#"),1,60)]
+local c=self.clue[k.." ".._r(_o(aK,"[%d%.]+","#"),1,60)]
 return c~=nil and(_s(c[1])or 0)>=30 and(_s(c[2])or 1)==0
 end
 function S:Bad(k,aK)
 local ax=_o(_o(aK,"^Suspect %+ ",""),"^Learned · ","")
 local r,w=0,0
 for _,BF in U({"","Learned · ","Suspect + Learned · "})do
-local c=self.clue[k.." ".._q(_o(BF..ax,"[%d%.]+","#"),1,60)]
+local c=self.clue[k.." ".._r(_o(BF..ax,"[%d%.]+","#"),1,60)]
 r,w=r+(c and _s(c[1])or 0),w+(c and _s(c[2])or 0)
 end
 return w>=5 and w>=4*r or w>=3 and r==0
@@ -36873,22 +36930,22 @@ end
 if n("duel_both",1)+n("duel_index",1)+n("duel_exp",1)+n("duel_none",1)>0 then
 aw[#aw+1]=_c("Index against Experimental, same wagons: both caught %d, only Index %d, only Experimental %d, neither %d",n("duel_both",1),n("duel_index",1),n("duel_exp",1),n("duel_none",1))
 end
-local cq,gj={},{}
+local cu,fW={},{}
 for k,c in _f(self.clue)do
 local g,w=_s(c[1])or 0,_s(c[2])or 0
 if w>0 then
-gj[#gj+1]={k,g,w}
+fW[#fW+1]={k,g,w}
 elseif g>=2 then
-cq[#cq+1]={k,g,w}
+cu[#cu+1]={k,g,w}
 end
 end
-_t(gj,function(p,q)
+_t(fW,function(p,q)
 return p[3]-p[2]>q[3]-q[2]or(p[3]-p[2]==q[3]-q[2]and p[1]<q[1])
 end)
-_t(cq,function(p,q)
+_t(cu,function(p,q)
 return p[2]>q[2]or(p[2]==q[2]and p[1]<q[1])
 end)
-for _,hC in U({{"Clues that were wrong (right/wrong): ",gj,24},{"Best clues: ",cq,8}})do
+for _,hC in U({{"Clues that were wrong (right/wrong): ",fW,24},{"Best clues: ",cu,8}})do
 local l={}
 for i=1,_l(hC[3],#hC[2])do
 local e=hC[2][i]
@@ -36933,8 +36990,8 @@ _j(aa.Index.Gap,p and p.why and p.why.x,x:GetAttribute(_3))
 end
 aL(self.solo,"duel_"..((fd.i and fd.x)and"both"or(fd.i and"index")or(fd.x and"exp")or"none"),1)
 end
-for _,ea in U(oz)do
-local B=nJ(ea,r.hard)
+for _,ea in U(oA)do
+local B=nK(ea,r.hard)
 local aN=L.At(p,ea,t)
 local dJ,to=L.Lead(r,ea,t,x)
 B.wagons=B.wagons+1
@@ -36972,8 +37029,8 @@ if r.lostDone or r.x or(r.scored and not r.quiet)then
 return
 end
 r.lostDone,r.scored=true,true
-for _,ea in U(oz)do
-local B,aM=nJ(ea,r.hard),0
+for _,ea in U(oA)do
+local B,aM=nK(ea,r.hard),0
 for _,p in _f(r.ms)do
 aM=_e(aM,ab.Ledger.At(p,ea,at))
 end
@@ -36993,8 +37050,8 @@ return
 end
 r.scored=true
 local L,ad=ab.Ledger,_g()
-for _,ea in U(oz)do
-local B=nJ(ea,r.hard)
+for _,ea in U(oA)do
+local B=nK(ea,r.hard)
 local aM=0
 for _,p in _f(r.ms)do
 aM=_e(aM,L.At(p,ea,ad))
@@ -37011,11 +37068,11 @@ function S:Report()
 local aw={}
 for _,h in U({"_normal","_hard"})do
 local aQ={}
-for _,ea in U(oz)do
+for _,ea in U(oA)do
 local B=self.st[ea..h]
 if B and B.wagons>0 then
 local an=B.red+B.orange+B.yellow+B.missed+B.wrong
-aQ[#aQ+1]=_c("%s: caught %d/%d (red %d, orange %d) · only yellow %d · missed %d · wrong passenger %d (red %d)%s%s",eY[ea],B.red+B.orange,an,B.red,B.orange,B.yellow,B.missed,B.wrong,B.wrongRed,
+aQ[#aQ+1]=_c("%s: caught %d/%d (red %d, orange %d) · only yellow %d · missed %d · wrong passenger %d (red %d)%s%s",eZ[ea],B.red+B.orange,an,B.red,B.orange,B.yellow,B.missed,B.wrong,B.wrongRed,
 B.nOrange>0 and _c(" · %.1fs to spot it",B.tOrange/B.nOrange)or"",(B.clean+B.falseAlarm)>0 and _c(" · quiet in %d of %d wagons passed without a shot",B.clean,B.clean+B.falseAlarm)or"")
 end
 end
@@ -37139,8 +37196,8 @@ local d5,ad=S.Left(),_g()
 if not iT and(not d5 or d5<=0 or ad-(aa.watchAt or-99)<(aa.ShotEarly.On and .3 or 2))then
 return
 end
-local nq=y6()and d5~=nil and d5>0 and d5<=S.sec+1
-if not nq and not aa.ShotEarly.On then
+local nr=y6()and d5~=nil and d5>0 and d5<=S.sec+1
+if not nr and not aa.ShotEarly.On then
 return
 end
 if aa.attr("Reloading")or aa.attr("ScannerOut")or aa.attr("BrakeDown")or aa.attr("BrakeCam")or aa.attr("FightCam")or aa.attr("Down")or ad-S.at<1.5 then
@@ -37152,11 +37209,11 @@ return
 end
 local aM,ac=S.Pick()
 local cy=aM~=nil and aM.red and aa.ShotEarly.On
-if not aM or not(nq or cy)then
+if not aM or not(nr or cy)then
 return
 end
 local o,d=S.Clear(aM.m)
-if not o and nq and d5<=S.sec and not aM.red then
+if not o and nr and d5<=S.sec and not aM.red then
 for _,q in U(ac)do
 o,d=S.Clear(q.m)
 if o then
@@ -37167,7 +37224,7 @@ end
 end
 if not o then
 local h,r=aM.m:FindFirstChild(_0),aa.root()
-if nq and h and r and aM.t>0 then
+if nr and h and r and aM.t>0 then
 aa.walk(_x(h.Position.X,r.Position.Y,_s(aa.attr("LaneZ"))or r.Position.Z))
 end
 return
@@ -37204,7 +37261,7 @@ end))
 return S
 end)()
 aa.Pinger=(function()
-local P={On=X.saved.autoPing==true,done=_r({},{__mode="k"}),since=_r({},{__mode="k"}),at=-9,fails=0,form=_s(X.saved.pingForm),n=0}
+local P={On=X.saved.autoPing==true,done=_q({},{__mode="k"}),since=_q({},{__mode="k"}),at=-9,fails=0,form=_s(X.saved.pingForm),n=0}
 local function a0(m)
 return m:FindFirstChild(_0)or m:FindFirstChild(_W)
 end
@@ -37462,8 +37519,8 @@ end
 end
 end
 function A.Fight(ad)
-local au,at,o0=A.Prompt()
-if o0 and not A.looked and ab.Film and ab.Film.Look then
+local au,at,o1=A.Prompt()
+if o1 and not A.looked and ab.Film and ab.Film.Look then
 A.looked=true
 _j(ab.Film.Look,"ambush")
 end
@@ -37488,13 +37545,13 @@ _j(function()
 db=Enum.KeyCode[_P(au)]
 end)
 if(x5()or not db)and at and at:IsA("GuiObject")then
-local p,z,rV=at.AbsolutePosition,at.AbsoluteSize,_I(0,0)
+local p,z,rW=at.AbsolutePosition,at.AbsoluteSize,_I(0,0)
 _j(function()
-if not o0.IgnoreGuiInset then
-rV=game:GetService("GuiService"):GetGuiInset()
+if not o1.IgnoreGuiInset then
+rW=game:GetService("GuiService"):GetGuiInset()
 end
 end)
-A.Tap(p.X+z.X/2+rV.X,p.Y+z.Y/2+rV.Y)
+A.Tap(p.X+z.X/2+rW.X,p.Y+z.Y/2+rW.Y)
 end
 if v and db then
 _j(function()
@@ -37582,7 +37639,7 @@ local B={dir="FindTheAnomalyHub/wagons",stamp=os.date("%Y%m%d_%H%M%S"),part=1,si
 B.digestFile="FindTheAnomalyHub/digest.txt"
 local function aA(v,n)
 local s=_o(_d(v),"[%c|]"," ")
-return#s>(n or 160)and(_q(s,1,(n or 160)-3).."...")or s
+return#s>(n or 160)and(_r(s,1,(n or 160)-3).."...")or s
 end
 local function dg(de)
 for _,pl in U(cm:GetPlayers())do
@@ -37597,7 +37654,7 @@ end
 function B.File()
 return _c("%s/%s_%02d.txt",B.dir,B.stamp,B.part)
 end
-local function tJ()
+local function tK()
 if X.makefolder and X.isfolder then
 for _,f in U({_1,B.dir})do
 if not X.isfolder(f)then
@@ -37606,14 +37663,14 @@ end
 end
 end
 end
-local function ud(jy,ax,kL)
+local function ue(jy,ax,kL)
 if not X.writefile then
 return false
 end
-local ok,tP=_j(function()
+local ok,tQ=_j(function()
 return X.isfile~=nil and X.isfile(jy)
 end)
-if ok and tP then
+if ok and tQ then
 if X.appendfile and not B.noAppend then
 if _j(X.appendfile,jy,ax)then
 return true
@@ -37621,11 +37678,11 @@ end
 B.noAppend=true
 end
 if not kL then
-local Fu,e2=_j(X.readfile,jy)
-if not Fu or _z(e2)~=_Z then
+local Fu,e3=_j(X.readfile,jy)
+if not Fu or _z(e3)~=_Z then
 return false
 end
-kL=e2..ax
+kL=e3..ax
 end
 end
 return _j(X.writefile,jy,kL or ax)
@@ -37638,12 +37695,12 @@ ax=dg(ax).."\n"
 if B.size>0 and B.size+#ax>B.PART then
 B.part,B.size=B.part+1,0
 end
-_j(tJ)
+_j(tK)
 if B.size==0 then
-ud(B.dir.."/index.txt",_c("%s_%02d.txt\n",B.stamp,B.part))
+ue(B.dir.."/index.txt",_c("%s_%02d.txt\n",B.stamp,B.part))
 end
 B.size=B.size+#ax
-ud(B.File(),ax)
+ue(B.File(),ax)
 end
 function B.Event(ax)
 local r=ab.Ledger and ab.Ledger.cur
@@ -37662,7 +37719,7 @@ end
 local function yp(v)
 return _c("%.3g",v)
 end
-local function tD(t,DG,KL)
+local function tE(t,DG,KL)
 local aw,bo={},0
 for _,v in U(t)do
 bo=bo+#v+1
@@ -37701,7 +37758,7 @@ local function yW(c)
 return _c("%02x%02x%02x",_p(c.R*255+.5),_p(c.G*255+.5),_p(c.B*255+.5))
 end
 local function yl(m)
-local aw,o2={},{}
+local aw,o3={},{}
 for _,d in U(m:GetDescendants())do
 local ok,v=_j(function()
 if _b(d.Name,"FTAHub",1,true)or d:IsA("Highlight")then
@@ -37742,13 +37799,13 @@ local bD,u=d.Name,d.Parent
 while u and u~=m do
 bD,u=u.Name.."/"..bD,u.Parent
 end
-o2[bD]=(o2[bD]or 0)+1
-aw[o2[bD]>1 and(bD.."#"..o2[bD])or bD]=v
+o3[bD]=(o3[bD]or 0)+1
+aw[o3[bD]>1 and(bD.."#"..o3[bD])or bD]=v
 end
 end
 return aw
 end
-B.PartsOf,B.Scrub,B.Append=yl,dg,ud
+B.PartsOf,B.Scrub,B.Append=yl,dg,ue
 function B.Parts(r)
 if r.n<1 or not(ab.WagonRec and ab.WagonRec.on)then
 return
@@ -37784,7 +37841,7 @@ end
 end
 end
 end
-local function zM(r,m,p,t0,f9)
+local function zM(r,m,p,t0,ga)
 local L=ab.Ledger
 local t=r.tShot or _g()
 local Bm=p.truth or"?"
@@ -37807,7 +37864,7 @@ local bU={}
 if BP and BP.Clues then
 local cl,s=BP.Clues(m)
 if#cl>0 then
-aw[#aw+1]=" bp: "..tD(cl)
+aw[#aw+1]=" bp: "..tE(cl)
 for _,c in U(cl)do
 bU[#bU+1]="bp "..(_i(c,"^(.-):[^:]*$")or c)
 end
@@ -37827,7 +37884,7 @@ end
 for i,hC in U({dv,ch,at})do
 if#hC>0 then
 _t(hC)
-aw[#aw+1]=({" dv: "," ch: "," grip: "})[i]..tD(hC)
+aw[#aw+1]=({" dv: "," ch: "," grip: "})[i]..tE(hC)
 end
 end
 aw[#aw+1]=_c(" play: %s x%s",_d(s.inm),s.spd and yp(s.spd)or"?")
@@ -37843,19 +37900,19 @@ bU[#bU+1]="part ".._o(k,"=.*$","")
 end
 end
 _t(od)
-aw[#aw+1]=" odd: "..tD(od," ; ",2200)
+aw[#aw+1]=" odd: "..tE(od," ; ",2200)
 end
 if s then
-local uP,sg=G.keysOf(s),{}
+local uQ,sg=G.keysOf(s),{}
 for k,e in _f(s.keys)do
-sg[#sg+1]=_c("%s @%.1f%s%s",k,e.t0-t0,e.n>1 and(" x"..e.n)or"",(uP[k]or 1)>1 and(" shared"..uP[k])or" ONLY")
-if(uP[k]or 1)==1 then
+sg[#sg+1]=_c("%s @%.1f%s%s",k,e.t0-t0,e.n>1 and(" x"..e.n)or"",(uQ[k]or 1)>1 and(" shared"..uQ[k])or" ONLY")
+if(uQ[k]or 1)==1 then
 bU[#bU+1]="sg "..k
 end
 end
 if#sg>0 then
 _t(sg)
-aw[#aw+1]=" sg: "..tD(sg," ; ",2600)
+aw[#aw+1]=" sg: "..tE(sg," ; ",2600)
 end
 end
 for AG,st in _f({core=C and(C.sus[m]or C.gone[m]),exp=E and(E.sus[m]or E.gone[m])})do
@@ -37868,18 +37925,18 @@ end
 end
 if#rk>0 then
 _t(rk)
-aw[#aw+1]=" "..AG..": "..tD(rk)
+aw[#aw+1]=" "..AG..": "..tE(rk)
 end
 if AG=="core"then
 for f,v in _f(st.f or{})do
 local kv=f.."="..yp(v[2])..(v[1]~=v[2]and(".."..yp(v[1]))or"")
-if not f9[kv]then
+if not ga[kv]then
 fk[#fk+1]=kv
 end
 end
 if#fk>0 then
 _t(fk)
-aw[#aw+1]=" m: "..tD(fk," ",2600)
+aw[#aw+1]=" m: "..tE(fk," ",2600)
 end
 end
 end
@@ -37915,7 +37972,7 @@ return x
 end
 return a.p.name<b.p.name
 end)
-local f9,cn,C={},{},ab.Core
+local ga,cn,C={},{},ab.Core
 for _,o in U(cW)do
 local st=C and(C.sus[o.m]or C.gone[o.m])
 for f,v in _f(st and st.f or{})do
@@ -37926,16 +37983,16 @@ end
 local cl={}
 for t,c in _f(cn)do
 if c>=3 and c>=.6*r.n then
-f9[t]=c
+ga[t]=c
 cl[#cl+1]=t
 end
 end
 if#cl>0 then
 _t(cl)
-aG[#aG+1]="C|"..tD(cl," ",6000)
+aG[#aG+1]="C|"..tE(cl," ",6000)
 end
 for i,o in U(cW)do
-local ok,ji,bU,lX=_j(zM,r,o.m,o.p,t0,f9)
+local ok,ji,bU,lX=_j(zM,r,o.m,o.p,t0,ga)
 aG[#aG+1]=ok and ji or("P|"..o.p.name.."|error ".._d(ji))
 if ok and(o.m==r.x or r.wrong[o.m])then
 if o.p.mute then
@@ -37975,10 +38032,10 @@ end
 _j(B.Brief,Hg,r,o.p,_c("%s shot@%s by %s n%d",_d(lX),r.tShot and _c("%.1f",r.tShot-t0)or"?",_d(o.p.how or r.how or"?")=="you"and"you"or aA(_d(o.p.how or r.how or"?"),10),r.n),bU,o.m==r.x and bX or"",_h(fQ," ; "))
 end
 if ok and i==1 and r.x then
-local d=_c("%d|%s|%s|%s|%s/%s|%s|%s|%s",B.n,_d(c7.mode or"?"),_d(r.event or"Off"),_d(r.result or"none"),aA(o.p.idle,20),aA(o.p.anim,24),bX,lX,tD(bU,", ",420))
+local d=_c("%d|%s|%s|%s|%s/%s|%s|%s|%s",B.n,_d(c7.mode or"?"),_d(r.event or"Off"),_d(r.result or"none"),aA(o.p.idle,20),aA(o.p.anim,24),bX,lX,tE(bU,", ",420))
 _a(B.digest,d)
-_j(tJ)
-ud(B.digestFile,dg(d).."\n")
+_j(tK)
+ue(B.digestFile,dg(d).."\n")
 end
 end
 if r.log and#r.log>0 then
@@ -37997,9 +38054,9 @@ X.writefile("FindTheAnomalyHub/brief.txt","")
 end
 end
 function B.Brief(mk,r,p,lX,bU,bX,fQ)
-local e=_c("%s #%s %s/%s %s/%s %s%s | %s",mk,_d(r.no or"?"),_d(c7.mode or"?"),_d(r.event or"Off"),aA(p.idle,14),aA(_o(_d(p.anim),"Idle_",""),14),bX~=""and(bX.." ")or"",lX,tD(bU,", ",mk=="OK"and 90 or 260))
+local e=_c("%s #%s %s/%s %s/%s %s%s | %s",mk,_d(r.no or"?"),_d(c7.mode or"?"),_d(r.event or"Off"),aA(p.idle,14),aA(_o(_d(p.anim),"Idle_",""),14),bX~=""and(bX.." ")or"",lX,tE(bU,", ",mk=="OK"and 90 or 260))
 if fQ and fQ~=""then
-e=e.." | ".._q(fQ,1,mk=="OK"and 260 or 620)
+e=e.." | ".._r(fQ,1,mk=="OK"and 260 or 620)
 end
 e=e.." ["..d0[1][1].."]"
 B.brief=B.brief or{}
@@ -38015,7 +38072,7 @@ while#B.brief>60 do
 _u(B.brief,1)
 end
 _j(function()
-tJ()
+tK()
 X.writefile("FindTheAnomalyHub/brief.txt",_h(B.brief,"\n"))
 end)
 end
@@ -38029,12 +38086,12 @@ end
 end
 end)
 local BP=aa.Blueprint
-local aw={d0[1][1].." short report","FILMS: "..ab.Film.Status(),_q(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._q(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._q(_o(aa.Photo.Report(),"\n"," "),1,260)}
+local aw={d0[1][1].." short report","FILMS: "..ab.Film.Status(),_r(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._r(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._r(_o(aa.Photo.Report(),"\n"," "),1,260)}
 local bo=#_h(aw,"\n")
 for K2=1,2 do
 for i=#B.brief,1,-1 do
 local l=B.brief[i]
-if(_q(l,1,2)=="OK")==(K2==2)and bo+#l+1<=22000 then
+if(_r(l,1,2)=="OK")==(K2==2)and bo+#l+1<=22000 then
 aw[#aw+1],bo=l,bo+#l+1
 end
 end
@@ -38147,7 +38204,7 @@ for i=1,N do
 h[i],s[i],ix[i]=0,0,0
 end
 local mc,w,pr,ak=1,nil,2048,0
-local q1,bo,aC,eb,hb,fF,cy={},0,{},0,0,nil,{}
+local q2,bo,aC,eb,hb,fF,cy={},0,{},0,0,nil,{}
 for i=0,40 do
 cy[i]=49152
 end
@@ -38168,23 +38225,23 @@ if not w then
 w={14000,14000,16000,16000,20000,16000,8000,16000}
 W[ak*256+mc]=w
 end
-local qq=0
+local qr=0
 for i=1,N-1 do
 local k=(h[i]+mc*37*i)%M8
 ix[i]=k
 local v=t[k]
 local q=v and ST[fg((v%65536)/16)]or 0
 s[i]=q
-qq=qq+q*w[i]
+qr=qr+q*w[i]
 end
 s[N]=0
 if fF then
 local q=ST[fg(cy[hb]/16)]
 s[N]=fF[mc]==1 and q or fF[mc]==0 and-q or 0
-qq=qq+s[N]*w[N]
+qr=qr+s[N]*w[N]
 end
-qq=fg(qq/65536)
-pr=SQ[qq>2047 and 2047 or qq<-2047 and-2047 or qq]
+qr=fg(qr/65536)
+pr=SQ[qr>2047 and 2047 or qr<-2047 and-2047 or qr]
 return pr<1 and 1 or pr>4094 and 4094 or pr
 end
 function M.up(DJ)
@@ -38226,8 +38283,8 @@ end
 c6,c5,c4,c3,c2,c1=c5,c4,c3,c2,c1,c
 mc=1
 bo=bo+1
-q1[bo]=c
-if eb>0 and q1[eb]==c then
+q2[bo]=c
+if eb>0 and q2[eb]==c then
 eb,hb=eb+1,hb<40 and hb+1 or 40
 else
 eb,hb=0,0
@@ -38235,7 +38292,7 @@ end
 local au=((((c1*263+c2)*263+c3)*263+c4)%1000003*263+c5)%1000003
 if eb==0 and aC[au]then
 eb,hb=aC[au],0
-while hb<40 and q1[eb-1-hb]==q1[bo-hb]and eb-1-hb>0 do
+while hb<40 and q2[eb-1-hb]==q2[bo-hb]and eb-1-hb>0 do
 hb=hb+1
 end
 if hb<5 then
@@ -38243,7 +38300,7 @@ eb,hb=0,0
 end
 end
 aC[au]=bo+1
-fF=eb>0 and Ga[q1[eb]]or nil
+fF=eb>0 and Ga[q2[eb]]or nil
 Ct()
 end
 return M
@@ -38310,7 +38367,7 @@ return Z
 end)()
 ab.Film=(function()
 local hB=game:GetService("HttpService")
-local K={On=X.saved.filmOn~=false,st=_r({},{__mode="k"}),dir="FindTheAnomalyHub/film",tail={},rate=1/30,cost=0,saved=0,bad=0,PART=300000,KEEP={bad=12,ok=8}}
+local K={On=X.saved.filmOn~=false,st=_q({},{__mode="k"}),dir="FindTheAnomalyHub/film",tail={},rate=1/30,cost=0,saved=0,bad=0,PART=300000,KEEP={bad=12,ok=8}}
 local xT={{_U},{"LowerTorso",_U},{_W,"LowerTorso"},{_0,_W},{"LeftUpperArm",_W},{"LeftLowerArm","LeftUpperArm"},{"LeftHand","LeftLowerArm"},{"RightUpperArm",_W},{"RightLowerArm","RightUpperArm"},{"RightHand","RightLowerArm"},{"LeftUpperLeg","LowerTorso"},{"LeftLowerLeg","LeftUpperLeg"},{"LeftFoot","LeftLowerLeg"},{"RightUpperLeg","LowerTorso"},{"RightLowerLeg","RightUpperLeg"},{"RightFoot","RightLowerLeg"}}
 local eH={}
 for _,j in U(xT)do
@@ -38330,7 +38387,7 @@ v=_B(_p(v+.5),0,Mb-1)
 return In[_p(v/AT)]..In[v%AT]
 end
 local function aA(v,n)
-return _q((_o(_d(v),"[%c|~]"," ")),1,n or 60)
+return _r((_o(_d(v),"[%c|~]"," ")),1,n or 60)
 end
 local function bW(s,ax)
 if#s.ev<220 then
@@ -38361,7 +38418,7 @@ local function HC(s,c,ad,cf)
 local x,y,z=cf:ToEulerAnglesXYZ()
 local p=cf.Position
 local v={ad,_C(x),_C(y),_C(z),p.X,p.Y,p.Z}
-local e2=c.last
+local e3=c.last
 c.last=v
 if not c.from then
 c.from,c.buf=v,{}
@@ -38370,17 +38427,17 @@ return
 end
 local xd=false
 for i=2,4 do
-xd=xd or _k(v[i]-e2[i])>90
+xd=xd or _k(v[i]-e3[i])>90
 end
 if xd then
-if e2~=c.from then
-I0(s,c,e2)
+if e3~=c.from then
+I0(s,c,e3)
 end
 I0(s,c,v)
 c.from,c.buf=v,{}
 elseif not dT(c,c.from,v)then
-I0(s,c,e2)
-c.from,c.buf=e2,{}
+I0(s,c,e3)
+c.from,c.buf=e3,{}
 elseif#c.buf>=12 then
 _u(c.buf,ad%2<1 and 2 or 5)
 end
@@ -38399,7 +38456,7 @@ for _,d in U(m:GetDescendants())do
 if#s.ch>=28 then
 break
 end
-if d:IsA(_T)and not s.has[d]and not(d.Parent==m and eH[d.Name])and _q(d.Name,1,3)~="FTA"then
+if d:IsA(_T)and not s.has[d]and not(d.Parent==m and eH[d.Name])and _r(d.Name,1,3)~="FTA"then
 local up=d.Parent
 while up and up~=m and not(up:IsA(_Y)or up:IsA("Accessory"))do
 up=up.Parent
@@ -38431,7 +38488,7 @@ end
 end
 end
 local function J0(m,ad)
-local s={t0=ad,ch={},has=_r({},{__mode="k"}),keys={},n=0,ev={},cons={},props={},sizes={},look=0,snap={}}
+local s={t0=ad,ch={},has=_q({},{__mode="k"}),keys={},n=0,ev={},cons={},props={},sizes={},look=0,snap={}}
 for i in U(xT)do
 s.ch[i]={id=i}
 end
@@ -38444,7 +38501,7 @@ end
 end)
 end
 _j(on,m.DescendantAdded,function(d)
-if not d:IsA("Highlight")and _q(d.Name,1,3)~="FTA"then
+if not d:IsA("Highlight")and _r(d.Name,1,3)~="FTA"then
 s.dirty=true
 bW(s,"+"..d.ClassName.."~"..aA(d.Name).."~"..aA(d.Parent and d.Parent.Name or"")..(d:IsA("Decal")and"~"..aA(d.Texture)or d:IsA("Sound")and"~"..aA(d.SoundId)or""))
 if d:IsA("Sound")then
@@ -38455,7 +38512,7 @@ end
 end
 end)
 _j(on,m.DescendantRemoving,function(d)
-if not d:IsA("Highlight")and _q(d.Name,1,3)~="FTA"and m.Parent then
+if not d:IsA("Highlight")and _r(d.Name,1,3)~="FTA"and m.Parent then
 bW(s,"-"..d.ClassName.."~"..aA(d.Name).."~"..aA(d.Parent and d.Parent.Name or""))
 end
 end)
@@ -38502,7 +38559,7 @@ end
 K.st[m]=m.Parent and{done=true}or nil
 end
 local function EP(s,m)
-local function nX(au,v)
+local function nY(au,v)
 if s.snap[au]~=v then
 if s.snap[au]~=nil or au=="refl"then
 bW(s,"="..au.."~"..(s.snap[au]or"")..">"..v)
@@ -38521,13 +38578,13 @@ end
 if d:IsA(_T)then
 n=n+1
 local z,k=d.Size,d.Color
-nX(bq,_c("%.2f,%.2f,%.2f,%02x%02x%02x,%.2f",z.X,z.Y,z.Z,_p(k.R*255),_p(k.G*255),_p(k.B*255),d.Transparency))
+nY(bq,_c("%.2f,%.2f,%.2f,%02x%02x%02x,%.2f",z.X,z.Y,z.Z,_p(k.R*255),_p(k.G*255),_p(k.B*255),d.Transparency))
 elseif d:IsA("Decal")then
-nX(bq,aA(d.Texture)..","..d.Face.Name..",".._c("%.2f",d.Transparency))
+nY(bq,aA(d.Texture)..","..d.Face.Name..",".._c("%.2f",d.Transparency))
 elseif d:IsA(_4)then
-nX(bq,_c("%.2f,%.2f,%.2f",d.Scale.X,d.Scale.Y,d.Scale.Z))
+nY(bq,_c("%.2f,%.2f,%.2f",d.Scale.X,d.Scale.Y,d.Scale.Z))
 elseif d:IsA("TextLabel")then
-nX(bq,aA(d.Text,80))
+nY(bq,aA(d.Text,80))
 end
 end
 end
@@ -38538,9 +38595,9 @@ local bq=m:FindFirstChild(_U)
 if h and b and r and bq then
 local x,y=r.CFrame:ToObjectSpace(h.CFrame):ToEulerAnglesXYZ()
 local u,w=bq.CFrame:ToObjectSpace(b.CFrame):ToEulerAnglesXYZ()
-nX("refl",_c("%d,%d",_p(_C(x-u)/8+.5)*8,_p(_C(y-w)/8+.5)*8))
+nY("refl",_c("%d,%d",_p(_C(x-u)/8+.5)*8,_p(_C(y-w)/8+.5)*8))
 else
-nX("refl",c and"part"or"none")
+nY("refl",c and"part"or"none")
 end
 end
 local function lj(t)
@@ -38591,7 +38648,7 @@ end
 if#ac==0 then
 return
 end
-local be=_x(lj(dx),lj(dy),lj(dz))
+local a8=_x(lj(dx),lj(dy),lj(dz))
 K.turn=(K.turn or 0)+1
 for i,q in U(ac)do
 local s,m,bF=q[1],q[2],q[3]
@@ -38615,7 +38672,7 @@ end
 for n,c in U(s.ch)do
 local j=xT[n]
 if n==1 then
-HC(s,c,ad,bF.CFrame-be)
+HC(s,c,ad,bF.CFrame-a8)
 elseif j then
 local a,b=m:FindFirstChild(j[2]),m:FindFirstChild(j[1])
 if a and b then
@@ -38630,7 +38687,7 @@ end
 local bj=_v.CurrentCamera
 if bj and ad-(K.camAt or 0)>.1 then
 K.camAt=ad
-local p,l=bj.CFrame.Position-be,bj.CFrame.LookVector
+local p,l=bj.CFrame.Position-a8,bj.CFrame.LookVector
 local o=K.cam
 if not o or(o[1]-p).Magnitude>.3 or o[2]:Dot(l)<.9995 then
 K.cam={p,l}
@@ -38670,7 +38727,7 @@ for _,p in U(game:GetService("Players"):GetPlayers())do
 for _,w in U({p.Name,p.DisplayName})do
 if _z(w)==_Z and#w>2 then
 local a,b=_b(v,w,1,true)
-v=a and _q(v,1,a-1).."<player>".._q(v,b+1)or v
+v=a and _r(v,1,a-1).."<player>".._r(v,b+1)or v
 end
 end
 end
@@ -38678,7 +38735,7 @@ K.tail[#K.tail+1]={_g(),"w~"..aA(id,50).."~"..aA(v,50)}
 end
 function K.Pack(r,dQ)
 local L,B=ab.Ledger,ab.Box
-local cW,T0,gj={},_A,false
+local cW,T0,fW={},_A,false
 for m,p in _f(r.ms)do
 local s=K.st[m]
 if s and s.n>0 then
@@ -38696,27 +38753,27 @@ end)
 local Gt=r.tShot or r.doneAt or _g()
 for m,p in _f(r.ms)do
 local f=L.At(p,"f",Gt)
-gj=gj or(m==r.x and f<1)or(m~=r.x and f>=1)or r.wrong[m]~=nil
+fW=fW or(m==r.x and f<1)or(m~=r.x and f>=1)or r.wrong[m]~=nil
 end
-gj=gj or(r.x==nil and r.result~=nil and r.result~="none")
-local aw={_c("#W|3|%s|%s|%s|%s|%s|n=%d|fps=%.0f|shot=%s|end=%s|%s|by=%s",_d(r.no or"?"),aA(r.event or"Off"),aA(c7.mode or aa.attr("Difficulty")or"?"),aA(r.result or"none"),d0[1][1],#cW,(K.sum or 0)>0 and K.frames/K.sum or 0,r.tShot and _c("%.2f",r.tShot-T0)or"?",_c("%.2f",Gt-T0),gj and"bad"or"ok",aA(r.how or"?"))}
-local pX,kM={},{}
+fW=fW or(r.x==nil and r.result~=nil and r.result~="none")
+local aw={_c("#W|3|%s|%s|%s|%s|%s|n=%d|fps=%.0f|shot=%s|end=%s|%s|by=%s",_d(r.no or"?"),aA(r.event or"Off"),aA(c7.mode or aa.attr("Difficulty")or"?"),aA(r.result or"none"),d0[1][1],#cW,(K.sum or 0)>0 and K.frames/K.sum or 0,r.tShot and _c("%.2f",r.tShot-T0)or"?",_c("%.2f",Gt-T0),fW and"bad"or"ok",aA(r.how or"?"))}
+local pY,kM={},{}
 for _,o in U(cW)do
 local ok,l=_j(B.PartsOf,o[1])
-pX[o]=o[1].Parent and ok and l or{}
-for k,v in _f(pX[o])do
+pY[o]=o[1].Parent and ok and l or{}
+for k,v in _f(pY[o])do
 local x=k.."="..v
 kM[x]=(kM[x]or 0)+1
 end
 end
-local f9,d9={},{}
+local ga,d9={},{}
 for x,c in _f(kM)do
 if c>#cW/2 then
-f9[#f9+1],d9[x]=aA(x,200),true
+ga[#ga+1],d9[x]=aA(x,200),true
 end
 end
-_t(f9)
-kG(aw,"C|",f9,"~")
+_t(ga)
+kG(aw,"C|",ga,"~")
 if dQ then
 dQ()
 end
@@ -38725,7 +38782,7 @@ local m,p,s=o[1],o[2],o[3]
 local tr=p.truth=="A"and"A"or r.wrong[m]and"W"or p.truth or"?"
 aw[#aw+1]=_c("P|%d|%s|%s|%s|%.2f|%.2f|%s",i,tr,aA(s.idle),aA(s.anim),s.t0-T0,p.deadAt and p.deadAt-T0 or-1,s.full and"cut"or"")
 local bq,Es,aN={},{},{}
-for k,v in _f(pX[o])do
+for k,v in _f(pY[o])do
 local x=k.."="..v
 aN[x]=true
 if not d9[x]then
@@ -38783,11 +38840,11 @@ end
 kG(aw,"R|",rl,"|")
 aw[#aw+1]="#E"
 for i,l in U(aw)do
-if _q(l,1,2)~="K|"then
+if _r(l,1,2)~="K|"then
 aw[i]=B.Scrub(l)
 end
 end
-return _h(aw,"\n").."\n",gj
+return _h(aw,"\n").."\n",fW
 end
 local b7
 local function Cl()
@@ -38811,7 +38868,7 @@ return
 end
 r.filmed=true
 _L(function()
-local ok,ax,gj=_j(K.Pack,r,function()
+local ok,ax,fW=_j(K.Pack,r,function()
 _S()
 end)
 for m in _f(r.ms)do
@@ -38827,13 +38884,13 @@ end
 if not ax then
 return
 end
-local w,ak=Cl(),gj and"bad"or"ok"
-local bo=gj and"sb"or"so"
-local qY=w[bo]==0
+local w,ak=Cl(),fW and"bad"or"ok"
+local bo=fW and"sb"or"so"
+local qZ=w[bo]==0
 if w[bo]>0 and w[bo]+#ax>K.PART then
-w[ak],w[bo],qY=w[ak]%K.KEEP[ak]+1,0,true
+w[ak],w[bo],qZ=w[ak]%K.KEEP[ak]+1,0,true
 end
-w[bo],w.n,w.nb=w[bo]+#ax,w.n+1,w.nb+(gj and 1 or 0)
+w[bo],w.n,w.nb=w[bo]+#ax,w.n+1,w.nb+(fW and 1 or 0)
 K.saved,K.bad=w.n,w.nb
 _j(function()
 if X.makefolder and X.isfolder and not X.isfolder(K.dir)then
@@ -38842,7 +38899,7 @@ X.makefolder(_1)
 end
 X.makefolder(K.dir)
 end
-if qY then
+if qZ then
 X.writefile(K.File(ak,w[ak]),ax)
 else
 ab.Box.Append(K.File(ak,w[ak]),ax)
@@ -38866,7 +38923,7 @@ return
 end
 local aw,pg={},af:FindFirstChildOfClass("PlayerGui")
 for _,g in U(pg and pg:GetChildren()or{})do
-if g:IsA("ScreenGui")and g.Enabled and _q(g.Name,1,3)~="FTA"then
+if g:IsA("ScreenGui")and g.Enabled and _r(g.Name,1,3)~="FTA"then
 local n=0
 for _,d in U(g:GetDescendants())do
 if d:IsA("GuiObject")and d.Visible and n<24 and#aw<120 then
@@ -38922,7 +38979,7 @@ local IX={}
 for i=0,AT-1 do
 IX[string.byte(In[i])]=i
 end
-local function oL(v)
+local function oM(v)
 local z=v>=0 and v*2 or-v*2-1
 if z<76 then
 return z==57 and"!"or string.char(35+z)
@@ -38935,7 +38992,7 @@ return"~"..z..";"
 end
 local function bU(k)
 local at,i,n,HQ={},1,#k,string.byte
-local function q2()
+local function q3()
 local v=IX[HQ(k,i)]*AT+IX[HQ(k,i+1)]
 i=i+2
 return v
@@ -38943,16 +39000,16 @@ end
 while i<=n do
 local id=IX[HQ(k,i)]
 i=i+1
-local v={q2()}
+local v={q3()}
 for q=2,4 do
-v[q]=_p((q2()-3700)/5+.5)
+v[q]=_p((q3()-3700)/5+.5)
 end
 if id==1 then
 local a,b,x,y,z=_b(k,"^%(([^,]+),([^,]+),([^)]+)%)",i)
 v[5],v[6],v[7],i=_p(x*100+.5),_p(y*100+.5),_p(z*100+.5),(b or a)+1
 else
 for q=5,7 do
-v[q]=_p((q2()-4050)/4+.5)
+v[q]=_p((q3()-4050)/4+.5)
 end
 end
 at[id]=at[id]or{{0,0,0,0,0,0,0}}
@@ -38965,7 +39022,7 @@ if l then
 local t={}
 for q=2,#l do
 for w=1,7 do
-t[#t+1]=oL(l[q][w]-l[q-1][w])
+t[#t+1]=oM(l[q][w]-l[q-1][w])
 end
 end
 aw[#aw+1]="J|"..id.."|".._h(t)
@@ -38987,7 +39044,7 @@ for e in _F(l,"[^|]+")do
 local t,x=_i(e,"^(%-?[%d.]+) (.*)$")
 local bq=x and(_i(x,"^(=.-)~")or _i(x,"^([%+%-]%a+~[^~]*)"))
 local go=true
-if ak=="G"and x and _q(x,1,2)=="c~"then
+if ak=="G"and x and _r(x,1,2)=="c~"then
 go=_s(t)-bj>=.25
 bj=go and _s(t)or bj
 elseif bq and bq~="=refl"then
@@ -39010,7 +39067,7 @@ IK()
 end
 if k then
 ak=k
-fy[#fy+1]=_q(l,3)
+fy[#fy+1]=_r(l,3)
 else
 aw[#aw+1]=l
 end
@@ -39022,7 +39079,7 @@ local Kw={["#W"]=true,["P|"]=true,["H|"]=true,["Y|"]=true,["R|"]=true,["#E"]=tru
 function K.Brief(ax)
 local aw={}
 for l in _F(ax,"[^\n]+")do
-if Kw[_q(l,1,2)]then
+if Kw[_r(l,1,2)]then
 aw[#aw+1]=l
 end
 end
@@ -39036,7 +39093,7 @@ return nil,0
 end
 local E,hb,cV,aS,kL=ab.Zip.Encoder(),0,0,0,0
 local l6=(K.LINES-4)*K.WIDE/5*4-8
-local tick,cq=_g(),nil
+local tick,cu=_g(),nil
 local function b4(t)
 for i=1,#t do
 local c=string.byte(t,i)
@@ -39053,7 +39110,7 @@ return false
 end
 end
 hb=hb+#t
-cq={E.n+8,hb,cV}
+cu={E.n+8,hb,cV}
 return true
 end
 b4(K.Info())
@@ -39077,19 +39134,19 @@ aS,kL=aS+1,kL+(dU and 1 or 0)
 end
 end
 E.close()
-for i=cq[1]+1,#E.out do
+for i=cu[1]+1,#E.out do
 E.out[i]=nil
 end
 local aG=ab.Zip.Text(E.out,K.WIDE)
-_a(aG,1,_c("FTAFILM2 %d %d %d %d",aS,cq[2],cq[3],#aG))
+_a(aG,1,_c("FTAFILM2 %d %d %d %d",aS,cu[2],cu[3],#aG))
 aG[#aG+1]="FTAEND"
 return _h(aG,"\n"),aS,#aG,n
 end
 function K.Collect(KL)
 local w,aw,bo,n=Cl(),{},0,0
 for _,ak in U({"bad","ok"})do
-for oH=0,K.KEEP[ak]-1 do
-local i=(w[ak]-1-oH)%K.KEEP[ak]+1
+for oI=0,K.KEEP[ak]-1 do
+local i=(w[ak]-1-oI)%K.KEEP[ak]+1
 local ok,ax=_j(X.readfile,K.File(ak,i))
 if ok and _z(ax)==_Z and bo<KL then
 local ac={}
@@ -39122,8 +39179,8 @@ end))
 return K
 end)()
 aa.Turn=(function()
-local V={On=X.saved.turnUse==true,at=-99,touch=-99,n=0,faced=_r({},{__mode="k"})}
-local eY="FTAHubTurn"
+local V={On=X.saved.turnUse==true,at=-99,touch=-99,n=0,faced=_q({},{__mode="k"})}
+local eZ="FTAHubTurn"
 local Jq,dG,et,cA=nil,nil,0,nil
 local function l9()
 local r=ab.Ledger.cur
@@ -39153,15 +39210,15 @@ end
 function V.Stop()
 if Jq then
 Jq=nil
-_j(aF.UnbindFromRenderStep,aF,eY)
+_j(aF.UnbindFromRenderStep,aF,eZ)
 end
 end
-local function rx(bD,hb,cE)
+local function rz(bD,hb,cE)
 V.Stop()
 local bj,aN=_v.CurrentCamera,{}
 local eb,t0=bj.CFrame-bj.CFrame.Position,_g()
 Jq=aN
-aF:BindToRenderStep(eY,(Enum.RenderPriority.Camera.Value or 200)+1,function()
+aF:BindToRenderStep(eZ,(Enum.RenderPriority.Camera.Value or 200)+1,function()
 if Jq~=aN then
 return
 end
@@ -39179,7 +39236,7 @@ return CFrame.Angles(0,math.rad(a),0)*eb
 end
 function V.Away()
 local bj=_v.CurrentCamera
-rx(function(eb,t)
+rz(function(eb,t)
 if t<.25 then
 return DZ(eb,720*t)
 elseif t<1.6 then
@@ -39201,7 +39258,7 @@ if bj.CFrame.LookVector:Dot(to.LookVector)>.8 then
 return
 end
 to=to-to.Position
-rx(function(eb,t)
+rz(function(eb,t)
 return eb:Lerp(to,_B(t/.35,0,1))
 end,.35,to)
 end
@@ -39276,7 +39333,7 @@ end
 local DV=ar:CreateParagraph({Title="Who does what",Content=ab.System.Report()})
 ar:CreateParagraph({Title="How the colours are decided",Content="Every passenger is judged by my tuned engine, the Experimental Engine (my original hub engine; only its known snowman false alarm is fixed) and Blueprint (compares each passenger with the game's own passenger model, props and animations). A fourth reader, Signals, watches what the game does to one passenger and nobody else: remote events, attributes, sounds, animations, things appearing. Photo takes a picture of every held item each second (as numbers: place, angle, size, colour, pieces) and compares it with the others in the same pose; when it and the prop checker agree on an item, that counts much more. During events the event engine adds its own clues. Their votes are added up, and each engine only counts as much as it has been right in your real games. Red = about 9 in 10 sure, orange = the best suspect, yellow = something is odd. One engine alone rarely gets past orange. The Index engine tests every passenger against every anomaly in the game's index. It starts as a silent rival: scored next to Experimental on the same wagons without changing any colour. After 60 judged wagons it joins the vote if it caught at least as many with no more wrong picks, and it loses that vote again if it gets worse. It reads the game's index by itself, so new anomalies are followed from the first day. Ghost and Twin start the same way. After 20 judged wagons a rival that is right at least 4 out of 5 times becomes a witness: it can lift a suspect the others already have, never point at someone alone. After 60 it can vote. A rival alone never makes anyone red. Judge keeps score per engine and pose."})
 do
-local function mU(ah,au,ea)
+local function mV(ah,au,ea)
 ar:CreateToggle({Name=ah,CurrentValue=ea.On==true,Callback=function(on)
 X.saved[au]=on
 ea.On=on
@@ -39287,12 +39344,12 @@ ar:CreateSlider({Name="Last seconds: turn the best suspect red (0 = off)",Range=
 aa.Closer.sec,X.saved.lastSec=v,v
 _j(aa.SaveSettings)
 end})
-mU("Blueprint engine","bpOn",aa.Blueprint)
-mU("Experimental Engine (my original hub engine)","expOn",aa.Exp)
-mU("Signals (what the game does to one passenger only)","sigOn",aa.Signals)
-mU("Photo (compares pictures of held items)","phOn",aa.Photo)
-mU("Index (checks the game's whole index, earns its vote)","ixOn",aa.Index)
-mU("Judge (learns which engine to trust when)","jgOn",ab.Judge)
+mV("Blueprint engine","bpOn",aa.Blueprint)
+mV("Experimental Engine (my original hub engine)","expOn",aa.Exp)
+mV("Signals (what the game does to one passenger only)","sigOn",aa.Signals)
+mV("Photo (compares pictures of held items)","phOn",aa.Photo)
+mV("Index (checks the game's whole index, earns its vote)","ixOn",aa.Index)
+mV("Judge (learns which engine to trust when)","jgOn",ab.Judge)
 local Ar={"All together (recommended)","My tuned engine","Experimental (my hub engine)","Blueprint","Index"}
 local L5={[Ar[3]]="x",[Ar[4]]="b",[Ar[5]]="i"}
 ar:CreateDropdown({Name="Who decides the colours",Options=Ar,CurrentOption=X.saved.corePure==true and Ar[2]or(X.saved.who=="x"and Ar[3])or(X.saved.who=="b"and Ar[4])or(X.saved.who=="i"and Ar[5])or Ar[1],Callback=function(v)
@@ -39305,10 +39362,10 @@ ar:CreateLabel("The others keep watching and learning in the background, so the 
 local function ax()
 return ab.Fuse.Report().."\n\nBLUEPRINT\n"..aa.Blueprint.Report().."\n\nSIGNALS\n"..aa.Signals.Report().."\n\nRULES\n"..aa.Rules.Report().."\n\nPHOTO\n"..aa.Body.Report().."\n"..aa.Photo.Report().."\n\nINDEX\n"..aa.Index.Report().."\n\nEXPERIMENTAL ENGINE\n"..aa.Exp.Report()
 end
-local m5=ar:CreateParagraph({Title="What they have learned",Content=ax()})
+local m6=ar:CreateParagraph({Title="What they have learned",Content=ax()})
 ar:CreateButton({Name="Refresh what they have learned",Callback=function()
 DV:Set({Title="Who does what",Content=ab.System.Report()})
-m5:Set({Title="What they have learned",Content=ax()})
+m6:Set({Title="What they have learned",Content=ax()})
 end})
 ar:CreateButton({Name="Reset the learning of Blueprint, Signals, Index and the mix",Callback=function()
 aa.Blueprint.Reset()
@@ -39318,7 +39375,7 @@ aa.Index.Reset()
 ab.Judge.Reset()
 aa.Rules.Reset()
 ab.Fuse.Reset()
-m5:Set({Title="What they have learned",Content=ax()})
+m6:Set({Title="What they have learned",Content=ax()})
 end})
 end
 ar:CreateSection("My tuned engine")
@@ -39331,11 +39388,11 @@ aa.EvEngine.On=on
 end
 end,
 })
-local mX=ar:CreateParagraph({Title="Benchmark from your real games",Content=ab.Score:Report()})
+local mY=ar:CreateParagraph({Title="Benchmark from your real games",Content=ab.Score:Report()})
 ar:CreateButton({
 Name="Refresh benchmark",
 Callback=function()
-mX:Set({Title="Benchmark from your real games",Content=ab.Score:Report()})
+mY:Set({Title="Benchmark from your real games",Content=ab.Score:Report()})
 end,
 })
 ar:CreateButton({
@@ -39345,22 +39402,22 @@ local l={}
 for i=1,_l(15,#ab.Score.log)do
 l[i]=ab.Score.log[i]
 end
-mX:Set({Title="Last judged wagons",Content=#l>0 and _h(l,"\n")or"None yet."})
+mY:Set({Title="Last judged wagons",Content=#l>0 and _h(l,"\n")or"None yet."})
 end,
 })
 ar:CreateButton({
 Name="Reset benchmark",
 Callback=function()
 ab.Score:Reset()
-mX:Set({Title="Benchmark from your real games",Content=ab.Score:Report()})
+mY:Set({Title="Benchmark from your real games",Content=ab.Score:Report()})
 end,
 })
-local vP=ar:CreateParagraph({Title="What my engine has learned",Content=ab.Core.Report()})
+local vQ=ar:CreateParagraph({Title="What my engine has learned",Content=ab.Core.Report()})
 local Bj=ar:CreateParagraph({Title="How each check did in your real games",Content=ab.Core.RuleReport(15)})
 ar:CreateButton({
 Name="Refresh what it has learned",
 Callback=function()
-vP:Set({Title="What my engine has learned",Content=ab.Core.Report()})
+vQ:Set({Title="What my engine has learned",Content=ab.Core.Report()})
 Bj:Set({Title="How each check did in your real games",Content=ab.Core.RuleReport(15)})
 end,
 })
@@ -39368,11 +39425,11 @@ ar:CreateButton({
 Name="Reset its learned clues",
 Callback=function()
 ab.Core.Reset()
-vP:Set({Title="What my engine has learned",Content=ab.Core.Report()})
+vQ:Set({Title="What my engine has learned",Content=ab.Core.Report()})
 end,
 })
 local bH={vision=10,engine=0,ui=0,rainbow=0,model=0,hud=0,game=0,esp=0,flush=0,deep=0}
-local ov=.25
+local oz=.25
 local B4=aF.Heartbeat:Connect(function(dt)
 for k,v in _f(bH)do
 bH[k]=v+dt
@@ -39386,6 +39443,7 @@ _j(aa.Stand.Step,dt)
 _j(aa.Head.Step,dt)
 _j(aa.Blink.Step,dt)
 _j(aa.Frost.Step,dt)
+_j(aa.Lag.Step)
 for ah,ea in _f({Blueprint=aa.Blueprint,Experimental=aa.Exp,Signals=aa.Signals,Photo=aa.Photo,Body=aa.Body,Index=aa.Index})do
 if ea.On then
 local MT,LE=_j(ea.Step,dt)
@@ -39396,13 +39454,13 @@ end
 end
 end
 if ab.Enabled and bH.engine>=.06 and#aa.wakes>0 and aa.Woken()then
-bH.engine,bH.vision,bH.woken=_e(bH.engine,ov),1,bH.engine
+bH.engine,bH.vision,bH.woken=_e(bH.engine,oz),1,bH.engine
 end
-if ab.Enabled and bH.engine>=ov then
-local uJ=bH.woken or bH.engine
+if ab.Enabled and bH.engine>=oz then
+local uK=bH.woken or bH.engine
 bH.woken=nil
 bH.engine=0
-local ok,gz=_j(ab.Tick,ab,uJ)
+local ok,gz=_j(ab.Tick,ab,uK)
 if ok then
 if gz or bH.ui>=.5 then
 bH.ui=0
@@ -39414,7 +39472,7 @@ end
 else
 warn("[Find the Anomaly Hub] Engine error: ".._d(gz))
 end
-local MQ,LA=_j(bT.Step,bT,uJ)
+local MQ,LA=_j(bT.Step,bT,uK)
 if not MQ then
 warn("[Find the Anomaly Hub] Hunt error: ".._d(LA))
 end
@@ -39469,9 +39527,9 @@ end
 if bH.model>=1 then
 bH.model=0
 b8()
-e1()
+e2()
 iU()
-pI()
+pJ()
 if bh.refresh then
 _j(bh.refresh)
 end
@@ -39479,9 +39537,9 @@ if ai.AutoSave and ai.dirty and _g()-ai.savedAt>20 then
 ai:Save(false)
 end
 end
-if oR.on and bH.rainbow>=1/15 then
+if oS.on and bH.rainbow>=1/15 then
 bH.rainbow=0
-T.Accent=Color3.fromHSV((_g()*oR.speed)%1,.7,.95)
+T.Accent=Color3.fromHSV((_g()*oS.speed)%1,.7,.95)
 aT:ApplyTheme()
 end
 end)
@@ -39557,16 +39615,16 @@ end,function(e)
 return _d(e).."\n".._d(debug.traceback())
 end)
 if not Kr then
-warn("[Find the Anomaly Hub] Failed to load: ".._d(qU))
+warn("[Find the Anomaly Hub] Failed to load: ".._d(qV))
 _j(function()
 local hC=setclipboard or(getgenv and getgenv().toclipboard)
 if hC then
-hC(_d(qU))
+hC(_d(qV))
 end
 end)
-hQ.say("Find the Anomaly Hub failed to load (the error is copied to your clipboard if your executor allows it):\n".._q(_d(qU),1,400),true)
-elseif _z(qU)==_Z then
-hQ.say(qU,true)
+hQ.say("Find the Anomaly Hub failed to load (the error is copied to your clipboard if your executor allows it):\n".._r(_d(qV),1,400),true)
+elseif _z(qV)==_Z then
+hQ.say(qV,true)
 else
 _j(function()
 hQ.gui:Destroy()
