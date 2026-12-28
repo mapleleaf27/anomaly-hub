@@ -1,7 +1,19 @@
+local build
+local function tell(text)
+	pcall(function()
+		game:GetService("StarterGui"):SetCore("SendNotification", { Title = "Chess hub", Text = text, Duration = 12 })
+	end)
+end
+build = function(again)
+	xpcall(function()
 local Players = game:GetService("Players")
 local Http = game:GetService("HttpService")
 local Input = game:GetService("UserInputService")
 local me = Players.LocalPlayer
+while not me do
+	task.wait(0.2)
+	me = Players.LocalPlayer
+end
 local START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
 local NUM = { P = 1, N = 2, B = 3, R = 4, Q = 5, K = 6 }
 local LET = { "P", "N", "B", "R", "Q", "K" }
@@ -568,7 +580,7 @@ local function round(o, r)
 	new("UICorner", { CornerRadius = UDim.new(0, r) }, o)
 	return o
 end
-local gui = new("ScreenGui", { Name = "ChessHub", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 50, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, host)
+local gui = new("ScreenGui", { Name = "ChessHub", ResetOnSpawn = false, IgnoreGuiInset = true, DisplayOrder = 999999, ZIndexBehavior = Enum.ZIndexBehavior.Sibling }, host)
 local win = round(new("Frame", { BackgroundColor3 = C.bg, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.fromScale(0.5, 0.5), Active = true, ClipsDescendants = true }, gui), 12)
 new("UIStroke", { Color = C.line }, win)
 local top = new("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 38), Active = true, ZIndex = 3 }, win)
@@ -1079,9 +1091,11 @@ go.Activated:Connect(function()
 end)
 
 local closed = false
-local cam = workspace.CurrentCamera
 local function layout()
-	local v = cam.ViewportSize
+	local v = gui.AbsoluteSize
+	if v.X < 100 or v.Y < 100 then
+		v = Vector2.new(800, 380)
+	end
 	local touch = Input.TouchEnabled
 	local size
 	if v.Y > v.X then
@@ -1132,6 +1146,18 @@ cut = function()
 	end
 	gui:Destroy()
 end
+links[4] = gui.AncestryChanged:Connect(function(_, parent)
+	if parent == nil and not closed then
+		closed = true
+		G.gen = G.gen + 1
+		for i = 1, 3 do
+			links[i]:Disconnect()
+		end
+		if (again or 0) < 5 then
+			task.delay(1, build, (again or 0) + 1)
+		end
+	end
+end)
 local hold
 for _, o in ipairs({ top, ball }) do
 	o.InputBegan:Connect(function(i)
@@ -1155,6 +1181,15 @@ links[2] = Input.InputEnded:Connect(function(i)
 		hold = nil
 	end
 end)
-links[3] = cam:GetPropertyChangedSignal("ViewportSize"):Connect(layout)
+links[3] = gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(layout)
 layout()
 sync()
+if not again then
+	tell("Chess hub is open.")
+end
+end, function(e)
+	warn("Chess hub: " .. tostring(e))
+	tell("Error: " .. string.sub(tostring(e), 1, 180))
+end)
+end
+build()
