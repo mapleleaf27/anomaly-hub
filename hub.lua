@@ -22554,7 +22554,7 @@ return 0
 end
 local D=hJ()
 local pA=aM(D.c,4)
-local ay,aD=90,#D.r
+local ay,aD=290,#D.r
 for o,x in _f(W.st)do
 if o~=m and o.Parent==m.Parent and x.n then
 ay,aD=_e(ay,x.topR),aD+1
@@ -22562,7 +22562,7 @@ end
 end
 ay=aM(D.r,ay)
 local ad=_g()
-if s.spin>=2.2*ay then
+if s.spin>=1.5*ay then
 s.fast=s.fast or ad
 s.long=s.long or ad-s.fast>=5 or s.n>=5
 else
@@ -22572,7 +22572,7 @@ if s.n>=_e(10,2*pA)then
 s.hot={ad,2,"Its pen clicks far more often than a normal pen"}
 elseif s.n>=_e(7,1.5*pA)and not(s.hot and s.hot[2]==2 and ad-s.hot[1]<6)then
 s.hot={ad,1,"Its pen clicks more often than a normal pen"}
-elseif s.spin>=2.2*ay and aD>=3 then
+elseif s.spin>=1.5*ay and aD>=3 then
 s.hot={ad,s.spin>=3*ay and aD>=6 and 2 or 1,"Its pen spins much faster than a normal pen"}
 end
 if s.hot and ad-s.hot[1]<20 then
