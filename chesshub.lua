@@ -728,6 +728,14 @@ put(button(pages.Play, "Take back", function()
 	G.ply, G.over, G.sel = n, nil, nil
 	sync()
 end))
+local SIZES = { { "small", 0.6 }, { "medium", 0.72 }, { "large", 0.94 } }
+local fit, relayout = 2, nil
+local sizer
+sizer = put(button(pages.Play, "Hub size: medium", function()
+	fit = fit % #SIZES + 1
+	sizer.Text = "Hub size: " .. SIZES[fit][1]
+	relayout()
+end))
 put(button(pages.Play, "Flip the board", function()
 	G.flip = not G.flip
 	draw()
@@ -1098,15 +1106,16 @@ local function layout()
 	end
 	local touch = Input.TouchEnabled
 	local size
+	local z = SIZES[fit][2]
 	if v.Y > v.X then
-		size = math.floor(math.min(v.X * 0.96 - 34, v.Y * 0.55, 620))
-		win.Size = UDim2.fromOffset(size + 34, math.floor(math.min(size + 330, v.Y * 0.88)))
+		size = math.floor(math.min(v.X * math.min(z + 0.06, 0.96) - 34, v.Y * 0.55, 620 * z))
+		win.Size = UDim2.fromOffset(size + 34, math.floor(math.min(size + 60 + 270 * z, v.Y * 0.88)))
 		top.Position, top.Size = UDim2.new(), UDim2.new(1, 0, 0, 38)
 		board.Position = UDim2.fromOffset(24, 40)
 		side.Position, side.Size = UDim2.fromOffset(8, size + 48), UDim2.new(1, -16, 1, -size - 56)
 	else
-		size = math.floor(math.min(v.Y * (touch and 0.94 or 0.8) - 16, v.X * 0.6, touch and 620 or 520))
-		local wide = math.floor(math.clamp(v.X * 0.9 - size - 42, 200, touch and 340 or 280))
+		size = math.floor(math.min(v.Y * (touch and z or z * 0.85) - 16, v.X * 0.6, (touch and 620 or 520) * z))
+		local wide = math.floor(math.clamp(v.X * 0.9 - size - 42, 200, (touch and 340 or 280) * math.max(z, 0.74)))
 		win.Size = UDim2.fromOffset(size + wide + 42, size + 16)
 		top.Position, top.Size = UDim2.fromOffset(size + 32, 2), UDim2.fromOffset(wide + 8, 38)
 		board.Position = UDim2.fromOffset(24, 8)
@@ -1115,6 +1124,7 @@ local function layout()
 	board.Size = UDim2.fromOffset(size, size)
 	bar.Position, bar.Size = board.Position - UDim2.fromOffset(16, 0), UDim2.fromOffset(10, size)
 end
+relayout = layout
 local cut
 local links = {}
 local ball = new("TextButton", { Text = "\240\159\144\159", TextSize = 30, Font = Enum.Font.GothamBold, TextColor3 = C.ink, BackgroundColor3 = C.arrow, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 60, 0.4, 0), Size = UDim2.fromOffset(56, 56), Visible = false }, gui)
