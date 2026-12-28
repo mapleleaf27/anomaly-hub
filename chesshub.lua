@@ -656,14 +656,22 @@ for i = 0, 63 do
 end
 
 local tabs, pages = {}, {}
+local zoom = new("UIScale", { Scale = 1 }, win)
+local lists = {}
+local function canvas()
+	for page, list in pairs(lists) do
+		page.CanvasSize = UDim2.fromOffset(0, math.ceil(list.AbsoluteContentSize.Y / zoom.Scale) + 12)
+	end
+end
 local strip = new("Frame", { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 36) }, side)
 for i, name in ipairs({ "Play", "Helper", "Review" }) do
 	tabs[name] = button(strip, name, function()
 		G.tab = name
 		draw()
 	end, { Size = UDim2.new(1 / 3, -4, 0, 32), Position = UDim2.new((i - 1) / 3, 2, 0, 3) })
-	local page = new("ScrollingFrame", { BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromOffset(8, 42), Size = UDim2.new(1, -16, 1, -48), CanvasSize = UDim2.new(), AutomaticCanvasSize = Enum.AutomaticSize.Y, ScrollBarThickness = 3, Visible = false }, side)
-	new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, page)
+	local page = new("ScrollingFrame", { BackgroundTransparency = 1, BorderSizePixel = 0, Position = UDim2.fromOffset(8, 42), Size = UDim2.new(1, -16, 1, -48), CanvasSize = UDim2.new(), ScrollBarThickness = 3, Visible = false }, side)
+	lists[page] = new("UIListLayout", { Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder }, page)
+	lists[page]:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(canvas)
 	pages[name] = page
 end
 local state
@@ -728,10 +736,10 @@ put(button(pages.Play, "Take back", function()
 	G.ply, G.over, G.sel = n, nil, nil
 	sync()
 end))
-local SIZES = { { "small", 0.6 }, { "medium", 0.72 }, { "large", 0.94 } }
+local SIZES = { { "tiny", 0.72, 0.5 }, { "small", 0.72, 0.64 }, { "medium", 0.72, 0.82 }, { "large", 0.94, 1 } }
 local fit, relayout = 2, nil
 local sizer
-sizer = put(button(pages.Play, "Hub size: medium", function()
+sizer = put(button(pages.Play, "Hub size: small", function()
 	fit = fit % #SIZES + 1
 	sizer.Text = "Hub size: " .. SIZES[fit][1]
 	relayout()
@@ -1121,13 +1129,15 @@ local function layout()
 		board.Position = UDim2.fromOffset(24, 8)
 		side.Position, side.Size = UDim2.fromOffset(size + 34, 42), UDim2.fromOffset(wide, size - 34)
 	end
+	zoom.Scale = SIZES[fit][3]
+	canvas()
 	board.Size = UDim2.fromOffset(size, size)
 	bar.Position, bar.Size = board.Position - UDim2.fromOffset(16, 0), UDim2.fromOffset(10, size)
 end
 relayout = layout
 local cut
 local links = {}
-local ball = new("TextButton", { Text = "\240\159\144\159", TextSize = 30, Font = Enum.Font.GothamBold, TextColor3 = C.ink, BackgroundColor3 = C.arrow, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 60, 0.4, 0), Size = UDim2.fromOffset(56, 56), Visible = false }, gui)
+local ball = new("TextButton", { Text = "\240\159\144\159", TextSize = 23, Font = Enum.Font.GothamBold, TextColor3 = C.ink, BackgroundColor3 = C.arrow, BorderSizePixel = 0, AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 60, 0.4, 0), Size = UDim2.fromOffset(42, 42), Visible = false }, gui)
 new("UICorner", { CornerRadius = UDim.new(0.5, 0) }, ball)
 new("UIStroke", { Color = C.ink, Thickness = 2, ApplyStrokeMode = Enum.ApplyStrokeMode.Border }, ball)
 local moved = false
