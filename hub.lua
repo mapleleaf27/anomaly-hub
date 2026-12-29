@@ -16411,6 +16411,11 @@ return aa.Turn
 end,function(e)
 e.Stop()
 end)
+AD("Explore: walk the wagon and look at everyone","explore",false,function()
+return aa.Explore
+end,function(e)
+_k(function()e.On=false end)
+end)
 AD("Copycat check: wiggle my camera next to passengers","copyProbe",false,function()
 aa.Probe=aa.Probe or{On=X.saved.copyProbe==true}
 return aa.Probe
@@ -39730,10 +39735,32 @@ local c=af.Character
 local h=c and c:FindFirstChildOfClass("Humanoid")
 return h~=nil and h.MoveDirection.Magnitude>.1
 end
+local Ar=nil
+local function Body(l)
+local r=aa.root()
+local im=r and r.Parent:FindFirstChildOfClass("Humanoid")
+if not im or im.Sit then
+return
+end
+if Ar==nil then
+Ar={im,im.AutoRotate}
+im.AutoRotate=false
+end
+local f=_x(l.X,0,l.Z)
+if f.Magnitude>.05 then
+r.CFrame=CFrame.lookAt(r.Position,r.Position+f)
+end
+end
+V.Body=Body
 function V.Stop()
 if FU then
 FU=nil
 _k(aC.UnbindFromRenderStep,aC,e2)
+end
+if Ar then
+local q=Ar
+Ar=nil
+_k(function()q[1].AutoRotate=q[2]end)
 end
 end
 local function rH(bF,hj,cF)
@@ -39749,6 +39776,7 @@ local t=_f()-t0
 local kO=t>=hj
 bi.CFrame=CFrame.new(bi.CFrame.Position)*(kO and cF or bF(dM,t))
 dJ=bi.CFrame.LookVector
+_k(Body,dJ)
 if kO then
 V.Stop()
 end
@@ -39841,11 +39869,11 @@ end
 return
 end
 V.mode=nil
-if not bi then
+if not bi or(aa.Explore and aa.Explore.active)then
 return
 end
 local l=bi.CFrame.LookVector
-if not dJ or l:Dot(dJ)<.9995 or yj()then
+if not dJ or l:Dot(dJ)<.995 or yj()then
 ec=ad
 end
 dJ=l
@@ -39886,6 +39914,110 @@ bh:Add("error","Auto turn: "..V.err)
 end
 end))
 return V
+end)()
+aa.Explore=(function()
+local E={On=X.saved.explore==true,active=false,dir=1,yaw=nil,t0=0,touch=-99}
+local Ar=nil
+local function Free(im)
+if im then
+_k(function()im:Move(_x(),false)end)
+end
+if Ar then
+local q=Ar
+Ar=nil
+_k(function()q[1].AutoRotate=q[2]end)
+end
+E.active,E.yaw=false,nil
+end
+function E.Free()
+local r=aa.root()
+Free(r and r.Parent:FindFirstChildOfClass("Humanoid"))
+end
+_a(am,a8.InputBegan:Connect(function(i)
+E.touch=_f()
+end))
+_a(am,a8.InputChanged:Connect(function(i)
+local t=i.UserInputType
+if t==Enum.UserInputType.Touch or t==Enum.UserInputType.MouseMovement or t==Enum.UserInputType.Gamepad1 then
+E.touch=_f()
+end
+end))
+local function Ok()
+if not(E.On and aa.watching()and not aa.paused)or aa.event~="Off"or aa.walkGoal or aa.scanning then
+return false
+end
+for _,a in U({"ScannerOut","CardPickOpen","BrakeDown","BrakeCam","FightCam","Down"})do
+if aa.attr(a)then
+return false
+end
+end
+if _f()-E.touch<2 or#a8:GetKeysPressed()>0 or a8:GetFocusedTextBox()then
+return false
+end
+local bi=_v.CurrentCamera
+return bi~=nil and bi.CameraType~=Enum.CameraType.Scriptable
+end
+local function Seats(r)
+local lo,hi,red=nil,nil,false
+for m,e in _g(ab.Entries)do
+local h=_I(m)==_X and e.kind=="npc"and m.Parent and not aa.dead(m)and(ab.Ledger.of[m]==nil or ab.Ledger.of[m]==ab.Ledger.cur)and m:FindFirstChild(_Y)
+if h and _j(h.Position.X-r.Position.X)<45 and _j(h.Position.Y-r.Position.Y)<12 then
+lo,hi=_l(lo or h.Position.X,h.Position.X),_e(hi or h.Position.X,h.Position.X)
+red=red or(e.coreView and e.coreView.final==3)
+end
+end
+return lo,hi,red
+end
+_k(aC.UnbindFromRenderStep,aC,"FTAHubExplore")
+aC:BindToRenderStep("FTAHubExplore",(Enum.RenderPriority.Character.Value or 300)+2,function()
+local ok=_k(function()
+local r=aa.root()
+local im=r and r.Parent:FindFirstChildOfClass("Humanoid")
+local bi=_v.CurrentCamera
+if not(im and bi and not im.Sit and Ok())then
+if E.active then
+Free(im)
+end
+return
+end
+local lo,hi,red=Seats(r)
+if not lo or red then
+if E.active then
+Free(im)
+end
+return
+end
+if not E.active then
+E.active,E.t0=true,_f()
+E.dir=(r.Position.X-lo<hi-r.Position.X)and 1 or-1
+_k(function()aa.Turn.Stop()end)
+end
+local x=r.Position.X
+if E.dir==1 and x>=hi+2 then
+E.dir=-1
+elseif E.dir==-1 and x<=lo-2 then
+E.dir=1
+end
+local lz=_s(aa.attr("LaneZ"))or r.Position.Z
+im:Move(_x(E.dir,0,_C((lz-r.Position.Z)*.4,-.6,.6)).Unit*.35,false)
+if Ar==nil then
+Ar={im,im.AutoRotate}
+im.AutoRotate=false
+end
+local base=E.dir==1 and-math.pi/2 or math.pi/2
+E.yaw=E.yaw or base
+local dy=((base-E.yaw+math.pi)%(2*math.pi))-math.pi
+E.yaw=E.yaw+_C(dy,-.06,.06)
+local yw=E.yaw+math.rad(75)*math.sin((_f()-E.t0)/2.4*2*math.pi)
+local rot=CFrame.Angles(0,yw,0)
+r.CFrame=CFrame.new(r.Position)*rot
+bi.CFrame=CFrame.new(bi.CFrame.Position)*rot*CFrame.Angles(-.12,0,0)
+end)
+if not ok then
+_k(Free)
+end
+end)
+return E
 end)()
 ar:CreateSection("The engines and their roles")
 for _,q in U({{ab.Score,"Report","Extra","Full"},{ab.Judge,"Report"},{ab.System,"Report","Short"},{ab.Fuse,"Report"},{ab.Core,"Report"},{aa.Exp,"Report"},{aa.Blueprint,"Report"},{aa.Signals,"Report"},{aa.Rules,"Report"},{aa.Body,"Report"},{aa.Index,"Report"}})do
@@ -40121,6 +40253,9 @@ end
 _k(aa.Light.Restore,aa.Light)
 _k(aC.UnbindFromRenderStep,aC,"FTAHubPingFlick")
 _k(aC.UnbindFromRenderStep,aC,"FTAHubWalk")
+_k(aC.UnbindFromRenderStep,aC,"FTAHubExplore")
+_k(function()if aa.Explore then aa.Explore.On=false aa.Explore.Free() end end)
+_k(function()aa.Turn.Stop()end)
 if aa.walkGoal then
 aa.walkGoal=nil
 _k(function()
