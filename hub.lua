@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.48","Explore (off by default) no longer walks the same line every time: its speed, its side of the aisle and how high it looks change all the time, and now and then it goes back a few steps for a second look. It still never stops and always reaches both ends."},
 {"v5.47","Cold Snap: the one passenger whose breath does not show in the cold now turns red, from about 2 seconds after the wagon loads. My films had two of these that no engine caught. Event learning now compares the whole wagon instead of only the passengers near me, and also learns things an event brings from the very start."},
 {"v5.46","Learning is less strict: a clue that keeps being right turns red after 2 to 5 right answers, one mistake no longer blocks it for good, and the body check, photo check and event engine can reach red too. The event engine now learns every event, new ones included. New neck reader for Copycat, Sudden Stare, The Watcher and Owl Neck. New, off by default: a Copycat trick that turns my body while my camera stays still. The panel, mode notes and card texts were checked and corrected, and card texts are read from the game when a card is offered."},
 {"v5.45","Faster: when the game starts a tell, it now wakes every engine at once instead of waiting for the next check. Signals listens deeper: the train, the world, players and stored values, and learns if any of them give the anomaly away. My films and short report now show this too."},
@@ -40850,6 +40851,18 @@ local function rnd(a,b)
 return a+(b-a)*math.random()
 end
 W.rnd=rnd
+-- a value that wanders smoothly between two limits, never twice the same way
+function W.Drift(lo,hi,ta,tb)
+local a,b,t,T=nil,rnd(lo,hi),0,0
+return function(dt)
+t=t+dt
+if t>=T then
+a,b,t,T=b,rnd(lo,hi),0,rnd(ta,tb)
+end
+local u=t/T
+return a+(b-a)*u*u*(3-2*u)
+end
+end
 local function ease(p,t)
 if t<=p[1][1]then
 return p[1][2]
@@ -41171,6 +41184,7 @@ end))
 return V
 end)()
 aa.Explore=(function()
+local rnd=aa.Swing.rnd
 local E={On=X.saved.explore==true,active=false,dir=1,yaw=nil,t0=0,touch=-99}
 local Ar=nil
 local function Free(im)
@@ -41183,6 +41197,7 @@ Ar=nil
 _k(function()q[1].AutoRotate=q[2]end)
 end
 E.active,E.yaw,E.swing,E.last=false,nil,nil,nil
+E.pace,E.lane,E.tilt,E.over,E.back=nil,nil,nil,nil,nil
 end
 function E.Free()
 local r=aa.root()
@@ -41248,13 +41263,31 @@ E.dir=(r.Position.X-lo<hi-r.Position.X)and 1 or-1
 _k(function()aa.Turn.Stop()end)
 end
 local x=r.Position.X
-if E.dir==1 and x>=hi+2 then
-E.dir=-1
-elseif E.dir==-1 and x<=lo-2 then
-E.dir=1
+local ad=_f()
+local dt=_C(ad-(E.last or ad),0,.1)
+E.last=ad
+-- both ends are always reached; on the way it varies its speed, its side of the aisle and sometimes goes back a few steps for a second look
+if not E.over then
+E.over,E.back=rnd(1,4),nil
+end
+local q=E.back
+if q and q.stop then
+if(x-q.stop)*E.dir>=0 then
+E.dir,E.back=-E.dir,nil
+end
+elseif q and(x-q.at)*E.dir>=0 then
+q.stop=x-E.dir*q.len
+E.dir=-E.dir
+elseif E.dir==1 and x>=hi+E.over or E.dir==-1 and x<=lo-E.over then
+E.dir,E.over=-E.dir,rnd(1,4)
+local gE=hi-lo
+E.back=gE>14 and math.random()<.5 and{at=(E.dir==1 and lo or hi)+E.dir*gE*rnd(.45,.8),len=_l(rnd(4,9),.4*gE)}or nil
 end
 local lz=_s(aa.attr("LaneZ"))or r.Position.Z
-im:Move(_x(E.dir,0,_C((lz-r.Position.Z)*.4,-.6,.6)).Unit*.35,false)
+E.pace=E.pace or aa.Swing.Drift(.26,.52,1,3)
+E.lane=E.lane or aa.Swing.Drift(-1.5,1.5,1.5,4)
+E.tilt=E.tilt or aa.Swing.Drift(-.2,.02,.8,2.5)
+im:Move(_x(E.dir,0,_C((lz+E.lane(dt)-r.Position.Z)*.4,-.6,.6)).Unit*E.pace(dt),false)
 if Ar==nil then
 Ar={im,im.AutoRotate}
 im.AutoRotate=false
@@ -41264,12 +41297,10 @@ E.yaw=E.yaw or base
 local dy=((base-E.yaw+math.pi)%(2*math.pi))-math.pi
 E.yaw=E.yaw+_C(dy,-.06,.06)
 E.swing=E.swing or aa.Swing.Long()
-local ad=_f()
-local yw=E.yaw+math.rad(E.swing(_C(ad-(E.last or ad),0,.1)))
-E.last=ad
+local yw=E.yaw+math.rad(E.swing(dt))
 local rot=CFrame.Angles(0,yw,0)
 r.CFrame=CFrame.new(r.Position)*rot
-bi.CFrame=CFrame.new(bi.CFrame.Position)*rot*CFrame.Angles(-.12,0,0)
+bi.CFrame=CFrame.new(bi.CFrame.Position)*rot*CFrame.Angles(E.tilt(dt),0,0)
 end)
 if not ok then
 _k(Free)
