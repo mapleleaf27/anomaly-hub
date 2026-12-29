@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.49","New early clue: the game sometimes changes the real one's pose right as the wagon loads. Five of my nine filmed wagons that show this moment had it on the real one, and no normal passenger did. Signals now marks it orange about a second after loading, and red once it has been right two times for me. When several passengers change pose together, like in Cold Snap, it stays quiet."},
 {"v5.48","Explore (off by default) no longer walks the same line every time: its speed, its side of the aisle and how high it looks change all the time, and now and then it goes back a few steps for a second look. It still never stops and always reaches both ends."},
 {"v5.47","Cold Snap: the one passenger whose breath does not show in the cold now turns red, from about 2 seconds after the wagon loads. My films had two of these that no engine caught. Event learning now compares the whole wagon instead of only the passengers near me, and also learns things an event brings from the very start."},
 {"v5.46","Learning is less strict: a clue that keeps being right turns red after 2 to 5 right answers, one mistake no longer blocks it for good, and the body check, photo check and event engine can reach red too. The event engine now learns every event, new ones included. New neck reader for Copycat, Sudden Stare, The Watcher and Owl Neck. New, off by default: a Copycat trick that turns my body while my camera stays still. The panel, mode notes and card texts were checked and corrected, and card texts are read from the game when a card is offered."},
@@ -26174,6 +26175,10 @@ if q then
 return 4.4,q.text.." ("..q.name..")","label:"..q.k
 end
 local c=G.cars[s.car]or{cnt={}}
+local ps=aa.Pose2.Of(m)
+if ps and(aa.event=="Off"or aa.event=="Flashlight")then
+return 2.6,ps,"pose2"
+end
 if aa.event~="Off"then
 return nil
 end
@@ -35702,6 +35707,103 @@ end
 return 0
 end
 return K
+end)()
+-- the game sometimes puts the real one into another pose right as the wagon loads: then two sitting poses play on it, one on everyone else
+aa.Pose2=(function()
+local P={of=_q({},{__mode="k"}),EARLY=.8}
+local function note(m,q,tr)
+local id=tr.Animation and _i(_d(tr.Animation.AnimationId),"%d%d%d%d+")
+local nm=id and aa.Signals and aa.Signals.AnimName and aa.Signals.AnimName(id)
+if nm and _r(nm,1,5)=="Idle_"and _f()-q.t0<=P.EARLY then
+q.seen[nm]=true
+end
+end
+function P.Step()
+local ad=_f()
+for _,m in U(ab.Core.passengers())do
+local q=P.of[m]
+if not q then
+q={t0=ad,seen={}}
+P.of[m]=q
+end
+if ad-q.t0<=P.EARLY and not aa.dead(m)then
+local h=not q.an and m:FindFirstChildOfClass("Humanoid")
+local an=h and h:FindFirstChildOfClass("Animator")
+if an then
+q.an=an
+_k(function()
+q.con=an.AnimationPlayed:Connect(function(tr)
+_k(note,m,q,tr)
+end)
+end)
+end
+for _,tr in U(q.an and q.an:GetPlayingAnimationTracks()or{})do
+note(m,q,tr)
+end
+elseif q.con then
+q.con:Disconnect()
+q.con=nil
+end
+end
+end
+-- 0 not known, 1 one pose, 2 two poses
+local function kind(m,q)
+if not next(q.seen)then
+return 0
+end
+local my=m:GetAttribute("IdleAnim")
+if q.my==nil then
+q.my=my
+end
+for nm in _g(q.seen)do
+if nm~=q.my then
+return 2,nm
+end
+end
+return 1
+end
+function P.Of(m)
+local q=P.of[m]
+local ad=_f()
+if not q or ad-q.t0<1 or _z(m:GetAttribute("IdleAnim"))~=_0 then
+return nil
+end
+if q.tell~=nil then
+return q.tell or nil
+end
+local k,was=kind(m,q)
+if k~=2 then
+q.tell=ad-q.t0>2 and false or nil
+return nil
+end
+local one=0
+for _,o in U(ab.Core.passengers())do
+if o~=m and o.Parent==m.Parent then
+local z=P.of[o]
+if not z or ad-z.t0<1 then
+return nil
+end
+local kz=kind(o,z)
+if kz==2 then
+q.tell=false
+return nil
+end
+one=one+kz
+end
+end
+if one>=2 then
+q.tell="The game changed its pose as the wagon loaded, nobody else's"
+elseif ad-q.t0>4 then
+q.tell=false
+end
+return q.tell or nil
+end
+_a(am,aC.Heartbeat:Connect(function()
+if ab.Enabled and not cL.lobbyNow()then
+_k(P.Step)
+end
+end))
+return P
 end)()
 aa.Neck=(function()
 local K={st=_q({},{__mode="k"}),src={},k=0,acc=0,silentAt=-99}
