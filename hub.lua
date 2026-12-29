@@ -57,7 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
-{"v5.47","Cold Snap: the one passenger whose breath does not show in the cold now turns red, from about 2 seconds after the wagon loads. My films had two of these that no engine caught."},
+{"v5.47","Cold Snap: the one passenger whose breath does not show in the cold now turns red, from about 2 seconds after the wagon loads. My films had two of these that no engine caught. Event learning now compares the whole wagon instead of only the passengers near me, and also learns things an event brings from the very start."},
 {"v5.46","Learning is less strict: a clue that keeps being right turns red after 2 to 5 right answers, one mistake no longer blocks it for good, and the body check, photo check and event engine can reach red too. The event engine now learns every event, new ones included. New neck reader for Copycat, Sudden Stare, The Watcher and Owl Neck. New, off by default: a Copycat trick that turns my body while my camera stays still. The panel, mode notes and card texts were checked and corrected, and card texts are read from the game when a card is offered."},
 {"v5.45","Faster: when the game starts a tell, it now wakes every engine at once instead of waiting for the next check. Signals listens deeper: the train, the world, players and stored values, and learns if any of them give the anomaly away. My films and short report now show this too."},
 {"v5.44","Auto turn is now off unless I switch it on in the Auto tab, because it moved my camera while I played. Normal passengers looking at the ceiling are no longer marked for Look Up: my report showed how far they really tip their head. The Owl Neck, Lucky Shot and card vote fixes stay."},
@@ -28495,7 +28495,7 @@ end))
 return E
 end)()
 aa.EvLearn=(function()
-local L={file="FindTheAnomalyHub/eventclues.json",of=_q({},{__mode="k"}),scan=_q({},{__mode="k"}),pre=_q({},{__mode="k"}),cur=_q({},{__mode="k"}),acc=0,at=0}
+local L={file="FindTheAnomalyHub/eventclues.json",of=_q({},{__mode="k"}),scan=_q({},{__mode="k"}),pre=_q({},{__mode="k"}),cur=_q({},{__mode="k"}),wait={},acc=0,at=0}
 local hG=game:GetService("HttpService")
 local D={v=1,ev={Candlelight={n=2,k={["rule:Its flame burns red"]={2,0}}}}}
 _k(function()
@@ -28506,7 +28506,25 @@ D=t
 end
 end
 end)
+D.base=_z(D.base)==_V and _z(D.base.k)==_V and D.base or{n=0,k={}}
 L.D=D
+local function usual(has)
+local b,c=D.base,0
+b.n=(_s(b.n)or 0)+1
+for on in _g(has)do
+b.k[on]=(b.k[on]or 0)+1
+end
+if b.n>300 then
+b.n=b.n/2
+for on,v in _g(b.k)do
+b.k[on]=v>=2 and v/2 or nil
+end
+end
+end
+local function strange(on)
+local b=D.base
+return b.n>=40 and(b.k[on]or 0)<.08*b.n
+end
 function L.Save()
 if X.writefile then
 _k(function()
@@ -28577,7 +28595,7 @@ local function pace(x)
 return x.energy/_e(x.t,.5)
 end
 local function odd(ac,out)
-local fs,all,hot={},{},{}
+local fs,all,hot,st={},{},{},{}
 local n=#ac
 for i,x in U(ac)do
 local c,p=L.cur[x.m],L.pre[x.m]
@@ -28589,13 +28607,16 @@ hot[k]=hot[k]or(p~=nil and p.f[k]~=v)
 end
 for on in _g(c.has)do
 hot["@"..on]=hot["@"..on]or(p~=nil and not p.has[on])
+if st[on]==nil then
+st[on]=strange(on)
+end
 end
 for on in _g(p and p.has or{})do
 hot["@"..on]=hot["@"..on]or not c.has[on]
 end
 end
 for k in _g(all)do
-if hot[k]then
+if hot[k]or st[_i(k,"^%a+:(.*)$")or""]then
 local et,who,cnt={},{},0
 for i=1,n do
 local v=fs[i].f[k]
@@ -28620,23 +28641,23 @@ end
 local cnt,one={},{}
 for i=1,n do
 for on in _g(fs[i].has)do
-if hot["@"..on]then
+if hot["@"..on]or st[on]then
 cnt[on],one[on]=(cnt[on]or 0)+1,i
 end
 end
 end
 for on,c in _g(cnt)do
-if n>=4 and c==n-1 then
+if c==n-1 and(n>=4 or n==3 and L.Level(aa.event,"no:"..on)>=2)then
 for i=1,n do
 if not fs[i].has[on]then
 out[ac[i].m]["no:"..on]=true
 end
 end
-elseif n>=3 and c==1 then
+elseif n>=3 and c==1 and hot["@"..on]then
 out[ac[one[on]].m]["only:"..on]=true
 end
 end
-if n>=4 and ac[1].t>2 then
+if n>=4 and not ac.far and ac[1].t>2 then
 local v={}
 for i,x in U(ac)do
 v[i]={pace(x),x}
@@ -28722,6 +28743,17 @@ local live={}
 for _,x in U(ac)do
 if _I(x.m)==_X and not aa.Monsters.set[x.m]and not aa.dead(x.m)and x.m:FindFirstChild(_Y)then
 live[#live+1]=x
+live[x.m]=true
+end
+end
+if#live>0 then
+local h0=live[1].m:FindFirstChild(_Y)
+for _,m in U(ab.Core.passengers())do
+local h=not live[m]and h0 and m.Parent==live[1].m.Parent and _I(m)==_X and not aa.Monsters.set[m]and not aa.dead(m)and m:FindFirstChild(_Y)
+if h and L.cur[m]and(h.Position-h0.Position).Magnitude<110 then
+live[#live+1]={m=m,far=true}
+live.far=true
+end
 end
 end
 if#live<3 or bK<1 then
@@ -28853,15 +28885,38 @@ end
 if#ac==0 then
 return
 end
+if ev~="Off"then
+if next(L.wait)then
+L.wait={}
+end
+else
+local gone=false
+for m,has in _g(L.wait)do
+if m.Parent==nil then
+L.wait[m]=nil
+usual(has)
+gone=true
+end
+end
+if gone then
+L.kept=(L.kept or 0)+1
+if L.kept%8==0 then
+L.Save()
+end
+end
+end
 for _=1,ev=="Off"and 1 or 2 do
 L.at=L.at%#ac+1
 local m=ac[L.at]
-if ev=="Off"then
-local p=L.pre[m]
 L.met=L.met or _q({},{__mode="k"})
 L.met[m]=L.met[m]or ad
+if ev=="Off"then
+local p=L.pre[m]
 if ad-L.met[m]>=1 and(not p or ad-p.t>8)and ad-(aa.eventAt or-99)>3 then
 local f,has=feats(m)
+if not p and(aa.eventAt or 0)<=L.met[m]then
+L.wait[m]=has
+end
 L.pre[m]={t=ad,f=f,has=has}
 end
 elseif ad-(aa.eventAt or ad)>.4 then
@@ -28899,7 +28954,7 @@ _t(aw)
 return#aw>0 and _h(aw,"\n")or"No event answered yet."
 end
 function L.Reset()
-D={v=1,ev={}}
+D={v=1,ev={},base={n=0,k={}}}
 L.D=D
 L.Save()
 end
