@@ -28371,6 +28371,13 @@ local ev,bK=aa.event,_f()-(aa.eventAt or _f())
 local ad=_f()
 for _,ac in _g(cT)do
 local ok,bM=_k(E.Judge,ac,ev,bK)
+if ok and ac[1]then
+local fine,hz=_k(aa.EvLearn.Mix,Dd(ac[1].m),ac,ev,bK,bM)
+if not fine and not E.oops then
+E.oops=true
+bh:Add("error","Event memory: ".._d(hz))
+end
+end
 for m,t in _g(ok and bM or{})do
 local dg=t.fact and t.str or _l(E.CAP,t.str+.15*(t.n-1))
 local aE="Event: "..t.label..(t.n>=2 and(" + "..(t.n-1).." more")or"")
@@ -28406,6 +28413,417 @@ _k(E.Step,d)
 end
 end))
 return E
+end)()
+aa.EvLearn=(function()
+local L={file="FindTheAnomalyHub/eventclues.json",of=_q({},{__mode="k"}),scan=_q({},{__mode="k"}),pre=_q({},{__mode="k"}),cur=_q({},{__mode="k"}),acc=0,at=0}
+local hG=game:GetService("HttpService")
+local D={v=1,ev={Candlelight={n=2,k={["rule:Its flame burns red"]={2,0}}}}}
+_k(function()
+if X.isfile and X.isfile(L.file)then
+local t=hG:JSONDecode(X.readfile(L.file))
+if _z(t)==_V and t.v==1 and _z(t.ev)==_V then
+D=t
+end
+end
+end)
+L.D=D
+function L.Save()
+if X.writefile then
+_k(function()
+if X.makefolder and X.isfolder and not X.isfolder(_1)then
+X.makefolder(_1)
+end
+X.writefile(L.file,hG:JSONEncode(D))
+end)
+end
+end
+local SKIP={GestureUntil=true,Seed=true,Idle=true,IdleAnim=true,BaseScale=true,RId=true,Stage=true,Prop=true}
+local SAY={col="The colour of its %s is not like everyone else's",light="The light on its %s is not like everyone else's",glow="Its %s shines differently from everyone else's",fx="The %s on it is not like everyone else's",see="Its %s can be seen through",size="Its %s has another size than everyone else's",mat="Its %s is made of something else",pic="The picture on its %s is different",mesh="The shape of its %s is different",at="The game marked it with %s, unlike everyone else",no="Everyone has a %s except this one",only="It is the only one with a %s",anim="It moves differently from everyone else",busy="It moves while the others don't",still="It keeps still while the others move",stares="It keeps looking at you"}
+local DAY={"news","page","phone","pen","book","note","sandw","ginger","coffee","cocoa","cup","mug","bag","watch","paper"}
+local function daily(on)
+on=_m(on)
+for _,w in U(DAY)do
+if _b(on,w,1,true)then
+return true
+end
+end
+return false
+end
+local function q(c)
+return _c("%d.%d.%d",_p(c.R*5+.5),_p(c.G*5+.5),_p(c.B*5+.5))
+end
+local function feats(m)
+local t,has={},{}
+local n=0
+for _,d in U(m:GetDescendants())do
+n=n+1
+if n>700 then
+break
+end
+local up=d.Parent
+local on=up and _o((up==m or _b(up.Name,"^%x%x%x%x%x%x%x%x$"))and d.Name or(up.Name.."/"..d.Name),"%d+","#")
+if on and not _b(on,"FTAHub",1,true)and not daily(on)then
+if d:IsA(_2)then
+has[on]=true
+t["fx:"..on]=(d.Enabled and"on "or"off ")..q(d.Color.Keypoints[1].Value)
+elseif d:IsA("Fire")then
+has[on]=true
+t["fx:"..on]=(d.Enabled and"on "or"off ")..q(d.Color)
+elseif d:IsA("Light")then
+has[on]=true
+t["light:"..on]=(d.Enabled and"on "or"off ")..q(d.Color)
+t["glow:"..on]=_d(_p((d.Brightness or 0)*2+.5))
+elseif d:IsA(_T)then
+has[on]=true
+t["col:"..on]=q(d.Color)
+t["see:"..on]=d.Transparency>.5 and"y"or"n"
+t["mat:"..on]=d.Material.Name
+t["size:"..on]=_c("%.1f %.1f %.1f",d.Size.X,d.Size.Y,d.Size.Z)
+elseif d:IsA("Decal")then
+t["pic:"..on]=_d(d.Texture)
+elseif d:IsA(_4)then
+t["mesh:"..on]=_c("%s %.1f %.1f %.1f",_d(d.MeshId),d.Scale.X,d.Scale.Y,d.Scale.Z)
+end
+end
+end
+for k,v in _g(m:GetAttributes())do
+if not SKIP[k]then
+t["at:"..k]=_z(v)=="number"and _d(_p(v*10+.5))or _d(v)
+end
+end
+return t,has
+end
+local function pace(x)
+return x.energy/_e(x.t,.5)
+end
+local function odd(ac,out)
+local fs,all,hot={},{},{}
+local n=#ac
+for i,x in U(ac)do
+local c,p=L.cur[x.m],L.pre[x.m]
+fs[i]=c
+out[x.m]={}
+for k,v in _g(c.f)do
+all[k]=true
+hot[k]=hot[k]or(p~=nil and p.f[k]~=v)
+end
+for on in _g(c.has)do
+hot["@"..on]=hot["@"..on]or(p~=nil and not p.has[on])
+end
+for on in _g(p and p.has or{})do
+hot["@"..on]=hot["@"..on]or not c.has[on]
+end
+end
+for k in _g(all)do
+if hot[k]then
+local et,who,cnt={},{},0
+for i=1,n do
+local v=fs[i].f[k]
+if v~=nil then
+cnt=cnt+1
+et[v],who[v]=(et[v]or 0)+1,i
+end
+end
+if cnt>=4 or cnt==3 and n==3 then
+for v,c in _g(et)do
+if c==1 then
+for w,b in _g(et)do
+if w~=v and b==cnt-1 then
+out[ac[who[v]].m][k]=true
+end
+end
+end
+end
+end
+end
+end
+local cnt,one={},{}
+for i=1,n do
+for on in _g(fs[i].has)do
+if hot["@"..on]then
+cnt[on],one[on]=(cnt[on]or 0)+1,i
+end
+end
+end
+for on,c in _g(cnt)do
+if n>=4 and c==n-1 then
+for i=1,n do
+if not fs[i].has[on]then
+out[ac[i].m]["no:"..on]=true
+end
+end
+elseif n>=3 and c==1 then
+out[ac[one[on]].m]["only:"..on]=true
+end
+end
+if n>=4 and ac[1].t>2 then
+local v={}
+for i,x in U(ac)do
+v[i]={pace(x),x}
+end
+_t(v,function(a,b)
+return a[1]>b[1]
+end)
+local md=v[_N(n/2)][1]
+if v[1][1]>.15 and v[1][1]>=3*_e(md,.02)and v[2][1]<=.5*v[1][1]then
+out[v[1][2].m].busy=true
+end
+if md>.15 and v[n][1]<=.25*md and v[n-1][1]>=.5*md then
+out[v[n][2].m].still=true
+end
+local s,a2={},0
+for _,x in U(ac)do
+if x.look/_e(x.t,.5)>.6 then
+s[#s+1]=x
+else
+a2=_e(a2,x.look/_e(x.t,.5))
+end
+end
+if#s==1 and a2<.3 then
+out[s[1].m].stares=true
+end
+end
+end
+local function say(k)
+local kd,on=_i(k,"^(%a+):?(.*)$")
+local ax=SAY[kd]or"It differs from everyone else"
+on=_m(_o(_o(on or"","^.*/",""),"[_#]"," "))
+return _b(ax,"%s",1,true)and _c(ax,on~=""and on or"body")or ax
+end
+function L.Say(k)
+return say(k)
+end
+local function book(ev)
+D.ev[ev]=D.ev[ev]or{n=0,k={}}
+return D.ev[ev]
+end
+function L.Level(ev,k)
+local e=D.ev[ev]
+local c=e and e.k[k]
+local r,w=c and _s(c[1])or 0,c and _s(c[2])or 0
+if r==0 then
+return w>0 and-1 or 0,r,w
+elseif w==0 then
+if _r(k,1,5)=="only:"then
+r=r-1
+end
+return r>=3 and 3 or r,r,w
+end
+return aa.Proven(r,w)and 3 or(r>=4*w and 1 or(r<=w and-1 or 0)),r,w
+end
+local function rec(m,ev,k,ad)
+local s=L.of[m]
+if not s or s.ev~=ev then
+s={ev=ev,keys={}}
+L.of[m]=s
+end
+s.keys[k]=s.keys[k]or ad
+return s
+end
+local KNOWN={Krampus=true,ColdSnap=true,Candlelight=true,Follower=true,Decouple=true,Parasite=true,Doppelganger=true,NightShift=true,Frozen=true,Mannequins=true,Birthday=true,SixSeven=true,Clones=true,Ticket=true,TicketCheck=true,Lights=true,LightsOut=true,Blackout=true,Flashlight=true,Empty=true,Run=true,Red=true,Chase=true,UpsideDown=true}
+local function rule(ax)
+return"rule:".._r(_o(_o(ax,"%s*%([^()]*%)%s*$",""),"[%d%.]+","#"),1,60)
+end
+function L.Mix(car,ac,ev,bK,bM)
+local ad=_f()
+for m,t in _g(bM)do
+if t.label and not t.fact then
+local k=rule(t.label)
+rec(m,ev,k,ad)
+local lv,r,w=L.Level(ev,k)
+if lv>=2 then
+t.fact,t.str,t.known=true,3.5,true
+elseif lv<0 and w>=2 then
+t.str=_l(t.str,2.5)
+end
+end
+end
+local live={}
+for _,x in U(ac)do
+if _I(x.m)==_X and not aa.Monsters.set[x.m]and not aa.dead(x.m)and x.m:FindFirstChild(_Y)then
+live[#live+1]=x
+end
+end
+if#live<3 or bK<1 then
+return
+end
+local q0=L.scan[car]
+local all=true
+for _,x in U(live)do
+local c=L.cur[x.m]
+all=all and c~=nil and c.ev==aa.eventAt and(not(q0 and q0.ev==ev)or c.t>q0.t)
+end
+if all then
+local out={}
+odd(live,out)
+local new={t=ad,ev=ev,since={}}
+for m,ks in _g(out)do
+local old=q0 and q0.ev==ev and q0.since[m]or{}
+new.since[m]={}
+for k in _g(ks)do
+new.since[m][k]=old[k]or ad
+if ad-new.since[m][k]>=.6 then
+rec(m,ev,k,new.since[m][k])
+end
+end
+end
+L.scan[car],q0=new,new
+end
+if not q0 or q0.ev~=ev then
+return
+end
+local best,two,top=nil,false,0
+for m,ks in _g(q0.since)do
+local bl,bk,br=0,nil,0
+for k,t0 in _g(ks)do
+if ad-t0>=.6 then
+local lv,r=L.Level(ev,k)
+if lv>bl or(lv==bl and lv>0 and(r>br or(r==br and k<bk)))then
+bl,bk,br=lv,k,r
+end
+end
+end
+if bl>top then
+best,top,two={m,bk,br},bl,false
+elseif bl==top and bl>0 then
+two=true
+end
+end
+if best and not two and aa.event==ev then
+local m,k=best[1],best[2]
+local str=top>=3 and 3.5 or(top==2 and 3.2 or 2.9)
+local t=bM[m]
+if not t or t.str<str then
+bM[m]={n=t and t.n or 1,str=str,label=say(k)..(top>=2 and" (learned)"or" (seen once before)"),labels=t and t.labels or{},fact=top>=3,case=t and t.case}
+_a(bM[m].labels,bM[m].label)
+end
+elseif not best and not KNOWN[ev]and not next(bM)and bK>=3 then
+local ag,bn,aO=nil,0,0
+for m,ks in _g(q0.since)do
+local n,kk=0,nil
+for k,t0 in _g(ks)do
+local kd=_i(k,"^%a+")
+if ad-t0>=1.9 and L.Level(ev,k)>=0 and(kd=="fx"or kd=="light"or kd=="no"or kd=="at"or kd=="pic"or kd=="busy"or kd=="still")and t0>(aa.eventAt or 0)then
+n=n+1
+kk=(not kk or k<kk)and k or kk
+end
+end
+if n>bn then
+ag,bn,aO={m,kk},n,bn
+elseif n>aO then
+aO=n
+end
+end
+if ag and bn>=2*aO+1 then
+bM[ag[1]]={n=1,str=2.6,label=say(ag[2]).." (new event)",labels={say(ag[2])}}
+end
+end
+end
+function L.Teach(tk,cA)
+local got=nil
+local function pd(m,i)
+local s=m and L.of[m]
+if not s or s.taught then
+return
+end
+s.taught=true
+local e=book(s.ev)
+local cut=ab.Ledger.Cut(m)
+for k,t0 in _g(s.keys)do
+if t0<cut then
+local c=e.k[k]
+if c or i==1 then
+c=c or{0,0}
+e.k[k]=c
+c[i]=c[i]+1
+if c[1]+c[2]>40 then
+c[1],c[2]=c[1]/2,c[2]/2
+end
+end
+end
+end
+if i==1 then
+e.n,got=e.n+1,s.ev
+end
+end
+pd(tk,1)
+for _,m in U(cA or{})do
+if m~=tk then
+pd(m,2)
+end
+end
+if got then
+bh:Add("learn","Event memory: "..got.." answered ".._p(D.ev[got].n).." times")
+end
+if got or cA and cA[1]and L.of[cA[1]]then
+L.Save()
+end
+end
+function L.Step()
+local ev=aa.event
+if not aa.EvEngine.On or cL.lobbyNow()or ev=="NoShoot"or ev=="Krampus"or ev=="Brake"then
+return
+end
+local ad,ac=_f(),{}
+for _,m in U(ab.Core.passengers())do
+if m.Parent and not aa.dead(m)and m:FindFirstChild(_Y)then
+ac[#ac+1]=m
+end
+end
+if#ac==0 then
+return
+end
+for _=1,ev=="Off"and 1 or 2 do
+L.at=L.at%#ac+1
+local m=ac[L.at]
+if ev=="Off"then
+local p=L.pre[m]
+L.met=L.met or _q({},{__mode="k"})
+L.met[m]=L.met[m]or ad
+if ad-L.met[m]>=1 and(not p or ad-p.t>8)and ad-(aa.eventAt or-99)>3 then
+local f,has=feats(m)
+L.pre[m]={t=ad,f=f,has=has}
+end
+elseif ad-(aa.eventAt or ad)>.4 then
+local f,has=feats(m)
+L.cur[m]={t=ad,f=f,has=has,ev=aa.eventAt}
+end
+end
+end
+_a(am,aC.Heartbeat:Connect(function(dt)
+L.acc=L.acc+(dt or 0)
+if L.acc>=.25 then
+L.acc=0
+local ok,hz=_k(L.Step)
+if not ok and not L.err then
+L.err=_d(hz)
+bh:Add("error","Event memory: "..L.err)
+end
+end
+end))
+function L.Report()
+local aw={}
+for ev,e in _g(D.ev)do
+local n,b=0,nil
+for k,c in _g(e.k)do
+if c[1]>=2 and c[1]>=4*c[2]then
+n=n+1
+if not b or c[1]>b[2]or(c[1]==b[2]and k<b[1])then
+b={k,c[1],c[2]}
+end
+end
+end
+aw[#aw+1]=_c("%s: %d answered%s",ev,_p(e.n),b and _c(", best clue %s (%d right, %d wrong)",_b(b[1],"^rule:")and _r(b[1],6)or say(b[1]),_p(b[2]),_p(b[3]))or", nothing sure yet")
+end
+_t(aw)
+return#aw>0 and _h(aw,"\n")or"No event answered yet."
+end
+function L.Reset()
+D={v=1,ev={}}
+L.D=D
+L.Save()
+end
+return L
 end)()
 aa.EvWatch=(function()
 local V={st=_q({},{__mode="k"}),acc=0,sleep=34}
@@ -36290,7 +36708,7 @@ end
 if not nC and cz~=false then
 _k(ab.Fuse.Judge,r,x,t)
 _k(ab.Judge.Learn,r,x,t)
-for _,eg in U({ab.Core,aa.Blueprint,aa.Exp,aa.Signals,aa.Photo,aa.Novel,aa.Rules,aa.Body,aa.Index})do
+for _,eg in U({ab.Core,aa.Blueprint,aa.Exp,aa.Signals,aa.Photo,aa.Novel,aa.Rules,aa.Body,aa.Index,aa.EvLearn})do
 local ok,hz=_k(eg.Teach,x,cA,r.wrong)
 if not ok then
 bh:Add("error","teach: ".._d(hz))
@@ -36314,7 +36732,7 @@ r.wrong[y]=true
 _k(aa.Closer.Judge,r,y,false)
 _k(ab.Fuse.WrongOne,r,y,t)
 _k(ab.Judge.Wrong,p,t)
-for _,eg in U({ab.Core,aa.Blueprint,aa.Exp,aa.Signals,aa.Photo,aa.Novel,aa.Rules,aa.Body,aa.Index})do
+for _,eg in U({ab.Core,aa.Blueprint,aa.Exp,aa.Signals,aa.Photo,aa.Novel,aa.Rules,aa.Body,aa.Index,aa.EvLearn})do
 local ok,hz=_k(eg.Teach,nil,{y},r.wrong)
 if not ok then
 bh:Add("error","teach: ".._d(hz))
@@ -36980,7 +37398,7 @@ local ev=aa.event
 if(ev=="Mannequins"or ev=="Frozen")and(_b(aJ,"ace vanished",1,true)or _b(aJ,"second face",1,true)or _b(aJ,"ace changes",1,true)or _b(aJ,"in another pose",1,true))then
 return true
 end
-if ev=="ColdSnap"and _b(aJ,"(Cold Breath)",1,true)then
+if ev=="ColdSnap"and _b(aJ,"(Cold Breath)",1,true)or ev=="Candlelight"and _b(aJ,"Its Candle is much",1,true)then
 return true
 end
 if ev=="Birthday"and _b(aJ,"EvClap",1,true)or aa.left[m]and not(aa.parasite and aa.parasite.to==m)and _b(aJ,"ace changes",1,true)then
