@@ -32861,7 +32861,7 @@ s.box=s.box or{}
 local aw=0
 for i,q in U(iP)do
 local b=s.box[i]
-if b then
+if b and(i==1 or(s.watched or 0)>12)then
 aw=_e(aw,b[1].X-q.X,q.X-b[2].X,b[1].Y-q.Y,q.Y-b[2].Y,b[1].Z-q.Z,q.Z-b[2].Z)
 end
 end
