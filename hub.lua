@@ -35819,6 +35819,16 @@ if q2>=.88 then
 l,r=_e(l,l2),_e(r,r2)
 end
 local q=_e(q1,q2)
+local n=_l(120,k-12,(s.vn or 0)-3)
+if q>=.88 and l+r>=1 and n>=80 then
+local t=0
+for i=k-n+1,k do
+t=t+((u[2][i]and u[2][i-1])and _j(u[2][i]-u[2][i-1])or 0)
+end
+if t>200 and fit(s,n,u[2])<.8 then
+q=_l(q,.7)
+end
+end
 if u[1]~="cam"and(q<.92 or l<1 or r<1)then
 q=_l(q,.7)
 end
@@ -40729,6 +40739,57 @@ end
 end))
 return K
 end)()
+aa.Swing=(function()
+local W={}
+local function rnd(a,b)
+return a+(b-a)*math.random()
+end
+W.rnd=rnd
+local function ease(p,t)
+if t<=p[1][1]then
+return p[1][2]
+end
+for i=1,#p-1 do
+local a,b=p[i],p[i+1]
+if t<b[1]then
+local u=_C((t-a[1])/_e(b[1]-a[1],.001),0,1)
+return a[2]+(b[2]-a[2])*u*u*(3-2*u)
+end
+end
+return p[#p][2]
+end
+function W.At(p,t)
+return ease(p,t),t>=p[#p][1]
+end
+function W.Short()
+local sd=math.random()<.5 and-1 or 1
+local p,t,a={{0,0}},0,0
+for _,b in U({sd*rnd(22,36),-sd*rnd(22,36),sd*rnd(8,24),0})do
+t=t+_e(1.5*_j(b-a)/rnd(80,170),.18)
+p[#p+1]={t,b}
+t,a=t+rnd(.04,.25),b
+p[#p+1]={t,b}
+end
+return p
+end
+function W.Long()
+local s={sd=math.random()<.5 and-1 or 1,a=0,t=0,p={{0,0},{0,0}}}
+return function(dt)
+s.t=s.t+dt
+while s.t>=s.p[#s.p][1]do
+local b=s.sd*rnd(30,80)
+local go=_e(1.5*_j(b-s.a)/rnd(90,200),.15)
+s.p,s.t={{0,s.a},{go,b},{go+rnd(.05,.6),b}},_C(s.t-s.p[#s.p][1],0,.05)
+s.a=b
+if math.random()>=.2 then
+s.sd=-s.sd
+end
+end
+return(ease(s.p,s.t))
+end
+end
+return W
+end)()
 aa.Turn=(function()
 local V={On=X.saved.turnUse==true,at=-99,touch=-99,n=0,faced=_q({},{__mode="k"})}
 local e2="FTAHubTurn"
@@ -40810,16 +40871,18 @@ return CFrame.Angles(0,math.rad(a),0)*dM
 end
 function V.Away()
 local bi=_v.CurrentCamera
-rH(function(dM,t)
-if t<.25 then
-return Ef(dM,720*t)
-elseif t<1.6 then
-return Ef(dM,180)
-elseif t<1.85 then
-return Ef(dM,180+720*(t-1.6))
+local rnd=aa.Swing.rnd
+local far=(math.random()<.5 and-1 or 1)*rnd(140,180)
+local go,stay=rnd(.22,.4),rnd(.9,1.9)
+local p={{0,0},{go,far},{go+stay,far},{2*go+stay,0}}
+local t0=2*go+stay
+for _,q in U(aa.Swing.Short())do
+p[#p+1]={t0+.01+q[1],q[2]}
 end
-return Ef(dM,35*math.sin((t-1.85)/1.2*2*math.pi))
-end,3.05,bi.CFrame-bi.CFrame.Position)
+V.gap=rnd(7,12)
+rH(function(dM,t)
+return Ef(dM,(aa.Swing.At(p,t)))
+end,p[#p][1],bi.CFrame-bi.CFrame.Position)
 end
 function V.Face(m)
 local bi,h=_v.CurrentCamera,m:FindFirstChild(_Y)or m:FindFirstChild(_U)
@@ -40851,7 +40914,6 @@ local bi=_v.CurrentCamera
 return bi~=nil and bi.CameraType~=Enum.CameraType.Scriptable and not a8:GetFocusedTextBox()
 end
 aa.Silent={On=X.saved.copySilent==true,n=0,at=-99}
-local SP={{0,0},{.4,36},{.62,36},{1.15,-34},{1.3,-34},{1.65,15},{1.9,15},{2.25,0}}
 local SB,SU="FTAHubBody",nil
 function aa.Silent.Stop()
 if SU then
@@ -40868,9 +40930,7 @@ local hd=r and r.Parent:FindFirstChild(_Y)
 if not(im and hd and bi)or im.Sit or SU or(hd.Position-bi.CFrame.Position).Magnitude>2 then
 return false
 end
-local S=aa.Silent
-S.way=-(S.way or-1)
-local t0,way=_f(),S.way
+local t0,way=_f(),aa.Swing.Short()
 SU={im,im.AutoRotate}
 im.AutoRotate=false
 aa.Neck.silentAt=t0
@@ -40878,19 +40938,12 @@ aC:BindToRenderStep(SB,(Enum.RenderPriority.Character.Value or 300)+3,function()
 local ok=SU and _k(function()
 local t=_f()-t0
 local l=_v.CurrentCamera.CFrame.LookVector
-local a=0
-for i=1,#SP-1 do
-local p,q=SP[i],SP[i+1]
-if t>=p[1]and t<q[1]then
-local u=(t-p[1])/(q[1]-p[1])
-a=p[2]+(q[2]-p[2])*u*u*(3-2*u)
-end
-end
+local a,over=aa.Swing.At(way,t)
 if _j(l.Y)<.97 then
-r.CFrame=CFrame.new(r.Position)*CFrame.Angles(0,_K(-l.X,-l.Z)+math.rad(a*way),0)
+r.CFrame=CFrame.new(r.Position)*CFrame.Angles(0,_K(-l.X,-l.Z)+math.rad(a),0)
 end
 aa.Neck.silentAt=_f()
-if t>=2.25 then
+if over then
 aa.Silent.Stop()
 end
 end)
@@ -40902,9 +40955,10 @@ return true
 end
 function V.Wiggle()
 local bi=_v.CurrentCamera
+local p=aa.Swing.Short()
 rH(function(dM,t)
-return Ef(dM,22*math.sin(t/.9*2*math.pi))
-end,1.8,bi.CFrame-bi.CFrame.Position)
+return Ef(dM,(aa.Swing.At(p,t)))
+end,p[#p][1],bi.CFrame-bi.CFrame.Position)
 V.mode="probe"
 end
 local function Pnear()
@@ -40997,7 +41051,7 @@ end
 return
 end
 local d6=aa.timeLeft()
-if not d6 or d6<8 or ad-ec<1.5 or ad-V.at<9 or V.n>=4 or ad-(aa.watchAt or ad)<4 then
+if not d6 or d6<8 or ad-ec<1.5 or ad-V.at<(V.gap or 9)or V.n>=4 or ad-(aa.watchAt or ad)<4 then
 return
 end
 V.at,V.n=ad,V.n+1
@@ -41023,7 +41077,7 @@ local q=Ar
 Ar=nil
 _k(function()q[1].AutoRotate=q[2]end)
 end
-E.active,E.yaw=false,nil
+E.active,E.yaw,E.swing,E.last=false,nil,nil,nil
 end
 function E.Free()
 local r=aa.root()
@@ -41104,7 +41158,10 @@ local base=E.dir==1 and-math.pi/2 or math.pi/2
 E.yaw=E.yaw or base
 local dy=((base-E.yaw+math.pi)%(2*math.pi))-math.pi
 E.yaw=E.yaw+_C(dy,-.06,.06)
-local yw=E.yaw+math.rad(75)*math.sin((_f()-E.t0)/2.4*2*math.pi)
+E.swing=E.swing or aa.Swing.Long()
+local ad=_f()
+local yw=E.yaw+math.rad(E.swing(_C(ad-(E.last or ad),0,.1)))
+E.last=ad
 local rot=CFrame.Angles(0,yw,0)
 r.CFrame=CFrame.new(r.Position)*rot
 bi.CFrame=CFrame.new(bi.CFrame.Position)*rot*CFrame.Angles(-.12,0,0)
@@ -41128,7 +41185,7 @@ end
 end
 end
 local Eb=ar:CreateParagraph({Title="Who does what",Content=ab.System.Report()})
-ar:CreateParagraph({Title="How the colours are decided",Content="Every passenger is judged by my tuned engine, the Experimental Engine (my original hub engine; only its known snowman false alarm is fixed) and Blueprint (compares each passenger with the game's own passenger model, props and animations). A fourth reader, Signals, watches what the game does to one passenger and nobody else: remote events, attributes, sounds, animations, things appearing. Photo takes a picture of every held item each second (as numbers: place, angle, size, colour, pieces) and compares it with the others in the same pose; when it and the prop checker agree on an item, that counts much more. During events the event engine adds its own clues. Their votes are added up, and each engine only counts as much as it has been right in your real games. Red = about 9 in 10 sure, orange = the best suspect, yellow = something is odd. One engine alone rarely gets past orange. The Index engine tests every passenger against every anomaly in the game's index. It starts as a silent rival: scored next to Experimental on the same wagons without changing any colour. After 60 judged wagons it joins the vote if it caught at least as many with no more wrong picks, and it loses that vote again if it gets worse. It reads the game's index by itself, so new anomalies are followed from the first day. Ghost and Twin start the same way. After 20 judged wagons a rival that is right at least 4 out of 5 times becomes a witness: it can lift a suspect the others already have, never point at someone alone. After 60 it can vote. A rival alone never makes anyone red. Judge keeps score per engine and pose."})
+ar:CreateParagraph({Title="How the colours are decided",Content="Every passenger is judged by my tuned engine, the Experimental Engine (my original hub engine; only its known snowman false alarm is fixed) and Blueprint (compares each passenger with the game's own passenger model, props and animations). A fourth reader, Signals, watches what the game does to one passenger and nobody else: remote events, attributes, sounds, animations, things appearing. Photo takes a picture of every held item each second (as numbers: place, angle, size, colour, pieces) and compares it with the others in the same pose; when it and the prop checker agree on an item, that counts much more. During events the event engine adds its own clues. Their votes are added up, and each engine only counts as much as it has been right in your real games. Red = about 9 in 10 sure, orange = the best suspect, yellow = something is odd. One engine alone turns someone red only with a clue that has a clean record. The Index engine tests every passenger against every anomaly in the game's index. It starts silent: scored next to Experimental on the same wagons without changing any colour. After 60 judged wagons it joins the vote if it caught at least as many with no more wrong picks, and it loses that vote again if it gets worse. It reads the game's index by itself, so new anomalies are followed from the first day. Ghost and Twin start the same way. After 20 judged wagons a rival that is right at least 4 out of 5 times becomes a witness: it can lift a suspect the others already have, never point at someone alone. After 60 it can vote. A rival alone never makes anyone red. Index can, once its own reds have been right at least 15 times for each wrong one. Judge keeps score per engine and pose."})
 do
 local function m5(ah,au,eg)
 ar:CreateToggle({Name=ah,CurrentValue=eg.On==true,Callback=function(on)
