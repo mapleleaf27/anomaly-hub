@@ -35169,6 +35169,7 @@ return
 end
 local x,y=nk.C0:ToEulerAnglesYXZ()
 y=_B(y)
+K.stir=K.stir+((s.y and _j(y-s.y)>.05)and 1 or 0)
 s.y=y
 if not aa.Ready.Old(m,s.t0,2)then
 return
@@ -35324,6 +35325,7 @@ K.w0=w
 end
 K.cam[K.k],K.cam[K.k-140]=K.w or 0,nil
 end
+K.stir=0
 for _,m in U(ab.Core.passengers())do
 if m.Parent and not aa.dead(m)then
 local s=K.st[m]
@@ -35344,6 +35346,10 @@ else
 K.st[m]=nil
 end
 end
+if K.stir>=3 and ad-(K.stirAt or ad)>.25 then
+K.lag=ad
+end
+K.stirAt=K.stir>0 and ad or K.stirAt
 if ok and tk and K.k%3==0 then
 mirror(ad)
 end
