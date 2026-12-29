@@ -36498,6 +36498,9 @@ local ev=aa.event
 if(ev=="Mannequins"or ev=="Frozen")and(_b(aJ,"ace vanished",1,true)or _b(aJ,"second face",1,true)or _b(aJ,"ace changes",1,true)or _b(aJ,"in another pose",1,true))then
 return true
 end
+if ev=="ColdSnap"and _b(aJ,"(Cold Breath)",1,true)then
+return true
+end
 if ev=="Birthday"and _b(aJ,"EvClap",1,true)or aa.left[m]and not(aa.parasite and aa.parasite.to==m)and _b(aJ,"ace changes",1,true)then
 return true
 end
