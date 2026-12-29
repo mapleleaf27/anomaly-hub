@@ -12872,7 +12872,7 @@ function c9:StartRun()
 local st=ai.stats
 self.popupCoins=0
 self.run={
-t0=_f(),coins0=self.lobbyCoins or self.coins,mode=self.mode,maxWagon=0,
+t0=_f(),coins0=self.lobbyCoins or self.coins,gc0=_s(aa.attr("Coins")),mode=self.mode,maxWagon=0,
 found0=st.found,missed0=st.missed,wrong0=st.wrongPicks,wagons0=st.wagons,lives0=self.lives,
 }
 aa.Score.Reset()
@@ -12884,14 +12884,15 @@ return nil
 end
 local st=ai.stats
 local nM=nil
-if r.coins0 and self.coins and self.coins>=r.coins0 then
+local gc=_s(aa.attr("Coins"))
+if gc then
+r.gc0=r.gc0 or gc
+nM=gc>=r.gc0 and gc-r.gc0 or nil
+elseif r.coins0 and self.coins and self.coins>=r.coins0 then
 nM=self.coins-r.coins0
 elseif not r.coins0 and self.coins then
 r.coins0=self.coins
 nM=0
-end
-if(not nM or nM==0)and self.popupCoins>0 then
-nM=self.popupCoins
 end
 return{
 mode=self.mode or r.mode,wagon=r.maxWagon,coins=nM,found=aa.Score.found,
@@ -12978,7 +12979,7 @@ end
 end
 local rs=self:RunStats()
 if rs and rs.coins then
-_a(bL,_c("🪙 +%d this run%s",rs.coins,self.mode=="endlessNightmare"and" (×2)"or""))
+_a(bL,_c("🪙 +%d this run",rs.coins))
 end
 if#bL>0 then
 _a(aG,_h(bL,"   "))
@@ -13512,6 +13513,26 @@ end
 return aW
 end
 function C:ReadAttributes()
+local cs=aa.attr("Cards")
+if _z(cs)==_0 then
+local now={}
+for k,v in _F(cs,"([^,=]+)=(%d+)")do
+local id=C.idOf(k)or k
+now[id]=(now[id]or 0)+(_s(v)or 0)
+end
+for id,c in _g(self.held)do
+if c>0 and not now[id]then
+self:Add(id,0,"game")
+end
+end
+for id,c in _g(now)do
+if c~=(self.held[id]or 0)then
+self:Add(id,c,"game")
+end
+end
+self.fromGame=true
+return
+end
 local ok,at=_k(function()
 return af:GetAttributes()
 end)
@@ -13535,6 +13556,12 @@ if qn~=nil then
 self.inRun=qn
 end
 end
+_a(am,af.AttributeChanged:Connect(function(k)
+if k=="Cards"or k=="InRun"then
+_k(C.ReadAttributes,C)
+end
+end))
+_k(C.ReadAttributes,C)
 function C.idsIn(...)
 local aw={}
 local function dJ(v,cg)
@@ -13595,17 +13622,17 @@ end
 local id=_z(o6)==_V and o6[dm]and _d(o6[dm])
 if id then
 self.offer.picked=id
+if not C.fromGame then
 C:Add(C.idOf(id)or id,nil,"picked")
+end
 end
 end)
 end
 elseif ak=="Result"then
 local of=self.offer
-if not(of and of.picked)then
-local fg=C.idsIn(n,a3,a4,a5,o6,fP)
-if#fg>0 then
-C:Add(fg[1],nil,"picked")
-elseif of and _z(of.ids)==_V then
+_k(C.ReadAttributes,C)
+if not(of and of.picked)and not C.fromGame then
+if of and _z(of.ids)==_V then
 local pN=_s(n)
 if pN and of.ids[pN]then
 C:Add(C.idOf(_d(of.ids[pN]))or _d(of.ids[pN]),nil,"picked")
