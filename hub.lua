@@ -25501,7 +25501,7 @@ return J8
 end
 function aa.Proven(r,w,q)
 r,w=_s(r)or 0,_s(w)or 0
-return w<.5 and r>=(q or 4)or r>=12 and r>=12*w
+return w<.5 and r>=(q or 3)or r>=5 and r>=7*w-2
 end
 aa.Signals=(function()
 local hG=game:GetService("HttpService")
@@ -26037,7 +26037,7 @@ end
 end
 for k,e in _g(s.keys)do
 local f,b7=G.Fam(k)
-local pr=f and D.N>=60 and aa.Proven((a[f]or 0)-(Mj[f]or 0),n[f],6)
+local pr=f and D.N>=60 and aa.Proven((a[f]or 0)-(Mj[f]or 0),n[f],4)
 if f and not MN[f]and((n[f]or 0)==0 or pr)and(a[f]or 0)>=1 and(c.cnt[k]or 1)==1 and _f()-e.t0>.4 then
 local v=(pr and 4.5 or a[f]>=2 and 2.3 or 1.3)+(K7[f]and .05 or 0)
 if not ag or v>ag[1]or(v==ag[1]and f<au)then
@@ -26269,11 +26269,13 @@ s.said=s.said or{}
 s.said[ak]=s.said[ak]or _f()
 s.said[fk]=s.said[fk]or _f()
 local r=D.fr[fk]
-if not r or r[1]+r[2]<4 then
+if not r or r[1]+r[2]<3 then
 r=D.fr[ak]
 end
-if fl>=2.2 and r and aa.Proven(r[1],r[2],3)then
+if fl>=2.2 and r and aa.Proven(r[1],r[2],2)then
 fl=_e(fl,4.5)
+elseif r and r[2]>=3 and r[2]>r[1]and fl<4 then
+fl=_l(fl,1.2)
 end
 if lv and lv.proven and fl<lv.L then
 fl=lv.L
@@ -26323,7 +26325,7 @@ local L=aM.v+.5*(ac[2]and ac[2].v or 0)
 if aM.hint then
 L=aM.a>=2 and 1.3 or(_b(aM.k,"rem:",1,true)and .8 or .4)
 end
-local lq=not aM.hint and D.N>=60 and aa.Proven(aM.a,aM.n,3)
+local lq=not aM.hint and D.N>=60 and aa.Proven(aM.a,aM.n,(_b(aM.k,"deep:",1,true)or _b(aM.k,"has:",1,true)or _b(aM.k,"attr:",1,true)or _b(aM.k,"tag:",1,true))and 4 or 3)
 if not G.ids and aa.Result then
 G.ids={}
 for id,ah in _F(aa.Result.TIPS,"([^|]+)|([^|]+)|[^|]+|")do
@@ -30191,7 +30193,7 @@ return a.L==b.L and a.e.label<b.e.label or a.L>b.L
 end)
 local L=_l(ac[1].L+.35*(ac[2]and ac[2].L or 0),3.6)
 local q=D.kind[ac[1].e.kind]
-if q and aa.Proven(q[1],q[2],6)then
+if q and aa.Proven(q[1],q[2],4)then
 L=_e(L,4.5)
 end
 if aa.event~="Off"and not aa.darkEvent()then
@@ -31623,7 +31625,7 @@ local q=D.k[MY.."|"..s.idle]
 if not q or q[1]+q[2]<4 then
 q=D.k[MY.."|*"]
 end
-if ag.L>=1 and q and aa.Proven(q[1],q[2],5)then
+if ag.L>=1 and q and aa.Proven(q[1],q[2],3)then
 return{L=_C(ag.L+.2*aO,4.5,4.7),why=e.name and aa.Blueprint.lab(e.text,e.name)or e.text,proven=true}
 end
 return{L=_l(ag.L+.2*aO,3.8),why=e.name and aa.Blueprint.lab(e.text,e.name)or e.text}
@@ -33592,7 +33594,7 @@ end
 function I.Trust(id,cw)
 if _r(id,1,2)=="L:"then
 local q=D.r[_r(id,3)]or{0,0}
-return q[1]>=2 and(q[1]+.4)/(q[1]+q[2]+1.6)or .35,aa.Proven(q[1],q[2],5)
+return q[1]>=2 and(q[1]+.4)/(q[1]+q[2]+1.6)or .35,aa.Proven(q[1],q[2],3)
 end
 if id=="Odd"then
 return .38
@@ -33602,10 +33604,10 @@ if e and e[2]>=2 and e[2]>e[1]then
 return 0
 end
 if D.new[id]then
-return a[1]>=2 and(a[1]+.4)/(a[1]+a[2]+1.6)or(a[2]>a[1]+1 and 0 or .35),aa.Proven(a[1],a[2],5)
+return a[1]>=2 and(a[1]+.4)/(a[1]+a[2]+1.6)or(a[2]>a[1]+1 and 0 or .35),aa.Proven(a[1],a[2],3)
 end
 local r,w=zt[id]and .6 or 2,zt[id]and 1.4 or 1
-return(a[1]+r)/(a[1]+a[2]+r+w),aa.Proven(a[1],a[2],3)
+return(a[1]+r)/(a[1]+a[2]+r+w),aa.Proven(a[1],a[2],2)
 end
 local Ns={0,0}
 local function ca(ac,ad)
@@ -34601,6 +34603,10 @@ return n,q[1],q[2],q[3],q[4]
 end
 function I.Early(v)
 return#D.duel<20 and(v.tier<2 or zt[v.id]or v.id=="Twitch"or v.id=="Odd")
+end
+function I.Solo()
+local c=D.tp[3]
+return D.voter==true and I.On and c[1]>=15 and c[1]>=15*c[2]
 end
 function I.Votes()
 return I.On and D.voter==true
@@ -37775,7 +37781,7 @@ q=Jw/(1+Jw)
 end
 if ao.sure and not ao.clean then
 t=3
-elseif(ao.t==3 and q>=.8)or(q>=(jF==3 and .84 or .88)and(ao.n-((ao.i or 0)>0 and 1 or 0)-#ao.rv>=2 or ao.ev>=5 or(ao.bt==3)or(ao.s>=4 and not X.saved.who)or ao.solo or(ao.i==3 and X.saved.who=="i")))then
+elseif(ao.t==3 and q>=.8)or(ao.i==3 and p>=.9 and not X.saved.who and aa.Index.Solo())or(q>=(jF==3 and .84 or .88)and(ao.n-((ao.i or 0)>0 and 1 or 0)-#ao.rv>=2 or ao.ev>=5 or(ao.bt==3)or(ao.s>=4 and not X.saved.who)or ao.solo or(ao.i==3 and X.saved.who=="i")))then
 t=3
 elseif p>=fB.o-(jF==2 and yq or 0)or(ao==aQ[1]and ao.L>=2.4 and p>=.28)then
 t=2
@@ -37796,7 +37802,7 @@ if ok and HR and t==3 then
 t=2
 end
 end
-if t==3 and not ao.sure and not X.saved.who and ao.fam<2 and ao.t<3 and ao.x<3 and ao.bt<3 and ao.ev<5 and ao.s<4 then
+if t==3 and not ao.sure and not X.saved.who and ao.fam<2 and ao.t<3 and ao.x<3 and ao.bt<3 and ao.ev<5 and ao.s<4 and not(ao.i==3 and aa.Index.Solo())then
 t=2
 end
 if t==3 and not ao.sure and not X.saved.who and ao.bt<2 and ao.ev<.3 and(ao.photo or ao.s<1.8)and _b(ao.why or"","(Copycat)",1,true)then
@@ -38206,7 +38212,7 @@ for _,BX in U({"","Learned · ","Suspect + Learned · "})do
 local c=self.clue[k.." ".._r(_o(BX..ax,"[%d%.]+","#"),1,60)]
 r,w=r+(c and _s(c[1])or 0),w+(c and _s(c[2])or 0)
 end
-return w==0 and r>=8 or r>=24 and r>=24*w
+return w==0 and r>=(k=="t"and 5 or 4)or w>0 and r>=(k=="t"and 12 or 7)*w and aa.Proven(r,w)
 end
 function S:Bad(k,aJ)
 local ax=_o(_o(aJ,"^Suspect %+ ",""),"^Learned · ","")
