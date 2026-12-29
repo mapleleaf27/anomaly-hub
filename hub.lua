@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.46","Learning is less strict: a clue that keeps being right turns red after 2 to 5 right answers, one mistake no longer blocks it for good, and the body check, photo check and event engine can reach red too. The event engine now learns every event, new ones included. New neck reader for Copycat, Sudden Stare, The Watcher and Owl Neck. New, off by default: a Copycat trick that turns my body while my camera stays still. The panel, mode notes and card texts were checked and corrected, and card texts are read from the game when a card is offered."},
 {"v5.45","Faster: when the game starts a tell, it now wakes every engine at once instead of waiting for the next check. Signals listens deeper: the train, the world, players and stored values, and learns if any of them give the anomaly away. My films and short report now show this too."},
 {"v5.44","Auto turn is now off unless I switch it on in the Auto tab, because it moved my camera while I played. Normal passengers looking at the ceiling are no longer marked for Look Up: my report showed how far they really tip their head. The Owl Neck, Lucky Shot and card vote fixes stay."},
 {"v5.43","Made from my real films. Fixed: an Owl Neck on someone looking at the ceiling was missed. A passenger that Lucky Shot proved human is never marked or auto shot again. Wagons that end with a card vote now count and teach the hub. New: auto turn. While I stand still it looks away and back for me, and turns to a new red. Moving or touching the screen stops it."},
@@ -12091,27 +12092,27 @@ mode=nil,endless=false,modeAt=-100,coins=nil,lives=nil,maxLives=nil,timer=nil,ti
 popupCoins=0,tipIndex=1,tipAt=0,heartIcons={},numbers=_q({},{__mode="k"}),timerObj=nil,
 MODES={
 {key="endlessNightmare",name="Endless Nightmare",words={"ENDLESS NIGHTMARE"},lives=1,
-notes="One life · no scanner · no stations · no revives · ×2 coins · a Curse Card every 10 wagons",
-tips={"One life: only pick when the outline is orange or red.","Curse Cards pay more but you have one life: decline if unsure.","No scanner here: count limbs and check the reflection yourself."}},
-{key="endless",name="Endless",words={},notes="Endless: the wagons keep coming",tips={"Endless: only pick on orange or red, the run only ends when you fail."}},
+notes="A Curse Card and a harder train every 10 wagons · no stations",
+tips={"Only pick when the outline is orange or red: a wrong pick ends it here.","Every 10 wagons there is a Curse Card pick: read all three first."}},
+{key="endless",name="Endless",words={},notes="A station every 10 wagons · a card pick 5 wagons later · harder every 10 wagons",tips={"Endless: only pick on orange or red, the run only ends when you fail."}},
 {key="endlessNormal",name="Endless Normal",words={"ENDLESS NORMAL"},
-notes="Stations sell a Lucky Coin, Conductor Radio and Revive Ticket · 60 coins per wagon after wagon 20",
-tips={"At stations, a Lucky Coin forgives your next wrong pick.","A Conductor Radio gives a hint about the wagon's anomaly.","Encounters get harder over time: slow down after wagon 20."}},
+notes="A station every 10 wagons · a card pick 5 wagons later · harder every 10 wagons",
+tips={"It gets harder at wagon 10, 20, 30 and so on: look twice right after a station.","Only pick on orange or red."}},
 {key="nightmare",name="Nightmare",words={"NIGHTMARE"},wagons=20,
-notes="20 wagons · shorter timers · longer darkness · rarer, harder events · no Run Cards",
-tips={"Long darkness: look for glowing eyes and anyone still lit.","Timers are short: trust orange/red, check the reflection only if unsure.","Every anomaly shows at least one sign before the timer ends."}},
-{key="hard",name="Hard",words={"HARD"},wagons=15,
-notes="15 wagons · 500 coins on completion · the Night Shift title",
-tips={"15 wagons: protect your hearts, don't guess on yellow.","Use Run Cards like Extra Time on hard wagons."}},
+notes="20 wagons · less time · longer darkness · rarer, harder events · no cards · no revives",
+tips={"Long darkness: look for glowing eyes and anyone still lit.","Timers are short: trust orange/red, check the reflection only if unsure.","No cards and no revives here: a teammate can spot what you miss."}},
+{key="hard",name="Hard",words={"HARD"},
+notes="Harder than Normal · a card pick after every third wagon",
+tips={"Protect your hearts, don't guess on yellow.","Extra Time and Overtime both give you longer to look."}},
 {key="normal",name="Normal",words={"NORMAL"},wagons=10,
-notes="10 wagons · finishing it unlocks the other difficulties and Endless",
+notes="10 wagons · two hearts · a card pick after wagons 3 and 6",
 tips={"Compare passengers with each other: one detail differs.","Wrong picks cost a heart: wait for orange or red."}},
 {key="tutorial",name="Tutorial",words={"TUTORIAL"},wagons=4,
-notes="4 guided wagons: Extra Hand, Owl Neck, Night Eyes, No Reflection · 100 coins",
+notes="4 guided wagons",
 tips={"Count the hands, watch the heads, check the dark and the window."}},
 },
 GENERAL_TIPS={
-"Q = Anomaly Scanner · F = Ping · C = Crouch · right mouse = zoom",
+"Walk past everyone and look left and right as you go: a Copycat follows your head up close.",
 "Breathing and small fidgets are normal: anomalies break a rule.",
 "Look away and back: some anomalies move only when unwatched.",
 "Flashlight event: check every limb. One that turns invisible is the anomaly.",
@@ -12120,11 +12121,10 @@ GENERAL_TIPS={
 "Listen: some anomalies make a sound only they make.",
 },
 LOBBY_TIPS={
-"Upgrades: Lucky Shot (1%/level to dodge a wrong pick) and Sharpshooter (+2 coins per find).",
-"Coin Finder adds 8% coins per level when a run ends.",
+"Upgrades last for every run: the upgrade screen shows what the next level gives.",
 "Claim daily rewards and check daily and weekly quests.",
-"Finish Normal to unlock Hard, Nightmare and Endless.",
-"Codes are redeemed in the lobby (UPDATE1 is a known one).",
+"Codes are redeemed in the lobby.",
+"The hub learns from every wagon where the game says right or wrong.",
 },
 LOBBY_WORDS={"PLAY","SHOP","UPGRADES","QUESTS","PARTY","LOBBY","DAILY","TITLES","INDEX","START"},
 }
@@ -12886,8 +12886,11 @@ local st=ai.stats
 local nM=nil
 local gc=_s(aa.attr("Coins"))
 if gc then
-r.gc0=r.gc0 or gc
-nM=gc>=r.gc0 and gc-r.gc0 or nil
+if aa.attr("DataLoaded")==false then
+gc=0
+end
+r.gc0=r.gc0 or(gc>0 and gc or nil)
+nM=r.gc0 and gc>=r.gc0 and gc-r.gc0 or nil
 elseif r.coins0 and self.coins and self.coins>=r.coins0 then
 nM=self.coins-r.coins0
 elseif not r.coins0 and self.coins then
@@ -12924,6 +12927,9 @@ end
 if db and db.tier>=2 and db.case and db.case.clue then
 return db.case.clue
 end
+if aa.event=="Off"and aa.watching()and(not db or db.tier==0)and ab.Ledger.cur and aa.Neck.swung~=ab.Ledger.cur and ad-(aa.watchAt or ad)>4 then
+return"Up close, look left and right once: a Copycat follows your head."
+end
 local cM=ab:NextSteps()
 if#cM>0 and(not db or db.tier==0)then
 return cM[1]
@@ -12947,10 +12953,10 @@ return nil
 end
 if self.mode=="endlessNightmare"then
 local rT=(_p(gq/10)+1)*10
-local n6=gq<50 and"Insomniac at wagon 50"or(gq<100 and"Night Terror at wagon 100"or"past wagon 100!")
-return _c("Curse Card at wagon %d (%d to go) · %s",rT,rT-gq,n6)
-elseif self.mode=="endlessNormal"then
-return gq<20 and _c("%d wagons until the 60-coin wagons",20-gq)or"60 coins per wagon now · watch for stations"
+return _c("Curse Card at wagon %d (%d to go)",rT,rT-gq)
+elseif self.mode=="endlessNormal"or self.mode=="endless"then
+local st,cd=_N(gq/10)*10,_N((gq-5)/10)*10+5
+return _c("station after wagon %d%s · cards after wagon %d%s",st,st>gq and _c(" (%d to go)",st-gq)or" (this one)",cd,cd>gq and _c(" (%d to go)",cd-gq)or" (this one)")
 end
 return nil
 end
@@ -12978,7 +12984,7 @@ h6=="estimate"and"≈"or"",_p(tm/60),tm%60))
 end
 end
 local rs=self:RunStats()
-if rs and rs.coins then
+if rs and rs.coins and rs.coins>0 then
 _a(bL,_c("🪙 +%d this run",rs.coins))
 end
 if#bL>0 then
@@ -13145,7 +13151,7 @@ ReflectFace={"A face in the window that isn't theirs","Glass Face"},NoFaceMirror
 }
 aa.SURE_SOUND={BoneCrack={"Bones crack"},Whisper={"Whispers when nobody talks","The Murmur"},GlitchStinger={"A glitch sound"}}
 aa.EVENT_ACTS={FaintL=true,FaintR=true,LeanL=true,LeanR=true,Stand=true,Lunge=true}
-aa.CARD_PRIO={KeenEye=10,LoudTell=9,ExtraTime=8,Bounty=7,CoinBonus=6,Scavenger=5,LuckyCharm=4,LuckyShot=3,FastFeet=2,
+aa.CARD_PRIO={KeenEye=10,LoudTell=9,Overtime=8.5,ExtraTime=8,Bounty=7,GoldRush=6.5,DealMaker=1,CoinBonus=6,Scavenger=5,LuckyCharm=4,LuckyShot=3,FastFeet=2,
 Blackout=-2,Crowd=-3,ShortFuse=-4,NoTell=-5}
 aa.ACT,aa.curses,aa.event={},{},"Off"
 aa.idle0=_q({},{__mode="k"})
@@ -13406,23 +13412,28 @@ end
 end
 aa.Cards={
 INFO={
-KeenEye={"Keen Eye","Rare","Shows the anomaly's type when you enter a wagon: Tells of other types are muted, 'Event' means an event is on"},
-LoudTell={"Loud Tell","Common","The anomaly shows its Tell more often"},
-ExtraTime={"Extra Time","Common","+3 s in every wagon (the countdown knows)"},
+KeenEye={"Keen Eye","Rare","Shows the anomaly's type when you enter a wagon"},
+LoudTell={"Loud Tell","Common","The anomaly gives itself away 10% more often"},
+ExtraTime={"Extra Time","Common","+3 seconds in every wagon"},
 LuckyShot={"Lucky Shot","Common","+3% chance to escape the scare after a wrong pick"},
-LuckyCharm={"Lucky Charm","Rare","Easy anomalies come up a little more often"},
+LuckyCharm={"Lucky Charm","not checked","Its text shows here once the game offers it"},
+GoldRush={"Gold Rush","new","+8% coins from the run"},
+Overtime={"Overtime","Rare","The last 10 seconds tick 50% slower"},
+DealMaker={"Deal Maker","new","Its text shows here once the game offers it"},
 Bounty={"Bounty","Common","+2 coins for every right shot"},
-CoinBonus={"Coin Bonus","Common","More coins"},
-Scavenger={"Scavenger","Common","Hidden seat coins are more likely (auto scavenge pays more)"},
+CoinBonus={"Coin Bonus","Common","+3% coins from the run"},
+Scavenger={"Scavenger","Common","+5% chance of a hidden coin on a seat"},
 FastFeet={"Fast Feet","Common","Walk 5% faster"},
-Blackout={"Blackout","Curse","Dark wagons (fullbright helps). Auto pick always skips curses"},
+Blackout={"Blackout","Curse","Dark wagons (fullbright helps)"},
 Crowd={"Crowd","Curse","More passengers per wagon"},
-NoTell={"No Tell","Curse","Tells are weaker: the hunter asks you to look closer (and scans) sooner"},
-ShortFuse={"Short Fuse","Curse","Less time per wagon (the countdown knows)"},
+NoTell={"No Tell","Curse","The anomaly gives itself away less"},
+ShortFuse={"Short Fuse","Curse","Less time in every wagon"},
 },
 held={},
 unknown={},
 allow={},
+NEW={GoldRush=true,Overtime=true,DealMaker=true},
+text={},
 takeUnknown=false,
 }
 do
@@ -13433,6 +13444,12 @@ aa.Cards.allow[k]=v
 end
 end
 aa.Cards.takeUnknown=sv.takeUnknown==true
+for k,v in _g(_z(sv.text)==_V and sv.text or{})do
+if _z(k)==_0 and _z(v)==_V and _z(v[1])==_0 and _z(v[2])==_0 and _z(v[3])==_0 then
+aa.Cards.text[k]=v
+aa.Cards.INFO[k]={v[1],v[2],v[3]}
+end
+end
 end
 do
 local C=aa.Cards
@@ -13462,7 +13479,7 @@ end
 if aa.CURSES[id]then
 return false
 end
-if not self.INFO[id]then
+if not self.INFO[id]or self.NEW[id]or(self.text[id]and aa.CARD_PRIO[id]==nil)then
 return self.takeUnknown and not _b(_m(id),"curse",1,true)
 end
 return true
@@ -13480,6 +13497,56 @@ end
 if aa.CURSES[id]then
 aa.curses[id]=self.held[id]>0 or nil
 end
+end
+-- the card's own words, read off the screen while the game offers it
+local RARE={common=true,uncommon=true,rare=true,epic=true,legendary=true,mythic=true,curse=true,cursed=true}
+function C:ReadScreen(ids)
+local pg=af:FindFirstChildOfClass("PlayerGui")
+if not pg or _z(ids)~=_V then
+return 0
+end
+local want,got={},0
+for _,id in _g(ids)do
+id=C.idOf(_d(id))or _d(id)
+want[f3(id)]=id
+if self.INFO[id]then
+want[f3(self.INFO[id][1])]=id
+end
+end
+for _,d in U(pg:GetDescendants())do
+local id=d:IsA("TextLabel")and#d.Text<30 and want[f3(d.Text)]
+local up=id and d.Parent
+for _=1,3 do
+if not up or up==pg or up:IsA("ScreenGui")then
+break
+end
+local ax,ra,hits=nil,nil,0
+for _,o in U(up:GetDescendants())do
+if o:IsA("TextLabel")and o.Text~=""then
+local w=_o(o.Text,"<[^>]+>","")
+if RARE[_m(w)]then
+ra=w
+elseif o~=d and want[f3(w)]and want[f3(w)]~=id then
+hits=hits+1
+elseif o~=d and#w>=12 and#w<=160 and _b(w,"%a%s+%a")and(not ax or#w>#ax)then
+ax=w
+end
+end
+end
+if hits>0 then
+break
+end
+if ax then
+local jF=self.INFO[id]
+local now={_o(d.Text,"<[^>]+>",""),ra and _P(_r(ra,1,1)).._m(_r(ra,2))or(jF and jF[2]~="not checked"and jF[2]or"new"),(_o(ax,"%s+"," "))}
+self.text[id],self.INFO[id],got=now,{now[1],now[2],now[3]},got+1
+bh:Add("game","Card text read from the game: "..now[1]..": "..now[3])
+break
+end
+up=up.Parent
+end
+end
+return got
 end
 function C:Clear()
 table.clear(self.held)
@@ -13604,6 +13671,11 @@ end
 end
 self.offer={ids=o6,forced=HU,best=ag,t=_f()}
 self.offerAt=_f()
+for _,at in U({.8,1.5})do
+_H(at,function()
+_k(C.ReadScreen,C,o6)
+end)
+end
 if aa.on("Cards")then
 _H(1.6,function()
 local dm=(not bs or bs<=-50)and 0 or ag
@@ -16482,7 +16554,7 @@ aa.Auto.AfterRun=v
 end})
 co:CreateSection("Cards: take or skip each one")
 co:CreateLabel("Auto pick only takes cards switched on here, best first. If none of the three offered is on, it skips the offer (if the game doesn't allow that, the game's own timer picks after ~14 s).")
-local x8={"KeenEye","LoudTell","ExtraTime","LuckyShot","LuckyCharm","Bounty","CoinBonus","Scavenger","FastFeet","Blackout","Crowd","NoTell","ShortFuse"}
+local x8={"KeenEye","LoudTell","ExtraTime","LuckyShot","LuckyCharm","Bounty","CoinBonus","GoldRush","Overtime","DealMaker","Scavenger","FastFeet","Blackout","Crowd","NoTell","ShortFuse"}
 local function qN(id)
 local aZ=aa.Cards.INFO[id]
 local aE=aZ and _c("Take %s (%s): %s",aZ[1],aZ[2],aZ[3])or("Take new card '"..id.."' (from an update, unknown effect)")
@@ -17728,12 +17800,12 @@ local function E6()
 return{
 auto=aa.Auto,
 hunt={GuessAt=bT.GuessAt,Alerts=bT.Alerts},
-cards={allow=aa.Cards.allow,takeUnknown=aa.Cards.takeUnknown},
+cards={allow=aa.Cards.allow,takeUnknown=aa.Cards.takeUnknown,text=aa.Cards.text},
 tips=jE.On,autoLook=jE.AutoLook,tipsNotify=jE.Notify,
 codes=aa.Codes and aa.Codes.done or nil,
 lobby={Claim=cJ.Claim,Spin=cJ.Spin,Chest=cJ.Chest,Gifts=cJ.Gifts,Group=cJ.Group,Keep=cJ.Keep},
 ui={win=aj.GetLayout and aj:GetLayout()or nil,hud=aj.udim and aj.udim(c9.Frame.Position)or nil},
-gameSignalsOnly=ab.GameSignalsOnly,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
+gameSignalsOnly=ab.GameSignalsOnly,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,evMet=X.saved.evMet,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
 tokOn=aa.Tok.On,tokResearch=aa.Tok.Research,recOn=ai.Rec.On,
 autoload=AL.on,alV=2,loaderUrl=(AL.url~=""and AL.url~=q9)and AL.url or nil,afk=X.afkOn==true,reconnect=aa.Reconnect and aa.Reconnect.on==true,
 }
@@ -35721,6 +35793,14 @@ return ag,az,aq
 end
 local function mirror(ad)
 local k,use=K.k,{}
+local c,up,dn=K.src.cam and K.src.cam.v,0,0
+for i=_e(k-79,1),c and k or 0 do
+local d=c[i]and c[i-1]and c[i]-c[i-1]or 0
+up,dn=up+_e(d,0),dn+_e(-d,0)
+end
+if _l(up,dn)>=40 then
+K.swung=ab.Ledger.cur
+end
 for au,q in _g(K.src)do
 if busy(q.v,k)>=25 and(au~="body"or ad-K.silentAt<4)then
 use[#use+1]={au,q.v}
@@ -40878,10 +40958,21 @@ local S=aa.Silent
 if S.car~=ab.Ledger.cur then
 S.car,S.n=ab.Ledger.cur,0
 end
-if S.On and Pok(true)and S.n<4 and ad-S.at>=6 and ad-V.touch>=.8 and ad-(aa.watchAt or ad)>=2.5 and not jN()and not yj()then
-S.at=ad
-if S.Go()then
-S.n=S.n+1
+if S.On and Pok(true)and S.n<8 and ad-S.at>=3.5 and ad-V.touch>=.8 and ad-(aa.watchAt or ad)>=2.5 and not jN()and not yj()then
+S.met=S.met or _q({},{__mode="k"})
+local by,new={},0
+for m,e in _g(ab.Entries)do
+local h=_I(m)==_X and e.kind=="npc"and m.Parent and not aa.dead(m)and m:FindFirstChild(_Y)
+if h and(h.Position-bi.CFrame.Position).Magnitude<18 then
+by[#by+1]=m
+new=new+(S.met[m]and 0 or 1)
+end
+end
+if(new>0 or S.n==0 and ad-(aa.watchAt or ad)>=5)and S.Go()then
+S.at,S.n=ad,S.n+1
+for _,m in U(by)do
+S.met[m]=true
+end
 return
 end
 end
