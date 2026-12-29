@@ -25716,6 +25716,45 @@ for n,d in _g(s.rig)do
 s.base[n]=d.C0
 end
 end)
+_k(function()
+local nk=s.rig and s.rig.Neck
+if not nk then
+return
+end
+local hs={}
+io(s,nk:GetPropertyChangedSignal("C0"),function()
+if aa.event~="Off"then
+hs={}
+return
+end
+local _,y=nk.C0:ToEulerAnglesYXZ()
+y=_B(y)
+local t=_f()
+if _j(y)>=95 then
+j9(s,"neck:far","The game turned its head further than a neck can go")
+end
+local q=hs[#hs]
+if q and _j(y-q[2])<3 then
+return
+end
+hs[#hs+1]={t,y}
+while hs[1]and t-hs[1][1]>1.2 do
+_u(hs,1)
+end
+for i=1,#hs-1 do
+local pt,pv=hs[i][1],hs[i][2]
+if _j(pv-y)>=25 and t-pt<=.8 then
+for j=1,i-1 do
+if pt-hs[j][1]<=.45 and _j(pv-hs[j][2])>=30 then
+j9(s,"neck:snap","The game snapped its head round and straight back",1.15)
+hs={}
+return
+end
+end
+end
+end
+end)
+end)
 for _,d in U(m:GetDescendants())do
 if not ni(d)then
 if d:IsA("Sound")then
