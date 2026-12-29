@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.47","Cold Snap: the one passenger whose breath does not show in the cold now turns red, from about 2 seconds after the wagon loads. My films had two of these that no engine caught."},
 {"v5.46","Learning is less strict: a clue that keeps being right turns red after 2 to 5 right answers, one mistake no longer blocks it for good, and the body check, photo check and event engine can reach red too. The event engine now learns every event, new ones included. New neck reader for Copycat, Sudden Stare, The Watcher and Owl Neck. New, off by default: a Copycat trick that turns my body while my camera stays still. The panel, mode notes and card texts were checked and corrected, and card texts are read from the game when a card is offered."},
 {"v5.45","Faster: when the game starts a tell, it now wakes every engine at once instead of waiting for the next check. Signals listens deeper: the train, the world, players and stored values, and learns if any of them give the anomaly away. My films and short report now show this too."},
 {"v5.44","Auto turn is now off unless I switch it on in the Auto tab, because it moved my camera while I played. Normal passengers looking at the ceiling are no longer marked for Look Up: my report showed how far they really tip their head. The Owl Neck, Lucky Shot and card vote fixes stay."},
@@ -29338,8 +29339,54 @@ bW(ag,3.1,"The conductor stopped at this one","Fare Dodger")
 end
 end
 lS.TicketCheck=lS.Ticket
+function V.Breath(m)
+local h=m:FindFirstChild(_Y)
+for _,d in U(h and h:GetChildren()or{})do
+if d:IsA("Attachment")and d:FindFirstChildWhichIsA(_2)then
+return true
+end
+end
+return false
+end
+local bt=_q({},{__mode="k"})
+function V.Warm(m)
+local s=bt[m]
+if not s then
+s={t0=_f(),at=-9}
+bt[m]=s
+end
+local ad=_f()
+if ad-s.at<.5 then
+return s.on
+end
+s.at,s.on=ad,false
+if aa.dead(m)or not aa.Ready.Old(m,s.t0,2.5)or not m:FindFirstChild(_W)then
+return false
+end
+local n=0
+for _,o in U(ab.Core.passengers())do
+if o~=m and o.Parent==m.Parent and not aa.dead(o)then
+if not V.Breath(o)then
+return false
+end
+n=n+1
+end
+end
+s.on=n>=3 and not V.Breath(m)
+return s.on
+end
 function lS.ColdSnap(ac,bW,ad,bK)
-if bK<2 or#ac<3 then
+if bK<1 or#ac<3 then
+return
+end
+local w,fw=dF(ac,function(o)
+return V.Breath(o.m)and"yes"or"no"
+end)
+if w and fw=="no"and eB(w,"cold",ad,1)then
+bW(w,#ac>=4 and 3.5 or 3.18,"No breath in the cold","Warm Blooded",#ac>=4)
+return
+end
+if bK<2 then
 return
 end
 local r,fR=dF(ac,function(o)
@@ -36046,6 +36093,9 @@ end
 gl,gt,gi,gn=aa.Neck.Of(m)
 if gl>=2 then
 aw[#aw+1]={k="Neck",id=gi,text=gt,name=gn}
+end
+if(aa.event=="Off"or aa.event=="ColdSnap")and aa.EvWatch.Warm(m)then
+aw[#aw+1]={k="Warm",id="Ev_ColdSnap",text="Everyone breathes cold air except this one",name="Warm Blooded"}
 end
 local ow=aa.Head.Turned(m)
 if ow>=95 then
