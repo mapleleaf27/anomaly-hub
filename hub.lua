@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.50","The new pose clue now listens from the instant a passenger appears, because the first pose is only there for a moment. All six real ones in my films that changed pose alone now show within about a second."},
 {"v5.49","New early clue: the game sometimes changes the real one's pose right as the wagon loads. Five of my nine filmed wagons that show this moment had it on the real one, and no normal passenger did. Signals now marks it orange about a second after loading, and red once it has been right two times for me. When several passengers change pose together, like in Cold Snap, it stays quiet."},
 {"v5.48","Explore (off by default) no longer walks the same line every time: its speed, its side of the aisle and how high it looks change all the time, and now and then it goes back a few steps for a second look. It still never stops and always reaches both ends."},
 {"v5.47","Cold Snap: the one passenger whose breath does not show in the cold now turns red, from about 2 seconds after the wagon loads. My films had two of these that no engine caught. Event learning now compares the whole wagon instead of only the passengers near me, and also learns things an event brings from the very start."},
@@ -35718,24 +35719,57 @@ if nm and _r(nm,1,5)=="Idle_"and _f()-q.t0<=P.EARLY then
 q.seen[nm]=true
 end
 end
-function P.Step()
-local ad=_f()
-for _,m in U(ab.Core.passengers())do
+local function watch(m,an)
 local q=P.of[m]
 if not q then
-q={t0=ad,seen={}}
+q={t0=_f(),seen={}}
 P.of[m]=q
 end
-if ad-q.t0<=P.EARLY and not aa.dead(m)then
-local h=not q.an and m:FindFirstChildOfClass("Humanoid")
-local an=h and h:FindFirstChildOfClass("Animator")
-if an then
+if an and not q.an then
 q.an=an
 _k(function()
 q.con=an.AnimationPlayed:Connect(function(tr)
 _k(note,m,q,tr)
 end)
+-- the hand helper of the coffee pose is taken away when it gets another pose
+q.con2=m.DescendantRemoving:Connect(function(d)
+if d.ClassName=="IKControl"and d.Name=="CoffeeIK"and _f()-q.t0<=P.EARLY and m.Parent then
+q.seen.Idle_Coffee=true
+end
 end)
+end)
+end
+return q
+end
+-- the first pose is only there for a moment, so it listens from the instant a passenger appears
+_a(am,_v.DescendantAdded:Connect(function(d)
+if d.ClassName=="Animator"then
+local h=d.Parent
+local m=h and h:IsA("Humanoid")and h.Parent
+if m and m:IsA(_Z)and not cm:GetPlayerFromCharacter(m)then
+P.hot=P.hot or{}
+P.hot[watch(m,d)]=m
+end
+end
+end))
+function P.Step()
+local ad=_f()
+for q,m in _g(P.hot or{})do
+if ad-q.t0>P.EARLY or not m.Parent then
+P.hot[q]=nil
+else
+for _,tr in U(q.an:GetPlayingAnimationTracks())do
+note(m,q,tr)
+end
+end
+end
+for _,m in U(ab.Core.passengers())do
+local q=P.of[m]or watch(m)
+if ad-q.t0<=P.EARLY and not aa.dead(m)then
+local h=not q.an and m:FindFirstChildOfClass("Humanoid")
+local an=h and h:FindFirstChildOfClass("Animator")
+if an then
+watch(m,an)
 end
 for _,tr in U(q.an and q.an:GetPlayingAnimationTracks()or{})do
 note(m,q,tr)
@@ -35743,6 +35777,10 @@ end
 elseif q.con then
 q.con:Disconnect()
 q.con=nil
+if q.con2 then
+q.con2:Disconnect()
+q.con2=nil
+end
 end
 end
 end
