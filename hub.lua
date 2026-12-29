@@ -34357,6 +34357,14 @@ local eu,ed=_e(hg-r[2],0),_e(r[1]-hg,0)
 s.now,s.yaw=_e(ey,eu,ed),fY
 bY[#bY+1]=s
 s.q={ey,eu,ed,fY}
+if _j(fY)>=75 and H.Calm(ad)then
+s.wideAt=s.wideAt or ad
+if ad-s.wideAt>=.6 then
+s.wide=_e(s.wide or 0,_j(fY))
+end
+else
+s.wideAt=nil
+end
 local bi=_v.CurrentCamera
 local to=bi and bi.CFrame.Position-hd.Position
 s.face=to and to.Magnitude>2 and _B(math.acos(_C(c.LookVector:Dot(to.Unit),-1,1)))or nil
@@ -34403,6 +34411,10 @@ local s=H.of[m]
 return s~=nil and s.fastAt~=nil and s.fastAt>=t-.6
 end
 H.Calm=cy
+function H.Turned(m)
+local s=H.of[m]
+return s and s.wide or 0
+end
 function H.Peek(m)
 local s=H.of[m]
 return s and s.peeks and(s.peeks>=2 and 2 or 1)or 0
@@ -34534,6 +34546,9 @@ return e>=30 and 2 or(e>=15 and 1 or 0),nil
 end
 function H.Owl(m)
 local s=H.of[m]
+if s and s.wide and not s.owl then
+return _c("Its head is turned %d° and stays there (Owl Neck)",_p(s.wide))
+end
 return s and s.owl and _c("Its head is turned %d° while looking up, and stays there (Owl Neck)",_p(s.owl))or nil
 end
 function H.Gate(m,aJ)
@@ -35049,6 +35064,318 @@ return 0
 end
 return K
 end)()
+aa.Neck=(function()
+local K={st=_q({},{__mode="k"}),cam={},k=0,acc=0}
+local FAST,WIN,FAR=17,.135,62
+local function hJ(a)
+return(a+180)%360-180
+end
+local function lc()
+local t=-99
+for _,q in U({aa.lastShot or false,aa.teamShot or false})do
+if _z(q)==_V and q.t then
+t=_e(t,q.t)
+end
+end
+return t
+end
+local function calm(ad)
+return aa.event=="Off"and ad-(aa.eventAt or-99)>2.5 and aa.watching()and not(aa.lostAt and ad-aa.lostAt<12)and not(aa.elimAt and ad-aa.elimAt<4)
+end
+local function joint(m,s)
+local n=s.nk
+if n and n.Parent and n.Parent.Parent==m then
+return n
+end
+local h=m:FindFirstChild(_Y)
+n=h and h:FindFirstChild("Neck")
+s.nk=n and n:IsA("Motor6D")and n or nil
+s.hd=h
+return s.nk
+end
+local function away(s)
+local bi=_v.CurrentCamera
+if not(bi and s.hd and s.hd.Parent)then
+return 0
+end
+local to=s.hd.Position-bi.CFrame.Position
+return to.Magnitude>1 and _B(math.acos(_C(bi.CFrame.LookVector:Dot(to.Unit),-1,1)))or 0
+end
+local function shut(s,ad)
+local g=s.leg
+s.leg=nil
+if g and _j(g.to-g.from)>=FAST then
+g.back=_j(g.to)<=3 and _j(g.from)<=34
+g.off1=away(s)
+s.legs[#s.legs+1]=g
+if#s.legs>12 then
+_u(s.legs,1)
+end
+for o,q in _g(K.st)do
+if q~=s and o.Parent then
+for _,z in U(q.legs)do
+if _j(z.t-g.t)<.35 then
+z.all,g.all=true,true
+end
+end
+end
+end
+if not g.all then
+aa.focus[s.m]=ad
+aa.Wake(.4)
+aa.Wake(.65)
+end
+end
+end
+local function read(m,s,ad)
+local nk=joint(m,s)
+if not nk then
+return
+end
+local x,y=nk.C0:ToEulerAnglesYXZ()
+y=_B(y)
+s.y=y
+if not aa.Ready.Old(m,s.t0,2)then
+return
+end
+local h=s.h
+h[#h+1]={ad,y}
+while h[2]and h[1][1]<ad-WIN do
+_u(h,1)
+end
+local o=h[1]
+local gE=ad-o[1]
+local d=gE>0 and gE<=WIN+.01 and hJ(y-o[2])or 0
+if _j(d)>=FAST then
+local w=d>0 and 1 or-1
+if s.leg and s.leg.way~=w then
+shut(s,ad)
+end
+if not s.leg then
+s.leg={t=ad,from=o[2],way=w,to=y,off0=away(s)}
+end
+s.leg.to=y
+elseif s.leg then
+s.leg.to=y
+if _j(d)<7 then
+shut(s,ad)
+end
+end
+if _j(y)>=FAR then
+s.farAt=s.farAt or ad
+if ad-s.farAt>=.12 then
+s.far={t=s.farAt,y=y}
+end
+else
+s.farAt=nil
+end
+end
+local function clean(s)
+s.h,s.leg,s.farAt={},nil,nil
+end
+local function fit(s,n)
+local c,v,k=K.cam,s.v,K.k
+if not(c[k-n-12]and v[k-n])then
+return 0,0,0
+end
+local ag,az,aq=0,0,0
+local hi=0
+for i=k-n,k do
+hi=_e(hi,_j(v[i]or 0))
+end
+for ot=0,9 do
+local uu,vv,uv,l1,cX,l,r=0,0,0,0,0,0,0
+for i=k-n+2,k do
+local u,w=c[i-ot]-c[i-ot-2],v[i]-v[i-2]
+if hi>=12 and _j(w)<.4 and _j(u)>1 and _j(v[i])>=.88*hi then
+u=0
+end
+uu,vv,uv=uu+u*u,vv+w*w,uv+u*w
+local e=u>1.2 and 1 or(u<-1.2 and-1 or 0)
+if e~=0 and e~=l1 then
+l1,cX=e,0
+end
+if e~=0 then
+local jF=cX
+cX=cX+_j(w)/2
+if jF<7 and cX>=7 then
+l,r=l+(e>0 and 1 or 0),r+(e<0 and 1 or 0)
+end
+end
+end
+if uu>120 and vv>60 then
+local q=_j(uv)/_Q(uu*vv)
+if q>ag then
+ag,az,aq=q,l,r
+end
+end
+end
+return ag,az,aq
+end
+local function mirror(ad)
+local c,k=K.cam,K.k
+for m,s in _g(K.st)do
+s.q=0
+if m.Parent and s.v[k]and(s.vn or 0)>=30 then
+local tv,tc=0,0
+for i=_e(k-50,1),k do
+tv=tv+((s.v[i]and s.v[i-1])and _j(s.v[i]-s.v[i-1])or 0)
+tc=tc+((c[i]and c[i-1])and _j(c[i]-c[i-1])or 0)
+end
+if tv>=10 and tc>=25 then
+local q1,l1,r1=fit(s,40)
+local q2,l2,r2=fit(s,80)
+s.q=_e(q1,q2)
+s.l,s.r=(q1>=.9 and l1 or 0),(q1>=.9 and r1 or 0)
+if q2>=.88 then
+s.l,s.r=_e(s.l,l2),_e(s.r,r2)
+end
+end
+end
+end
+for m,s in _g(K.st)do
+if s.q>=.9 and(s.l or 0)+(s.r or 0)>=1 then
+local d9=true
+for o,z in _g(K.st)do
+d9=d9 and(z==s or z.q<.75 or o.Parent~=m.Parent)
+end
+if d9 then
+s.hold=(s.hold or 0)+1
+if s.hold>=2 then
+local two=s.l>=1 and s.r>=1
+if not s.copy and(two or s.q>=.95)then
+s.copy={t=ad,lv=0}
+bh:Add("tell",_c("%s: its neck moves with your camera (Copycat)",bh:Name(m)))
+end
+if not s.copy then
+two=false
+elseif two and s.hold>=3 and s.copy.lv<2 then
+s.copy.lv=2
+elseif s.q>=.95 and s.copy.lv<1 then
+s.copy.lv=1
+end
+end
+end
+else
+s.hold=0
+end
+end
+end
+function K.Step(dt)
+if not ab.Enabled then
+return
+end
+local ad=_f()
+local ok=calm(ad)
+if(dt or 0)>.12 then
+K.lag=ad
+end
+if not ok or ad-(K.lag or-9)<.25 then
+for _,s in _g(K.st)do
+clean(s)
+end
+end
+K.acc=K.acc+(dt or 0)
+local tk=K.acc>=.05
+if tk then
+K.acc=K.acc>.2 and 0 or K.acc-.05
+K.k=K.k+1
+local bi=_v.CurrentCamera
+local l=bi and bi.CFrame.LookVector
+if l then
+local w=_j(l.Y)<.95 and _B(_K(-l.X,-l.Z))or K.w0 or 0
+K.w=(K.w or w)+hJ(w-(K.w0 or w))
+K.w0=w
+end
+K.cam[K.k],K.cam[K.k-140]=K.w or 0,nil
+end
+for _,m in U(ab.Core.passengers())do
+if m.Parent and not aa.dead(m)then
+local s=K.st[m]
+if not s then
+s={m=m,t0=ad,h={},legs={},v={},vn=0}
+K.st[m]=s
+end
+if ok then
+read(m,s,ad)
+if tk then
+s.v[K.k],s.v[K.k-140]=s.y,nil
+s.vn=s.y and s.vn+1 or 0
+end
+else
+s.v,s.vn={},0
+end
+else
+K.st[m]=nil
+end
+end
+if ok and tk and K.k%3==0 then
+mirror(ad)
+end
+end
+function K.Of(m)
+local s=K.st[m]
+if not s then
+return 0
+end
+local ad,c=_f(),lc()
+local function fine(t)
+return t<c-1.2 or t>c+7
+end
+local n,last,cyc,aw=0,nil,nil,nil
+for i,g in U(s.legs)do
+if not g.all and fine(g.t)then
+if last and g.way~=last.way and g.t-last.t<=30 then
+cyc=cyc or{last,g}
+end
+if not g.back then
+n,last=n+1,g
+aw=aw or g
+end
+end
+end
+local cp=s.copy and s.copy.lv>0 and fine(s.copy.t)and s.copy
+if cp and cp.lv>=2 then
+return 2,"Its neck copies every turn you make (Copycat)","Mirror","Copycat"
+end
+if cyc and ad-cyc[2].t>=.5 then
+if cyc[1].off0>45 and cyc[2].off0<=60 then
+return 2,"Its neck turned while you looked away and jumped back (The Watcher)","Watcher","The Watcher"
+end
+if cp then
+return 2,"Its neck copies your turns (Copycat)","Mirror","Copycat"
+end
+return 2,"Its neck snapped round and back, no normal neck is that fast (Sudden Stare)","HeadFollow","Sudden Stare"
+end
+if cp then
+return 1,"Its neck moves with your camera (Copycat)","Mirror","Copycat"
+end
+if aw and ad-aw.t>=.35 then
+if aw.off0>45 then
+return 1,"Its neck jumped while you looked away (The Watcher)","Watcher","The Watcher"
+end
+return 1,"Its neck snapped round faster than any normal neck (Sudden Stare)","HeadFollow","Sudden Stare"
+end
+local f=s.far
+if f and fine(f.t)and ad-f.t>=.35 then
+if _j(f.y)>=95 then
+return 2,"Its neck is turned further than a neck can go (Owl Neck)","HeadTurn","Owl Neck"
+end
+return 1,"Its neck is turned further than any neck here turns","HeadFollow","Sudden Stare"
+end
+return 0
+end
+function K.Text(m)
+local n,ax=K.Of(m)
+return n>0 and ax or nil
+end
+_a(am,aC.Heartbeat:Connect(function(dt)
+if not cL.lobbyNow()then
+_k(K.Step,dt)
+end
+end))
+return K
+end)()
 aa.Labels=(function()
 local K={}
 local ID={SipForever="EndlessSip",CupFlip="UpsideCoffee",NoReflection="NoReflection",ReflectAnim="UprightReflection",ReflectLook="ReflectionLook",ReflectFace="ReflectionFace",NoFaceMirror="BackFace"}
@@ -35088,6 +35415,14 @@ end
 local gl,gt,gi,gn=aa.Glance.Of(m)
 if gl>=2 then
 aw[#aw+1]={k="Glance",id=gi,text=gt,name=gn}
+end
+gl,gt,gi,gn=aa.Neck.Of(m)
+if gl>=2 then
+aw[#aw+1]={k="Neck",id=gi,text=gt,name=gn}
+end
+local ow=aa.Head.Turned(m)
+if ow>=95 then
+aw[#aw+1]={k="Owl",id="HeadTurn",text=_c("Its head is turned %d°, no neck goes that far (Owl Neck)",_p(ow)),name="Owl Neck"}
 end
 if aa.Lag.of[m]then
 aw[#aw+1]={k="Lag",id="Stutter",text=aa.Lag.of[m],name="Lag"}
@@ -35402,7 +35737,7 @@ function K.Unproven(m,aJ)
 if aJ and _I(m)==_X and _b(_d(m:GetAttribute("IdleAnim")),"Rummage",1,true)and _b(aJ,"Head fell forward",1,true)and not _b(aJ,"Dead Asleep",1,true)then
 return true
 end
-if aJ and _I(m)==_X and aJ==aa.Glance.Text(m)then
+if aJ and _I(m)==_X and(aJ==aa.Glance.Text(m)or aJ==aa.Neck.Text(m))then
 return false
 end
 local w=aJ and _I(m)==_X and _m(aJ)or""
@@ -35491,7 +35826,7 @@ if _e(G5,oz)>ao.x then
 ao.x,ao.xwhy=_e(G5,oz),G5>=oz and"Its head snapped aside and straight back (Sudden Stare)"or JT
 ao.peek=true
 end
-local MI=_I(m)==_X and ao.x<2 and(aa.Head.Owl(m)or aa.Head.Stare(m)or aa.Glance.Text(m))
+local MI=_I(m)==_X and ao.x<2 and(aa.Neck.Text(m)or aa.Head.Owl(m)or aa.Head.Stare(m)or aa.Glance.Text(m))
 if MI then
 ao.x,ao.xwhy=2,MI
 end
