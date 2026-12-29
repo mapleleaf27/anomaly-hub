@@ -25499,6 +25499,10 @@ end
 end
 return J8
 end
+function aa.Proven(r,w,q)
+r,w=_s(r)or 0,_s(w)or 0
+return w<.5 and r>=(q or 4)or r>=12 and r>=12*w
+end
 aa.Signals=(function()
 local hG=game:GetService("HttpService")
 local G={On=X.saved.sigOn~=false,file="FindTheAnomalyHub/signals.json",sus=_q({},{__mode="k"}),gone=_q({},{__mode="k"}),cars=_q({},{__mode="k"}),log={},t=0}
@@ -26033,8 +26037,9 @@ end
 end
 for k,e in _g(s.keys)do
 local f,b7=G.Fam(k)
-if f and not MN[f]and(n[f]or 0)==0 and(a[f]or 0)>=1 and(c.cnt[k]or 1)==1 and _f()-e.t0>.4 then
-local v=(a[f]>=2 and 2.3 or 1.3)+(K7[f]and .05 or 0)
+local pr=f and D.N>=60 and aa.Proven((a[f]or 0)-(Mj[f]or 0),n[f],6)
+if f and not MN[f]and((n[f]or 0)==0 or pr)and(a[f]or 0)>=1 and(c.cnt[k]or 1)==1 and _f()-e.t0>.4 then
+local v=(pr and 4.5 or a[f]>=2 and 2.3 or 1.3)+(K7[f]and .05 or 0)
 if not ag or v>ag[1]or(v==ag[1]and f<au)then
 local fF=_m(_d(b7))
 ag,au={v,G.Say(k)or K7[f]or(uC[b7]and _c("Something about its %s changed",uC[b7]))or(_r(f,1,4)=="add:"and _c("Something new appeared on its %s",fF))or _c("Its %s changed",fF),"kind:"..f},f
@@ -26123,7 +26128,7 @@ end
 if fc then
 local a,n=G.Joints()
 local aD,eT=nil,0
-for k in _g(a>=3 and n==0 and s.keys or{})do
+for k in _g((a>=3 and n==0 or aa.Proven(a,n))and s.keys or{})do
 local j=(c.cnt[k]or 1)==1 and G.Joint(k)
 if j then
 local ax,v=G.Bent(s,j)
@@ -26186,7 +26191,7 @@ end
 if G.Known(k)then
 return true
 end
-if(D.a[k]or 0)>=2 and(D.n[k]or 0)==0 and(_b(k,"rem:",1,true)or _b(k,"snd:",1,true))then
+if(D.a[k]or 0)>=2 and(D.n[k]or 0)==0 and(_b(k,"rem:",1,true)or _b(k,"snd:",1,true))or(D.a[k]or 0)>=5 and D.a[k]>=5*(D.n[k]or 0)then
 return true
 end
 if(D.a[k]or 0)>=(D.N>=60 and 2 or 3)and(D.n[k]or 0)==0 then
@@ -26255,16 +26260,30 @@ if not s or not G.On then
 return nil
 end
 local fl,ft,fk=G.Fact(s)
-if fl then
+local lv=G.Learned(s)
+if not fl then
+return lv
+end
 local ak=_i(fk,"^[^:]*:?[^:/]*")
 s.said=s.said or{}
 s.said[ak]=s.said[ak]or _f()
-local r=D.fr[ak]
-if fl>=2.2 and r and r[1]>=3 and r[2]==0 then
-fl=_e(fl,4.2)
+s.said[fk]=s.said[fk]or _f()
+local r=D.fr[fk]
+if not r or r[1]+r[2]<4 then
+r=D.fr[ak]
+end
+if fl>=2.2 and r and aa.Proven(r[1],r[2],3)then
+fl=_e(fl,4.5)
+end
+if lv and lv.proven and fl<lv.L then
+fl=lv.L
+if not _b(ft,"(",1,true)and _b(lv.why,"(",1,true)then
+ft=lv.why
+end
 end
 return{L=fl,why=ft,seen=3,key=fk,proven=fl>4,n=1,official=true}
 end
+function G.Learned(s)
 local c=G.cars[s.car]
 local ac={}
 for k,e in _g(s.keys)do
@@ -26304,7 +26323,7 @@ local L=aM.v+.5*(ac[2]and ac[2].v or 0)
 if aM.hint then
 L=aM.a>=2 and 1.3 or(_b(aM.k,"rem:",1,true)and .8 or .4)
 end
-local lq=aM.a>=3 and aM.n==0
+local lq=not aM.hint and D.N>=60 and aa.Proven(aM.a,aM.n,3)
 if not G.ids and aa.Result then
 G.ids={}
 for id,ah in _F(aa.Result.TIPS,"([^|]+)|([^|]+)|[^|]+|")do
@@ -26321,7 +26340,7 @@ for w in _F(_m(x.k),"%w+")do
 pZ=pZ or(G.ids~=nil and G.ids[w]==true)
 end
 end
-L=_l(L,lq and 4.6 or 2.6)
+L=lq and _C(L,4.5,4.7)or _l(L,2.6)
 return{L=L,why=G.Say(aM.k,aM.e.text),seen=aM.a,key=aM.k,proven=lq,n=#ac,official=pZ}
 end
 local function xt(s)
@@ -26349,9 +26368,12 @@ for _,m in U(cA or{})do
 local s=pd(m)
 if s and not s.taught and m~=tk then
 s.taught=true
-for ak in _g(s.said or{})do
+local nQ=ab.Ledger and ab.Ledger.Cut(m)or _A
+for ak,at in _g(s.said or{})do
+if at<nQ then
 D.fr[ak]=D.fr[ak]or{0,0}
 D.fr[ak][2]=D.fr[ak][2]+1
+end
 end
 local p4=false
 for k,et in _g(xt(s))do
@@ -26363,12 +26385,14 @@ end
 local ps=G.Pose(m)
 D.fast=D.fast or{}
 for k,e in _g(s.keys)do
+if e.t0<nQ then
 if e.fast then
 D.fast[k]=_e(D.fast[k]or 1,e.fast)
 end
 b4(D.n,k)
 if _b(k,"snd:",1,true)or _b(k,"rem:",1,true)then
 D.pk[ps.."|"..k]=(D.pk[ps.."|"..k]or 0)+1
+end
 end
 end
 D.pose=D.pose or{}
@@ -29748,6 +29772,10 @@ _t(ac,function(a,b)
 return a.L==b.L and a.e.label<b.e.label or a.L>b.L
 end)
 local L=_l(ac[1].L+.35*(ac[2]and ac[2].L or 0),3.6)
+local q=D.kind[ac[1].e.kind]
+if q and aa.Proven(q[1],q[2],6)then
+L=_e(L,4.5)
+end
 if aa.event~="Off"and not aa.darkEvent()then
 L=_l(L,.9)
 end
@@ -31173,6 +31201,13 @@ ag.e=s.ev[id]
 end
 end
 local e=ag.e
+local q=D.k[MY.."|"..s.idle]
+if not q or q[1]+q[2]<4 then
+q=D.k[MY.."|*"]
+end
+if ag.L>=1 and q and aa.Proven(q[1],q[2],5)then
+return{L=_C(ag.L+.2*aO,4.5,4.7),why=e.name and aa.Blueprint.lab(e.text,e.name)or e.text,proven=true}
+end
 return{L=_l(ag.L+.2*aO,3.8),why=e.name and aa.Blueprint.lab(e.text,e.name)or e.text}
 end
 local KK={HeadTurn="Owl Neck",CeilingBend="Look Up",SleepDrop="Dead Asleep",FaceSlide="Wandering Face",BackFace="Back of the Head",LongNeck="The Stretcher",NeckJut="Neck Out",TallHead="Tall Order",BalloonHead="Balloon Head"}
@@ -33139,7 +33174,7 @@ end
 function I.Trust(id,cw)
 if _r(id,1,2)=="L:"then
 local q=D.r[_r(id,3)]or{0,0}
-return q[1]>=2 and(q[1]+.4)/(q[1]+q[2]+1.6)or .35,q[1]>=5 and q[2]==0
+return q[1]>=2 and(q[1]+.4)/(q[1]+q[2]+1.6)or .35,aa.Proven(q[1],q[2],5)
 end
 if id=="Odd"then
 return .38
@@ -33149,10 +33184,10 @@ if e and e[2]>=2 and e[2]>e[1]then
 return 0
 end
 if D.new[id]then
-return a[1]>=2 and(a[1]+.4)/(a[1]+a[2]+1.6)or(a[2]>a[1]+1 and 0 or .35),a[1]>=5 and a[2]==0
+return a[1]>=2 and(a[1]+.4)/(a[1]+a[2]+1.6)or(a[2]>a[1]+1 and 0 or .35),aa.Proven(a[1],a[2],5)
 end
 local r,w=zt[id]and .6 or 2,zt[id]and 1.4 or 1
-return(a[1]+r)/(a[1]+a[2]+r+w),a[1]>=3 and a[2]==0
+return(a[1]+r)/(a[1]+a[2]+r+w),aa.Proven(a[1],a[2],3)
 end
 local Ns={0,0}
 local function ca(ac,ad)
@@ -33187,7 +33222,7 @@ if(et[id]==1 or(id=="Teleport"and et[id]==2)or(e.w==f5[id][1]and f5[id][1]>=1.5*
 local t,jN=I.Trust(id,s.pose)
 if e.hard and t>0 then
 local a=D.k[id.."|*"]or Ns
-if a[2]==0 then
+if a[2]==0 or aa.Proven(a[1],a[2])then
 t,jN=_e(t,.8),jN or(e.hard==1 and a[1]>=1)
 end
 end
@@ -37712,8 +37747,13 @@ end
 end
 end
 function S:Good(k,aJ)
-local c=self.clue[k.." ".._r(_o(aJ,"[%d%.]+","#"),1,60)]
-return c~=nil and(_s(c[1])or 0)>=30 and(_s(c[2])or 1)==0
+local ax=_o(_o(aJ,"^Suspect %+ ",""),"^Learned · ","")
+local r,w=0,0
+for _,BX in U({"","Learned · ","Suspect + Learned · "})do
+local c=self.clue[k.." ".._r(_o(BX..ax,"[%d%.]+","#"),1,60)]
+r,w=r+(c and _s(c[1])or 0),w+(c and _s(c[2])or 0)
+end
+return w==0 and r>=8 or r>=24 and r>=24*w
 end
 function S:Bad(k,aJ)
 local ax=_o(_o(aJ,"^Suspect %+ ",""),"^Learned · ","")
