@@ -36657,6 +36657,9 @@ if y and(ao[k]or 0)>0 and(_b(y,"face changed",1,true)or _b(y,"face vanished",1,t
 ao[k]=0
 end
 end
+if not ao.sure and ao.x>=2 and aa.event=="Parasite"and _b(ao.xwhy or"","ace changes",1,true)and not(aa.parasite and aa.parasite.to==au)and ao.t<=0 and ao.b<=.3 and ao.s<=.3 then
+ao.x=1
+end
 if ao.b>0 and F.Quiet(au,ao.bwhy)then
 ao.b,ao.bt,ao.bv,ao.hush=0,0,0,true
 end
