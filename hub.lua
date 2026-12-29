@@ -36596,6 +36596,13 @@ end
 if JX and JX.sure and ao.photo and _b(ao.swhy or"","(Copycat)",1,true)then
 ao.s=_e(ao.s,4.1)
 end
+if not(JX and JX.sure)and ao.photo and _b(ao.swhy or"","(Copycat)",1,true)then
+local sl=sv and sv.L or 0
+ao.s=_e(_l(ao.s,.9),sl)
+if sl>.9 then
+ao.swhy,ao.photo=sv.why,nil
+end
+end
 local dK=aa.EvEngine and aa.EvEngine.live and aa.EvEngine.live[e.key]
 local le,lm=CY(dK),CY(mk)
 ao.ev=_e(le,lm)
