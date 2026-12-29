@@ -16411,6 +16411,12 @@ return aa.Turn
 end,function(e)
 e.Stop()
 end)
+AD("Copycat check: wiggle my camera next to passengers","copyProbe",false,function()
+aa.Probe=aa.Probe or{On=X.saved.copyProbe==true}
+return aa.Probe
+end,function()
+_k(function()aa.Turn.Stop()end)
+end)
 co:CreateSection("Hunt (works everywhere)")
 co:CreateLabel("The Hunt gets more careful as a wagon goes on: it watches, focuses on yellow / orange passengers (their evidence stays longer, so a Tell that blinks still adds up), tells you to inspect them, alerts you when a second Tell shows, and at the deadline takes the most suspicious one. A wrong pick makes it wait longer before acting next time.")
 co:CreateToggle({Name="Hunt alerts (inspect / second Tell / time's up)",CurrentValue=bT.Alerts,Callback=function(v)
@@ -39779,6 +39785,42 @@ rH(function(dM,t)
 return dM:Lerp(to,_C(t/.35,0,1))
 end,.35,to)
 end
+aa.Probe=aa.Probe or{On=X.saved.copyProbe==true}
+local Pq,PN,Pat=_q({},{__mode="k"}),0,-99
+local function Pok()
+if not(aa.Probe.On and aa.watching()and not aa.paused)or aa.event~="Off"then
+return false
+end
+for _,a in U({"Reloading","ScannerOut","CardPickOpen","BrakeDown","BrakeCam","FightCam","Down"})do
+if aa.attr(a)then
+return false
+end
+end
+local bi=_v.CurrentCamera
+return bi~=nil and bi.CameraType~=Enum.CameraType.Scriptable and not a8:GetFocusedTextBox()
+end
+function V.Wiggle()
+local bi=_v.CurrentCamera
+rH(function(dM,t)
+return Ef(dM,22*math.sin(t/.9*2*math.pi))
+end,1.8,bi.CFrame-bi.CFrame.Position)
+V.mode="probe"
+end
+local function Pnear()
+local bi=_v.CurrentCamera
+local p=bi and bi.CFrame.Position
+local bm,bd=nil,16
+for m,e in _g(ab.Entries)do
+local h=_I(m)==_X and e.kind=="npc"and m.Parent and not aa.dead(m)and m:FindFirstChild(_Y)
+if h and p and Pq[m]~=cB and not aa.Copy.on[m]then
+local d=(h.Position-p).Magnitude
+if d<bd then
+bm,bd=m,d
+end
+end
+end
+return bm
+end
 _a(am,a8.InputBegan:Connect(function()
 V.touch=_f()
 V.Stop()
@@ -39793,11 +39835,12 @@ cK=0
 local ok,e=_k(function()
 local ad,bi=_f(),_v.CurrentCamera
 if FU then
-if not Al()or yj()then
+if not(V.mode=="probe"and Pok()or V.mode~="probe"and Al())or yj()then
 V.Stop()
 end
 return
 end
+V.mode=nil
 if not bi then
 return
 end
@@ -39807,7 +39850,16 @@ ec=ad
 end
 dJ=l
 if cB~=ab.Ledger.cur then
-cB,V.n=ab.Ledger.cur,0
+cB,V.n,PN=ab.Ledger.cur,0,0
+end
+if Pok()and ad-V.touch>=1.5 and ad-ec>=1 and ad-Pat>=4 and PN<3 and not yj()then
+local d6=aa.timeLeft()
+local m=(not d6 or d6>=6)and Pnear()
+if m then
+Pq[m],PN,Pat=cB,PN+1,ad
+V.Wiggle()
+return
+end
 end
 if not Al()or ad-V.touch<.8 then
 return
