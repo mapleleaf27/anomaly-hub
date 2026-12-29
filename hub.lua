@@ -35169,8 +35169,32 @@ return
 end
 local x,y=nk.C0:ToEulerAnglesYXZ()
 y=_B(y)
-K.stir=K.stir+((s.y and _j(y-s.y)>.05)and 1 or 0)
+local r=s.c0 and _j(hJ(y-s.c0))or 0
+s.c0,s.mv=y,(s.mv or 0)*.985+r
+K.stir=K.stir+(r>.05 and 1 or 0)
+local own,quick=s.mv>.4,FAST
+if not own then
+quick=22
+local ut=m:FindFirstChild(_W)
+if not(ut and s.hd)then
+return
+end
+local rt=ut.CFrame:VectorToObjectSpace(s.hd.CFrame.RightVector)
+y=_B(_K(-rt.Z,rt.X))
+local cw=_d(m:GetAttribute("IdleAnim")).._d(m:GetAttribute(_3))
+if s.pose~=cw or(_s(m:GetAttribute("GestureUntil"))or 0)>(_v.DistributedGameTime or 0)then
+s.pose,s.busy=cw,ad
+end
+end
+if s.own~=own then
+s.own,s.h,s.leg,s.farAt=own,{},nil,nil
+s.v,s.vn={},0
+end
 s.y=y
+if not own and ad-(s.busy or ad)<2 then
+s.h,s.leg,s.farAt={},nil,nil
+return
+end
 if not aa.Ready.Old(m,s.t0,2)then
 return
 end
@@ -35182,7 +35206,7 @@ end
 local o=h[1]
 local gE=ad-o[1]
 local d=gE>0 and gE<=WIN+.01 and hJ(y-o[2])or 0
-if _j(d)>=FAST then
+if _j(d)>=quick then
 local w=d>0 and 1 or-1
 if s.leg and s.leg.way~=w then
 shut(s,ad)
@@ -35266,6 +35290,11 @@ s.l,s.r=(q1>=.9 and l1 or 0),(q1>=.9 and r1 or 0)
 if q2>=.88 then
 s.l,s.r=_e(s.l,l2),_e(s.r,r2)
 end
+local lo,hi=_A,-_A
+for i=_e(k-40,1),k do
+lo,hi=_l(lo,s.v[i]or lo),_e(hi,s.v[i]or hi)
+end
+s.big=s.q>=.97 and hi-lo>=25 and not(aa.Explore and aa.Explore.active)and aa.Turn.mode~="probe"
 end
 end
 end
@@ -35279,7 +35308,7 @@ if d9 then
 s.hold=(s.hold or 0)+1
 if s.hold>=2 then
 local two=s.l>=1 and s.r>=1
-if not s.copy and(two or s.q>=.95)then
+if not s.copy and(two or s.big)then
 s.copy={t=ad,lv=0}
 bh:Add("tell",_c("%s: its neck moves with your camera (Copycat)",bh:Name(m)))
 end
@@ -35287,7 +35316,7 @@ if not s.copy then
 two=false
 elseif two and s.hold>=3 and s.copy.lv<2 then
 s.copy.lv=2
-elseif s.q>=.95 and s.copy.lv<1 then
+elseif s.big and s.copy.lv<1 then
 s.copy.lv=1
 end
 end
