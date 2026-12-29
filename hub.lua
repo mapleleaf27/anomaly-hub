@@ -16443,6 +16443,11 @@ return aa.Explore
 end,function(e)
 _k(function()e.On=false end)
 end)
+AD("Copycat trick: turn my body for 2 seconds while my camera stays still (test)","copySilent",false,function()
+return aa.Silent
+end,function(e)
+_k(e.Stop)
+end)
 AD("Copycat check: wiggle my camera next to passengers","copyProbe",false,function()
 aa.Probe=aa.Probe or{On=X.saved.copyProbe==true}
 return aa.Probe
@@ -35524,7 +35529,7 @@ end
 return K
 end)()
 aa.Neck=(function()
-local K={st=_q({},{__mode="k"}),cam={},k=0,acc=0}
+local K={st=_q({},{__mode="k"}),src={},k=0,acc=0,silentAt=-99}
 local FAST,WIN,FAR=17,.135,62
 local function hJ(a)
 return(a+180)%360-180
@@ -35657,8 +35662,26 @@ end
 local function clean(s)
 s.h,s.leg,s.farAt={},nil,nil
 end
-local function fit(s,n)
-local c,v,k=K.cam,s.v,K.k
+local function push(au,l,seen)
+local q=K.src[au]
+if not q then
+q={v={},w=0}
+K.src[au]=q
+end
+local w=_j(l.Y)<.95 and _B(_K(-l.X,-l.Z))or q.w0 or 0
+q.w,q.w0=q.w+hJ(w-(q.w0 or w)),w
+q.v[K.k],q.v[K.k-140]=q.w,nil
+seen[au]=true
+end
+local function busy(v,k)
+local t=0
+for i=_e(k-50,1),k do
+t=t+((v[i]and v[i-1])and _j(v[i]-v[i-1])or 0)
+end
+return t
+end
+local function fit(s,n,c)
+local v,k=s.v,K.k
 if not(c[k-n-12]and v[k-n])then
 return 0,0,0
 end
@@ -35697,28 +35720,37 @@ end
 return ag,az,aq
 end
 local function mirror(ad)
-local c,k=K.cam,K.k
-for m,s in _g(K.st)do
-s.q=0
-if m.Parent and s.v[k]and(s.vn or 0)>=30 then
-local tv,tc=0,0
-for i=_e(k-50,1),k do
-tv=tv+((s.v[i]and s.v[i-1])and _j(s.v[i]-s.v[i-1])or 0)
-tc=tc+((c[i]and c[i-1])and _j(c[i]-c[i-1])or 0)
+local k,use=K.k,{}
+for au,q in _g(K.src)do
+if busy(q.v,k)>=25 and(au~="body"or ad-K.silentAt<4)then
+use[#use+1]={au,q.v}
 end
-if tv>=10 and tc>=25 then
-local q1,l1,r1=fit(s,40)
-local q2,l2,r2=fit(s,80)
-s.q=_e(q1,q2)
-s.l,s.r=(q1>=.9 and l1 or 0),(q1>=.9 and r1 or 0)
+end
+for m,s in _g(K.st)do
+s.q,s.by,s.l,s.r=0,nil,0,0
+s.big=false
+if m.Parent and s.v[k]and(s.vn or 0)>=30 and use[1]then
+if busy(s.v,k)>=10 then
+for _,u in U(use)do
+local q1,l1,r1=fit(s,40,u[2])
+local q2,l2,r2=fit(s,80,u[2])
+local l,r=(q1>=.9 and l1 or 0),(q1>=.9 and r1 or 0)
 if q2>=.88 then
-s.l,s.r=_e(s.l,l2),_e(s.r,r2)
+l,r=_e(l,l2),_e(r,r2)
+end
+local q=_e(q1,q2)
+if u[1]~="cam"and(q<.92 or l<1 or r<1)then
+q=_l(q,.7)
+end
+if q>s.q then
+s.q,s.by,s.l,s.r=q,u[1],l,r
+end
 end
 local lo,hi=_A,-_A
 for i=_e(k-40,1),k do
 lo,hi=_l(lo,s.v[i]or lo),_e(hi,s.v[i]or hi)
 end
-s.big=s.q>=.97 and hi-lo>=25 and not(aa.Explore and aa.Explore.active)and aa.Turn.mode~="probe"
+s.big=s.q>=.97 and s.by=="cam"and hi-lo>=25 and not(aa.Explore and aa.Explore.active)and aa.Turn.mode~="probe"
 end
 end
 end
@@ -35733,8 +35765,8 @@ s.hold=(s.hold or 0)+1
 if s.hold>=2 then
 local two=s.l>=1 and s.r>=1
 if not s.copy and(two or s.big)then
-s.copy={t=ad,lv=0}
-bh:Add("tell",_c("%s: its neck moves with your camera (Copycat)",bh:Name(m)))
+s.copy={t=ad,lv=0,by=s.by}
+bh:Add("tell",_c("%s: its neck moves with %s (Copycat)",bh:Name(m),s.by=="cam"and"your camera"or(s.by=="body"and"your body"or"another player")))
 end
 if not s.copy then
 two=false
@@ -35769,14 +35801,25 @@ local tk=K.acc>=.05
 if tk then
 K.acc=K.acc>.2 and 0 or K.acc-.05
 K.k=K.k+1
-local bi=_v.CurrentCamera
-local l=bi and bi.CFrame.LookVector
-if l then
-local w=_j(l.Y)<.95 and _B(_K(-l.X,-l.Z))or K.w0 or 0
-K.w=(K.w or w)+hJ(w-(K.w0 or w))
-K.w0=w
+local bi,seen=_v.CurrentCamera,{}
+if bi then
+push("cam",bi.CFrame.LookVector,seen)
 end
-K.cam[K.k],K.cam[K.k-140]=K.w or 0,nil
+local r=aa.root()
+if r then
+push("body",r.CFrame.LookVector,seen)
+end
+for i,p in U(cm:GetPlayers())do
+local hd=i<=8 and p~=af and p.Character and p.Character:FindFirstChild(_Y)
+if hd and bi and(hd.Position-bi.CFrame.Position).Magnitude<120 then
+push(p,hd.CFrame.LookVector,seen)
+end
+end
+for au in _g(K.src)do
+if not seen[au]then
+K.src[au]=nil
+end
+end
 end
 K.stir=0
 for _,m in U(ab.Core.passengers())do
@@ -40715,8 +40758,8 @@ end,.35,to)
 end
 aa.Probe=aa.Probe or{On=X.saved.copyProbe==true}
 local Pq,PN,Pat=_q({},{__mode="k"}),0,-99
-local function Pok()
-if not(aa.Probe.On and aa.watching()and not aa.paused)or aa.event~="Off"then
+local function Pok(any)
+if not((any or aa.Probe.On)and aa.watching()and not aa.paused)or aa.event~="Off"then
 return false
 end
 for _,a in U({"Reloading","ScannerOut","CardPickOpen","BrakeDown","BrakeCam","FightCam","Down"})do
@@ -40726,6 +40769,56 @@ end
 end
 local bi=_v.CurrentCamera
 return bi~=nil and bi.CameraType~=Enum.CameraType.Scriptable and not a8:GetFocusedTextBox()
+end
+aa.Silent={On=X.saved.copySilent==true,n=0,at=-99}
+local SP={{0,0},{.4,36},{.62,36},{1.15,-34},{1.3,-34},{1.65,15},{1.9,15},{2.25,0}}
+local SB,SU="FTAHubBody",nil
+function aa.Silent.Stop()
+if SU then
+local q=SU
+SU=nil
+_k(aC.UnbindFromRenderStep,aC,SB)
+_k(function()q[1].AutoRotate=q[2]end)
+end
+end
+function aa.Silent.Go()
+local r,bi=aa.root(),_v.CurrentCamera
+local im=r and r.Parent:FindFirstChildOfClass("Humanoid")
+local hd=r and r.Parent:FindFirstChild(_Y)
+if not(im and hd and bi)or im.Sit or SU or(hd.Position-bi.CFrame.Position).Magnitude>2 then
+return false
+end
+local S=aa.Silent
+S.way=-(S.way or-1)
+local t0,way=_f(),S.way
+SU={im,im.AutoRotate}
+im.AutoRotate=false
+aa.Neck.silentAt=t0
+aC:BindToRenderStep(SB,(Enum.RenderPriority.Character.Value or 300)+3,function()
+local ok=SU and _k(function()
+local t=_f()-t0
+local l=_v.CurrentCamera.CFrame.LookVector
+local a=0
+for i=1,#SP-1 do
+local p,q=SP[i],SP[i+1]
+if t>=p[1]and t<q[1]then
+local u=(t-p[1])/(q[1]-p[1])
+a=p[2]+(q[2]-p[2])*u*u*(3-2*u)
+end
+end
+if _j(l.Y)<.97 then
+r.CFrame=CFrame.new(r.Position)*CFrame.Angles(0,_K(-l.X,-l.Z)+math.rad(a*way),0)
+end
+aa.Neck.silentAt=_f()
+if t>=2.25 then
+aa.Silent.Stop()
+end
+end)
+if not ok then
+aa.Silent.Stop()
+end
+end)
+return true
 end
 function V.Wiggle()
 local bi=_v.CurrentCamera
@@ -40752,6 +40845,7 @@ end
 _a(am,a8.InputBegan:Connect(function()
 V.touch=_f()
 V.Stop()
+_k(aa.Silent.Stop)
 end))
 local cK=0
 _a(am,aC.Heartbeat:Connect(function(dt)
@@ -40779,6 +40873,17 @@ end
 dJ=l
 if cB~=ab.Ledger.cur then
 cB,V.n,PN=ab.Ledger.cur,0,0
+end
+local S=aa.Silent
+if S.car~=ab.Ledger.cur then
+S.car,S.n=ab.Ledger.cur,0
+end
+if S.On and Pok(true)and S.n<4 and ad-S.at>=6 and ad-V.touch>=.8 and ad-(aa.watchAt or ad)>=2.5 and not jN()and not yj()then
+S.at=ad
+if S.Go()then
+S.n=S.n+1
+return
+end
 end
 if Pok()and ad-V.touch>=1.5 and ad-ec>=1 and ad-Pat>=4 and PN<3 and not yj()then
 local d6=aa.timeLeft()
