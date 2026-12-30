@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.54","No more risky reds. Red now needs at least three engines pointing at the same passenger, and two of them, of a different kind, with a clue that was never wrong in my own games: one right 20 times or more, the other 10 or more. During events all three need such a clue. A clue that was wrong even once can't help make a red any more. The last-seconds guess is orange now instead of red. Oranges are the same as before. Auto shot in the last seconds picks the same passenger as before; instantly on red only fires on these strict reds, and Auto ping only pings them."},
 {"v5.53","Two new clues from my films. A bite: every normal passenger's cookie or sandwich gets smaller the moment you hear the bite, so one bite that takes nothing off now shows the real one (Second Helping, Endless Lunch), before the second bite. A scribble: every normal passenger writes a line with each scribble, so a scribble that writes nothing shows the Blank Notebook. Both start orange, and red comes with the second time or a second engine."},
 {"v5.52","Fewer wrong reds: a clue that was never wrong for me still turns red alone, but one that has also shown on a normal passenger now needs a second engine to be at least orange on the same one, or 20 right for each mistake. Without that it stays orange. This counts for Signals, Index, event learning, body and photo clues."},
 {"v5.51","The new pose clue now also counts what Signals already learned from passengers it saw in another pose, so it can be red from the start if my own saved games back it up. The changelog now says which versions it holds."},
@@ -6077,6 +6078,7 @@ for _,e in U(cp)do
 local v=e.kind=="npc"and eZ[e.key]and(self.Core.View(e.key)or{tier=0,p=0,r=0})
 e.coreView=v or nil
 if v then
+v.gate,v.was=nil,nil
 v.want=v.tier
 if v.tier==2 and(not aM or v.r>aM.coreView.r)then
 aM=e
@@ -6130,6 +6132,12 @@ if not Nc and not self.Fuse.warned then
 self.Fuse.warned=true
 warn("[Find the Anomaly Hub] engine mix error: ".._d(LX))
 end
+for _,e in U(cp)do
+local v=e.coreView
+if v and v.final==3 and v.gate~=true then
+v.final=2
+end
+end
 _k(self.Ledger.Track,cp)
 end
 for _,e in U(cp)do
@@ -6160,6 +6168,7 @@ end
 local ja=0
 for _,e in U(cp)do
 local t=e.genTier
+t=t==3 and e.kind=="npc"and not(aa.Monsters and aa.Monsters.set[e.key])and 2 or t
 e.tier=t
 e.st.tier=t
 self.Tier[e.key]=t
@@ -16472,7 +16481,7 @@ _k(aa.Connect,aa)
 ;(function()
 local co=aj:CreateTab("Auto")
 co:CreateSection("Shoot, ping, tap and turn")
-co:CreateLabel("Auto shot never fires on Krampus or Don't Shoot. Instantly on red works by itself in every wagon you can shoot in: it fires the moment someone turns red, and never on yellow or orange. The other two wait for the last seconds and then also take a best guess. Auto ping marks only sure reds, never a last-seconds guess. Auto turn looks away and back while you stand still.")
+co:CreateLabel("Auto shot never fires on Krampus or Don't Shoot. Instantly on red works by itself in every wagon you can shoot in: it fires the moment someone turns red, and never on yellow or orange. Red is rare on purpose, so most wagons end with an orange. The other two wait for the last seconds and then also take a best guess. Auto ping marks only sure reds, never a last-seconds guess. Auto turn looks away and back while you stand still.")
 local function AD(ah,au,E4,pd,cq)
 local ad=X.saved[au]
 if ad==nil then
@@ -16609,7 +16618,7 @@ end)()
 ;(function()
 local kq=aj:CreateTab("ESP")
 kq:CreateSection("Passengers")
-kq:CreateLabel("Outline colours are fixed: White = no Tell, Yellow = Tell spotted, Orange = more certain, Red = certain.")
+kq:CreateLabel("Outline colours are fixed: White = no Tell, Yellow = Tell spotted, Orange = more certain, Red = certain: three engines agree, on clues that were never wrong for you.")
 kq:CreateToggle({Name="Outlines on passengers",CurrentValue=cP.Enabled,Callback=function(v)
 cP.Enabled=v
 if not v then
@@ -33894,6 +33903,10 @@ b6(s,"Ev_Ticket",1.7,"Has no ticket")
 end
 end
 end
+function I.Rec(id)
+local a=_r(id,1,2)=="L:"and D.r[_r(id,3)]or D.k[id.."|*"]
+return a and _s(a[1])or 0,a and _s(a[2])or 0
+end
 function I.Trust(id,cw)
 if _r(id,1,2)=="L:"then
 local q=D.r[_r(id,3)]or{0,0}
@@ -36892,7 +36905,7 @@ return
 end
 local ac,qI={},false
 for _,ao in U(aQ)do
-local t=ao.v.final or 0
+local t=_e(ao.v.final or 0,ao.v.was or 0)
 if t==3 then
 K.pick,K.text=nil,nil
 return
@@ -36930,7 +36943,7 @@ if r then
 r.lastPick=m
 end
 end
-v.final=3
+v.final=_e(v.final or 0,2)
 v.why=(#ac==1 and"Last seconds, only suspect: "or"Last seconds, best suspect: ").._d(v.why or(aM.iv and aM.iv.why)or"odd")
 end
 function K.Judge(r,m,bE)
@@ -37951,6 +37964,71 @@ end
 local fQ=#aw-2
 return _h(aw,", ",1,_l(2,#aw))..(fQ>0 and(" +"..fQ)or"")
 end
+-- Red is shown only when the record leaves no doubt: three engines at orange or more, and among them two of a different kind
+-- whose clue was never wrong, one right 20 times or more and one 10 times or more. In events all three need such a clue.
+F.LONG,F.KNOWN,F.HOLD=20,10,.4
+aa.held=_q({},{__mode="k"})
+local ok4=_q({},{__mode="k"})
+function F.Sure(ao,ad)
+local m=ao.e.key
+if _I(m)~=_X then
+return false
+end
+local n,g,nL,nK,kind=0,0,0,0,{}
+local function put(k,l,aJ,fam,r,w)
+if l<2 or not aJ then
+return
+end
+n=n+1
+if not r then
+r,w=ab.Score:Rec(k,aJ)
+end
+if w<=0 and r>=F.KNOWN then
+nK=nK+1
+nL=nL+(r>=F.LONG and 1 or 0)
+if not kind[fam]then
+kind[fam]=true
+g=g+1
+end
+end
+end
+local one=X.saved.who or(ab.Core and ab.Core.pure and"t")or nil
+if one then
+put(one,one=="t"and ao.own or(one=="x"and ao.x)or(one=="b"and ao.bt)or(ao.i or 0),one=="t"and ao.ownWhy or(one=="x"and ao.xwhy)or(one=="b"and ao.bwhy)or ao.iwhy,1)
+if one=="i"then
+local iv=aa.Index.View(m)
+local r,w=0,1
+if iv and iv.id then
+r,w=aa.Index.Rec(iv.id)
+end
+return iv~=nil and iv.tier==3 and w<=0 and r>=F.LONG
+end
+return nL>=1
+end
+put("t",ao.t or 0,ao.ownWhy,1)
+put("x",ao.x or 0,ao.xwhy,1)
+put("b",ao.bt or 0,ao.bwhy,2)
+put(ao.photo and"photo"or"s",(ao.s or 0)>=1.8 and 2 or 0,ao.swhy,3)
+local iv=aa.Index.View(m)
+if iv and iv.id and iv.tier>=2 then
+put("i",iv.tier,iv.why or"",4,aa.Index.Rec(iv.id))
+end
+local off=aa.event=="Off"
+local yes=n>=3 and g>=2 and nL>=1 and(off or nK>=3)and ad-(ao.s0.born or ad)>=1 and not aa.Closer.Settling(m,ad)
+local h=ok4[m]
+if yes then
+h=h or{t=ad}
+ok4[m]=h
+h.last=ad
+elseif h and(ad-(h.last or 0)>1.5 or not h.red)then
+ok4[m]=nil
+h=nil
+end
+if h and ad-h.t>=F.HOLD then
+h.red=true
+end
+return h~=nil and h.red==true
+end
 function F.Merge(cp,f9)
 local C,fB=ab.Core,D.cfg
 local aQ,xw={},{}
@@ -38390,18 +38468,38 @@ t=0
 end
 jN,lB,kZ=jN+(t==3 and 1 or 0),lB+(t==2 and 1 or 0),kZ+(t==1 and 1 or 0)
 local v,e=ao.v,ao.e
+local was=t
 v.coreOwn,v.coreWhy,v.coreP=ao.own,ao.ownWhy,ao.ownP
+if Jj then
+was=v.final or 0
+end
+t=was
+local gok,gy=true,true
+if t==3 and not ao.sure then
+gok,gy=_k(F.Sure,ao,ad)
+if not gok then
+aa.gateErr=gy
+end
+if not gok or not gy then
+t=2
+if not aa.held[e.key]and ab.Film and ab.Film.Note then
+aa.held[e.key]=true
+_k(ab.Film.Note,_c("held at orange: %s",e.key.Name))
+end
+end
+end
+v.was,v.gate=was,t==3
 if not Jj then
 v.final,v.p=t,p
 if t>0 then
 v.why=ao.why or F.Gate(e.key,v.why)or"odd"
 end
 else
-t=v.final or 0
+v.final=t
 end
-ao.s0.tier=t
+ao.s0.tier=was
 if aa.Signals and aa.Signals.React then
-_k(aa.Signals.React,e.key,t)
+_k(aa.Signals.React,e.key,was)
 end
 local sp=I5(DT+ao.s)
 local iv=aa.Index.View(e.key)
@@ -38704,6 +38802,19 @@ if aJ then
 aL(self.clue,(k=="s"and p.photo and"photo"or k).." ".._r(_o(_d(aJ),"[%d%.]+","#"),1,60),i)
 end
 end
+if i==2 and p.why and not aa.left[m]then
+local bf=GP("brief")
+for k,q in _g({t=3,x=4,b=5,s=6})do
+local aM=0
+for _,h in U(p.h)do
+aM=h[1]<=t and _e(aM,h[q]or 0)or aM
+end
+if aM>=2 and p.why[k]and L.At(p,k,t)<1 then
+local au=(k=="s"and p.photo and"photo"or k).." ".._r(_o(_d(p.why[k]),"[%d%.]+","#"),1,60)
+bf[au]=(_s(bf[au])or 0)+1
+end
+end
+end
 if i==2 then
 local f=L.At(p,"f",t)
 if f>=1 then
@@ -38713,6 +38824,18 @@ self.solo["flag_"..n][2]=self.solo["flag_"..n][2]+1
 end
 end
 end
+end
+-- the whole record of one engine's clue: right and wrong at every shot, plus the times it showed on a normal passenger and went away again
+function S:Rec(k,aJ)
+local ax=_o(_o(_o(_d(aJ),"^Suspect %+ ",""),"^Learned · ",""),"^Proven in your games · ","")
+local bf=_z(self.more.brief)==_V and self.more.brief or{}
+local r,w=0,0
+for _,BX in U({"","Learned · ","Suspect + Learned · ","Proven in your games · "})do
+local au=k.." ".._r(_o(BX..ax,"[%d%.]+","#"),1,60)
+local c=self.clue[au]
+r,w=r+(c and _s(c[1])or 0),w+(c and _s(c[2])or 0)+(_s(bf[au])or 0)
+end
+return r,w
 end
 function S:Good(k,aJ)
 local ax=_o(_o(aJ,"^Suspect %+ ",""),"^Learned · ","")
@@ -38748,7 +38871,7 @@ if rt and rt[1]>0 then
 aw[#aw+1]=_c("From the game's own signal to a colour: %.2fs on average (%d tells)",rt[2]/rt[1],rt[1])
 end
 if a.last_pick then
-aw[#aw+1]=_c("Last-second reds (right/wrong): %d/%d",n("last_pick",1),n("last_pick",2))
+aw[#aw+1]=_c("Last-second picks (right/wrong): %d/%d",n("last_pick",1),n("last_pick",2))
 end
 if n("duel_both",1)+n("duel_index",1)+n("duel_exp",1)+n("duel_none",1)>0 then
 aw[#aw+1]=_c("Index against Experimental, same wagons: both caught %d, only Index %d, only Experimental %d, neither %d",n("duel_both",1),n("duel_index",1),n("duel_exp",1),n("duel_none",1))
@@ -38982,9 +39105,11 @@ local m=ao.e.key
 local r=_I(m)==_X and ab.Ledger.of[m]
 if _I(m)==_X and m.Parent and not ao.clean and not aa.dead(m)and not(r and r.wrong and r.wrong[m])then
 local t=ao.v.final or 0
-local jN=t==3 and aa.Closer.pick~=m
+local pk=aa.Closer.pick==m
+local jN=t==3 and not pk
+local st=not pk and(jN or ao.v.was==3)
 local i=aa.Index.View(m)
-ac[#ac+1]={m=m,t=t,red=jN,why=ao.v.why,v=t*10+(jN and 20 or 0)+(aa.Closer.pick==m and 3 or 0)+_C(aa.Closer.Score(ao),-6,6)+(i and i.tier*.5 or 0)}
+ac[#ac+1]={m=m,t=t,red=jN,strong=st,why=ao.v.why,v=((st or pk)and 3 or t)*10+(st and 20 or 0)+(pk and 3 or 0)+_C(aa.Closer.Score(ao),-6,6)+(i and i.tier*.5 or 0)}
 hb=hb or jN
 end
 end
@@ -39036,7 +39161,7 @@ if not aM or not(nC or cz)then
 return
 end
 local o,d=S.Clear(aM.m)
-if not o and nC and d6<=S.sec and not aM.red then
+if not o and nC and d6<=S.sec and not aM.strong then
 for _,q in U(ac)do
 o,d=S.Clear(q.m)
 if o then
@@ -41185,7 +41310,7 @@ local FU,dJ,ec,cB=nil,nil,0,nil
 local function jN()
 local r=ab.Ledger.cur
 for m,e in _g(ab.Entries)do
-if _I(m)==_X and m.Parent and e.coreView and e.coreView.final==3 and not aa.dead(m)and ab.Ledger.of[m]==r then
+if _I(m)==_X and m.Parent and e.coreView and(e.coreView.final==3 or e.coreView.was==3)and not aa.dead(m)and ab.Ledger.of[m]==r then
 return m
 end
 end
@@ -41503,7 +41628,7 @@ for m,e in _g(ab.Entries)do
 local h=_I(m)==_X and e.kind=="npc"and m.Parent and not aa.dead(m)and(ab.Ledger.of[m]==nil or ab.Ledger.of[m]==ab.Ledger.cur)and m:FindFirstChild(_Y)
 if h and _j(h.Position.X-r.Position.X)<45 and _j(h.Position.Y-r.Position.Y)<12 then
 lo,hi=_l(lo or h.Position.X,h.Position.X),_e(hi or h.Position.X,h.Position.X)
-red=red or(e.coreView and e.coreView.final==3)
+red=red or(e.coreView and(e.coreView.final==3 or e.coreView.was==3))
 end
 end
 return lo,hi,red
@@ -41591,7 +41716,7 @@ end
 end
 end
 local Eb=ar:CreateParagraph({Title="Who does what",Content=ab.System.Report()})
-ar:CreateParagraph({Title="How the colours are decided",Content="Every passenger is judged by my tuned engine, the Experimental Engine (my original hub engine; only its known snowman false alarm is fixed) and Blueprint (compares each passenger with the game's own passenger model, props and animations). A fourth reader, Signals, watches what the game does to one passenger and nobody else: remote events, attributes, sounds, animations, things appearing. Photo takes a picture of every held item each second (as numbers: place, angle, size, colour, pieces) and compares it with the others in the same pose; when it and the prop checker agree on an item, that counts much more. During events the event engine adds its own clues. Their votes are added up, and each engine only counts as much as it has been right in your real games. Red = about 9 in 10 sure, orange = the best suspect, yellow = something is odd. One engine alone turns someone red only with a clue that has a clean record. The Index engine tests every passenger against every anomaly in the game's index. It starts silent: scored next to Experimental on the same wagons without changing any colour. After 60 judged wagons it joins the vote if it caught at least as many with no more wrong picks, and it loses that vote again if it gets worse. It reads the game's index by itself, so new anomalies are followed from the first day. Ghost and Twin start the same way. After 20 judged wagons a rival that is right at least 4 out of 5 times becomes a witness: it can lift a suspect the others already have, never point at someone alone. After 60 it can vote. A rival alone never makes anyone red. Index can, once its own reds have been right at least 15 times for each wrong one. Judge keeps score per engine and pose."})
+ar:CreateParagraph({Title="How the colours are decided",Content="Every passenger is judged by my tuned engine, the Experimental Engine (my original hub engine; only its known snowman false alarm is fixed) and Blueprint (compares each passenger with the game's own passenger model, props and animations). A fourth reader, Signals, watches what the game does to one passenger and nobody else: remote events, attributes, sounds, animations, things appearing. Photo takes a picture of every held item each second (as numbers: place, angle, size, colour, pieces) and compares it with the others in the same pose; when it and the prop checker agree on an item, that counts much more. During events the event engine adds its own clues. Their votes are added up, and each engine only counts as much as it has been right in your real games. Red is only for certain: at least three engines must point at the same passenger, and two of them, of a different kind, with clues that were never wrong in your games (one right 20 times or more, the other 10 or more). During events all three need such a clue. The game's own monsters and its scanner count too. Anything less stays orange, and so does a last-seconds guess. Orange = the best suspect, yellow = something is odd. No engine turns anyone red alone. The Index engine tests every passenger against every anomaly in the game's index. It starts silent: scored next to Experimental on the same wagons without changing any colour. After 60 judged wagons it joins the vote if it caught at least as many with no more wrong picks, and it loses that vote again if it gets worse. It reads the game's index by itself, so new anomalies are followed from the first day. Ghost and Twin start the same way. After 20 judged wagons a rival that is right at least 4 out of 5 times becomes a witness: it can lift a suspect the others already have, never point at someone alone. After 60 it can vote. A rival alone never makes anyone red. Judge keeps score per engine and pose."})
 do
 local function m5(ah,au,eg)
 ar:CreateToggle({Name=ah,CurrentValue=eg.On==true,Callback=function(on)
@@ -41600,7 +41725,7 @@ eg.On=on
 _k(aa.SaveSettings)
 end})
 end
-ar:CreateSlider({Name="Last seconds: turn the best suspect red (0 = off)",Range={0,10},Increment=1,Suffix="s",CurrentValue=aa.Closer.sec,Callback=function(v)
+ar:CreateSlider({Name="Last seconds: mark the best suspect orange (0 = off)",Range={0,10},Increment=1,Suffix="s",CurrentValue=aa.Closer.sec,Callback=function(v)
 aa.Closer.sec,X.saved.lastSec=v,v
 _k(aa.SaveSettings)
 end})
