@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.57","The hub now looks for more loading traces like the pose change by itself: things the game does to only one passenger while the wagon loads. It counts every trace on real and normal passengers in my own games. A trace stays silent until it was on at least 3 real ones and none, or nearly none, of 40 or more normal ones. Then it can turn someone orange. It can only help with a red under the strict rules of v5.54. The learning summary lists every trace with its counts under LOADING."},
 {"v5.56","Films now show how every passenger is put together. The hub listens from the first moment a passenger appears until the watch starts, and writes down every pose the game starts or stops, what it puts on or takes off, which joints, sizes, colors and marks it changes, and in what order. Older films started a few frames too late to show that. Films get about 3 to 6% bigger and the hub is as fast as before."},
 {"v5.55","The full changelog is back. The Extras tab now shows every version from v1.0 to today, in full sentences: 111 older entries were missing. The list is only built when you open that tab, so the hub starts as fast as before. Nothing about finding anomalies changed."},
 {"v5.54","No more risky reds. Red now needs at least three engines pointing at the same passenger, and two of them, of a different kind, with a clue that was never wrong in my own games: one right 20 times or more, the other 10 or more. During events all three need such a clue. A clue that was wrong even once can't help make a red any more. The last-seconds guess is orange now instead of red. Oranges are the same as before. Auto shot in the last seconds picks the same passenger as before; instantly on red only fires on these strict reds, and Auto ping only pings them."},
@@ -25821,7 +25822,7 @@ local hG=game:GetService("HttpService")
 local G={On=X.saved.sigOn~=false,file="FindTheAnomalyHub/signals.json",sus=_q({},{__mode="k"}),gone=_q({},{__mode="k"}),cars=_q({},{__mode="k"}),log={},t=0}
 local bj=G.sus
 local function cG()
-return{v=1,N=0,A=0,novN=0,novA=0,n={},a={},u={},pose={},pk={},keys=0,rt={0,0},fr={}}
+return{v=1,N=0,A=0,novN=0,novA=0,n={},a={},u={},pose={},pk={},keys=0,rt={0,0},fr={},born={}}
 end
 local D=cG()
 _k(function()
@@ -26604,6 +26605,10 @@ return nil
 end
 local fl,ft,fk=G.Fact(s)
 local lv=G.Learned(s)
+local bo=aa.Birth.View(m)
+if bo and(not lv or bo.L>lv.L)then
+lv=bo
+end
 local semi=lv and lv.semi
 if not fl then
 return lv
@@ -26747,6 +26752,7 @@ end
 D.pose=D.pose or{}
 D.pose[ps]=(D.pose[ps]or 0)+1
 D.N,D.novN=D.N+1,D.novN+(p4 and 1 or 0)
+_k(aa.Birth.Teach,m,false)
 end
 end
 local s=pd(tk)
@@ -26770,6 +26776,7 @@ b4(D.a,k)
 end
 end
 D.A,D.novA=D.A+1,D.novA+(p4 and 1 or 0)
+_k(aa.Birth.Teach,tk,true)
 end
 G.dirty=true
 G.Save(true)
@@ -40619,7 +40626,7 @@ return aw
 end
 function B.Summary()
 local bm={"Find the Anomaly Hub "..d4[1][1].." · learning summary","#SCORE\n"..ab.Score:Report(),"#TOGETHER\n"..ab.Fuse.Report(),"#BLUEPRINT\n"..aa.Blueprint.Report(),
-"#SIGNALS\n"..aa.Signals.Report().."\n".._h(aa.Signals.Top(40),"\n"),"#EXPERIMENTAL\n"..aa.Exp.Report(),"#SYSTEM\n"..ab.System.Report().."\n"..ab.System.Short(),"#INDEX\n"..aa.Index.Report().."\n"..aa.Index.Notes(),"#YOURENGINE\n"..ab.Core.Report().."\n"..ab.Core.RuleReport(60),
+"#SIGNALS\n"..aa.Signals.Report().."\n".._h(aa.Signals.Top(40),"\n"),"#LOADING\n"..aa.Birth.Report(),"#EXPERIMENTAL\n"..aa.Exp.Report(),"#SYSTEM\n"..ab.System.Report().."\n"..ab.System.Short(),"#INDEX\n"..aa.Index.Report().."\n"..aa.Index.Notes(),"#YOURENGINE\n"..ab.Core.Report().."\n"..ab.Core.RuleReport(60),
 "#ANOMALIES number|mode|event|result|idle/animation|name|tiers|clues\n".._h(B.Digest(),"\n")}
 return dj(_h(bm,"\n\n"))
 end
