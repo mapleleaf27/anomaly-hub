@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.52","Fewer wrong reds: a clue that was never wrong for me still turns red alone, but one that has also shown on a normal passenger now needs a second engine to be at least orange on the same one, or 20 right for each mistake. Without that it stays orange. This counts for Signals, Index, event learning, body and photo clues."},
 {"v5.51","The new pose clue now also counts what Signals already learned from passengers it saw in another pose, so it can be red from the start if my own saved games back it up. The changelog now says which versions it holds."},
 {"v5.50","The new pose clue now listens from the instant a passenger appears, because the first pose is only there for a moment. All six real ones in my films that changed pose alone now show within about a second."},
 {"v5.49","New early clue: the game sometimes changes the real one's pose right as the wagon loads. Five of my nine filmed wagons that show this moment had it on the real one, and no normal passenger did. Signals now marks it orange about a second after loading, and red once it has been right two times for me. When several passengers change pose together, like in Cold Snap, it stays quiet."},
@@ -25582,9 +25583,15 @@ end
 end
 return J8
 end
+-- red alone: never wrong so far, or at least 20 right for each mistake
 function aa.Proven(r,w,q)
 r,w=_s(r)or 0,_s(w)or 0
-return w<.5 and r>=(q or 3)or r>=5 and r>=7*w-2
+return w<.5 and r>=(q or 3)or w>=.5 and r>=20*w
+end
+-- mostly right, but it has been wrong: red only when a second engine is at least orange on the same passenger
+function aa.Likely(r,w)
+r,w=_s(r)or 0,_s(w)or 0
+return r>=5 and r>=7*w-2
 end
 aa.Signals=(function()
 local hG=game:GetService("HttpService")
@@ -26343,6 +26350,9 @@ return s and s.swap and s.swap[1]-s.t0>2 and s.swap[2]or nil
 end
 -- it already counted passengers seen in another pose before; that is the same thing, so it counts for the new early clue too
 local pz=nil
+local function near(fk,r)
+return r~=nil and aa.Likely(r[1],r[2])
+end
 function G.PoseCount()
 if pz and _f()-pz.t<5 then
 return pz
@@ -26368,6 +26378,7 @@ return nil
 end
 local fl,ft,fk=G.Fact(s)
 local lv=G.Learned(s)
+local semi=lv and lv.semi
 if not fl then
 return lv
 end
@@ -26381,6 +26392,8 @@ r=D.fr[ak]
 end
 if fl>=2.2 and(r and aa.Proven(r[1],r[2],2)or fk=="pose2"and(not r or r[2]<=1)and aa.Proven(G.PoseCount()[1],pz[2],2))then
 fl=_e(fl,4.5)
+elseif fl>=2.2 and fl<4 and near(fk,r)then
+semi=true
 elseif r and r[2]>=3 and r[2]>r[1]and fl<4 then
 fl=_l(fl,1.2)
 end
@@ -26390,7 +26403,7 @@ if not _b(ft,"(",1,true)and _b(lv.why,"(",1,true)then
 ft=lv.why
 end
 end
-return{L=fl,why=ft,seen=3,key=fk,proven=fl>4,n=1,official=true}
+return{semi=semi,L=fl,why=ft,seen=3,key=fk,proven=fl>4,n=1,official=true}
 end
 function G.Learned(s)
 local c=G.cars[s.car]
@@ -26449,8 +26462,9 @@ for w in _F(_m(x.k),"%w+")do
 pZ=pZ or(G.ids~=nil and G.ids[w]==true)
 end
 end
+local semi=not lq and not aM.hint and D.N>=60 and aa.Likely(aM.a,aM.n)
 L=lq and _C(L,4.5,4.7)or _l(L,2.6)
-return{L=L,why=G.Say(aM.k,aM.e.text),seen=aM.a,key=aM.k,proven=lq,n=#ac,official=pZ}
+return{semi=semi,L=L,why=G.Say(aM.k,aM.e.text),seen=aM.a,key=aM.k,proven=lq,n=#ac,official=pZ}
 end
 local function xt(s)
 local c,aw=s.c or G.cars[s.car],{}
@@ -28739,7 +28753,7 @@ r=r-1
 end
 return r>=3 and 3 or r,r,w
 end
-return aa.Proven(r,w)and 3 or(r>=4*w and 1 or(r<=w and-1 or 0)),r,w
+return aa.Proven(r,w)and 3 or(aa.Likely(r,w)and 2 or(r>=4*w and 1 or(r<=w and-1 or 0))),r,w
 end
 local function rec(m,ev,k,ad)
 local s=L.of[m]
@@ -30401,13 +30415,14 @@ return a.L==b.L and a.e.label<b.e.label or a.L>b.L
 end)
 local L=_l(ac[1].L+.35*(ac[2]and ac[2].L or 0),3.6)
 local q=D.kind[ac[1].e.kind]
+local semi=q~=nil and aa.Likely(q[1],q[2])
 if q and aa.Proven(q[1],q[2],4)then
 L=_e(L,4.5)
 end
 if aa.event~="Off"and not aa.darkEvent()then
 L=_l(L,.9)
 end
-return L>.05 and{L=L,why=ac[1].e.label,obj=ac[1].e.obj,agree=ac[1].agree}or nil
+return L>.05 and{semi=semi,L=L,why=ac[1].e.label,obj=ac[1].e.obj,agree=ac[1].agree}or nil
 end
 function P.Step(dt)
 P.acc=P.acc+dt
@@ -31836,7 +31851,7 @@ end
 if ag.L>=1 and q and aa.Proven(q[1],q[2],3)then
 return{L=_C(ag.L+.2*aO,4.5,4.7),why=e.name and aa.Blueprint.lab(e.text,e.name)or e.text,proven=true}
 end
-return{L=_l(ag.L+.2*aO,3.8),why=e.name and aa.Blueprint.lab(e.text,e.name)or e.text}
+return{semi=q~=nil and aa.Likely(q[1],q[2]),L=_l(ag.L+.2*aO,3.8),why=e.name and aa.Blueprint.lab(e.text,e.name)or e.text}
 end
 local KK={HeadTurn="Owl Neck",CeilingBend="Look Up",SleepDrop="Dead Asleep",FaceSlide="Wandering Face",BackFace="Back of the Head",LongNeck="The Stretcher",NeckJut="Neck Out",TallHead="Tall Order",BalloonHead="Balloon Head"}
 local uC={LongArm="Long Reach",LongLimbs="Uneven",DeepBag="Bottomless Bag",HandsStretch="Long Grief"}
@@ -33802,7 +33817,7 @@ end
 function I.Trust(id,cw)
 if _r(id,1,2)=="L:"then
 local q=D.r[_r(id,3)]or{0,0}
-return q[1]>=2 and(q[1]+.4)/(q[1]+q[2]+1.6)or .35,aa.Proven(q[1],q[2],3)
+return q[1]>=2 and(q[1]+.4)/(q[1]+q[2]+1.6)or .35,aa.Proven(q[1],q[2],3),aa.Likely(q[1],q[2])
 end
 if id=="Odd"then
 return .38
@@ -33812,10 +33827,10 @@ if e and e[2]>=2 and e[2]>e[1]then
 return 0
 end
 if D.new[id]then
-return a[1]>=2 and(a[1]+.4)/(a[1]+a[2]+1.6)or(a[2]>a[1]+1 and 0 or .35),aa.Proven(a[1],a[2],3)
+return a[1]>=2 and(a[1]+.4)/(a[1]+a[2]+1.6)or(a[2]>a[1]+1 and 0 or .35),aa.Proven(a[1],a[2],3),aa.Likely(a[1],a[2])
 end
 local r,w=zt[id]and .6 or 2,zt[id]and 1.4 or 1
-return(a[1]+r)/(a[1]+a[2]+r+w),aa.Proven(a[1],a[2],2)
+return(a[1]+r)/(a[1]+a[2]+r+w),aa.Proven(a[1],a[2],2),aa.Likely(a[1],a[2])
 end
 local Ns={0,0}
 local function ca(ac,ad)
@@ -33844,20 +33859,25 @@ end
 end
 end
 end
-local ag,bc,cz,fQ=nil,0,false,0
+local ag,bc,cz,fQ,cs=nil,0,false,0,false
 for id,e in _g(s.ev)do
 if(et[id]==1 or(id=="Teleport"and et[id]==2)or(e.w==f5[id][1]and f5[id][1]>=1.5*f5[id][2]))and not fS[id]then
-local t,jN=I.Trust(id,s.pose)
+local t,jN,semi=I.Trust(id,s.pose)
 if e.hard and t>0 then
 local a=D.k[id.."|*"]or Ns
-if a[2]==0 or aa.Proven(a[1],a[2])then
+if a[2]==0 or aa.Likely(a[1],a[2])then
+semi=semi or(e.hard==1 and a[1]>=1)
+if a[2]>0 and not aa.Proven(a[1],a[2])then
+t=_e(t,.8)
+else
 t,jN=_e(t,.8),jN or(e.hard==1 and a[1]>=1)
+end
 end
 end
 local c=t*e.w*((ad-e.t>45)and .8 or 1)
 if c>bc or(c==bc and ag and id<ag)then
 fQ=fQ+bc
-ag,bc,cz=id,c,jN
+ag,bc,cz,cs=id,c,jN,semi
 else
 fQ=fQ+c
 end
@@ -33865,7 +33885,7 @@ end
 end
 s.view=nil
 if ag then
-aQ[#aQ+1]={s=s,id=ag,c=_l(bc+.1*_l(fQ,1),.99),sure=cz}
+aQ[#aQ+1]={s=s,id=ag,c=_l(bc+.1*_l(fQ,1),.99),sure=cz,semi=cs}
 end
 end
 _t(aQ,function(a,b)
@@ -33876,7 +33896,7 @@ for _,r in U(aQ)do
 local t=(r.c>=.5 and lB==0)and((r.sure and r.c>=.75)and 3 or 2)or(r.c>=.2 and kZ<2 and 1 or 0)
 lB,kZ=lB+(t>=2 and 1 or 0),kZ+(t==1 and 1 or 0)
 if t>0 then
-r.s.view={tier=t,p=r.c,id=r.id,why=r.s.ev[r.id].text..(r.id=="Odd"and" (unknown)"or(D.new[r.id]and not D.new[r.id].keys and" (maybe "..e2[r.id]..")")or(" ("..(e2[r.id]or r.id)..")"))}
+r.s.view={semi=t==2 and r.semi and r.c>=.75 or nil,tier=t,p=r.c,id=r.id,why=r.s.ev[r.id].text..(r.id=="Odd"and" (unknown)"or(D.new[r.id]and not D.new[r.id].keys and" (maybe "..e2[r.id]..")")or(" ("..(e2[r.id]or r.id)..")"))}
 end
 end
 end
@@ -37883,6 +37903,7 @@ ao.b,ao.bwhy,ao.bt=bv and bv.L or 0,bv and bv.why,bv and bv.tier or 0
 ao.bv=ao.bt
 local sv=aa.Signals and aa.Signals.On and aa.Signals.View(e.key)or nil
 ao.s,ao.swhy=sv and sv.L or 0,sv and sv.why
+ao.semi=sv and sv.semi
 ao.sig=ao.s>.3
 ao.good=sv~=nil and(sv.official or sv.seen>=1 or aa.Signals.Known(sv.key))
 local pv=aa.Photo.View(e.key)
@@ -37894,7 +37915,7 @@ end
 ao.ph=pv and pv.L or 0
 if pv then
 if pv.L>ao.s then
-ao.s,ao.swhy,ao.photo=pv.L+.35*ao.s,pv.why,true
+ao.s,ao.swhy,ao.photo,ao.semi=pv.L+.35*ao.s,pv.why,true,pv.semi
 else
 ao.s=ao.s+.35*pv.L
 end
@@ -37977,6 +37998,10 @@ if ao.s>0 and F.Quiet(au,ao.swhy)then
 ao.s,ao.hush=0,true
 end
 aa.Closer.Careful(ao,F.st[au]and F.st[au].tier)
+local two=ao.t>=2 or ao.x>=2 or ao.bt>=2
+if ao.semi and two and ao.s>=2.2 and ao.s<4.5 then
+ao.s=4.5
+end
 local z={t=ao.t,x=ao.x,b=ao.b,s=ao.s,e=ao.ev}
 local function qX(l,aJ,eg)
 if l<=0 then
@@ -38007,6 +38032,9 @@ if iv and not X.saved.who and aa.Index.Early(iv)then
 iv=nil
 end
 ao.i,ao.iwhy=iv and iv.tier or 0,iv and iv.why
+if ao.i==2 and iv.semi and(two or ao.s>=1.8 and not _b(ao.iwhy or"","(Copycat)",1,true))then
+ao.i=3
+end
 local li=(ao.i>0 and((not eQ and aa.Index.Votes())or eQ=="i"))and aa.Index.L(ao.i)or 0
 ao.L0=rj
 if li>0 then
