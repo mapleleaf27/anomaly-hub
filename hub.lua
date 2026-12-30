@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.51","The new pose clue now also counts what Signals already learned from passengers it saw in another pose, so it can be red from the start if my own saved games back it up. The changelog now says which versions it holds."},
 {"v5.50","The new pose clue now listens from the instant a passenger appears, because the first pose is only there for a moment. All six real ones in my films that changed pose alone now show within about a second."},
 {"v5.49","New early clue: the game sometimes changes the real one's pose right as the wagon loads. Five of my nine filmed wagons that show this moment had it on the real one, and no normal passenger did. Signals now marks it orange about a second after loading, and red once it has been right two times for me. When several passengers change pose together, like in Cold Snap, it stays quiet."},
 {"v5.48","Explore (off by default) no longer walks the same line every time: its speed, its side of the aisle and how high it looks change all the time, and now and then it goes back a few steps for a second look. It still never stops and always reaches both ends."},
@@ -12055,7 +12056,7 @@ end,
 ;(function()
 local fK=aj:CreateTab("Settings")
 fK:CreateSection("What's new")
-fK:CreateParagraph({Title=d4[1][1],Content=d4[1][2].."\nThe full changelog is in the Extras tab."})
+fK:CreateParagraph({Title=d4[1][1],Content=d4[1][2].."\nEvery version since "..d4[#d4][1].." is in the Extras tab."})
 fK:CreateSection("Interface")
 fK:CreateKeybind({
 Name="Show / hide hub",CurrentKeybind="RightShift",
@@ -17187,6 +17188,7 @@ bZ:CreateSection("Changelog")
 for _,c in U(d4)do
 bZ:CreateParagraph({Title=c[1],Content=c[2]})
 end
+bZ:CreateParagraph({Title="Before "..d4[#d4][1],Content="The texts of the older versions are not in the hub yet."})
 end)()
 ;(function()
 local b9=game:GetService("HttpService")
@@ -26339,6 +26341,26 @@ function G.Swapped(m)
 local s=bj[m]
 return s and s.swap and s.swap[1]-s.t0>2 and s.swap[2]or nil
 end
+-- it already counted passengers seen in another pose before; that is the same thing, so it counts for the new early clue too
+local pz=nil
+function G.PoseCount()
+if pz and _f()-pz.t<5 then
+return pz
+end
+local r=D.fr.pose2 or{0,0}
+pz={r[1],r[2],t=_f()}
+for k,v in _g(D.a)do
+if _r(k,1,10)=="anim:Idle_"and G.Swap(k)then
+pz[1]=pz[1]+v
+end
+end
+for k,v in _g(D.n)do
+if _r(k,1,10)=="anim:Idle_"and G.Swap(k)then
+pz[2]=pz[2]+v
+end
+end
+return pz
+end
 function G.View(m)
 local s=bj[m]
 if not s or not G.On then
@@ -26357,7 +26379,7 @@ local r=D.fr[fk]
 if not r or r[1]+r[2]<3 then
 r=D.fr[ak]
 end
-if fl>=2.2 and r and aa.Proven(r[1],r[2],2)then
+if fl>=2.2 and(r and aa.Proven(r[1],r[2],2)or fk=="pose2"and(not r or r[2]<=1)and aa.Proven(G.PoseCount()[1],pz[2],2))then
 fl=_e(fl,4.5)
 elseif r and r[2]>=3 and r[2]>r[1]and fl<4 then
 fl=_l(fl,1.2)
