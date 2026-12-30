@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.58","The film copy now holds the loading record of every wagon in it. Before, only the 12 wagons it keeps whole would have had one; the other 80 or so are trimmed, and now keep it too. The copy stays under 1,500 lines."},
 {"v5.57","The hub now looks for more loading traces like the pose change by itself: things the game does to only one passenger while the wagon loads. It counts every trace on real and normal passengers in my own games. A trace stays silent until it was on at least 3 real ones and none, or nearly none, of 40 or more normal ones. Then it can turn someone orange. It can only help with a red under the strict rules of v5.54. The learning summary lists every trace with its counts under LOADING."},
 {"v5.56","Films now show how every passenger is put together. The hub listens from the first moment a passenger appears until the watch starts, and writes down every pose the game starts or stops, what it puts on or takes off, which joints, sizes, colors and marks it changes, and in what order. Older films started a few frames too late to show that. Films get about 3 to 6% bigger and the hub is as fast as before."},
 {"v5.55","The full changelog is back. The Extras tab now shows every version from v1.0 to today, in full sentences: 111 older entries were missing. The list is only built when you open that tab, so the hub starts as fast as before. Nothing about finding anomalies changed."},
@@ -41639,7 +41640,7 @@ end
 Ej()
 return _h(aw,"\n").."\n"
 end
-local KQ={["#W"]=true,["P|"]=true,["H|"]=true,["Y|"]=true,["R|"]=true,["#E"]=true}
+local KQ={["#W"]=true,["P|"]=true,["B|"]=true,["H|"]=true,["Y|"]=true,["R|"]=true,["#E"]=true}
 function K.Brief(ax)
 local aw={}
 for l in _F(ax,"[^\n]+")do
