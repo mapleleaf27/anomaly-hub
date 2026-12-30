@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.56","Films now show how every passenger is put together. The hub listens from the first moment a passenger appears until the watch starts, and writes down every pose the game starts or stops, what it puts on or takes off, which joints, sizes, colors and marks it changes, and in what order. Older films started a few frames too late to show that. Films get about 3 to 6% bigger and the hub is as fast as before."},
 {"v5.55","The full changelog is back. The Extras tab now shows every version from v1.0 to today, in full sentences: 111 older entries were missing. The list is only built when you open that tab, so the hub starts as fast as before. Nothing about finding anomalies changed."},
 {"v5.54","No more risky reds. Red now needs at least three engines pointing at the same passenger, and two of them, of a different kind, with a clue that was never wrong in my own games: one right 20 times or more, the other 10 or more. During events all three need such a clue. A clue that was wrong even once can't help make a red any more. The last-seconds guess is orange now instead of red. Oranges are the same as before. Auto shot in the last seconds picks the same passenger as before; instantly on red only fires on these strict reds, and Auto ping only pings them."},
 {"v5.53","Two new clues from my films. A bite: every normal passenger's cookie or sandwich gets smaller the moment you hear the bite, so one bite that takes nothing off now shows the real one (Second Helping, Endless Lunch), before the second bite. A scribble: every normal passenger writes a line with each scribble, so a scribble that writes nothing shows the Blank Notebook. Both start orange, and red comes with the second time or a second engine."},
@@ -36114,6 +36115,417 @@ end
 end))
 return P
 end)()
+-- everything the game does to a passenger from the moment it appears until the watch starts
+aa.Birth=(function()
+local K={of=_q({},{__mode="k"}),cars=_q({},{__mode="k"}),hot={},LEN=20,CAP=60,at=0}
+local BODY={}
+for w in _F("Part MeshPart Motor6D Weld WeldConstraint Attachment SpecialMesh Decal Texture WrapTarget WrapLayer SurfaceAppearance Shirt Pants ShirtGraphic BodyColors CharacterMesh Humanoid HumanoidDescription Vector3Value CFrameValue StringValue NumberValue Animator TextLabel ImageLabel Frame UICorner Bone Keyframe","%a[%w]*")do
+BODY[w]=true
+end
+local function cl(v,n)
+return _r((_o(_d(v),"[%c|~;]","_")),1,n or 24)
+end
+local function gen(v)
+return aa.Signals.clip(v,24)
+end
+local function put(b,x)
+if b.n>=K.CAP then
+b.cut=true
+return
+end
+b.n=b.n+1
+b.ev[b.n]={_f()-b.t0,x}
+end
+-- a trace: k for learning, t in plain words
+local function key(b,k,t)
+if not b.keys[k]and b.nk<24 then
+b.nk=b.nk+1
+b.keys[k]=t
+end
+end
+local function on(b,s,fn)
+b.cons[#b.cons+1]=s:Connect(function(...)
+if not b.done then
+_k(fn,...)
+end
+end)
+end
+local function val(k,v)
+if k=="Seed"or k=="RId"then
+return"#"
+elseif _z(v)=="number"then
+return _c("%.4g",v)
+elseif _z(v)==_0 or _z(v)=="boolean"then
+return cl(v)
+end
+return _I(v)
+end
+local function idle(tr)
+local id=tr.Animation and _i(_d(tr.Animation.AnimationId),"%d%d%d%d+")
+return id and aa.Signals.AnimName(id)or id or"?"
+end
+local function play(b,tr)
+if b.tr[tr]then
+return
+end
+b.tr[tr]=_f()
+local nm=idle(tr)
+local ok,pr=_k(function()
+return tr.Priority.Name
+end)
+put(b,_c("A~%s~%.2f~%s~%.2f~%.2f",cl(nm),tr.Speed or 1,ok and cl(pr,9)or"?",tr.TimePosition or 0,tr.WeightTarget or 0))
+if _r(nm,1,5)=="Idle_"then
+if b.idle then
+key(b,"pose again"..(b.idle==nm and" same"or""),"The game started its pose a second time")
+end
+b.idle=nm
+elseif _r(nm,1,4)=="Act_"then
+key(b,"early "..gen(nm),"The game already played a move on it")
+end
+on(b,tr.Stopped,function()
+put(b,"Z~"..cl(nm))
+end)
+end
+local add
+local function attr(b,d,k)
+local w=d==b.m and""or cl(d.Name)
+put(b,"@"..w.."~"..cl(k).."="..val(k,d:GetAttribute(k)))
+key(b,"set "..(w==""and""or gen(d.Name)..".")..gen(k),"The game changed its "..gen(k).." mark")
+end
+function add(b,d,old)
+local c,m=d.ClassName,b.m
+if b.known[d]or c=="Highlight"or _r(d.Name,1,3)=="FTA"then
+return
+end
+b.known[d]=true
+local ad=_f()
+if not old then
+-- a passenger arrives in one go; what comes after a pause was put on it later
+if not b.set and ad-b.last>.15 and m:FindFirstChild(_U)and b.an then
+b.set=ad
+end
+b.last=ad
+end
+if c=="Motor6D"then
+local q={d.C0,0}
+b.j[d]=q
+on(b,d:GetPropertyChangedSignal("C0"),function()
+q[2]=q[2]+1
+end)
+elseif d:IsA(_T)then
+b.p[d]={d.Size,d.Transparency,d.Color}
+elseif c=="Animator"then
+b.an=d
+on(b,d.AnimationPlayed,function(tr)
+play(b,tr)
+end)
+for _,tr in U(d:GetPlayingAnimationTracks())do
+play(b,tr)
+end
+elseif c==_Z then
+on(b,d.AttributeChanged,function(k)
+attr(b,d,k)
+end)
+end
+local up=d.Parent
+if BODY[c]and b.new[up]then
+b.new[d]=true
+elseif b.set or not BODY[c]and(up==m or c~=_Z)then
+b.new[d]=true
+put(b,(b.set and"+!"or"+")..cl(c).."~"..cl(d.Name)..(up~=m and up and"~"..cl(up.Name)or""))
+if b.set then
+key(b,"late "..gen(c),"The game put something new on it")
+key(b,"late "..gen(c).." "..gen(d.Name),"The game put a "..gen(d.Name).." on it")
+end
+end
+end
+local function del(b,d)
+if not b.m.Parent or d.ClassName=="Highlight"or _r(d.Name,1,3)=="FTA"then
+return
+end
+b.off[d]=true
+if b.off[d.Parent]then
+return
+end
+put(b,"-"..cl(d.ClassName).."~"..cl(d.Name)..(d.Parent~=b.m and d.Parent and"~"..cl(d.Parent.Name)or""))
+key(b,"off "..gen(d.ClassName).." "..gen(d.Name),"The game took its "..gen(d.Name).." away")
+end
+local function start(m,late)
+if K.of[m]or cm:GetPlayerFromCharacter(m)then
+return
+end
+local ad=_f()
+local b={m=m,t0=ad,last=ad,late=late,ev={},n=0,keys={},nk=0,cons={},known=_q({},{__mode="k"}),new=_q({},{__mode="k"}),off=_q({},{__mode="k"}),j={},p={},tr=_q({},{__mode="k"})}
+K.of[m],K.hot[m]=b,b
+_k(function()
+on(b,m.DescendantAdded,function(d)
+add(b,d)
+end)
+on(b,m.DescendantRemoving,function(d)
+del(b,d)
+end)
+on(b,m.AttributeChanged,function(k)
+attr(b,m,k)
+end)
+local nm={}
+for k,v in _g(m:GetAttributes())do
+nm[#nm+1]=(k==_3 or k=="IdleAnim"or k=="Prop")and k.."="..val(k,v)or cl(k)
+end
+_t(nm)
+put(b,"@"..(late and"seen late "or"")..":".._h(nm,","))
+end)
+for _,d in U(m:GetDescendants())do
+_k(add,b,d,true)
+end
+return b
+end
+-- the order in which the pieces were put on: b body, h Humanoid, P thing, A hat, k helper
+local function order(m)
+local aw,l="",nil
+for _,d in U(m:GetChildren())do
+local c=d.ClassName
+local x=d:IsA(_T)and"b"or c=="Humanoid"and"h"or c==_Z and"P"or c=="Accessory"and"A"or BODY[c]and"o"or c~="Highlight"and"k"or nil
+if x and x~=l and#aw<16 then
+aw,l=aw..x,x
+end
+end
+return aw
+end
+local function finish(b)
+local m,ad=b.m,_f()
+K.hot[m]=nil
+_k(function()
+local n=0
+for d,q in _g(b.j)do
+if q[2]>0 and d.Parent and n<12 then
+n=n+1
+local _,a=(q[1]:Inverse()*d.C0):ToAxisAngle()
+put(b,_c("J~%s~%d~%.0f~%.2f",cl(d.Name),q[2],_B(a),(d.C0.Position-q[1].Position).Magnitude))
+if d.Name~="Neck"then
+key(b,"joint "..gen(d.Name),"The game bent its "..gen(d.Name).." joint")
+end
+end
+end
+n=0
+for d,q in _g(b.p)do
+if d.Parent and n<12 then
+local w=(d.Size-q[1]).Magnitude>.01 and"size"or _j(d.Transparency-q[2])>.05 and"clear"or d.Color~=q[3]and"color"or nil
+if w then
+n=n+1
+put(b,"P~"..cl(d.Name).."~"..w)
+key(b,w.." "..gen(d.Name),"The game changed its "..gen(d.Name))
+end
+end
+end
+local o=order(m)
+put(b,"O~"..o)
+key(b,"order "..o,"The game put it together in another order")
+end)
+b.done=ad
+for _,c in U(b.cons)do
+_k(function()
+c:Disconnect()
+end)
+end
+-- nothing may hold on to the passenger, or old wagons never leave the memory
+b.cons,b.j,b.p,b.known,b.new,b.off,b.tr={},{},{},{},{},{},{}
+b.m,b.an=nil,nil
+end
+local function mid(t)
+local v={}
+for _,x in U(t)do
+v[#v+1]=x
+end
+_t(v)
+return v[_N(#v/2)]or 0
+end
+-- the whole wagon is known: what did only one passenger get
+local function compare(l)
+local t0,ph={},{}
+for i,b in U(l)do
+t0[i]=b.t0
+if b.phase then
+ph[#ph+1]=b.phase
+end
+end
+local a,p=mid(t0),mid(ph)
+for _,b in U(l)do
+if _j(b.t0-a)>.25 then
+key(b,b.t0>a and"came later"or"came first",b.t0>a and"It appeared later than the others"or"It appeared before the others")
+end
+if b.phase and#ph>=3 and _j(b.phase-p)>.25 then
+key(b,b.phase>p and"pose later"or"pose earlier","Its pose started at another moment than the others")
+end
+end
+local n={}
+for _,b in U(l)do
+for k in _g(b.keys)do
+n[k]=(n[k]or 0)+1
+end
+end
+for _,b in U(l)do
+b.only={}
+for k in _g(b.keys)do
+b.only[k]=n[k]==1 or nil
+end
+b.ready=true
+end
+end
+function K.Step()
+local ad=_f()
+local w=aa.watchAt or-99
+for m,b in _g(K.hot)do
+if not m.Parent then
+K.hot[m]=nil
+finish(b)
+b.gone=true
+else
+if not b.phase and ad-b.t0>.5 then
+b.phase=false
+_k(function()
+for _,tr in U(b.an and b.an:GetPlayingAnimationTracks()or{})do
+play(b,tr)
+local nm=idle(tr)
+if _r(nm,1,5)=="Idle_"and(tr.Speed or 0)>.05 then
+b.phase=ad-b.t0-tr.TimePosition/tr.Speed
+put(b,_c("T~%s~%.2f~%.2f~%.2f~%.2f",cl(nm),tr.TimePosition,tr.Speed,tr.Length or 0,b.phase))
+end
+end
+end)
+end
+if w>b.t0 and ad>=w or ad-b.t0>K.LEN then
+finish(b)
+end
+end
+end
+if ad-K.at<.25 then
+return
+end
+K.at=ad
+local by={}
+for _,m in U(ab.Core.passengers())do
+if not K.of[m]and not aa.dead(m)then
+start(m,true)
+end
+if m.Parent then
+by[m.Parent]=true
+end
+end
+-- events are only known a moment after the watch starts, and they change everybody
+for car in _g(by)do
+if not K.cars[car]and ad-w>1.6 and ad-w<20 then
+local ok,l,had=aa.event=="Off",{},false
+for _,m in U(car:GetChildren())do
+if m:IsA(_Z)and m:FindFirstChildOfClass("Humanoid")then
+local b=K.of[m]
+ok=ok and b~=nil and b.done and not b.late and not b.gone or false
+had=had or b~=nil and b.t0<w
+l[#l+1]=b
+end
+end
+K.cars[car]=had or nil
+if ok and had and#l>=3 then
+compare(l)
+end
+end
+end
+end
+local function D()
+local d=aa.Signals.D
+d.born=_z(d.born)==_V and d.born or{}
+local t=d.born
+t.N,t.A,t.k,t.n,t.a=t.N or 0,t.A or 0,t.k or 0,t.n or{},t.a or{}
+return t
+end
+function K.Teach(m,real)
+local b=K.of[m]
+if not b or not b.ready or b.taught then
+return
+end
+b.taught=true
+local t=D()
+t[real and"A"or"N"]=t[real and"A"or"N"]+1
+-- a normal passenger counts against a trace even when others in its wagon had it too
+for k in _g(real and b.only or b.keys)do
+local x=real and t.a or t.n
+if not(t.a[k]or t.n[k])then
+if t.k>=500 then
+k=nil
+else
+t.k=t.k+1
+end
+end
+if k then
+x[k]=(x[k]or 0)+1
+end
+end
+aa.Signals.dirty=true
+end
+-- silent until your own games prove a trace: 3 real ones and none of at least 40 normal ones
+function K.View(m)
+local b=K.of[m]
+if not b or not b.ready or aa.event~="Off"then
+return nil
+end
+local t,bk,ba=D(),nil,0
+if t.N<40 then
+return nil
+end
+for k in _g(b.only)do
+local a,n=t.a[k]or 0,t.n[k]or 0
+if a>=3 and(n==0 or aa.Likely(a,n))and(a>ba or a==ba and k<bk)then
+bk,ba=k,a
+end
+end
+if not bk then
+return nil
+end
+local n=t.n[bk]or 0
+local sure=n==0 and ba>=5 and t.N>=100
+return{L=sure and 4.5 or n==0 and 2.6 or 2.2,why=b.keys[bk].." while the wagon loaded",seen=ba,key="born:"..bk,proven=sure,semi=not sure,n=1}
+end
+function K.Report()
+local t,l=D(),{}
+for k,a in _g(t.a)do
+l[#l+1]={k,a,t.n[k]or 0}
+end
+_t(l,function(p,q)
+local x,y=p[2]/(p[3]+1),q[2]/(q[3]+1)
+return x==y and p[1]<q[1]or x>y
+end)
+local aw={_c("While wagons load: %d real ones and %d normal ones compared.",t.A,t.N)}
+for i=1,_l(30,#l)do
+aw[#aw+1]=_c("%s: %d real, %d normal",l[i][1],l[i][2],l[i][3])
+end
+return _h(aw,"\n")
+end
+-- one film line per passenger
+function K.Film(m,T0)
+local b=K.of[m]
+if not b then
+return nil
+end
+local aw={_c("%.2f%s%s",b.t0-T0,b.late and" late"or"",b.cut and" cut"or"")}
+for i,e in U(b.ev)do
+aw[i+1]=_c("%.2f %s",e[1],e[2])
+end
+return aw
+end
+_a(am,_v.DescendantAdded:Connect(function(d)
+if d.ClassName==_Z and ab.Enabled then
+local up=d.Parent
+if up and up.Name=="Passengers"then
+_k(start,d)
+end
+end
+end))
+_a(am,aC.Heartbeat:Connect(function()
+if ab.Enabled and not cL.lobbyNow()then
+_k(K.Step)
+end
+end))
+return K
+end)()
 aa.Neck=(function()
 local K={st=_q({},{__mode="k"}),src={},k=0,acc=0,silentAt=-99}
 local FAST,WIN,FAR=17,.135,62
@@ -40937,6 +41349,10 @@ end
 end
 _t(bx)
 _t(EL)
+local bl=aa.Birth.Film(m,T0)
+if bl then
+hJ(aw,"B|",bl,"|")
+end
 hJ(aw,"L|",bx,"~")
 hJ(aw,"N|",EL,"~")
 for _,x in U(s.props)do
