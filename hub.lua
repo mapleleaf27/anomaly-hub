@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.53","Two new clues from my films. A bite: every normal passenger's cookie or sandwich gets smaller the moment you hear the bite, so one bite that takes nothing off now shows the real one (Second Helping, Endless Lunch), before the second bite. A scribble: every normal passenger writes a line with each scribble, so a scribble that writes nothing shows the Blank Notebook. Both start orange, and red comes with the second time or a second engine."},
 {"v5.52","Fewer wrong reds: a clue that was never wrong for me still turns red alone, but one that has also shown on a normal passenger now needs a second engine to be at least orange on the same one, or 20 right for each mistake. Without that it stays orange. This counts for Signals, Index, event learning, body and photo clues."},
 {"v5.51","The new pose clue now also counts what Signals already learned from passengers it saw in another pose, so it can be red from the start if my own saved games back it up. The changelog now says which versions it holds."},
 {"v5.50","The new pose clue now listens from the instant a passenger appears, because the first pose is only there for a moment. All six real ones in my films that changed pose alone now show within about a second."},
@@ -20398,8 +20399,9 @@ function C.Bridge()
 local ad,dK,i7=_f(),{},{}
 for m,mk in _g(aa.marks or{})do
 local s=bj[m]
-if s and m.Parent and not(s.dead or s.hit or s.clean or s.monster)and mk.label and ad-(mk.t or 0)<(mk.hold or 20)and ad-s.t0>3 then
 local e7=mk.src=="prop"
+local sr=e7 and aa.Novel and aa.Novel.flagged[m]
+if s and m.Parent and not(s.dead or s.hit or s.clean or s.monster)and mk.label and ad-(mk.t or 0)<(mk.hold or 20)and ad-s.t0>(sr and sr.kind=="propstate"and .5 or 3)then
 if(e7 and(mk.str or 0)>=2)or(mk.str or 0)>=3.3 then
 local nf=e7 and aa.Novel and aa.Novel.flagged[m]
 local au=(e7 and"prop:"or"val:")..(nf and nf.kind or _m(_o(_r(mk.label,1,40),"[%d%.]+","#")))
@@ -21956,11 +21958,54 @@ x.tr[d]=true
 if d.IsPlaying then
 D1(x)
 end
+if x.seen then
+x.due=_f()
+end
 x.cons[#x.cons+1]=d.Played:Connect(function()
 D1(x)
 end)
 end
 end
+x.seen=true
+end
+local ON=_q({},{__mode="k"})
+F.ink=ON
+-- normal passengers write a line with every scribble; the Blank Notebook only makes the sound
+local function wr(m,ad,all)
+local pm=m:FindFirstChild("Notebook")
+if not pm then
+return
+end
+local x=ON[m]
+if not x or x.pm~=pm then
+x={pm=pm,tr=_q({},{__mode="k"}),dry=0,m=m}
+ON[m]=x
+end
+local tx=0
+for _,d in U(pm:GetDescendants())do
+if d:IsA("TextLabel")then
+tx=tx+1
+if not x.tr[d]then
+x.tr[d]=true
+x.at=ad
+end
+elseif d:IsA("Sound")and not x.tr[d]and _b(_m(d.Name),"scribble",1,true)then
+x.tr[d]=true
+if x.seen then
+x.due=ad
+end
+end
+end
+x.seen,x.tx=true,tx
+if x.due and ad-x.due>=.5 then
+if tx==0 and not x.at then
+x.dry=x.dry+1
+else
+x.dry=0
+end
+x.due=nil
+end
+all[#all+1]=x
 end
 local function zd(m,x)
 for _,c in U(x.cons)do
@@ -21979,9 +22024,12 @@ end
 end
 end
 function F.Step(ac)
-local ad,cT=_f(),{}
+local ad,cT,nb=_f(),{},{}
 for _,m in U(ac)do
 local x=F.s[m]
+if m:GetAttribute(_3)=="Notebook"then
+wr(m,ad,nb)
+end
 if m:GetAttribute(_3)~="Dead"then
 if not x and(not F.top[m]or ad-F.top[m]>1.5)then
 F.top[m]=ad
@@ -22007,6 +22055,15 @@ end
 end
 x.lv,x.sz,x.max,x.steps=lv,sz,_e(x.max,sz),x.steps+1
 MZ(m)
+x.chg=ad
+end
+if x.due and ad-x.due>=(x.staged and .5 or 1)then
+if x.chg and x.chg>=x.due-.6 then
+x.dry=0
+elseif not x.staged or x.lv<4 then
+x.dry=(x.dry or 0)+1
+end
+x.due=nil
 end
 if x.small then
 MZ(m)
@@ -22029,6 +22086,26 @@ end
 for _,mB in _g(cT)do
 for ak,k in _g(mB)do
 F.Judge(ak,k)
+end
+end
+local N,one,nd=aa.Novel,nil,0
+for _,x in U(nb)do
+if x.dry>=1 then
+one,nd=x,nd+1
+end
+end
+if N then
+for _,x in U(nb)do
+local f=N.flagged and N.flagged[x.m]
+if nd==1 and x==one then
+_k(N.Flag,N,x.m,"propstate","inknotebook","It scribbles, but nothing gets written (Blank Notebook)",x.dry>=2 and N.RED or N.LIKELY,"Notebook","attribute")
+elseif f and f.kind=="propstate"and _b(f.sig,"/inknotebook",1,true)then
+N.flagged[x.m]=nil
+local mk=aa.marks[x.m]
+if mk and mk.src=="prop"then
+aa.marks[x.m]=nil
+end
+end
 end
 end
 end
@@ -22054,7 +22131,7 @@ local pT=k8<=.1*#q and(ak=="Gingerbread"or#q>=4)
 local b6,j8=nil,0
 for _,h in U(k)do
 local x=h.x
-local xS=pT and x.staged and x.bites>=2 and _f()-(x.bat or 0)>=.8
+local xS=k8<=.1*#q and(x.dry or 0)>=1 or pT and x.staged and x.bites>=2 and _f()-(x.bat or 0)>=.8
 if x.steps==0 and not x.small and x.max>=wf*.97 and(xS or(x.bites>=jR and(ay>=1 or#q>=4 or x.bites>=8)))then
 b6,j8=h,j8+1
 end
@@ -22065,7 +22142,7 @@ local on=j8==1 and b6==h
 h.x.never=on or nil
 if on then
 local jz=(ay>=2 or#q>=8)and b6.x.bites>jR and N.RED or N.LIKELY
-_k(N.Flag,N,h.m,"propstate","food".._m(ak),_c("Bit its %s %d times and it never gets smaller (%s)",ak=="Gingerbread"and"cookie"or _m(ak),h.x.bites,F.NAME[ak]),jz,ak,"attribute")
+_k(N.Flag,N,h.m,"propstate","food".._m(ak),h.x.bites<2 and _c("It bit its %s and nothing came off (%s)",ak=="Gingerbread"and"cookie"or _m(ak),F.NAME[ak])or _c("Bit its %s %d times and it never gets smaller (%s)",ak=="Gingerbread"and"cookie"or _m(ak),h.x.bites,F.NAME[ak]),jz,ak,"attribute")
 elseif f and f.kind=="propstate"and _b(f.sig,"/food",1,true)then
 N.flagged[h.m]=nil
 local mk=aa.marks[h.m]
@@ -26245,7 +26322,10 @@ if s.m:GetAttribute(_3)=="Watch"and aa.Signals.Watchless(s)then
 return 2.6,"Checks the time without a watch (Phantom Watch)","nowatch"
 end
 local pf=aa.Novel and aa.Novel.flagged and aa.Novel.flagged[s.m]
-if pf and pf.str>=aa.Novel.LIKELY and(pf.kind=="year"or(pf.kind=="propstate"and _b(_d(pf.sig),"/food",1,true)))then
+if pf and pf.str>=aa.Novel.LIKELY and(pf.kind=="year"or(pf.kind=="propstate"and(_b(_d(pf.sig),"/food",1,true)or _b(_d(pf.sig),"/inknotebook",1,true))))then
+if pf.kind=="propstate"and _b(_d(pf.sig),"/inknotebook",1,true)then
+return pf.str>=aa.Novel.RED and 2.6 or 1.6,"It scribbles, but nothing gets written","ink"
+end
 return pf.str>=aa.Novel.RED and 2.6 or 1.6,pf.kind=="year"and"Shows a different year from everyone else (Wrong Year)"or"It keeps biting, but the food never gets smaller",pf.kind=="year"and"year"or"food"
 end
 if s.seat then
