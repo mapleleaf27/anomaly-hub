@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.80","The coins of a run are right now. The game pays in two parts: a few coins right away for each real one, and the big part only when the run ends. The hub showed the first part as this run, so it was far too low until the very end. The panel now says so far this run, and next to it what the end will bring: the cabin's coins in Normal, Hard and Nightmare, and in Endless an estimate from your own finished runs. After the run it shows both parts, on the way and at the end. It keeps the last 24 runs with mode, wagon and both parts, also in the short report, and a film of the end of a run now keeps the numbers of the end screen. The mode page lists what each mode pays: 3, 4 and 6 coins for each real one in Normal, Hard and Nightmare, and 220, 500 and 800 at the cabin. Endless isn't written down anywhere I trust: by your films it is about 4 in Endless and 8 in Endless Nightmare for each real one, plus 2 for every level of Sharpshooter, and about 50 a wagon when an Endless Nightmare run ends."},
 {"v5.79","Rush gets more and more sensitive. From 15 seconds left the hub asks for less and less proof on its best suspect, and close to zero in the last seconds it takes the faintest sign. That passenger turns orange and the tag says Rush, best suspect. Never red, and never more than one. The engines also look about twice as often in those seconds. The switch Auto shot in Rush now shoots the most suspicious one: the earlier it is, the bigger the lead has to be, and in the last second it takes the best guess. It is off at the start, so switch it on in the Auto tab if you want it. I tried it on 58 made-up short clocks from your films: it shot the real one 30 times, a blind guess would get about 13. Before this version it shot 6 right, 8 wrong and nobody in the other 44. When nobody shows any sign, the last guess goes by the pose: in your reports someone holding a phone is the real one more than twice as often as average, a newspaper reader or a sleeper about one and a half times, and it held in the wagons that came after."},
 {"v5.78","The autos work again, also together. Explore stopped at the first red or strong orange and left you standing at the door, so Auto shot had nobody in a clear line and seemed dead. Now only a real red stops Explore, and it walks you up to that passenger until the line is clear. In 24 made-up wagons in a row Auto shot fired in 23, it was 5 before. How far you are doesn't matter, so wagon 20 and later work the same. Explore, auto turn, the Copycat trick and the wiggle also never ran when the game steers the camera itself; they now share one way of turning that works with both kinds of camera, and the Copycat trick works while Explore walks. Auto shot no longer gives up after three shots without an answer: it tries again every 4 seconds. The Auto tab shows what each switch is doing or waiting for, second by second, and the short report has it too. Red comes a bit sooner: two engines of a different kind are enough when both clues were right 20 times and never wrong. Fewer wrong oranges: people who look at their watch turn their neck fast by themselves, that made 4 of the 7 wrong ones in your last films, and a cup of cocoa is only compared with cocoa. Curse cards start with what you told me: No Tell 10, Crowd 8 and Blackout 8 percent, marked from you, until the card's own words say it. Short Fuse is still unknown. Every card the game offers is saved with its full text, so your next copy shows it. All switches that move you are still off at the start."},
 {"v5.77","Clues that are wrong more often than a blind guess no longer count. In a wagon of five, pointing at someone blindly is right one time in five. Your newest report has clues that do far worse: my tuned engine's Hand inside the body was right 2 times in 59, Experimental's Missing or extra object 2 in 23 and its Neck bends further 11 in 75, and the tuned engine's Missing or extra object 0 in 9. Such a clue now stays out of the vote: it colors nobody, helps no other clue and can't sway a last-second pick. The engines still see it and keep counting, so it comes back by itself once it is right more often. The rule uses your own saved record, so it is ready from the first wagon. Experimental's own rules are untouched: this happens where the engines are combined. All 29 films keep their colors, with your records too. One more idea fell away: hands that stay still while the others move. In the films the real ones moved their arms as much as normal passengers in the same pose"},
@@ -13404,7 +13405,64 @@ return aa.watching()and _f()-(aa.watchAt or _f())>5 and K.endAt<aa.watchAt and"t
 end
 return K
 end)()
-aa.Purse={got=0}
+-- what a real one pays right away and what the cabin pays: a coins guide on the web, and the Endless numbers from the films (18 in Endless Nightmare and 14 in Endless with a full Sharpshooter, which adds 10)
+aa.Pay={SHOT={normal=3,hard=4,nightmare=6,endless=4,endlessNightmare=8},CABIN={normal=220,hard=500,nightmare=800},TOP={normal=10,hard=15,nightmare=20}}
+function aa.Pay.Runs()
+X.saved.pay=_z(X.saved.pay)==_V and X.saved.pay or{}
+return X.saved.pay
+end
+-- a finished run: mode, wagon, coins for shots, coins at the end, and what the game's own end screen said
+function aa.Pay.Keep(mode,wagon,shots,last,earn)
+local d=aa.Pay.Runs()
+d[#d+1]={_d(mode or"?"),wagon or 0,shots or 0,last or 0,earn or-1}
+while#d>24 do
+_u(d,1)
+end
+if aa.SaveSettings then
+_k(aa.SaveSettings)
+end
+end
+-- what the end of an endless run will pay, going by this player's own earlier runs
+function aa.Pay.Guess(mode,wagon)
+local l={}
+for _,q in U(aa.Pay.Runs())do
+if q[1]==mode and(q[2]or 0)>=3 and(q[4]or 0)>0 then
+l[#l+1]=q[4]/q[2]
+end
+end
+_t(l)
+-- two filmed runs in Endless Nightmare paid 48 and 54 a wagon
+if#l==0 and mode=="endlessNightmare"then
+l[1]=50
+end
+return#l>0 and wagon and l[_N(#l/2)]*wagon or nil,#l
+end
+function aa.Pay.Report()
+local o={}
+for _,q in U(aa.Pay.Runs())do
+o[#o+1]=_c("%s to wagon %d: %d on the way, %d at the end, end screen %s",q[1],q[2],q[3],q[4],q[5]>=0 and _d(q[5])or"?")
+end
+return"RUNS AND COINS\n"..(#o>0 and _h(o,"\n")or"no finished run seen yet")
+end
+aa.Purse={got=0,inc={}}
+-- the part that came with the end of the run
+function aa.Purse.Last()
+local P,n=aa.Purse,0
+for _,q in U(P.inc)do
+if P.endAt and(q[1]>P.endAt or q[1]>P.endAt-4 and q[2]>=40)then
+n=n+q[2]
+end
+end
+return n
+end
+function aa.Purse.Close()
+local P,r=aa.Purse,c9.run
+if P.endAt and r and not P.kept then
+P.kept=true
+local n=aa.Purse.Last()
+aa.Pay.Keep(r.mode or c9.mode,aa.Count.Dir()<0 and r.low or r.maxWagon,P.got-n,n,r.earn)
+end
+end
 function aa.Purse.Read()
 local P,v=aa.Purse,_s(aa.attr("Coins"))
 if not v or aa.attr("DataLoaded")==false then
@@ -13415,6 +13473,10 @@ P.t0=P.t0 or _f()
 -- 0 or another number in the first seconds means the save is still loading: the jump to the real one is not income
 if P.last and P.last>0 and v>P.last and _f()-P.t0>10 then
 P.got=P.got+v-P.last
+P.inc[#P.inc+1]={_f(),v-P.last}
+if#P.inc>60 then
+_u(P.inc,1)
+end
 end
 P.last=v
 end
@@ -13424,7 +13486,7 @@ end))
 function c9:StartRun()
 local st=ai.stats
 _k(aa.Purse.Read)
-aa.Purse.got=0
+aa.Purse.got,aa.Purse.inc,aa.Purse.endAt,aa.Purse.kept=0,{},nil,nil
 self.lives,self.maxLives=nil,nil
 self.run={
 t0=_f(),whole=_f()-(aa.newRunAt or-99)<30,mode=self.mode,maxWagon=0,wagons0=st.wagons,
@@ -13469,6 +13531,7 @@ minutes=(_f()-r.t0)/60,
 end
 function c9:EndRun(aJ)
 local rs=self:RunStats()
+_k(aa.Purse.Close)
 if rs then
 rs.why=aJ
 self.lastRun=rs
@@ -13541,6 +13604,12 @@ aa.watchNo=gq
 end
 self.run.maxWagon=_e(self.run.maxWagon,gq)
 self.run.low=_l(self.run.low or gq,gq)
+-- seen from its first wagon on: then the coins are those of the whole run
+if not self.run.seen then
+self.run.seen=true
+local top=aa.Pay.TOP[self.mode or self.run.mode or""]
+self.run.whole=self.run.whole or aa.Count.Dir()>0 and gq<=1 or aa.Count.Dir()<0 and top~=nil and gq>=top
+end
 end
 local mw=m and m.name or"mode not seen yet"
 self.Title.Text=_c("%sWAGON %s · %s",aa.over and"RUN OVER · "or"",gq and _d(gq)or"?",_P(mw))
@@ -13558,7 +13627,23 @@ end
 end
 local rs=self:RunStats()
 if rs and rs.coins and rs.coins>0 then
-_a(bL,_c("🪙 +%d %s%s",rs.coins,rs.whole and"this run"or"since the hub started",rs.earn and rs.earn~=rs.coins and rs.earn>0 and _c(" (the game says +%d at the end)",rs.earn)or""))
+local n=aa.Purse.Last()
+if n>0 then
+_a(bL,_c("🪙 +%d %s: %d on the way, %d at the end",rs.coins,rs.whole and"this run"or"since the hub started",rs.coins-n,n))
+elseif rs.earn and rs.earn>0 then
+_a(bL,_c("🪙 +%d so far · the end screen says +%d",rs.coins,rs.earn))
+else
+_a(bL,_c("🪙 +%d %s",rs.coins,rs.whole and"so far this run"or"since the hub started"))
+end
+end
+if rs and not rs.over and not self.Compact then
+local cb=aa.Count.Dir()<0 and aa.Pay.CABIN[rs.mode or""]
+local g,n=aa.Pay.Guess(rs.mode,aa.Count.Dir()>0 and rs.wagon or nil)
+if cb then
+_a(bL,_c("cabin +%d",cb))
+elseif g and g>=1 then
+_a(bL,_c("about +%d more when it ends",_p(g+.5)))
+end
 end
 if#bL>0 then
 _a(aG,_h(bL,"   "))
@@ -13708,6 +13793,7 @@ c9.Gui:Destroy()
 end)
 ar:CreateSection("Game HUD")
 ar:CreateLabel("A small panel on your screen. Lobby: brain status, selected mode, last run, tips. Train: mode, wagon, hearts, countdown, coins this run, the engine's verdict, a tip and the next milestone. Drag it from anywhere on it (mouse or finger); it always stays on screen.")
+ar:CreateParagraph({Title="What the modes pay",Content="Right away, for each real one: Normal 3, Hard 4, Nightmare 6, and by your films about 4 in Endless and 8 in Endless Nightmare. Sharpshooter adds 2 per level, a first find pays 25.\nAt the driver's cabin: Normal 220, Hard 500, Nightmare 800.\nIf the run ends earlier, and always in Endless, the end screen pays for the distance: about 50 a wagon in Endless Nightmare in your films. The hub keeps what your own runs paid and shows it ahead."})
 ar:CreateToggle({
 Name="Show game HUD",CurrentValue=true,
 Callback=function(on)
@@ -14703,8 +14789,22 @@ for i=1,select("#",...)do
 local v=select(i,...)
 e=e or _z(v)==_V and _s(v.Earn)
 end
-if e and c9.run then
+if c9.run then
 _k(aa.Purse.Read)
+aa.Purse.endAt=aa.Purse.endAt or _f()
+if ab.Film and ab.Film.Note then
+local s={}
+for i=0,select("#",...)do
+local v=i==0 and a or select(i,...)
+for k,x in _g(_z(v)==_V and v or{})do
+s[#s+1]=_d(k).."=".._r(_d(x),1,20)
+end
+end
+_t(s)
+ab.Film.Note("end: ".._h(s,", ").._c(" · before that +%d",aa.Purse.got-aa.Purse.Last()))
+end
+end
+if e and c9.run then
 c9.run.earn=e
 bh:Add("game",_c("Run over: the game says +%d coins, the hub counted +%d",e,aa.Purse.got))
 end
@@ -18902,7 +19002,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.77","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.76","1fde7fd44e532f5edba45a18c637521971ded4dd"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.77","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.76","1fde7fd44e532f5edba45a18c637521971ded4dd"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -43467,7 +43567,7 @@ end
 end
 end)
 local BP=aa.Blueprint
-local aw={d4[1][1].." short report","FILMS: "..ab.Film.Status(),"AUTOS\n"..aa.View.Report(),aa.Prior.Report(),_r(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._r(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._r(_o(aa.Photo.Report(),"\n"," "),1,260)}
+local aw={d4[1][1].." short report","FILMS: "..ab.Film.Status(),"AUTOS\n"..aa.View.Report(),aa.Pay.Report(),aa.Prior.Report(),_r(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._r(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._r(_o(aa.Photo.Report(),"\n"," "),1,260)}
 local bq=#_h(aw,"\n")
 for Ln=1,2 do
 for i=#B.brief,1,-1 do
@@ -43504,7 +43604,7 @@ return aw
 end
 function B.Summary()
 local bm={"Find the Anomaly Hub "..d4[1][1].." · learning summary","#SCORE\n"..ab.Score:Report(),"#TOGETHER\n"..ab.Fuse.Report(),"#BLUEPRINT\n"..aa.Blueprint.Report(),
-"#SIGNALS\n"..aa.Signals.Report().."\n".._h(aa.Signals.Top(40),"\n"),"#AUTOS\n"..aa.View.Report(),"#CARDS\n"..aa.Cards:Book().."\n"..(#aa.Cards.seen>0 and _h(aa.Cards.seen,"\n")or"no offer seen since the hub started"),"#LOADING\n"..aa.Birth.Report(),"#PAIRS\n"..aa.Pairs.Report(),"#EXPERIMENTAL\n"..aa.Exp.Report(),"#SYSTEM\n"..ab.System.Report().."\n"..ab.System.Short(),"#INDEX\n"..aa.Index.Report().."\n"..aa.Index.Notes(),"#YOURENGINE\n"..ab.Core.Report().."\n"..ab.Core.RuleReport(60),
+"#SIGNALS\n"..aa.Signals.Report().."\n".._h(aa.Signals.Top(40),"\n"),"#AUTOS\n"..aa.View.Report().."\n"..aa.Pay.Report().."\n"..aa.Prior.Report(),"#CARDS\n"..aa.Cards:Book().."\n"..(#aa.Cards.seen>0 and _h(aa.Cards.seen,"\n")or"no offer seen since the hub started"),"#LOADING\n"..aa.Birth.Report(),"#PAIRS\n"..aa.Pairs.Report(),"#EXPERIMENTAL\n"..aa.Exp.Report(),"#SYSTEM\n"..ab.System.Report().."\n"..ab.System.Short(),"#INDEX\n"..aa.Index.Report().."\n"..aa.Index.Notes(),"#YOURENGINE\n"..ab.Core.Report().."\n"..ab.Core.RuleReport(60),
 "#ANOMALIES number|mode|event|result|idle/animation|name|tiers|clues\n".._h(B.Digest(),"\n")}
 return dj(_h(bm,"\n\n"))
 end
