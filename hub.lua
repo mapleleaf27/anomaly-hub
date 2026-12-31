@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.66","A lost wagon now teaches more. After a wrong pick the real one lunges, so the hub knows who it was. The films and the list of missed anomalies now say so, with everything that stood out about that passenger. Your missed Copycat in wagon 124 shows why this matters: the game named it, but nobody could tell which of the 5 passengers it was, only that none of them had answered more than 2 of your turns. No colour changes."},
 {"v5.65","Copycat: fewer false oranges, and a slower Copycat counts too. In your films every Copycat mark was on a normal passenger or on another anomaly, because a head can match one of your turns by chance (your wagons 12, 24, 78 and 116). One matching turn is now yellow at most; orange needs turns answered both ways. New: a head that answers half a second to 1.6 seconds late is caught too, orange only and with a stricter check. I paired every filmed passenger with other wagons' cameras, 1,152 tries, and none goes orange any more, while the made-up Copycats are found as fast as before. No real Copycat has been filmed yet, so the film copy now puts wagons with a Copycat, Watcher, Sudden Stare or Owl Neck first and keeps up to four of them whole, notes the name the game gives, and records where the other players look (as numbers, no names), since a Copycat may follow one of them."},
 {"v5.64","The pose clue can turn red by itself now, the only clue that may. When the game changes one passenger's pose while the wagon loads, and nobody else's, that has been right 242 times and wrong 0 times in my own games, but it is often the only clue, so those passengers stayed orange and Auto shot: instantly on red never fired. Now they turn red within about 2 seconds of the start of the watch. If you have Auto shot: instantly on red switched on, it fires on these too. It stays orange when anything is in doubt: during events, when the hub didn't hear everybody load, when two passengers were re-posed, when somebody else has two engines against them, before it was right 20 times in your own games, and for good after a single wrong pick. In the 72 wagons with a loading record 21 of the 23 re-posed real ones turn red and none of the 249 normal passengers, and in whole films nobody else changed colour. A pose that was only stopped and started again stays orange: that has been right 4 times out of 4, which is too few. Every other way to red is as strict as before."},
 {"v5.63","New: Rush, for short late wagons, working with the Hunt. Your films show why those are so hard: from wagon 100 in Endless Nightmare the hard Tells come once, about 17 to 19 seconds in, so a 23-second wagon leaves you 4 to 6 seconds. Scanning faster doesn't help (I tested twice the speed: 0.04 seconds gained). So Rush keeps a clock: the Hunt line now says when late Tells are due around this wagon and counts down, and in wagons of 30 seconds or less it warns you 3 seconds before. It starts with the times from your films and learns yours as you play. New switch in the Auto tab, off until you turn it on: Auto shot in wagons of 30 seconds or less, also on a strong orange (two engines agree on the same passenger, or the game changed its pose while loading, and nobody else is orange). In your filmed quiet wagons that rule was right 109 times and wrong 0 times, 14 of 14 from wagon 95 on, but it is an orange, so it can still cost you a shot. Red itself is as strict as before. Also fixed: a result that came in late could switch the Hunt off for the next wagon, and if mixing the engines ever fails, each engine now colors by itself, orange at most, and the film notes why (your wagon 97 stayed white although the Blueprint saw the glow, this may be the reason)."},
@@ -14131,6 +14132,9 @@ local an=im and im:FindFirstChildOfClass("Animator")
 if an then
 for _,tr in U(an:GetPlayingAnimationTracks())do
 local ah=tr.Animation and self.ACT[tr.Animation.AnimationId]
+if ah=="Lunge"and self.lunger~=m then
+self.lunger,self.lungeAt=m,ad
+end
 if ah=="Lunge"and self.lostAt and ad-self.lostAt<12 then
 if self.jumper~=m then
 self.jumper,self.jumperAt=m,ad
@@ -35029,7 +35033,8 @@ end
 if _b(Ht,"copy",1,true)then
 _a(q,1,aa.Copy.Note(s.m))
 end
-s3[#s3+1]=_o(s.pose,"^Idle_","").."(".._h(q," ",1,_l(#q,5))..")"
+local ln=s.m==(aa.lunger or false)and _f()-(aa.lungeAt or-999)<90
+_a(s3,ln and 1 or#s3+1,(ln and"THE REAL ONE, it lunged: "or"").._o(s.pose,"^Idle_","").."(".._h(q," ",1,_l(#q,ln and 12 or 5))..")")
 end
 _a(D.missed,1,{name=ah,pose=#s3.." passengers",event=r.event,keys=_r(_h(s3," "),1,420)})
 while#D.missed>14 do
@@ -42102,12 +42107,16 @@ _t(cZ,function(a,b)
 return a[2].name<b[2].name
 end)
 local GM=r.tShot or r.doneAt or _f()
+local sc
+for i,o in U(cZ)do
+sc=o[1]==(aa.lunger or false)and i or sc
+end
 for m,p in _g(r.ms)do
 local f=L.At(p,"f",GM)
 fW=fW or(m==r.x and f<1)or(m~=r.x and f>=1)or r.wrong[m]~=nil
 end
 fW=fW or(r.x==nil and r.result~=nil and r.result~="none")
-local aw={_c("#W|3|%s|%s|%s|%s|%s|n=%d|fps=%.0f|shot=%s|end=%s|%s|by=%s%s",_d(r.no or"?"),aA(r.event or"Off"),aA(c9.mode or aa.attr("Difficulty")or"?"),aA(r.result or"none"),d4[1][1],#cZ,(K.sum or 0)>0 and K.frames/K.sum or 0,r.tShot and _c("%.2f",r.tShot-T0)or"?",_c("%.2f",GM-T0),fW and"bad"or"ok",aA(r.how or"?"),r.case and"|case="..aA(r.case)or"")}
+local aw={_c("#W|3|%s|%s|%s|%s|%s|n=%d|fps=%.0f|shot=%s|end=%s|%s|by=%s%s",_d(r.no or"?"),aA(r.event or"Off"),aA(c9.mode or aa.attr("Difficulty")or"?"),aA(r.result or"none"),d4[1][1],#cZ,(K.sum or 0)>0 and K.frames/K.sum or 0,r.tShot and _c("%.2f",r.tShot-T0)or"?",_c("%.2f",GM-T0),fW and"bad"or"ok",aA(r.how or"?"),(r.case and"|case="..aA(r.case)or"")..(sc and"|lunged="..sc or""))}
 local qc,kS={},{}
 for _,o in U(cZ)do
 local ok,l=_k(B.PartsOf,o[1])
