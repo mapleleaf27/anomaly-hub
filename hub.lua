@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.59","The pose clue sees more now. Your new films show that the game doesn't only change the real one's pose while the wagon loads: on some it stops the pose and starts the very same one again. The hub couldn't see that before, so those took more than 20 seconds to go orange. Now it marks them orange as soon as the watch starts. In the 72 wagons with a loading record it finds 27 of the 60 real ones this way, up from 23, and marks none of the 249 normal ones. Orange only, red stays as strict as before."},
 {"v5.58","The film copy now holds the loading record of every wagon in it. Before, only the 12 wagons it keeps whole would have had one; the other 80 or so are trimmed, and now keep it too. The copy stays under 1,500 lines."},
 {"v5.57","The hub now looks for more loading traces like the pose change by itself: things the game does to only one passenger while the wagon loads. It counts every trace on real and normal passengers in my own games. A trace stays silent until it was on at least 3 real ones and none, or nearly none, of 40 or more normal ones. Then it can turn someone orange. It can only help with a red under the strict rules of v5.54. The learning summary lists every trace with its counts under LOADING."},
 {"v5.56","Films now show how every passenger is put together. The hub listens from the first moment a passenger appears until the watch starts, and writes down every pose the game starts or stops, what it puts on or takes off, which joints, sizes, colors and marks it changes, and in what order. Older films started a few frames too late to show that. Films get about 3 to 6% bigger and the hub is as fast as before."},
@@ -26410,9 +26411,9 @@ if q then
 return 4.4,q.text.." ("..q.name..")","label:"..q.k
 end
 local c=G.cars[s.car]or{cnt={}}
-local ps=aa.Pose2.Of(m)
-if ps and(aa.event=="Off"or aa.event=="Flashlight")then
-return 2.6,ps,"pose2"
+local ps,pk=aa.Pose2.Of(m)
+if ps and(aa.event=="Off"or aa.event=="Flashlight"or aa.event=="Brake")then
+return 2.6,ps,pk or"pose2"
 end
 if aa.event~="Off"then
 return nil
@@ -36081,6 +36082,10 @@ end
 return 1
 end
 function P.Of(m)
+local sw=aa.Birth.Swap(m)
+if sw then
+return sw=="same"and"The game restarted its pose as the wagon loaded, nobody else's"or"The game changed its pose as the wagon loaded, nobody else's",sw=="same"and"pose3"or"pose2"
+end
 local q=P.of[m]
 local ad=_f()
 if not q or ad-q.t0<1 or _z(m:GetAttribute("IdleAnim"))~=_0 then
@@ -36183,6 +36188,10 @@ return tr.Priority.Name
 end)
 put(b,_c("A~%s~%.2f~%s~%.2f~%.2f",cl(nm),tr.Speed or 1,ok and cl(pr,9)or"?",tr.TimePosition or 0,tr.WeightTarget or 0))
 if _r(nm,1,5)=="Idle_"then
+if _f()-b.t0<.6 then
+b.idles=b.idles or{}
+b.idles[nm]=true
+end
 if b.idle then
 key(b,"pose again"..(b.idle==nm and" same"or""),"The game started its pose a second time")
 end
@@ -36192,7 +36201,43 @@ key(b,"early "..gen(nm),"The game already played a move on it")
 end
 on(b,tr.Stopped,function()
 put(b,"Z~"..cl(nm))
+if _r(nm,1,5)=="Idle_"and _f()-b.t0<.6 and not b.late then
+b.swap=b.swap or{}
+b.swap[nm]=true
+end
 end)
+end
+-- was this passenger, and nobody else here, given its pose twice: "other" pose, "same" pose or nil
+function K.Swap(m)
+local b,ad=K.of[m],_f()
+local up=m.Parent
+if not b or not b.swap or b.late or not up or ad-b.t0<.7 then
+return nil
+end
+if b.alone then
+return b.alone
+end
+local n=0
+for _,o in U(up:GetChildren())do
+if o~=m and o:IsA(_Z)and o:FindFirstChildOfClass("Humanoid")then
+local z=K.of[o]
+if not z or z.late or ad-z.t0<.7 or z.swap then
+return nil
+end
+n=n+1
+end
+end
+if n<2 then
+return nil
+end
+local my=m:GetAttribute("IdleAnim")
+b.alone="same"
+for nm in _g(b.idles or b.swap)do
+if nm~=my then
+b.alone="other"
+end
+end
+return b.alone
 end
 local add
 local function attr(b,d,k)
