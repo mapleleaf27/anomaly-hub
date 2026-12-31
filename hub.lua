@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.64","The pose clue can turn red by itself now, the only clue that may. When the game changes one passenger's pose while the wagon loads, and nobody else's, that has been right 242 times and wrong 0 times in my own games, but it is often the only clue, so those passengers stayed orange and Auto shot: instantly on red never fired. Now they turn red within about 2 seconds of the start of the watch. If you have Auto shot: instantly on red switched on, it fires on these too. It stays orange when anything is in doubt: during events, when the hub didn't hear everybody load, when two passengers were re-posed, when somebody else has two engines against them, before it was right 20 times in your own games, and for good after a single wrong pick. In the 72 wagons with a loading record 21 of the 23 re-posed real ones turn red and none of the 249 normal passengers, and in whole films nobody else changed colour. A pose that was only stopped and started again stays orange: that has been right 4 times out of 4, which is too few. Every other way to red is as strict as before."},
 {"v5.63","New: Rush, for short late wagons, working with the Hunt. Your films show why those are so hard: from wagon 100 in Endless Nightmare the hard Tells come once, about 17 to 19 seconds in, so a 23-second wagon leaves you 4 to 6 seconds. Scanning faster doesn't help (I tested twice the speed: 0.04 seconds gained). So Rush keeps a clock: the Hunt line now says when late Tells are due around this wagon and counts down, and in wagons of 30 seconds or less it warns you 3 seconds before. It starts with the times from your films and learns yours as you play. New switch in the Auto tab, off until you turn it on: Auto shot in wagons of 30 seconds or less, also on a strong orange (two engines agree on the same passenger, or the game changed its pose while loading, and nobody else is orange). In your filmed quiet wagons that rule was right 109 times and wrong 0 times, 14 of 14 from wagon 95 on, but it is an orange, so it can still cost you a shot. Red itself is as strict as before. Also fixed: a result that came in late could switch the Hunt off for the next wagon, and if mixing the engines ever fails, each engine now colors by itself, orange at most, and the film notes why (your wagon 97 stayed white although the Blueprint saw the glow, this may be the reason)."},
 {"v5.62","New engine: Broken pairs. Some things always come together on normal passengers, like the sound of a bite and the cookie getting smaller. The hub now finds such pairs by itself: for every passenger it notes sounds, moves, hands going to the face and changes to the things they hold, and learns which ones never come alone, only from passengers known to be normal. A passenger who does one half without the other breaks the pair and turns orange with a plain reason, for example: It makes the bite sound, but its gingerbread doesn't change. It never turns anyone red by itself. A pair counts once at least 5 normal passengers showed it 12 times without a miss, one that normal passengers break loses its trust, and lag, events and two passengers breaking the same pair at once don't count. It says nothing when the older bite and scribble clues already say the same. In your films it found the bite pairs by itself. Two passengers broke them, a real one and one from a wagon that never got an answer, and no normal one did. Page turns and handwriting were seen too seldom there, so it has to learn those from your games. What it learned is saved, and the learning summary has a new part, #PAIRS."},
 {"v5.60","The event engine no longer marks normal passengers in a splitting wagon. When the wagon tears in two (Decoupling), everybody turns their head, and the hub read that as Owl Neck: it happened in all 4 splits in your films (wagons 4, 33, 54 and 105). From the first shake on, a turned head doesn't count there; Owl Neck everywhere else works as before. The split's signals were also taken for an emergency brake, and that label stuck while the next wagon loaded; fixed too. Night Shift: a normal sleeper who stirs once is no longer marked for moving (your wagon 62), only one who keeps moving. And the Light Sleeper is found sooner: the game already turns its neck while the wagon loads, so it goes orange the moment the event starts instead of almost 4 seconds later."},
@@ -16618,7 +16619,7 @@ _k(aa.Connect,aa)
 ;(function()
 local co=aj:CreateTab("Auto")
 co:CreateSection("Shoot, ping, tap and turn")
-co:CreateLabel("Auto shot never fires on Krampus or Don't Shoot. Instantly on red works by itself in every wagon you can shoot in: it fires the moment someone turns red, and never on yellow or orange. Red is rare on purpose, so most wagons end with an orange. The other two wait for the last seconds and then also take a best guess. Auto ping marks only sure reds, never a last-seconds guess. Auto turn looks away and back while you stand still.")
+co:CreateLabel("Auto shot never fires on Krampus or Don't Shoot. Instantly on red works by itself in every wagon you can shoot in: it fires the moment someone turns red, and never on yellow or orange. Red is strict on purpose, so many wagons end with an orange. The other two wait for the last seconds and then also take a best guess. Auto ping marks only sure reds, never a last-seconds guess. Auto turn looks away and back while you stand still.")
 local function AD(ah,au,E4,pd,cq)
 local ad=X.saved[au]
 if ad==nil then
@@ -16761,7 +16762,7 @@ end)()
 ;(function()
 local kq=aj:CreateTab("ESP")
 kq:CreateSection("Passengers")
-kq:CreateLabel("Outline colours are fixed: White = no Tell, Yellow = Tell spotted, Orange = more certain, Red = certain: three engines agree, on clues that were never wrong for you.")
+kq:CreateLabel("Outline colours are fixed: White = no Tell, Yellow = Tell spotted, Orange = more certain, Red = certain: three engines agree, on clues that were never wrong for you, or the game changed this passenger's pose while the wagon loaded.")
 kq:CreateToggle({Name="Outlines on passengers",CurrentValue=cP.Enabled,Callback=function(v)
 cP.Enabled=v
 if not v then
@@ -36079,12 +36080,17 @@ local h=d.Parent
 local m=h and h:IsA("Humanoid")and h.Parent
 if m and m:IsA(_Z)and not cm:GetPlayerFromCharacter(m)then
 P.hot=P.hot or{}
-P.hot[watch(m,d)]=m
+local q=watch(m,d)
+q.live=true
+P.hot[q]=m
 end
 end
 end))
 function P.Step()
 local ad=_f()
+if aa.event~="Off"then
+P.evAt=ad
+end
 for q,m in _g(P.hot or{})do
 if ad-q.t0>P.EARLY or not m.Parent then
 P.hot[q]=nil
@@ -36130,6 +36136,23 @@ return 2,nm
 end
 end
 return 1
+end
+-- beyond doubt: everybody in this wagon was heard loading, only this one got another pose, and no event was on since
+function P.Firm(m)
+local q,up,n=P.of[m],m.Parent,0
+if not q or not q.live or not up or(P.evAt or-99)>q.t0-1 or P.Of(m)==nil or aa.Birth.Swap(m)=="same"or kind(m,q)~=2 and aa.Birth.Swap(m)~="other"then
+return false
+end
+for _,o in U(up:GetChildren())do
+if o~=m and o:IsA(_Z)and o:FindFirstChildOfClass("Humanoid")and not aa.dead(o)then
+local z,b=P.of[o],aa.Birth.of[o]
+if not z or not z.live or _j(z.t0-q.t0)>6 or kind(o,z)~=1 or b and b.swap then
+return false
+end
+n=n+1
+end
+end
+return n>=2
 end
 function P.Of(m)
 local sw=aa.Birth.Swap(m)
@@ -39092,6 +39115,34 @@ h.red=true
 end
 return h~=nil and h.red==true
 end
+-- 3 red, 2 orange at least, 0 no say. The pose clue is the one clue that may turn red by itself. Only when the whole wagon was heard loading, no event has touched it,
+-- the clue was right 20 times or more and never wrong in this player's own games, and no other passenger has two engines against it
+F.POSE="The game changed its pose as the wagon loaded, nobody else's"
+local ok5=_q({},{__mode="k"})
+function F.Posed(ao,ad,aQ)
+local m=ao.e.key
+local ph=aa.attr and aa.attr("Phase")
+local yes=_I(m)==_X and(ph==nil or ph=="Watching")and aa.event=="Off"and not X.saved.who and not(ab.Core and ab.Core.pure)and not ao.vague and aa.Pose2.Firm(m)and ad-(ao.s0.born or ad)>=1 and not aa.Closer.Settling(m,ad)
+if yes then
+local r,w=ab.Score:Rec("s",F.POSE)
+yes=w<=0 and r>=F.LONG
+end
+local clear=yes
+for _,o in U(yes and aQ or{})do
+if o~=ao and not o.clean and o.e.key.Parent==m.Parent then
+local n=((o.t or 0)>=2 and 1 or 0)+((o.x or 0)>=2 and 1 or 0)+((o.bt or 0)>=2 and 1 or 0)+((o.s or 0)>=1.8 and 1 or 0)+((o.i or 0)>=2 and 1 or 0)
+if o.sure or n>=2 then
+clear=false
+end
+end
+end
+if not clear then
+ok5[m]=nil
+return yes and 2 or 0
+end
+ok5[m]=ok5[m]or ad
+return ad-ok5[m]>=F.HOLD and 3 or 2
+end
 -- the mix failed: each engine colours by itself, orange at most, and the film notes why
 function F.Alone(cp,f9,hz)
 if F.err~=hz then
@@ -39562,7 +39613,9 @@ t=3
 end
 end
 end
-if t==2 and lB>=(Ct and 2 or 1)then
+local posed=t>=1 and jN==0 and not ao.sure and not ao.clean and F.Posed(ao,ad,aQ)or 0
+t=_e(t,posed)
+if t==2 and lB>=((Ct or posed==2)and 2 or 1)then
 t=1
 end
 if t==1 and kZ>=2 then
@@ -39577,7 +39630,7 @@ was=v.final or 0
 end
 t=was
 local gok,gy=true,true
-if t==3 and not ao.sure then
+if t==3 and not ao.sure and posed<3 then
 gok,gy=_k(F.Sure,ao,ad)
 if not gok then
 aa.gateErr=gy
@@ -42961,7 +43014,7 @@ end
 end
 end
 local Eb=ar:CreateParagraph({Title="Who does what",Content=ab.System.Report()})
-ar:CreateParagraph({Title="How the colours are decided",Content="Every passenger is judged by my tuned engine, the Experimental Engine (my original hub engine; only its known snowman false alarm is fixed) and Blueprint (compares each passenger with the game's own passenger model, props and animations). A fourth reader, Signals, watches what the game does to one passenger and nobody else: remote events, attributes, sounds, animations, things appearing. Photo takes a picture of every held item each second (as numbers: place, angle, size, colour, pieces) and compares it with the others in the same pose; when it and the prop checker agree on an item, that counts much more. During events the event engine adds its own clues. Their votes are added up, and each engine only counts as much as it has been right in your real games. Red is only for certain: at least three engines must point at the same passenger, and two of them, of a different kind, with clues that were never wrong in your games (one right 20 times or more, the other 10 or more). During events all three need such a clue. The game's own monsters and its scanner count too. Anything less stays orange, and so does a last-seconds guess. Orange = the best suspect, yellow = something is odd. No engine turns anyone red alone. The Index engine tests every passenger against every anomaly in the game's index. It starts silent: scored next to Experimental on the same wagons without changing any colour. After 60 judged wagons it joins the vote if it caught at least as many with no more wrong picks, and it loses that vote again if it gets worse. It reads the game's index by itself, so new anomalies are followed from the first day. Ghost and Twin start the same way. After 20 judged wagons a rival that is right at least 4 out of 5 times becomes a witness: it can lift a suspect the others already have, never point at someone alone. After 60 it can vote. A rival alone never makes anyone red. Judge keeps score per engine and pose."})
+ar:CreateParagraph({Title="How the colours are decided",Content="Every passenger is judged by my tuned engine, the Experimental Engine (my original hub engine; only its known snowman false alarm is fixed) and Blueprint (compares each passenger with the game's own passenger model, props and animations). A fourth reader, Signals, watches what the game does to one passenger and nobody else: remote events, attributes, sounds, animations, things appearing. Photo takes a picture of every held item each second (as numbers: place, angle, size, colour, pieces) and compares it with the others in the same pose; when it and the prop checker agree on an item, that counts much more. During events the event engine adds its own clues. Their votes are added up, and each engine only counts as much as it has been right in your real games. Red is only for certain: at least three engines must point at the same passenger, and two of them, of a different kind, with clues that were never wrong in your games (one right 20 times or more, the other 10 or more). During events all three need such a clue. One clue may turn red by itself: the game changed one passenger's pose while the wagon loaded, and nobody else's. That only counts after 20 right in your own games with none wrong, outside events, when the hub heard the whole wagon load and nobody else has two engines against them. The game's own monsters and its scanner count too. Anything less stays orange, and so does a last-seconds guess. Orange = the best suspect, yellow = something is odd. Apart from that one clue, no engine turns anyone red alone. The Index engine tests every passenger against every anomaly in the game's index. It starts silent: scored next to Experimental on the same wagons without changing any colour. After 60 judged wagons it joins the vote if it caught at least as many with no more wrong picks, and it loses that vote again if it gets worse. It reads the game's index by itself, so new anomalies are followed from the first day. Ghost and Twin start the same way. After 20 judged wagons a rival that is right at least 4 out of 5 times becomes a witness: it can lift a suspect the others already have, never point at someone alone. After 60 it can vote. A rival alone never makes anyone red. Judge keeps score per engine and pose."})
 do
 local function m5(ah,au,eg)
 ar:CreateToggle({Name=ah,CurrentValue=eg.On==true,Callback=function(on)
