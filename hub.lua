@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.65","Copycat: fewer false oranges, and a slower Copycat counts too. In your films every Copycat mark was on a normal passenger or on another anomaly, because a head can match one of your turns by chance (your wagons 12, 24, 78 and 116). One matching turn is now yellow at most; orange needs turns answered both ways. New: a head that answers half a second to 1.6 seconds late is caught too, orange only and with a stricter check. I paired every filmed passenger with other wagons' cameras, 1,152 tries, and none goes orange any more, while the made-up Copycats are found as fast as before. No real Copycat has been filmed yet, so the film copy now puts wagons with a Copycat, Watcher, Sudden Stare or Owl Neck first and keeps up to four of them whole, notes the name the game gives, and records where the other players look (as numbers, no names), since a Copycat may follow one of them."},
 {"v5.64","The pose clue can turn red by itself now, the only clue that may. When the game changes one passenger's pose while the wagon loads, and nobody else's, that has been right 242 times and wrong 0 times in my own games, but it is often the only clue, so those passengers stayed orange and Auto shot: instantly on red never fired. Now they turn red within about 2 seconds of the start of the watch. If you have Auto shot: instantly on red switched on, it fires on these too. It stays orange when anything is in doubt: during events, when the hub didn't hear everybody load, when two passengers were re-posed, when somebody else has two engines against them, before it was right 20 times in your own games, and for good after a single wrong pick. In the 72 wagons with a loading record 21 of the 23 re-posed real ones turn red and none of the 249 normal passengers, and in whole films nobody else changed colour. A pose that was only stopped and started again stays orange: that has been right 4 times out of 4, which is too few. Every other way to red is as strict as before."},
 {"v5.63","New: Rush, for short late wagons, working with the Hunt. Your films show why those are so hard: from wagon 100 in Endless Nightmare the hard Tells come once, about 17 to 19 seconds in, so a 23-second wagon leaves you 4 to 6 seconds. Scanning faster doesn't help (I tested twice the speed: 0.04 seconds gained). So Rush keeps a clock: the Hunt line now says when late Tells are due around this wagon and counts down, and in wagons of 30 seconds or less it warns you 3 seconds before. It starts with the times from your films and learns yours as you play. New switch in the Auto tab, off until you turn it on: Auto shot in wagons of 30 seconds or less, also on a strong orange (two engines agree on the same passenger, or the game changed its pose while loading, and nobody else is orange). In your filmed quiet wagons that rule was right 109 times and wrong 0 times, 14 of 14 from wagon 95 on, but it is an orange, so it can still cost you a shot. Red itself is as strict as before. Also fixed: a result that came in late could switch the Hunt off for the next wagon, and if mixing the engines ever fails, each engine now colors by itself, orange at most, and the film notes why (your wagon 97 stayed white although the Blueprint saw the glow, this may be the reason)."},
 {"v5.62","New engine: Broken pairs. Some things always come together on normal passengers, like the sound of a bite and the cookie getting smaller. The hub now finds such pairs by itself: for every passenger it notes sounds, moves, hands going to the face and changes to the things they hold, and learns which ones never come alone, only from passengers known to be normal. A passenger who does one half without the other breaks the pair and turns orange with a plain reason, for example: It makes the bite sound, but its gingerbread doesn't change. It never turns anyone red by itself. A pair counts once at least 5 normal passengers showed it 12 times without a miss, one that normal passengers break loses its trust, and lag, events and two passengers breaking the same pair at once don't count. It says nothing when the older bite and scribble clues already say the same. In your films it found the bite pairs by itself. Two passengers broke them, a real one and one from a wagon that never got an answer, and no normal one did. Page turns and handwriting were seen too seldom there, so it has to learn those from your games. What it learned is saved, and the learning summary has a new part, #PAIRS."},
@@ -12979,6 +12980,10 @@ if not r or r.x or d8(r)or r.counted=="found"then
 return
 end
 r.case=bX
+_k(function()
+ab.Film.names[_d(r.no or"?")]=bX
+ab.Film.Note(_c("the game says wagon %s was %s",_d(r.no or"?"),bX))
+end)
 _k(aa.Index.Named,bX,true,r)
 _k(ab.Score.Lost,ab.Score,r,bX,l and l.r==r and l.t or _f())
 local at=l and l.r==r and l.t or _f()
@@ -31716,7 +31721,7 @@ elseif(x[i]-dM)*l1>0 then
 dM=x[i]
 end
 end
-if ju>=3 and _Q(xx/#x)>12 and _Q(yy/#x)>8 and _j(xy)/_Q(xx*yy)>.93 and(aa.Copy.turns<4 or aa.Copy.on[s.m])then
+if ju>=3 and _Q(xx/#x)>12 and _Q(yy/#x)>8 and _j(xy)/_Q(xx*yy)>.93 and(aa.Copy.on[s.m]or aa.Copy.turns<4 and aa.Neck.Agrees(s.m))then
 s.mirAt=s.mirAt or ad
 if ad-s.mirAt>=1.2 then
 b6(s,"Mirror",3.0,"Its head follows yours",ad)
@@ -33869,7 +33874,7 @@ local w=dx[i]>1.5 and 1 or(dx[i]<-1.5 and-1 or l1)
 ju,l1=ju+((w~=l1 and l1~=0)and 1 or 0),w
 end
 s.copy=(ju>=1 and xx>100 and yy>30)and _e(ag,.98*(s.copy or 0))or .98*(s.copy or 0)
-if ag>.88 and ju>=2 and xx>150 and yy>60 and(aa.Copy.turns<4 or aa.Copy.on[s.m])then
+if ag>.88 and ju>=2 and xx>150 and yy>60 and(aa.Copy.on[s.m]or aa.Copy.turns<4 and aa.Neck.Agrees(s.m))then
 bW(s,"Mirror",.95,.8,"Its head copies yours",ad)
 end
 end
@@ -37215,9 +37220,10 @@ t=t+((v[i]and v[i-1])and _j(v[i]-v[i-1])or 0)
 end
 return t
 end
-local function fit(s,n,c)
+local function fit(s,n,c,l0,l9)
 local v,k=s.v,K.k
-if not(c[k-n-12]and v[k-n])then
+l0,l9=l0 or 0,l9 or 9
+if not(c[k-n-l9-3]and v[k-n])then
 return 0,0,0
 end
 local ag,az,aq=0,0,0
@@ -37225,7 +37231,7 @@ local hi=0
 for i=k-n,k do
 hi=_e(hi,_j(v[i]or 0))
 end
-for ot=0,9 do
+for ot=l0,l9 do
 local uu,vv,uv,l1,cX,l,r=0,0,0,0,0,0,0
 for i=k-n+2,k do
 local u,w=c[i-ot]-c[i-ot-2],v[i]-v[i-2]
@@ -37304,6 +37310,26 @@ for i=_e(k-40,1),k do
 lo,hi=_l(lo,s.v[i]or lo),_e(hi,s.v[i]or hi)
 end
 s.big=s.q>=.97 and s.by=="cam"and hi-lo>=25 and not(aa.Explore and aa.Explore.active)and aa.Turn.mode~="probe"
+end
+end
+end
+if k%12==0 and c and busy(c,k-20)>=40 then
+for m,s in _g(K.st)do
+s.lq,s.lt=0,false
+if m.Parent and s.v[k]and(s.vn or 0)>=104 and busy(s.v,k)>=14 then
+local q,l,r=fit(s,100,c,10,32)
+s.lq,s.lt=q,q>=.93 and l>=1 and r>=1 and l+r>=3
+end
+end
+for m,s in _g(K.st)do
+local d9=s.lt and not s.copy
+for o,z in _g(d9 and K.st or{})do
+d9=d9 and(z==s or(z.lq or 0)<.7 or o.Parent~=m.Parent)
+end
+s.lh=d9 and(s.lh or 0)+1 or 0
+if s.lh>=2 then
+s.copy={t=ad,lv=2,by="cam",late=true}
+bh:Add("tell",_c("%s: its neck copies your turns a moment later (Copycat)",bh:Name(m)))
 end
 end
 end
@@ -37426,7 +37452,7 @@ end
 end
 local cp=s.copy and s.copy.lv>0 and fine(s.copy.t)and s.copy
 if cp and cp.lv>=2 then
-return 2,"Its neck copies every turn you make (Copycat)","Mirror","Copycat"
+return 2,cp.late and"Its neck copies your turns a moment later (Copycat)"or"Its neck copies every turn you make (Copycat)","Mirror","Copycat"
 end
 if cyc and ad-cyc[2].t>=.5 then
 if cyc[1].off0>45 and cyc[2].off0<=60 then
@@ -37458,6 +37484,14 @@ end
 function K.Text(m)
 local n,ax=K.Of(m)
 return n>0 and ax or nil
+end
+-- does this neck, measured on its own, move with somebody's view right now?
+function K.Agrees(m)
+local s=K.st[m]
+return s~=nil and s.copy~=nil and s.copy.lv>=2
+end
+function K.Once(m,ax)
+return ax=="Its neck moves with your camera (Copycat)"and K.Of(m)<2
 end
 _a(am,aC.Heartbeat:Connect(function(dt)
 if not cL.lobbyNow()then
@@ -37921,7 +37955,8 @@ ao.peek=true
 end
 local MI=_I(m)==_X and ao.x<2 and(aa.Neck.Text(m)or aa.Head.Owl(m)or aa.Head.Stare(m)or aa.Glance.Text(m))
 if MI then
-ao.x,ao.xwhy=2,MI
+-- one matching turn happens by chance; a Copycat follows both ways
+ao.x,ao.xwhy=aa.Neck.Once(m,MI)and 1 or 2,MI
 end
 local iv=aa.Index.View(m)
 local i=iv and iv.tier or 0
@@ -41992,6 +42027,23 @@ by,hy=_B(_K(-r.LookVector.X,-r.LookVector.Z)),_B(_K(-a.X,-a.Z))
 end)
 K.tail[#K.tail+1]={ad,_c("c~%.1f,%.1f,%.1f,%.2f,%.2f,%.2f,%.0f,%.0f",p.X,p.Y,p.Z,l.X,l.Y,l.Z,by,hy)}
 end
+K.mates=K.mates or{}
+local mt=nil
+for i,pl in U(cm:GetPlayers())do
+local hd=i<=8 and pl~=af and pl.Character and pl.Character:FindFirstChild(_Y)
+if hd and(hd.Position-bi.CFrame.Position).Magnitude<120 then
+local lv=hd.CFrame.LookVector
+local y=_B(_K(-lv.X,-lv.Z))
+local o=K.mates[i]
+if not o or _j((y-o+180)%360-180)>=10 then
+K.mates[i]=y
+mt=(mt or"h").._c("~%d:%.0f",i,y)
+end
+end
+end
+if mt then
+K.tail[#K.tail+1]={ad,mt}
+end
 end
 if ad-(K.timeAt or 0)>=1 then
 K.timeAt=ad
@@ -42055,7 +42107,7 @@ local f=L.At(p,"f",GM)
 fW=fW or(m==r.x and f<1)or(m~=r.x and f>=1)or r.wrong[m]~=nil
 end
 fW=fW or(r.x==nil and r.result~=nil and r.result~="none")
-local aw={_c("#W|3|%s|%s|%s|%s|%s|n=%d|fps=%.0f|shot=%s|end=%s|%s|by=%s",_d(r.no or"?"),aA(r.event or"Off"),aA(c9.mode or aa.attr("Difficulty")or"?"),aA(r.result or"none"),d4[1][1],#cZ,(K.sum or 0)>0 and K.frames/K.sum or 0,r.tShot and _c("%.2f",r.tShot-T0)or"?",_c("%.2f",GM-T0),fW and"bad"or"ok",aA(r.how or"?"))}
+local aw={_c("#W|3|%s|%s|%s|%s|%s|n=%d|fps=%.0f|shot=%s|end=%s|%s|by=%s%s",_d(r.no or"?"),aA(r.event or"Off"),aA(c9.mode or aa.attr("Difficulty")or"?"),aA(r.result or"none"),d4[1][1],#cZ,(K.sum or 0)>0 and K.frames/K.sum or 0,r.tShot and _c("%.2f",r.tShot-T0)or"?",_c("%.2f",GM-T0),fW and"bad"or"ok",aA(r.how or"?"),r.case and"|case="..aA(r.case)or"")}
 local qc,kS={},{}
 for _,o in U(cZ)do
 local ok,l=_k(B.PartsOf,o[1])
@@ -42420,6 +42472,27 @@ end
 end
 return be
 end
+-- a real Copycat, Watcher, Sudden Stare or Owl Neck: rare, and only a whole film shows how it moves
+K.names={}
+function K.Neck(hI)
+local tr
+local hd=_i(hI,"^[^\n]*")or""
+local cs=_i(hd,"|case=([^|]*)")or _b(hd,"|missed|",1,true)and K.names[_i(hd,"^#W|[^|]*|([^|]*)")or""]
+for _,nm in U({"Copycat","Watcher","Sudden Stare","Owl Neck"})do
+if cs and _b(cs,nm,1,true)then
+return true
+end
+end
+for l in _F(hI,"[^\n]+")do
+local k=_r(l,1,2)
+if k=="P|"then
+tr=_i(l,"^P|%d+|([^|]*)")
+elseif k=="Y|"and tr=="A"and(_b(l,"(Copycat)",1,true)or _b(l,"(The Watcher)",1,true)or _b(l,"(Sudden Stare)",1,true)or _b(l,"(Owl Neck)",1,true))then
+return true
+end
+end
+return false
+end
 K.LINES,K.WIDE=1400,100
 function K.Short(dI,sJ)
 local ax,n=K.Collect(4000000)
@@ -42449,11 +42522,17 @@ cu={E.n+8,hj,cX}
 return true
 end
 b4(K.Info())
-local cH,FF={},{}
+local cH,FF,nks={},{},0
 for hI in _F(ax,"(#W|.-\n#E)\n")do
 local ir=_i(hI,"^#W|[^|]*|[^|]*|[^|]*|[^|]*|([^|]*)")or""
 local GD=_b(ir,"missed",1,true)or _b(ir,"wrong",1,true)
+local ok,nk=_k(K.Neck,hI)
+if ok and nk and nks<4 and not sJ then
+nks=nks+1
+_a(cH,nks,hI)
+else
 _a(GD and cH or FF,hI)
+end
 end
 for _,hI in U(FF)do
 cH[#cH+1]=hI
