@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.62","New engine: Broken pairs. Some things always come together on normal passengers, like the sound of a bite and the cookie getting smaller. The hub now finds such pairs by itself: for every passenger it notes sounds, moves, hands going to the face and changes to the things they hold, and learns which ones never come alone, only from passengers known to be normal. A passenger who does one half without the other breaks the pair and turns orange with a plain reason, for example: It makes the bite sound, but its gingerbread doesn't change. It never turns anyone red by itself. A pair counts once at least 5 normal passengers showed it 12 times without a miss, one that normal passengers break loses its trust, and lag, events and two passengers breaking the same pair at once don't count. It says nothing when the older bite and scribble clues already say the same. In your films it found the bite pairs by itself. Two passengers broke them, a real one and one from a wagon that never got an answer, and no normal one did. Page turns and handwriting were seen too seldom there, so it has to learn those from your games. What it learned is saved, and the learning summary has a new part, #PAIRS."},
 {"v5.60","The event engine no longer marks normal passengers in a splitting wagon. When the wagon tears in two (Decoupling), everybody turns their head, and the hub read that as Owl Neck: it happened in all 4 splits in your films (wagons 4, 33, 54 and 105). From the first shake on, a turned head doesn't count there; Owl Neck everywhere else works as before. The split's signals were also taken for an emergency brake, and that label stuck while the next wagon loaded; fixed too. Night Shift: a normal sleeper who stirs once is no longer marked for moving (your wagon 62), only one who keeps moving. And the Light Sleeper is found sooner: the game already turns its neck while the wagon loads, so it goes orange the moment the event starts instead of almost 4 seconds later."},
 {"v5.59","The pose clue sees more now. Your new films show that the game doesn't only change the real one's pose while the wagon loads: on some it stops the pose and starts the very same one again. The hub couldn't see that before, so those took more than 20 seconds to go orange. Now it marks them orange as soon as the watch starts. In the 72 wagons with a loading record it finds 27 of the 60 real ones this way, up from 23, and marks none of the 249 normal ones. Orange only, red stays as strict as before."},
 {"v5.58","The film copy now holds the loading record of every wagon in it. Before, only the 12 wagons it keeps whole would have had one; the other 80 or so are trimmed, and now keep it too. The copy stays under 1,500 lines."},
@@ -26623,6 +26624,10 @@ local bo=aa.Birth.View(m)
 if bo and(not lv or bo.L>lv.L)then
 lv=bo
 end
+bo=aa.Pairs.View(m)
+if bo and(not lv or bo.L>lv.L)then
+lv=bo
+end
 local semi=lv and lv.semi
 if not fl then
 return lv
@@ -26767,6 +26772,7 @@ D.pose=D.pose or{}
 D.pose[ps]=(D.pose[ps]or 0)+1
 D.N,D.novN=D.N+1,D.novN+(p4 and 1 or 0)
 _k(aa.Birth.Teach,m,false)
+_k(aa.Pairs.Teach,m,false)
 end
 end
 local s=pd(tk)
@@ -26791,6 +26797,7 @@ end
 end
 D.A,D.novA=D.A+1,D.novA+(p4 and 1 or 0)
 _k(aa.Birth.Teach,tk,true)
+_k(aa.Pairs.Teach,tk,true)
 end
 G.dirty=true
 G.Save(true)
@@ -36625,6 +36632,404 @@ end
 end))
 return K
 end)()
+aa.Pairs=(function()
+-- Broken pairs: things that always come together on normal passengers (a bite and the cookie getting smaller).
+-- It finds the pairs by itself on passengers known to be normal; whoever does one half without the other stands out.
+local K={of=_q({},{__mode="k"}),acc=0,lag=-99,CAP=60,seen=_q({},{__mode="k"})}
+local THING={Model=1,Folder=1,Part=1,MeshPart=1,Decal=1,Texture=1,ParticleEmitter=1,Beam=1,Trail=1,PointLight=1,SpotLight=1,Tool=1}
+local TEXT={SurfaceGui=1,Frame=1,TextLabel=1,ImageLabel=1}
+local QUIET={Seed=1,RId=1,Dead=1,Idle=1,IdleAnim=1}
+local HAND="hand up"
+local function cl(v)
+return _r((_o(_o(_d(v),"%d+","#"),"[%c>|;]","_")),1,22)
+end
+local function owner(m,d)
+local p,l=d,nil
+while p and p~=m do
+l,p=p,p.Parent
+end
+return l and l:IsA(_Z)and l.Name or nil
+end
+local function put(b,k)
+local ad=_f()
+if b.n>0 and b.q[b.n][2]==k and ad-b.q[b.n][1]<.08 or aa.event~="Off"or not aa.Ready.Old(b.m,b.t0,1.5)then
+return
+end
+-- once the watch is over the game clears the wagon, that is not theirs
+if(aa.watchAt or-99)>b.t0 and not aa.watching()then
+return
+end
+b.n=b.n+1
+b.q[b.n]={ad,k}
+if b.n>K.CAP then
+-- old ones are judged long before they fall out
+_u(b.q,1)
+b.n,b.i=b.n-1,_e(0,b.i-1)
+end
+end
+local function on(b,s,fn)
+b.cons[#b.cons+1]=s:Connect(function(...)
+if b.m then
+_k(fn,...)
+end
+end)
+end
+local function sound(b,d)
+if b.has[d]then
+return
+end
+b.has[d]=true
+local k="snd "..cl(d.Name).." "..cl(owner(b.m,d)or"body")
+if d.IsPlaying then
+put(b,k)
+end
+on(b,d.Played,function()
+put(b,k)
+end)
+end
+local function sized(b,p,w)
+if b.parts>=40 or b.has[p]then
+return
+end
+b.has[p],b.parts=true,b.parts+1
+for _,g in U({"Size","Transparency"})do
+on(b,p:GetPropertyChangedSignal(g),function()
+put(b,"size "..w)
+end)
+end
+end
+local function marks(b,d,w)
+on(b,d.AttributeChanged,function(k)
+if not QUIET[k]and _z(k)==_0 then
+put(b,"set "..w.."."..cl(k))
+end
+end)
+end
+local function watch(b,d,fresh)
+local m=b.m
+if d:IsA("Sound")then
+sound(b,d)
+return
+end
+local w=owner(m,d)
+if d.Parent==m and d:IsA(_Z)then
+_k(marks,b,d,cl(d.Name))
+end
+if w and d:IsA(_T)then
+_k(sized,b,d,cl(w))
+end
+if fresh and TEXT[d.ClassName]then
+put(b,"text "..cl(w or"body"))
+elseif fresh and THING[d.ClassName]and not(b.new[d.Parent]and _f()-b.new[d.Parent]<.1)and _r(d.Name,1,3)~="FTA"then
+put(b,"add "..cl(d.Name).." "..cl(w or"body"))
+end
+if fresh then
+b.new[d]=_f()
+end
+end
+local function start(m)
+local b={m=m,car=m.Parent,t0=_f(),q={},n=0,i=0,cons={},has=_q({},{__mode="k"}),new=_q({},{__mode="k"}),old=_q({},{__mode="k"}),parts=0,occ={},br={},lost={}}
+K.of[m]=b
+_k(marks,b,m,"it")
+for _,d in U(m:GetDescendants())do
+_k(watch,b,d,false)
+end
+on(b,m.DescendantAdded,function(d)
+watch(b,d,true)
+end)
+on(b,m.DescendantRemoving,function(d)
+local ad,up=_f(),d.Parent and b.old[d.Parent]or nil
+b.old[d]=ad
+if up==nil and d:IsA(_Z)then
+b.lost[cl(d.Name)]=ad
+end
+if THING[d.ClassName]and m.Parent and not(up and ad-up<.1)then
+put(b,"del "..cl(d.Name).." "..cl(owner(m,d)or"body"))
+end
+end)
+local h=m:FindFirstChildOfClass("Humanoid")
+local an=h and h:FindFirstChildOfClass("Animator")
+if an then
+on(b,an.AnimationPlayed,function(tr)
+local id=tr.Animation and _i(_d(tr.Animation.AnimationId),"%d%d%d%d+")
+local nm=id and(aa.Signals.AnimName(id)or id)
+if nm and _r(nm,1,5)~="Idle_"then
+put(b,"move "..cl(nm))
+end
+end)
+end
+b.hd,b.l,b.r=m:FindFirstChild(_Y),m:FindFirstChild("LeftHand"),m:FindFirstChild("RightHand")
+return b
+end
+-- bodies only move while you can see them, so a hand counts only then
+local function look(b,ad)
+local bi=_v.CurrentCamera
+if not(bi and b.hd and b.hd.Parent and b.l and b.r)then
+b.blind=ad
+return
+end
+local p=b.hd.Position
+local to=p-bi.CFrame.Position
+if to.Magnitude>45 or to.Magnitude>2 and bi.CFrame.LookVector:Dot(to.Unit)<.8 then
+b.blind,b.up=ad,nil
+return
+end
+local d=_l((b.l.Position-p).Magnitude,(b.r.Position-p).Magnitude)
+if d<1.45 and not b.up then
+b.up=true
+put(b,HAND)
+elseif d>1.9 then
+b.up=nil
+end
+b.near=b.up and ad or b.near
+end
+local function win(a,b)
+return(a==HAND or b==HAND or _r(a,1,4)=="size"or _r(b,1,4)=="size")and 1.2 or .7
+end
+local function D()
+local d=aa.Signals.D
+d.pairs=_z(d.pairs)==_V and d.pairs or{}
+local t=d.pairs
+t.k,t.a,t.r=t.k or 0,t.a or{},t.r or{0,0}
+return t
+end
+K.D=D
+-- how sure a pair is: 0 not yet, 1 needs to be broken twice, 2 once is enough
+function K.Trust(e,h)
+if not e or not h or e[2]<5 or h[2]<12 then
+return 0
+end
+local w=h[2]-h[1]
+if w>0 and h[2]<60*w then
+return 0
+end
+return h[2]>=30 and e[2]>=8 and 2 or 1
+end
+local function word(k)
+local a,x=_i(k,"^(%S+) (%S+)")
+local function nice(s)
+return _m(_o(_o(_o(s or"","[_#]+"," "),"(%l)(%u)","%1 %2"),"%s+$",""))
+end
+return a or k,nice(x)
+end
+local FIRST={snd="It makes the %s sound",set="Its %s changes",size="Its %s changes",text="Something gets written on its %s",add="A %s appears on it",del="Its %s disappears",move="It makes the %s move",hand="Its hand goes to its face"}
+local THEN={snd=", without the %s sound",set=", but its %s doesn't change",size=", but its %s doesn't change",text=", but nothing gets written on its %s",add=", but no %s appears",del=", but its %s stays",move=", without the %s move",hand=", but its hand stays down"}
+function K.Why(a,b)
+local c,x=word(a)
+local d,y=word(b)
+return _c(FIRST[c]or"It does %s",x).._c(THEN[d]or", without %s",d=="set"and _o(y,"%..*","")or y).." (normal passengers always do both)"
+end
+-- the last bite: the whole thing is gone, so nothing on it can change any more
+local function gone(b,k,t)
+local x=_i(k,"^%S+ ([^%s%.]+)%.")or _i(k,"^size (.+)$")or _i(k,"^%S+ %S+ (.+)$")
+local l=x and b.lost[x]
+return l~=nil and l>t-.3 and l<t+1.3
+end
+-- one happening, seen with everything around it
+local function judge(b,x,ad)
+local t,a=x[1],x[2]
+if _j(t-K.lag)<1.6 or t<b.t0+2 or(aa.watchAt or-99)>b.t0 and not aa.watching()then
+return
+end
+local got={}
+for j=1,b.n do
+local y=b.q[j]
+if y~=x and y[2]~=a and _j(y[1]-t)<=win(a,y[2])then
+got[y[2]]=true
+end
+end
+if b.near and b.near>=t-.3 and a~=HAND then
+got[HAND]=true
+end
+local blind=b.blind and b.blind>t-1.3
+local o=b.occ[a]or{n=0,h={},b=0}
+b.occ[a]=o
+o.n=o.n+1
+o.b=o.b+(blind and 1 or 0)
+local e=D().a[a]
+for _,z in U({e and e[3]or{},o.h})do
+for k in _g(z)do
+if not got[k]and gone(b,k,t)then
+got[k]=true
+end
+end
+end
+for k in _g(got)do
+o.h[k]=(o.h[k]or 0)+1
+end
+for k,h in _g(e and e[3]or{})do
+local T=not got[k]and not(k==HAND and blind)and not(a==HAND and blind)and K.Trust(e,h)or 0
+if T>0 then
+local id=a..">"..k
+local r=b.br[id]or{n=0,a=a,b=k,T=T,q=h[2]}
+b.br[id]=r
+r.n,r.t=r.n+1,ad
+local c=K.seen[b.car]or{}
+K.seen[b.car]=c
+c[id]=c[id]or _q({},{__mode="k"})
+c[id][b]=true
+end
+end
+end
+function K.Step(ad)
+for _,m in U(ab.Core.passengers())do
+if m.Parent and not aa.dead(m)then
+local b=K.of[m]
+if not b then
+_k(start,m)
+else
+if b.phase~=aa.event then
+b.phase=aa.event
+if aa.event~="Off"then
+b.q,b.n,b.i,b.br={},0,0,{}
+end
+end
+look(b,ad)
+while b.i<b.n and b.q[b.i+1]and ad-b.q[b.i+1][1]>1.5 do
+b.i=b.i+1
+judge(b,b.q[b.i],ad)
+end
+end
+end
+end
+for m,b in _g(K.of)do
+if not m.Parent and not b.off then
+b.off=true
+for _,c in U(b.cons)do
+_k(function()
+c:Disconnect()
+end)
+end
+-- nothing here may hold on to the passenger, or old wagons never leave the memory
+b.fin=K.Broken(b)
+b.cons,b.has,b.new,b.old,b.q,b.n,b.i={},{},{},{},{},0,0
+b.m,b.car,b.hd,b.l,b.r=nil,nil,nil,nil,nil
+end
+end
+end
+_a(am,aC.Heartbeat:Connect(function(dt)
+if(dt or 0)>.25 then
+K.lag=_f()
+end
+K.acc=K.acc+(dt or 0)
+if K.acc<.1 or not ab.Enabled or cL.lobbyNow()then
+return
+end
+K.acc=0
+local ok,e=_k(K.Step,_f())
+if not ok and not K.err then
+K.err=_d(e)
+bh:Add("error","Broken pairs: "..K.err)
+end
+end))
+-- normal passengers teach; on the real one only the score is kept
+function K.Teach(m,real)
+local b=K.of[m]
+if not b or b.taught then
+return
+end
+b.taught=true
+local t=D()
+local br=K.Broken(b)
+if br then
+t.r[real and 1 or 2]=t.r[real and 1 or 2]+1
+end
+if real then
+return
+end
+for a,o in _g(b.occ)do
+local e=t.a[a]
+if not e and t.k<50 then
+e={0,0,{}}
+t.a[a],t.k=e,t.k+1
+for k in _g(o.h)do
+e[3][k]={0,0}
+end
+end
+if e then
+e[1],e[2]=e[1]+o.n,e[2]+1
+local s={}
+for k,h in _g(e[3])do
+local n=(k==HAND or a==HAND)and o.n-o.b or o.n
+h[1],h[2]=h[1]+_l(o.h[k]or 0,n),h[2]+n
+if h[2]>=6 and h[1]<.85*h[2]then
+e[3][k]=nil
+else
+s[#s+1]=k
+end
+end
+if#s>8 then
+_t(s,function(x,y)
+local p,q=e[3][x],e[3][y]
+return p[1]*q[2]==q[1]*p[2]and x<y or p[1]*q[2]>q[1]*p[2]
+end)
+for i=9,#s do
+e[3][s[i]]=nil
+end
+end
+-- nothing always comes with it: free the place for another
+if e[2]>=6 and not next(e[3])then
+t.a[a],t.k=nil,t.k-1
+end
+end
+end
+aa.Signals.dirty=true
+end
+-- the break that counts: nobody else in the wagon does the same
+function K.Broken(b)
+if b.off and not b.car then
+return b.fin
+end
+local ag
+for id,r in _g(b.br)do
+local n=0
+for _ in _g((K.seen[b.car]or{})[id]or{})do
+n=n+1
+end
+if n==1 and(r.T==2 or r.n>=2)and(not ag or r.T>ag.T or r.T==ag.T and(r.q>ag.q or r.q==ag.q and r.a..r.b<ag.a..ag.b))then
+ag=r
+end
+end
+return ag
+end
+function K.View(m)
+local b=K.of[m]
+if not b or aa.event~="Off"or not next(b.br)then
+return nil
+end
+-- the bite and scribble clues say the same thing: one break is one sign, not two
+local f=aa.Novel and aa.Novel.flagged and aa.Novel.flagged[m]
+if f and f.kind=="propstate"then
+return nil
+end
+local r=K.Broken(b)
+if not r then
+return nil
+end
+return{L=2.6,why=K.Why(r.a,r.b),seen=r.q,key="pair:"..r.a..">"..r.b,proven=false,semi=false,n=1}
+end
+function K.Report()
+local t,l,n=D(),{},0
+for a,e in _g(t.a)do
+for k,h in _g(e[3])do
+local T=K.Trust(e,h)
+if T>0 then
+n=n+1
+end
+l[#l+1]={T,h[2],_c("%s%s > %s %d/%d on %d",T==2 and"* "or(T==1 and"+ "or""),a,k,h[1],h[2],e[2])}
+end
+end
+_t(l,function(x,y)
+return x[1]>y[1]or x[1]==y[1]and(x[2]>y[2]or x[2]==y[2]and x[3]<y[3])
+end)
+local aw={}
+for i=1,_l(#l,30)do
+aw[i]=l[i][3]
+end
+return _c("%d pairs trusted, broken by %d real and %d normal passengers%s\n",n,t.r[1],t.r[2],K.err and" · error "..K.err or"").._h(aw,"\n")
+end
+return K
+end)()
 aa.Neck=(function()
 local K={st=_q({},{__mode="k"}),src={},k=0,acc=0,silentAt=-99}
 local FAST,WIN,FAR=17,.135,62
@@ -40718,7 +41123,7 @@ return aw
 end
 function B.Summary()
 local bm={"Find the Anomaly Hub "..d4[1][1].." · learning summary","#SCORE\n"..ab.Score:Report(),"#TOGETHER\n"..ab.Fuse.Report(),"#BLUEPRINT\n"..aa.Blueprint.Report(),
-"#SIGNALS\n"..aa.Signals.Report().."\n".._h(aa.Signals.Top(40),"\n"),"#LOADING\n"..aa.Birth.Report(),"#EXPERIMENTAL\n"..aa.Exp.Report(),"#SYSTEM\n"..ab.System.Report().."\n"..ab.System.Short(),"#INDEX\n"..aa.Index.Report().."\n"..aa.Index.Notes(),"#YOURENGINE\n"..ab.Core.Report().."\n"..ab.Core.RuleReport(60),
+"#SIGNALS\n"..aa.Signals.Report().."\n".._h(aa.Signals.Top(40),"\n"),"#LOADING\n"..aa.Birth.Report(),"#PAIRS\n"..aa.Pairs.Report(),"#EXPERIMENTAL\n"..aa.Exp.Report(),"#SYSTEM\n"..ab.System.Report().."\n"..ab.System.Short(),"#INDEX\n"..aa.Index.Report().."\n"..aa.Index.Notes(),"#YOURENGINE\n"..ab.Core.Report().."\n"..ab.Core.RuleReport(60),
 "#ANOMALIES number|mode|event|result|idle/animation|name|tiers|clues\n".._h(B.Digest(),"\n")}
 return dj(_h(bm,"\n\n"))
 end
