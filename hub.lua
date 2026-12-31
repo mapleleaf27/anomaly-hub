@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.71","Copycat, and Blueprint's two bad clues. One shared Copycat score: every small turn from 4 degrees up is now added up over the whole wagon, up and down as well as left and right, up to 1.6 seconds late, for your own view and for every teammate's head. Before, only turns of 18 degrees or more counted one by one. It lifts a passenger to orange at most, through Index and Photo. In 640 tries with normal passengers and somebody else's way of looking around it marked nobody, and in 15,200 tries on their recorded heads neither. No real Copycat has been filmed yet, so the catching side is only tested with made-up ones: of 20 that copy just a third of your turn it now finds 8 instead of 6; nearly all it still misses are wagons where the view hardly turned or the head was already turned as far as it goes. So the tip now says how many passengers could still be a Copycat, until you have turned enough near them. Blueprint: Wrong Way Round (1 right, 16 wrong) compared passengers with each other; it now measures against the aisle like the other engines, and starts with a clean record. Watching Glass (2 right, 11 wrong) now needs a reflection that keeps looking at you for 2 seconds while its owner's head stays still; Index's own version needs 1.2 seconds. Index no longer marks someone for moving in a pose they had themselves a moment ago. Films: 29 replayed, no normal passenger got a new color."},
 {"v5.70","The coins and cards of a run are right now, and they reset. The game starts the next run in the same place and never says wagon 1 again, so the hub never noticed that you had died: \"+x this run\", the cards and the wagon number simply went on. Coins: the count started before your save had loaded, so your whole wallet was counted as earned, and shopping was taken off again. Now only what you earn since the run started counts, shopping never lowers it, and with no reliable number the line is hidden. If the hub starts in the middle of a run, it says \"since the hub started\". Dying: the panel shows RUN OVER with that run's numbers, the cards are cleared at once, and the next run starts at wagon 1 with nothing carried over. Going back to the lobby clears it as well. The first wagon of a new run no longer keeps the old wagon number or the old curses, so films, Hunt and the score sheet file it under the right wagon. The timer only shows while a wagon is being watched, not during the walk. Texts: outdated explanations of the colors, wrong picks, the case list and the card pick are corrected. All 29 films replay with the same colors."},
 {"v5.69","Films now note the seats. I searched the seats, the game's own marks and the events for patterns. Seats: side, place, bench, neighbors and seat with pose or wagon number show nothing, but only 24 filmed wagons still had their seats. So every wagon's loading record now holds each passenger's seat marker, place and facing, plus any marks the game puts on the seat or the wagon. The film copy also keeps up to 2 event wagons whole, of different events. Marks: every one on passengers, props, wagon and players was compared. One new pattern: real ones whose pose starts early never wore a party hat (0 of 27, against 40 of 193 normal ones). The pose clue already marks them, so the hat adds nothing and isn't used. Events: each has its own sign, such as no breath in Cold Snap or a red flame in Candlelight; only the pose clue also worked in Emergency Brake and Lights Out. No color changes in this version: all 29 films replay the same."},
 {"v5.68","New general clue, a cousin of the pose clue: some real ones arrive with their pose already running, while everyone else's starts about a tenth of a second later. I found it in the first 37 quiet wagons with a loading record (19 real ones) and checked it on the 18 that came after (8 more), across at least 13 kinds of anomalies. No normal passenger in those wagons did it. Most of these were already caught by the pose clue; this one adds the ones that keep the same pose, such as Wrong Way Up and Topsy-Turvy. Together the loading clues now mark 29 of 60 real ones and 0 of 249 normal ones. It is orange at most, keeps its own record, and the hub shows it before the watch starts. The rule for red is unchanged. Also: Rush now learns late Tells from 4.5 seconds on outside Endless Nightmare, because in your Endless films most came 5.5 to 10 seconds in, and it only learned from 8 seconds on. All 29 films replay with the same colors."},
@@ -17732,8 +17733,12 @@ end
 if#bj==0 or(bj[1].tier or 0)<2 then
 _k(self.Learned,self,ac,gp)
 local hD=_f()-(ab.WagonStart or _f())
-if hD>4 and aa.Copy.turns<4 then
-_a(ac,#bj==0 and 1 or#ac+1,"Stand close to each one and turn left and right 3 or 4 times: Copycat only copies your head when you are near.")
+if hD>4 and aa.event=="Off"then
+local all=ab.Core.passengers()
+local n=aa.Copy.Open(all)
+if n>0 then
+_a(ac,#bj==0 and 1 or#ac+1,_c("Turn left and right a few times, near each one: %d of %d could still be a Copycat.",n,#all))
+end
 end
 if hD>4 and not self.lookedAway then
 _a(ac,"Look away for 2 seconds, then back: some only move when nobody watches (The Watcher, Seat Thief, things appearing).")
@@ -18243,7 +18248,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -23311,11 +23316,92 @@ end)()
 aa.Copy=(function()
 local W={st=_q({},{__mode="k"}),on=_q({},{__mode="k"}),src={},acc=0,turns=0,k=0,tm={}}
 local DP=100
-local function sL(q,v)
+-- counts every move of 4 degrees or more one way, and when it happened
+function W.Leg(q,i,v)
+local g=q.g[i]
+if not g then
+q.g[i]={v,0,v}
+return
+end
+local w=g[2]
+if w==0 then
+if _j(v-g[1])<4 then
+return
+end
+w=v>g[1]and 1 or-1
+elseif(v-g[3])*w>0 then
+g[3]=v
+return
+elseif _j(v-g[3])<4 then
+return
+else
+w=-w
+end
+g[2],g[3],q.legs=w,v,q.legs+1
+local t=q.at
+t[#t+1]=W.k
+if#t>8 then
+_u(t,1)
+end
+end
+-- a view that swings like a clock proves nothing: some idle poses sway in the same beat
+function W.Clock(q)
+local t,n=q.at,#q.at-1
+if n<5 then
+return false
+end
+local a,b=0,0
+for i=1,n do
+local d=t[i+1]-t[i]
+a,b=a+d/n,b+d*d/n
+end
+return _Q(_e(b-a*a,0))<.14*a
+end
+W.LAG={0,1,2,3,5,8,12,16}
+W.NEED,W.NEEDM=2.7,3.4
+function W.Add(q,s,e,k,dy,dq)
+e.legs=e.legs or q.legs
+e.M,e.legs=(e.M or 0)+q.legs-e.legs,q.legs
+local y=s.v[k]
+s.far=_e(s.far or 0,_j(y))
+local stop=s.far>25 and _j(y)>.88*s.far and _j(dy)<1.5
+local best=0
+for i,ot in U(W.LAG)do
+local u,u2,p,p2=q.v[k-ot],q.v[k-ot-2],q.p[k-ot],q.p[k-ot-2]
+if u and u2 and p and p2 then
+local du,dp=stop and 0 or _C(u-u2,-30,30),_C(p-p2,-30,30)
+local c=e[i]or{0,0,0,0,0,0,0}
+e[i]=c
+local x=du*dy
+c[1],c[2],c[3],c[4]=c[1]+du*du+dp*dp,c[2]+dy*dy+dq*dq,c[3]+x,c[4]+dp*dq
+if du>0 then
+c[5]=c[5]+x
+else
+c[6]=c[6]+x
+end
+c[7]=c[7]+((_j(du)>1.5 or _j(dp)>1.5)and 1 or 0)
+if c[1]>40 and c[2]>40 then
+local sg=c[3]<0 and-1 or 1
+local cc=sg*c[3]+c[4]
+local r=cc/_Q(c[1]*c[2])
+if r>.35 and cc>.1*c[1]and _l(c[5]*sg,c[6]*sg)>.15*_j(c[3])then
+local S=-_Q(e.M*c[7]/12)*math.log(_e(1-r*r,.001))
+best=_e(best,S)
+end
+end
+end
+end
+e.S=best
+return best
+end
+local function sL(q,v,up)
 local k,tm=W.k,W.tm
 local d=q.last and((v-q.last+180)%360)-180 or 0
 q.last,q.y=v,(q.y or 0)+d
 q.v[k],q.v[k-DP]=q.y,nil
+q.p[k],q.p[k-DP]=up,nil
+W.Leg(q,1,q.y)
+W.Leg(q,2,up)
 q.a=q.a or{k,q.y}
 if not q.way then
 if _j(q.y-q.a[2])>=18 then
@@ -23551,14 +23637,63 @@ W.on[m]=nil
 end
 end
 end
+local function MM()
+local k=W.k
+if k%2~=0 or aa.event~="Off"or _f()-(aa.eventAt or-99)<2 then
+return
+end
+for m,s in _g(W.st)do
+local a,b,c,d=s.v[k],s.v[k-2],s.p[k],s.p[k-2]
+s.top,s.who=0,nil
+if a and b and c and d and m.Parent and not(s.busy and s.busy>k-8)then
+local dy,dq=_C(a-b,-30,30),_C(c-d,-30,30)
+s.mim=s.mim or{}
+for au,q in _g(W.src)do
+if au=="cam"or not q.me then
+s.mim[au]=s.mim[au]or{{},{}}
+local S=W.Add(q,s,s.mim[au][1],k,dy,dq)
+if Dl(m,au)then
+S=_e(S,W.Add(q,s,s.mim[au][2],k,dy,dq))
+else
+s.mim[au][2].legs=nil
+end
+S=W.Clock(q)and 0 or S/(q.me and W.NEED or W.NEEDM)
+if S>s.top then
+s.top,s.who=S,au
+end
+end
+end
+end
+end
+for m,s in _g(W.st)do
+local f=W.on[m]
+local t=s.top or 0
+-- a bit less is enough when a second reader, measuring its own way, sees the same head follow
+if t>=.67 and t<1 and s.who=="cam"and((s.fit or 0)>=.75 or(s.k or 0)>=2 and s.k>=.75*(s.n or 0)or aa.Neck.Agrees(m))then
+t=1
+end
+if t>=1 then
+local d9=true
+for o,x in _g(W.st)do
+d9=d9 and(o==m or(x.top or 0)<.6 or o.Parent~=m.Parent)
+end
+if d9 and not f then
+W.on[m]={me=s.who=="cam",k=2,key="sum",at=k}
+bh:Add("tell",_c("%s: added up over the wagon, its head follows %s (Copycat)",bh:Name(m),s.who=="cam"and"your view"or"a teammate"))
+end
+elseif f and f.key=="sum"and s.v[k]and t<.5 then
+W.on[m]=nil
+end
+end
+end
 local function Eg()
 local aD={}
 local bi=_v.CurrentCamera
 local function b4(au,v,me)
 if v then
-local q=W.src[au]or{v={},todo={},me=me}
+local q=W.src[au]or{v={},p={},g={},at={},legs=0,todo={},me=me}
 W.src[au],aD[au]=q,true
-sL(q,_j(v.Y)<.9 and _B(_K(v.X,v.Z))or q.last or 0)
+sL(q,_j(v.Y)<.9 and _B(_K(v.X,v.Z))or q.last or 0,_B(math.asin(_C(v.Y,-1,1))))
 end
 end
 b4("cam",bi and bi.CFrame.LookVector,true)
@@ -23649,7 +23784,7 @@ local hd,ut=m:FindFirstChild(_Y),m:FindFirstChild(_W)
 if hd and ut and m.Parent and not aa.dead(m)then
 local s=W.st[m]
 if not s then
-s={v={},by={},d={}}
+s={v={},p={},by={},d={}}
 W.st[m]=s
 end
 if(_s(m:GetAttribute("GestureUntil"))or 0)>(_v.DistributedGameTime or 0)then
@@ -23657,6 +23792,7 @@ s.busy=W.k
 end
 local l=ut.CFrame:VectorToObjectSpace(hd.CFrame.LookVector)
 s.v[W.k],s.v[W.k-DP]=_j(l.Y)<.9 and _B(_K(-l.X,-l.Z))or nil,nil
+s.p[W.k],s.p[W.k-DP]=_B(math.asin(_C(l.Y,-1,1))),nil
 if W.k%5==0 and s.v[W.k]and s.v[W.k-5]then
 s.d[#s.d+1]=_j(s.v[W.k]-s.v[W.k-5])
 if#s.d>40 then
@@ -23669,11 +23805,24 @@ end
 end
 _k(LR)
 _k(ib)
+_k(MM)
 for au,q in _g(W.src)do
 while q.todo[1]and W.k>=q.todo[1][2]+13 do
 lO(q,au,_u(q.todo,1))
 end
 end
+end
+-- how many of these could still be a Copycat because your view has hardly turned while they were there
+function W.Open(ac)
+local n=0
+for _,m in U(ac)do
+local s=W.st[m]
+local e=s and s.mim and s.mim.cam and s.mim.cam[1]
+if m.Parent and not aa.dead(m)and not(e and e[1]and(e.M or 0)*e[1][7]>=32)then
+n=n+1
+end
+end
+return n
 end
 function W.Fit(m)
 return W.st[m]and W.st[m].fit or 0
@@ -25026,6 +25175,14 @@ end
 s.root0=s.rel
 s.moved=nil
 end
+-- seated passengers face the aisle: only one with its back to it counts, comparing with the others alone marked 16 normal ones
+aa.FacesWall=function(m)
+local q,r=aa.attr("LaneZ"),m:FindFirstChild(_U)
+if not(q and r)or _j(r.Position.Z-q)<=2.5 or not aa.calm()or aa.event=="UpsideDown"or _f()-(aa.eventAt or-99)<3 then
+return false
+end
+return r.CFrame.LookVector.Z*(q>r.Position.Z and 1 or-1)<-.5
+end
 local function AB(ac,ad)
 local dG,qc={},{}
 for _,s in U(ac)do
@@ -25052,22 +25209,16 @@ end
 if y-d5>.35 and y-d5<4 and dq>=4 then
 ev(s,"hover",2,eS("Sits higher than everyone else","Hover"),"Hover",y-d5)
 end
-local cX=_x(0,0,0)
-for j,o in U(dG)do
-if o~=s then
-cX=cX+qc[j]
 end
 end
-local IG=cX/(#dG-1)
-local Dw=0
-for _,o in U(dG)do
-if o~=s then
-Dw=Dw+(s.rel.Position-o.rel.Position):Dot(IG)/(#dG-1)
+for _,s in U(ac)do
+if not s.dead and ad-s.t0>2 and aa.FacesWall(s.m)then
+s.wall=s.wall or ad
+if ad-s.wall>1 then
+ev(s,"back",2,eS("Faces away from the aisle","Backwards"),"Backwards",2)
 end
-end
-if IG.Magnitude>=.8 and qc[i]:Dot(IG.Unit)<-.5 and Dw<1.2 then
-ev(s,"back",1,eS("Faces the other way from every seat","Backwards"),"Backwards",2)
-end
+else
+s.wall=nil
 end
 end
 end
@@ -25160,13 +25311,15 @@ return ch.CFrame.LookVector:Dot((bi.CFrame.Position-ch.Position).Unit),h.CFrame.
 end)
 local u,v=hr.CFrame:VectorToObjectSpace(h.CFrame.LookVector),cr.CFrame:VectorToObjectSpace(ch.CFrame.LookVector)
 local sL=_j(_j(_B(_K(u.X,-u.Z)))-_j(_B(_K(v.X,-v.Z))))
-if ok and a>.9 and b<.5 and sL>25 then
-s.reflLook=(s.reflLook or 0)+1
-if s.reflLook>=2 then
-ev(s,"refl:look",1,eS("Its reflection looks at you","ReflectionLook"),"ReflectionLook",2)
+local hy=_K(u.X,-u.Z)
+if ok and a>.9 and b<.5 and sL>25 and(not s.rlY or _j(hy-s.rlY)<.09)then
+s.rlY=s.rlY or hy
+s.reflLook=s.reflLook or _f()
+if _f()-s.reflLook>=2 then
+ev(s,"refl:look",1,eS("Its reflection keeps looking at you","ReflectionLook"),"ReflectionLook",2)
 end
 else
-s.reflLook=0
+s.reflLook,s.rlY=nil,nil
 end
 end
 end
@@ -33904,8 +34057,13 @@ if _b(s.pose,"Sleep",1,true)and hg>ei(s,ac,"glass",25,12)then
 bW(s,"UprightReflection",1,.7,"It sleeps, but its reflection is awake",ad)
 end
 local to=bi.CFrame.Position-hd.Position
-if to.Magnitude>1 and hd.CFrame.LookVector:Dot(to.Unit)>.95 and _j(_j(ya)-_j(yb))>25 then
+if to.Magnitude>1 and hd.CFrame.LookVector:Dot(to.Unit)>.95 and _j(_j(ya)-_j(yb))>25 and(not s.rlY or _j(yb-s.rlY)<5)then
+s.rlY,s.rlT=s.rlY or yb,s.rlT or ad
+if ad-s.rlT>=1.2 then
 bW(s,"ReflectionLook",.9,1,"Its reflection looks at you",ad)
+end
+else
+s.rlY,s.rlT=nil,nil
 end
 end
 end
@@ -34860,7 +35018,9 @@ end
 local id=s.tr and s.tr.Animation and _i(_d(s.tr.Animation.AnimationId),"%d%d%d%d+")
 local nm=id and aa.Signals.AnimName and aa.Signals.AnimName(id)
 local bx=_d(s.m:GetAttribute("IdleAnim"))
-if nm and _r(nm,1,5)=="Idle_"and nm~="Idle_Still"and _r(bx,1,5)=="Idle_"and nm~=bx and ad-s.t0>3 then
+s.hadA=s.hadA or{}
+s.hadA[bx]=true
+if nm and _r(nm,1,5)=="Idle_"and nm~="Idle_Still"and _r(bx,1,5)=="Idle_"and not s.hadA[nm]and ad-s.t0>3 then
 bW(s,"OtherPose",1,1,"Moves like someone in another pose (".._r(nm,6)..")",ad)
 end
 end
