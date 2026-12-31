@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.79","Rush gets more and more sensitive. From 15 seconds left the hub asks for less and less proof on its best suspect, and close to zero in the last seconds it takes the faintest sign. That passenger turns orange and the tag says Rush, best suspect. Never red, and never more than one. The engines also look about twice as often in those seconds. The switch Auto shot in Rush now shoots the most suspicious one: the earlier it is, the bigger the lead has to be, and in the last second it takes the best guess. It is off at the start, so switch it on in the Auto tab if you want it. I tried it on 58 made-up short clocks from your films: it shot the real one 30 times, a blind guess would get about 13. Before this version it shot 6 right, 8 wrong and nobody in the other 44. When nobody shows any sign, the last guess goes by the pose: in your reports someone holding a phone is the real one more than twice as often as average, a newspaper reader or a sleeper about one and a half times, and it held in the wagons that came after."},
 {"v5.78","The autos work again, also together. Explore stopped at the first red or strong orange and left you standing at the door, so Auto shot had nobody in a clear line and seemed dead. Now only a real red stops Explore, and it walks you up to that passenger until the line is clear. In 24 made-up wagons in a row Auto shot fired in 23, it was 5 before. How far you are doesn't matter, so wagon 20 and later work the same. Explore, auto turn, the Copycat trick and the wiggle also never ran when the game steers the camera itself; they now share one way of turning that works with both kinds of camera, and the Copycat trick works while Explore walks. Auto shot no longer gives up after three shots without an answer: it tries again every 4 seconds. The Auto tab shows what each switch is doing or waiting for, second by second, and the short report has it too. Red comes a bit sooner: two engines of a different kind are enough when both clues were right 20 times and never wrong. Fewer wrong oranges: people who look at their watch turn their neck fast by themselves, that made 4 of the 7 wrong ones in your last films, and a cup of cocoa is only compared with cocoa. Curse cards start with what you told me: No Tell 10, Crowd 8 and Blackout 8 percent, marked from you, until the card's own words say it. Short Fuse is still unknown. Every card the game offers is saved with its full text, so your next copy shows it. All switches that move you are still off at the start."},
 {"v5.77","Clues that are wrong more often than a blind guess no longer count. In a wagon of five, pointing at someone blindly is right one time in five. Your newest report has clues that do far worse: my tuned engine's Hand inside the body was right 2 times in 59, Experimental's Missing or extra object 2 in 23 and its Neck bends further 11 in 75, and the tuned engine's Missing or extra object 0 in 9. Such a clue now stays out of the vote: it colors nobody, helps no other clue and can't sway a last-second pick. The engines still see it and keep counting, so it comes back by itself once it is right more often. The rule uses your own saved record, so it is ready from the first wagon. Experimental's own rules are untouched: this happens where the engines are combined. All 29 films keep their colors, with your records too. One more idea fell away: hands that stay still while the others move. In the films the real ones moved their arms as much as normal passengers in the same pose"},
 {"v5.76","Auto pick chooses cards by what you want. In the Auto tab you open a list and tick your goals: More wagons, More coins, More time, Safer mistakes. The first one you tick counts first, and each goal shows its place. Auto pick takes the offered card that helps your first goal the most, then goes down the list: for More wagons that is Loud Tell first, then Keen Eye, time cards, Lucky Shot and Fast Feet; for More coins the card with the highest percent, so Gold Rush before Coin Bonus, then Bounty and Scavenger. What a card is good for comes from its own words, so a new card is sorted as soon as the game shows its text. Cards can stack: the hub counts the copies you hold, reads the limit like 1/3 off the card, and never takes one that is full. New switch: Pick curse cards in Nightmare, off at the start. On, it takes the one that does the least harm. With More coins it takes the one that pays the most, read from the card, or the most harmful one if the card doesn't say. With More wagons it skips them, and with both the one ticked first decides. A card you switched off is never taken. A Card book lists every card with its text, your copies, and what isn't known yet: the stack limits and what curses pay, until the game shows them. Correction for v5.75: your films do show Keen Eye. The game sends the type by itself in the same instant as the wagon's number, and the hub now reads it there instead of off the screen. In your films the type fit the main clue on the real passenger in 9 of 9 wagons, while 7 of the 10 normal passengers with a clue there had one of another type. The card picks were tested with 28 made-up offers, not in the real game"},
@@ -17392,7 +17393,7 @@ end
 _k(aa.SaveSettings)
 end})
 end
-AD("Auto shot: wagons of 30 s or less, also on a strong orange","rushShot",false,function()
+AD("Auto shot in Rush: the most suspicious one, from 15 seconds left","rushShot",false,function()
 return aa.RushShot
 end)
 AD("Auto shot: normal wagons","autoShot",false,function()
@@ -17451,7 +17452,7 @@ co:CreateLabel("The Hunt gets more careful as a wagon goes on: it watches, focus
 co:CreateToggle({Name="Hunt alerts (inspect / second Tell / time's up)",CurrentValue=bT.Alerts,Callback=function(v)
 bT.Alerts=v
 end})
-AD("Rush: tell the Hunt when late Tells are due","rush",true,function()
+AD("Rush: more and more sensitive in the last 15 seconds","rush",true,function()
 return aa.Rush
 end)
 co:CreateSection("Helpers (Find The Anomaly only)")
@@ -18901,7 +18902,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.77","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.76","1fde7fd44e532f5edba45a18c637521971ded4dd"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.77","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.76","1fde7fd44e532f5edba45a18c637521971ded4dd"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -32588,6 +32589,13 @@ end
 end
 s.mvN=(s.mvN or 0)+1
 end
+function B.Counts()
+local t={}
+for cw,e in _g(D.n)do
+t[_o(cw,"Idle_","")]=_s(e.c)or 0
+end
+return t
+end
 function B.Moves()
 local aw={}
 for cw,e in _g(D.n)do
@@ -39815,8 +39823,24 @@ end
 local au=ab.ctx and ab.ctx.key
 return(bT.NO_GUESS[au]or bT:TrustEvent())and true or false
 end
+-- how much must speak against the best suspect with d6 seconds left: a lot at 15, next to nothing in the last ones. Nothing before that
+function K.Need(d6)
+if not d6 or d6<0 then
+return nil
+end
+if d6<=K.sec then
+return-99
+end
+local R=aa.Rush
+if not(R and R.On)or d6>R.FROM or aa.event~="Off"then
+return nil
+end
+local e=_l(K.sec,4)
+local q=(d6-e)/(R.FROM-e)
+return 3.2*q*q
+end
 function K.Left()
-if K.sec<=0 or not aa.watching()then
+if K.sec<=0 and not(aa.Rush and aa.Rush.On)or not aa.watching()then
 return nil
 end
 local t=aa.timeLeft()
@@ -39837,10 +39861,12 @@ K.Score=be
 function K.Step(aQ)
 K.rows=aQ
 local d6=K.Left()
-if not d6 or d6>K.sec or d6<0 or Hi()then
+local need=K.Need(d6)
+if not need or Hi()then
 K.pick,K.text=nil,nil
 return
 end
+local rush=d6>K.sec
 local ac,qI={},false
 for _,ao in U(aQ)do
 local t=_e(ao.v.final or 0,ao.v.was or 0)
@@ -39852,7 +39878,7 @@ qI=qI or t>0
 end
 for _,ao in U(aQ)do
 local iv=aa.Index.View(ao.e.key)
-if not ao.clean and((ao.v.final or 0)>0 or(not qI and iv and iv.tier>=2))then
+if not ao.clean and((ao.v.final or 0)>0 or(not qI and iv and iv.tier>=2)or(not qI and rush and d6<=8 and((ao.b or 0)>.3 or(ao.s or 0)>.3 or iv~=nil and iv.tier>=1)))then
 ac[#ac+1]={row=ao,v=be(ao),iv=iv}
 end
 end
@@ -39865,6 +39891,9 @@ if K.pick==q.row.e.key and aM.v-q.v<.6 then
 aM=q
 end
 end
+if aM and rush and aM.v<need-(K.pick==aM.row.e.key and .5 or 0)then
+aM=nil
+end
 if not aM then
 K.pick,K.text=nil,nil
 return
@@ -39876,21 +39905,22 @@ return
 end
 if K.pick~=m then
 K.pick=m
-bh:Add("tell",_c("Last seconds: %s is the best pick (%d suspect%s)",bh:Name(m),#ac,#ac==1 and""or"s"))
+bh:Add("tell",_c("%s: %s is the best pick (%d suspect%s)",rush and _c("Rush, %.0f s left",d6)or"Last seconds",bh:Name(m),#ac,#ac==1 and""or"s"))
 if r then
-r.lastPick=m
+r.lastPick,r.pickRush=m,rush or nil
 end
 end
 v.final=_e(v.final or 0,2)
-v.why=(#ac==1 and"Last seconds, only suspect: "or"Last seconds, best suspect: ").._d(v.why or(aM.iv and aM.iv.why)or"odd")
+v.why=(rush and(#ac==1 and"Rush, only suspect: "or"Rush, best suspect: ")or#ac==1 and"Last seconds, only suspect: "or"Last seconds, best suspect: ").._d(v.why or(aM.iv and aM.iv.why)or"odd")
 end
 function K.Judge(r,m,bE)
 if r and r.lastPick and not r.lastJudged and(bE or m==r.lastPick)then
 r.lastJudged=true
 local S=ab.Score.solo
-S.last_pick=S.last_pick or{0,0}
+local k=r.pickRush and"rush_pick"or"last_pick"
+S[k]=S[k]or{0,0}
 local i=(bE and m==r.lastPick)and 1 or 2
-S.last_pick[i]=S.last_pick[i]+1
+S[k][i]=S[k][i]+1
 end
 end
 return K
@@ -42007,6 +42037,9 @@ local rt=aa.Signals and aa.Signals.D and aa.Signals.D.rt
 if rt and rt[1]>0 then
 aw[#aw+1]=_c("From the game's own signal to a colour: %.2fs on average (%d tells)",rt[2]/rt[1],rt[1])
 end
+if a.rush_pick then
+aw[#aw+1]=_c("Rush picks, 15 to 5 seconds left (right/wrong): %d/%d",n("rush_pick",1),n("rush_pick",2))
+end
 if a.last_pick then
 aw[#aw+1]=_c("Last-second picks (right/wrong): %d/%d",n("last_pick",1),n("last_pick",2))
 end
@@ -42179,8 +42212,64 @@ end)()
 -- Rush: in Endless Nightmare the hardest tells come once, late and at about the same second.
 -- It learns that second per stretch of wagons and tells the Hunt when to look.
 aa.RushShot={On=X.saved.rushShot==true}
+aa.Prior=(function()
+local P={at=-99}
+local SEED={Phone={113,211},SleepL={49,126},Newspaper={74,226},SleepR={43,133},Notebook={71,239},LegsCrossed={63,227},Pole={56,220},Read={64,252},Headphones={63,250},Sandwich={119,513},Pen={49,237},Coffee={143,702},Rummage={50,254},Still={430,2249},TalkR={18,100},Ceiling={35,224},TalkL={13,112}}
+local function calc()
+local A,N,a,n={},{},0,0
+_k(function()
+for k,c in _g(ab.Score.more.pose or{})do
+A[k]=(c[1]or 0)+(c[2]or 0)+(c[4]or 0)
+a=a+A[k]
+end
+for k,c in _g(aa.Body.Counts())do
+N[k]=c
+n=n+c
+end
+end)
+if a<200 or n<800 then
+A,N,a,n={},{},0,0
+for k,c in _g(SEED)do
+A[k],N[k],a,n=c[1],c[2],a+c[1],n+c[2]
+end
+end
+local b=a/n
+P.w={}
+for k,c in _g(N)do
+if c>=20 then
+P.w[k]=((A[k]or 0)+8)/(c+8/b)/b
+end
+end
+end
+-- 1 is average, 2 means twice as often the real one
+function P.Of(m)
+local ad=_f()
+if not P.w or ad-P.at>60 then
+P.at=ad
+calc()
+end
+return P.w[(_o(_d(m:GetAttribute("IdleAnim")),"Idle_",""))]or 1
+end
+function P.Report()
+P.at=_f()
+calc()
+local l={}
+for k,w in _g(P.w)do
+l[#l+1]={k,w}
+end
+_t(l,function(a,b)
+return a[2]>b[2]
+end)
+local o={}
+for i,q in U(l)do
+o[i]=_c("%s %.1f",q[1],q[2])
+end
+return"How often a pose is the real one (1 = average): ".._h(o,", ")
+end
+return P
+end)()
 aa.Rush=(function()
-local R={On=X.saved.rush~=false,LONG=30,acc=0}
+local R={On=X.saved.rush~=false,LONG=30,FROM=15,acc=0,held=_q({},{__mode="k"})}
 local seed={}
 for a,b in _F("2 19.3 4 18.8 5 14.1 11 13.0 13 13.6 14 16.7 39 26.6 41 26.7 58 24.9 60 27.4 62 24.4 63 21.7 67 20.8 70 26.2 71 20.8 72 15.3 76 22.5 100 17.3 103 18.3 106 18.9 109 16.9 115 19.3 115 17.0 116 18.2 118 17.2 121 17.4 122 16.8","(%d+) ([%d.]+)")do
 seed[#seed+1]={"endlessNightmare",_s(a),_s(b)}
@@ -42253,8 +42342,35 @@ end
 end
 return true
 end
+function R.Late()
+if not aa.watching()or aa.event~="Off"then
+return nil
+end
+local t=aa.timeLeft()
+return t and t>0 and t<=R.FROM and t or nil
+end
 function R.CanShoot()
-return aa.RushShot.On and aa.event=="Off"and R.Short()
+return aa.RushShot.On and aa.event=="Off"and(R.Short()or R.Late()~=nil)
+end
+-- good enough to shoot with this much time left: it must lead the others clearly and stay for a moment at 15 seconds, hardly at all in the last ones
+function R.Ready(ao)
+local t,m=R.Late(),ao.e.key
+local w=ao.v.why
+local ok=t~=nil and(ao.v.final or 0)>=2 and not ao.clean and(t<=6 or not _b(w or"","(Copycat)",1,true))
+if ok then
+local v0=aa.Closer.Score(ao)
+for _,o in U(aa.Closer.rows or{})do
+if o~=ao and not o.clean and(o.v.final or 0)>0 and v0-aa.Closer.Score(o)<.12*t then
+ok=false
+end
+end
+end
+if not ok then
+R.held[m]=nil
+return false
+end
+R.held[m]=R.held[m]or _f()
+return _f()-R.held[m]>=.2+.1*t
 end
 function R.Met(r,x)
 local p=r.ms[x]
@@ -42384,7 +42500,7 @@ local pk=aa.Closer.pick==m
 local jN=t==3 and not pk
 local st=not pk and(jN or ao.v.was==3)
 local i=aa.Index.View(m)
-ac[#ac+1]={m=m,t=t,red=jN,sharp=aa.RushShot.On and aa.Rush.Strong(ao),strong=st,why=ao.v.why,v=((st or pk)and 3 or t)*10+(st and 20 or 0)+(pk and 3 or 0)+_C(aa.Closer.Score(ao),-6,6)+(i and i.tier*.5 or 0)}
+ac[#ac+1]={m=m,t=t,red=jN,sharp=aa.RushShot.On and(aa.Rush.Strong(ao)or aa.Rush.Ready(ao)),strong=st,why=ao.v.why,v=((st or pk)and 3 or t)*10+(st and 20 or 0)+(pk and 3 or 0)+_C(aa.Closer.Score(ao),-6,6)+(i and i.tier*.5 or 0)+(t==0 and 1.2*math.log(aa.Prior.Of(m))or 0)}
 hb=hb or jN
 end
 end
@@ -42459,7 +42575,7 @@ local d6,ad=S.Left(),_f()
 if not i1 and(not d6 or d6<=0 or ad-(aa.watchAt or-99)<((aa.ShotEarly.On or rs)and .3 or 2))then
 return
 end
-local nC=zn()and d6~=nil and d6>0 and d6<=S.sec+1
+local nC=(zn()or rs)and d6~=nil and d6>0 and d6<=S.sec+1
 if not nC and not aa.ShotEarly.On and not rs then
 return
 end
@@ -43351,7 +43467,7 @@ end
 end
 end)
 local BP=aa.Blueprint
-local aw={d4[1][1].." short report","FILMS: "..ab.Film.Status(),"AUTOS\n"..aa.View.Report(),_r(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._r(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._r(_o(aa.Photo.Report(),"\n"," "),1,260)}
+local aw={d4[1][1].." short report","FILMS: "..ab.Film.Status(),"AUTOS\n"..aa.View.Report(),aa.Prior.Report(),_r(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._r(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._r(_o(aa.Photo.Report(),"\n"," "),1,260)}
 local bq=#_h(aw,"\n")
 for Ln=1,2 do
 for i=#B.brief,1,-1 do
@@ -45517,7 +45633,7 @@ end
 if ab.Enabled and bI.engine>=.06 and#aa.wakes>0 and aa.Woken()then
 bI.engine,bI.vision,bI.woken=_e(bI.engine,oH),1,bI.engine
 end
-if ab.Enabled and bI.engine>=oH then
+if ab.Enabled and bI.engine>=(aa.Rush.On and aa.Rush.Late()and.14 or oH)then
 local uW=bI.woken or bI.engine
 bI.woken=nil
 bI.engine=0
