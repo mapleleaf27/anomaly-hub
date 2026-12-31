@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.63","New: Rush, for short late wagons, working with the Hunt. Your films show why those are so hard: from wagon 100 in Endless Nightmare the hard Tells come once, about 17 to 19 seconds in, so a 23-second wagon leaves you 4 to 6 seconds. Scanning faster doesn't help (I tested twice the speed: 0.04 seconds gained). So Rush keeps a clock: the Hunt line now says when late Tells are due around this wagon and counts down, and in wagons of 30 seconds or less it warns you 3 seconds before. It starts with the times from your films and learns yours as you play. New switch in the Auto tab, off until you turn it on: Auto shot in wagons of 30 seconds or less, also on a strong orange (two engines agree on the same passenger, or the game changed its pose while loading, and nobody else is orange). In your filmed quiet wagons that rule was right 109 times and wrong 0 times, 14 of 14 from wagon 95 on, but it is an orange, so it can still cost you a shot. Red itself is as strict as before. Also fixed: a result that came in late could switch the Hunt off for the next wagon, and if mixing the engines ever fails, each engine now colors by itself, orange at most, and the film notes why (your wagon 97 stayed white although the Blueprint saw the glow, this may be the reason)."},
 {"v5.62","New engine: Broken pairs. Some things always come together on normal passengers, like the sound of a bite and the cookie getting smaller. The hub now finds such pairs by itself: for every passenger it notes sounds, moves, hands going to the face and changes to the things they hold, and learns which ones never come alone, only from passengers known to be normal. A passenger who does one half without the other breaks the pair and turns orange with a plain reason, for example: It makes the bite sound, but its gingerbread doesn't change. It never turns anyone red by itself. A pair counts once at least 5 normal passengers showed it 12 times without a miss, one that normal passengers break loses its trust, and lag, events and two passengers breaking the same pair at once don't count. It says nothing when the older bite and scribble clues already say the same. In your films it found the bite pairs by itself. Two passengers broke them, a real one and one from a wagon that never got an answer, and no normal one did. Page turns and handwriting were seen too seldom there, so it has to learn those from your games. What it learned is saved, and the learning summary has a new part, #PAIRS."},
 {"v5.60","The event engine no longer marks normal passengers in a splitting wagon. When the wagon tears in two (Decoupling), everybody turns their head, and the hub read that as Owl Neck: it happened in all 4 splits in your films (wagons 4, 33, 54 and 105). From the first shake on, a turned head doesn't count there; Owl Neck everywhere else works as before. The split's signals were also taken for an emergency brake, and that label stuck while the next wagon loaded; fixed too. Night Shift: a normal sleeper who stirs once is no longer marked for moving (your wagon 62), only one who keeps moving. And the Light Sleeper is found sooner: the game already turns its neck while the wagon loads, so it goes orange the moment the event starts instead of almost 4 seconds later."},
 {"v5.59","The pose clue sees more now. Your new films show that the game doesn't only change the real one's pose while the wagon loads: on some it stops the pose and starts the very same one again. The hub couldn't see that before, so those took more than 20 seconds to go orange. Now it marks them orange as soon as the watch starts. In the 72 wagons with a loading record it finds 27 of the 60 real ones this way, up from 23, and marks none of the 249 normal ones. Orange only, red stays as strict as before."},
@@ -6250,9 +6251,8 @@ end
 if eZ then
 if self.Fuse then
 local Nc,LX=_k(self.Fuse.Merge,cp,self.Dismissed)
-if not Nc and not self.Fuse.warned then
-self.Fuse.warned=true
-warn("[Find the Anomaly Hub] engine mix error: ".._d(LX))
+if not Nc then
+_k(self.Fuse.Alone,cp,self.Dismissed,_d(LX))
 end
 for _,e in U(cp)do
 local v=e.coreView
@@ -12618,6 +12618,7 @@ if Z.elimAt and at-Z.elimAt<3 then
 return
 end
 Z.elimAt,aa.elimAt=at,at
+local w0=bT.w
 if aa.offerAt and at-aa.offerAt<45 then
 local hI,n=nil,0
 for _,d in U(Z.dead)do
@@ -12647,7 +12648,7 @@ aa.teamKill={m=x,t=_f()}
 bh:Add("learn","A teammate caught "..bh:Name(x)..": learning from it as the anomaly")
 end
 aa.Score.Elim(x,me and"you"or(by or"a teammate"),kJ)
-local hw=bT.w
+local hw=w0 or bT.w
 local hs=hw and hw.shot
 if hs and x and hs.key~=x then
 if not hw.resolved then
@@ -12655,7 +12656,10 @@ hw.resolved=true
 bh:Add("hunt","A teammate got the anomaly ("..bh:Name(x).."); your pick "..bh:Name(hs.key).." is not counted as right")
 end
 else
-bT:OnResult(true,nil,"game")
+local w1=bT.w
+bT.w=hw
+_k(bT.OnResult,bT,true,nil,"game")
+bT.w=w1
 end
 end
 local n=0
@@ -16484,7 +16488,7 @@ aa.Scan(aM.key)
 end
 end
 else
-self.status="⚪ No Tell yet · watching everyone"
+self.status=aa.Rush and aa.Rush.Line(el)or"⚪ No Tell yet · watching everyone"
 end
 if vT then
 self.status="🤝 Don't Shoot Anyone · don't shoot (Trust ending)"
@@ -16632,6 +16636,9 @@ end
 _k(aa.SaveSettings)
 end})
 end
+AD("Auto shot: wagons of 30 s or less, also on a strong orange","rushShot",false,function()
+return aa.RushShot
+end)
 AD("Auto shot: normal wagons","autoShot",false,function()
 return aa.Shooter
 end)
@@ -16680,6 +16687,9 @@ co:CreateLabel("The Hunt gets more careful as a wagon goes on: it watches, focus
 co:CreateToggle({Name="Hunt alerts (inspect / second Tell / time's up)",CurrentValue=bT.Alerts,Callback=function(v)
 bT.Alerts=v
 end})
+AD("Rush: tell the Hunt when late Tells are due","rush",true,function()
+return aa.Rush
+end)
 co:CreateSection("Helpers (Find The Anomaly only)")
 co:CreateToggle({Name="Everything below at once (you still shoot yourself)",CurrentValue=aa.Auto.Farm==true,Callback=function(v)
 aa.Auto.Farm=v
@@ -17975,7 +17985,7 @@ tips=jE.On,autoLook=jE.AutoLook,tipsNotify=jE.Notify,
 codes=aa.Codes and aa.Codes.done or nil,
 lobby={Claim=cJ.Claim,Spin=cJ.Spin,Chest=cJ.Chest,Gifts=cJ.Gifts,Group=cJ.Group,Keep=cJ.Keep},
 ui={win=aj.GetLayout and aj:GetLayout()or nil,hud=aj.udim and aj.udim(c9.Frame.Position)or nil},
-gameSignalsOnly=ab.GameSignalsOnly,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,evMet=X.saved.evMet,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
+gameSignalsOnly=ab.GameSignalsOnly,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,evMet=X.saved.evMet,rush=X.saved.rush,rushShot=X.saved.rushShot,clk=X.saved.clk,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
 tokOn=aa.Tok.On,tokResearch=aa.Tok.Research,recOn=ai.Rec.On,
 autoload=AL.on,alV=2,loaderUrl=(AL.url~=""and AL.url~=q9)and AL.url or nil,afk=X.afkOn==true,reconnect=aa.Reconnect and aa.Reconnect.on==true,
 }
@@ -38274,6 +38284,7 @@ end
 p.truth,r.x,r.how,r.tShot,r.doneAt,r.late="A",x,ir,t,_f(),nC
 _k(aa.Closer.Judge,r,x,true)
 _k(aa.EvEngine.Met,r.event,L.At(p,"f",t)>=1)
+_k(aa.Rush.Met,r,x)
 if ab.Score then
 _k(ab.Score.Judge,ab.Score,r,x,t)
 end
@@ -39080,6 +39091,45 @@ if h and ad-h.t>=F.HOLD then
 h.red=true
 end
 return h~=nil and h.red==true
+end
+-- the mix failed: each engine colours by itself, orange at most, and the film notes why
+function F.Alone(cp,f9,hz)
+if F.err~=hz then
+F.err=hz
+warn("[Find the Anomaly Hub] engine mix error: "..hz)
+bh:Add("error","Engine mix: "..hz)
+_k(function()ab.Film.Note("mix error: ".._r(hz,1,200))end)
+end
+for _,e in U(cp)do
+if e.kind=="npc"then
+local v=e.coreView or{tier=0,p=0,r=0,want=0,final=0}
+e.coreView=v
+local m=e.key
+if not(f9 and f9[m])and not aa.dead(m)then
+local z={f=0,t=v.want or 0,x=0,b=0,s=0,i=0,why={}}
+z.why.t=v.why
+for k,g in _g({x=aa.Exp,b=aa.Blueprint,i=aa.Index})do
+local ok,q=_k(function()return g.View(m)end)
+if ok and q then
+z[k],z.why[k]=_s(q.tier)or 0,q.why
+end
+end
+local ok,q=_k(function()return aa.Signals.View(m)end)
+if ok and q then
+z.s,z.why.s=(q.L or 0)>=2.2 and 2 or 0,q.why
+end
+for _,k in U({"s","x","b","i","t"})do
+if z[k]>z.f and z.why[k]then
+z.f,z.why.f=_l(2,z[k]),z.why[k]
+end
+end
+v.final,v.want,v.gate,v.why=z.f,z.f,true,z.why.f or v.why
+e.fz=z
+else
+v.final=0
+end
+end
+end
 end
 function F.Merge(cp,f9)
 local C,fB=ab.Core,D.cfg
@@ -40091,6 +40141,144 @@ self:Save()
 end
 return S
 end)()
+-- Rush: in Endless Nightmare the hardest tells come once, late and at about the same second.
+-- It learns that second per stretch of wagons and tells the Hunt when to look.
+aa.RushShot={On=X.saved.rushShot==true}
+aa.Rush=(function()
+local R={On=X.saved.rush~=false,LONG=30,acc=0}
+local seed={}
+for a,b in _F("2 19.3 4 18.8 5 14.1 11 13.0 13 13.6 14 16.7 39 26.6 41 26.7 58 24.9 60 27.4 62 24.4 63 21.7 67 20.8 70 26.2 71 20.8 72 15.3 76 22.5 100 17.3 103 18.3 106 18.9 109 16.9 115 19.3 115 17.0 116 18.2 118 17.2 121 17.4 122 16.8","(%d+) ([%d.]+)")do
+seed[#seed+1]={"endlessNightmare",_s(a),_s(b)}
+end
+local D=_z(X.saved.clk)==_V and X.saved.clk or{}
+X.saved.clk=D
+local function mode()
+return _d(c9.mode or aa.attr("Difficulty")or"normal")
+end
+local function near(t,md,no,q)
+for _,o in U(t)do
+if _z(o)==_V and o[1]==md and _s(o[2])and _s(o[3])and _j(o[2]-no)<=15 then
+q[#q+1]=o[3]
+end
+end
+return q
+end
+-- between which seconds the late tells came around this wagon
+function R.Window()
+local no,md=_s(aa.wagon),mode()
+if not R.On or not no then
+return nil
+end
+local id=md..no.."/"..#D
+if R.id~=id then
+R.id=id
+local q=near(D,md,no,{})
+if#q<8 then
+near(seed,md,no,q)
+end
+_t(q)
+R.lo,R.hi=nil,nil
+if#q>=5 then
+R.lo,R.hi=q[_N(#q*.1)],q[_N(#q*.9)]
+end
+end
+return R.lo,R.hi
+end
+function R.Short()
+return aa.watching()and R.full~=nil and R.full<=R.LONG+.5
+end
+function R.Line(el)
+local lo,hi=R.Window()
+if not lo or aa.event~="Off"then
+return nil
+end
+if el<lo-.5 then
+return _c("⚪ Late Tells come %.0f to %.0f s in · %.0f s to go, get everyone in view",lo,hi,lo-el)
+elseif el<=hi+1 then
+return"⚪ Late Tells come now · keep everyone in view"
+end
+end
+-- an orange that has never been wrong in the films: two engines on the same passenger, or a pose changed while loading
+function R.Strong(ao)
+local z,w=ao.e.fz,ao.v.why
+if not z or(ao.v.final or 0)<2 or not w or _b(w,"(Copycat)",1,true)then
+return false
+end
+local n=0
+for _,k in U({"t","x","b","s","i"})do
+n=n+((z[k]or 0)>=2 and 1 or 0)
+end
+if n<2 and not _b(w,"pose as the wagon loaded",1,true)then
+return false
+end
+for _,o in U(aa.Closer.rows or{})do
+if o~=ao and not o.clean and(o.v.final or 0)>=2 then
+return false
+end
+end
+return true
+end
+function R.CanShoot()
+return aa.RushShot.On and aa.event=="Off"and R.Short()
+end
+function R.Met(r,x)
+local p=r.ms[x]
+if not p or not r.w0 or(r.event or"Off")~="Off"or not _s(r.no)then
+return
+end
+for _,h in U(p.h)do
+if h[2]>=2 or _e(h[3],h[4],h[5],h[6],h[7])>=2 then
+local t=h[1]-r.w0
+if t>=8 and t<90 then
+D[#D+1]={mode(),_s(r.no),_p(t*10)/10}
+while#D>80 do
+_u(D,1)
+end
+R.id=nil
+end
+return
+end
+end
+end
+function R.Step(dt)
+R.acc=R.acc+(dt or 0)
+if R.acc<.2 then
+return
+end
+R.acc=0
+if not aa.watching()then
+R.full,R.told=nil,nil
+return
+end
+local r=ab.Ledger.cur
+if r and not r.x and not r.w0 and aa.watchAt and _f()-aa.watchAt<6 and _f()-(r.seenAt or 0)<1.5 then
+r.w0=aa.watchAt
+end
+local el,left,src=bT:Clock()
+if not R.full and left and src~="estimate"and el<8 then
+R.full=el+left
+end
+local lo=R.Short()and aa.event=="Off"and R.Window()
+if lo and not R.told and el>=lo-3 and el<lo and bT.w and not bT.w.resolved then
+R.told=true
+local a=ab.Top and ab.Top[1]
+if not a or(a.tier or 0)<2 then
+bT:Say("rush","Tell due soon","The late Tells come in about "..aa.Rush.Sec(lo-el).." s. Step back so you see everyone.",true)
+end
+end
+end
+function R.Sec(v)
+return _c("%.0f",_e(1,v))
+end
+_a(am,aC.Heartbeat:Connect(function(dt)
+local ok,e=_k(R.Step,dt)
+if not ok and not R.err then
+R.err=_d(e)
+bh:Add("error","Rush: "..R.err)
+end
+end))
+return R
+end)()
 aa.Shooter=(function()
 local S={On=X.saved.autoShot==true,sec=_s(X.saved.autoShotSec)or 2,at=-99}
 aa.ShotEv={On=X.saved.autoShotEv==true}
@@ -40145,7 +40333,7 @@ local au=ab.ctx and ab.ctx.key
 if aa.event=="NoShoot"or aa.event=="Krampus"or au=="trust"or au=="krampus"or bT:TrustEvent()then
 return"never"
 end
-if not aa.ShotEarly.On and not zn()then
+if not aa.ShotEarly.On and not zn()and not aa.Rush.CanShoot()then
 return"never"
 end
 return(aa.event=="Empty"or au=="empty"or aa.ctxEv.empty)and"sure"or nil
@@ -40161,7 +40349,7 @@ local pk=aa.Closer.pick==m
 local jN=t==3 and not pk
 local st=not pk and(jN or ao.v.was==3)
 local i=aa.Index.View(m)
-ac[#ac+1]={m=m,t=t,red=jN,strong=st,why=ao.v.why,v=((st or pk)and 3 or t)*10+(st and 20 or 0)+(pk and 3 or 0)+_C(aa.Closer.Score(ao),-6,6)+(i and i.tier*.5 or 0)}
+ac[#ac+1]={m=m,t=t,red=jN,sharp=aa.RushShot.On and aa.Rush.Strong(ao),strong=st,why=ao.v.why,v=((st or pk)and 3 or t)*10+(st and 20 or 0)+(pk and 3 or 0)+_C(aa.Closer.Score(ao),-6,6)+(i and i.tier*.5 or 0)}
 hb=hb or jN
 end
 end
@@ -40188,16 +40376,17 @@ if cK<.05 and not aa.ShotEarly.On then
 return
 end
 cK=0
-if not(S.On or aa.ShotEv.On or aa.ShotEarly.On)or aa.paused then
+if not(S.On or aa.ShotEv.On or aa.ShotEarly.On or aa.RushShot.On)or aa.paused then
 return
 end
+local rs=aa.Rush.CanShoot()
 local i1=Iq[aa.event]and aa.inRun()and not aa.attr("Down")
 local d6,ad=S.Left(),_f()
-if not i1 and(not d6 or d6<=0 or ad-(aa.watchAt or-99)<(aa.ShotEarly.On and .3 or 2))then
+if not i1 and(not d6 or d6<=0 or ad-(aa.watchAt or-99)<((aa.ShotEarly.On or rs)and .3 or 2))then
 return
 end
 local nC=zn()and d6~=nil and d6>0 and d6<=S.sec+1
-if not nC and not aa.ShotEarly.On then
+if not nC and not aa.ShotEarly.On and not rs then
 return
 end
 if aa.attr("Reloading")or aa.attr("ScannerOut")or aa.attr("BrakeDown")or aa.attr("BrakeCam")or aa.attr("FightCam")or aa.attr("Down")or ad-S.at<1.5 then
@@ -40208,7 +40397,7 @@ if(aN and ad-aN.t<1)or(Bg and ad-Bg.t<1)then
 return
 end
 local aM,ac=S.Pick()
-local cz=aM~=nil and aM.red and aa.ShotEarly.On
+local cz=aM~=nil and(aM.red and aa.ShotEarly.On or rs and aM.sharp)
 if not aM or not(nC or cz)then
 return
 end
