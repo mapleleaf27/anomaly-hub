@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.81","Two new patterns from your films. The first: signs don't come at any moment. A real one shows it in the first seconds, or late at one set part of the clock: in Endless Nightmare after wagon 20 that is from about half of the clock to four fifths, before wagon 20 between 12 and 22 seconds, in Endless between 5 and 10 seconds. In the newest films 77 of 82 real ones did so, while all 6 wrong oranges fell in between. So the panel has a new line, Timing, that says when to look, in the numbers of your own clock. In the time between, one new clue of one engine stays yellow until a second engine agrees. The hub writes down when each real one showed itself and goes by your own numbers once it has 20 of them. The second: The Watcher's head jumps to face you while you look away, and jumps back when you look. The first jump is now enough for orange when it ends on you, up to half a second sooner than before. More reds: when two engines of a different kind agree at a time when signs really come, both clues only need 10 right ones and none wrong, not 20, and nobody else in the wagon may have two engines against them. On your 174 filmed real ones that gives 88 reds where it was 40, and none on the 633 normal ones."},
 {"v5.80","The coins of a run are right now. The game pays in two parts: a few coins right away for each real one, and the big part only when the run ends. The hub showed the first part as this run, so it was far too low until the very end. The panel now says so far this run, and next to it what the end will bring: the cabin's coins in Normal, Hard and Nightmare, and in Endless an estimate from your own finished runs. After the run it shows both parts, on the way and at the end. It keeps the last 24 runs with mode, wagon and both parts, also in the short report, and a film of the end of a run now keeps the numbers of the end screen. The mode page lists what each mode pays: 3, 4 and 6 coins for each real one in Normal, Hard and Nightmare, and 220, 500 and 800 at the cabin. Endless isn't written down anywhere I trust: by your films it is about 4 in Endless and 8 in Endless Nightmare for each real one, plus 2 for every level of Sharpshooter, and about 50 a wagon when an Endless Nightmare run ends."},
 {"v5.79","Rush gets more and more sensitive. From 15 seconds left the hub asks for less and less proof on its best suspect, and close to zero in the last seconds it takes the faintest sign. That passenger turns orange and the tag says Rush, best suspect. Never red, and never more than one. The engines also look about twice as often in those seconds. The switch Auto shot in Rush now shoots the most suspicious one: the earlier it is, the bigger the lead has to be, and in the last second it takes the best guess. It is off at the start, so switch it on in the Auto tab if you want it. I tried it on 58 made-up short clocks from your films: it shot the real one 30 times, a blind guess would get about 13. Before this version it shot 6 right, 8 wrong and nobody in the other 44. When nobody shows any sign, the last guess goes by the pose: in your reports someone holding a phone is the real one more than twice as often as average, a newspaper reader or a sleeper about one and a half times, and it held in the wagons that came after."},
 {"v5.78","The autos work again, also together. Explore stopped at the first red or strong orange and left you standing at the door, so Auto shot had nobody in a clear line and seemed dead. Now only a real red stops Explore, and it walks you up to that passenger until the line is clear. In 24 made-up wagons in a row Auto shot fired in 23, it was 5 before. How far you are doesn't matter, so wagon 20 and later work the same. Explore, auto turn, the Copycat trick and the wiggle also never ran when the game steers the camera itself; they now share one way of turning that works with both kinds of camera, and the Copycat trick works while Explore walks. Auto shot no longer gives up after three shots without an answer: it tries again every 4 seconds. The Auto tab shows what each switch is doing or waiting for, second by second, and the short report has it too. Red comes a bit sooner: two engines of a different kind are enough when both clues were right 20 times and never wrong. Fewer wrong oranges: people who look at their watch turn their neck fast by themselves, that made 4 of the 7 wrong ones in your last films, and a cup of cocoa is only compared with cocoa. Curse cards start with what you told me: No Tell 10, Crowd 8 and Blackout 8 percent, marked from you, until the card's own words say it. Short Fuse is still unknown. Every card the game offers is saved with its full text, so your next copy shows it. All switches that move you are still off at the start."},
@@ -13665,6 +13666,10 @@ end
 end
 else
 _a(aG,c9.line("Engine:",eI[0].." no Tell yet · event: "..ab.EventName(ab.ctx and ab.ctx.key)))
+local wl=aa.When.Line()
+if wl then
+_a(aG,c9.line("Timing:",wl))
+end
 end
 do
 local au=ab.ctx and ab.ctx.key
@@ -19002,7 +19007,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.77","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.76","1fde7fd44e532f5edba45a18c637521971ded4dd"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.77","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.76","1fde7fd44e532f5edba45a18c637521971ded4dd"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -39028,9 +39033,24 @@ end
 local to=s.hd.Position-bi.CFrame.Position
 return to.Magnitude>1 and _B(math.acos(_C(bi.CFrame.LookVector:Dot(to.Unit),-1,1)))or 0
 end
+-- how far the head is turned past you, seen from above
+local function facing(s)
+local bi=_v.CurrentCamera
+if not(bi and s.hd and s.hd.Parent)then
+return 180
+end
+local l,d=s.hd.CFrame.LookVector,bi.CFrame.Position-s.hd.Position
+if _Q(d.X*d.X+d.Z*d.Z)<2 then
+return 180
+end
+return _j(hJ(_B(_K(l.X,l.Z)-_K(d.X,d.Z))))
+end
 local function shut(s,ad)
 local g=s.leg
 s.leg=nil
+if g then
+g.face=(g.was or 0)<170 and g.was-facing(s)>=25 and facing(s)<=20
+end
 if g and _j(g.to-g.from)>=FAST then
 g.back=_j(g.to)<=3 and _j(g.from)<=34
 g.off1=away(s)
@@ -39093,6 +39113,9 @@ end
 if not aa.Ready.Old(m,s.t0,2)then
 return
 end
+if not s.leg and ad-(s.fa or 0)>.25 then
+s.fa,s.fc,s.fd=ad,s.fd,facing(s)
+end
 local h=s.h
 h[#h+1]={ad,y}
 while h[2]and h[1][1]<ad-WIN do
@@ -39107,7 +39130,7 @@ if s.leg and s.leg.way~=w then
 shut(s,ad)
 end
 if not s.leg then
-s.leg={t=ad,from=o[2],way=w,to=y,off0=away(s)}
+s.leg={t=ad,from=o[2],way=w,to=y,off0=away(s),was=s.fc or 0}
 end
 s.leg.to=y
 elseif s.leg then
@@ -39393,6 +39416,12 @@ if cp then
 return 1,"Its neck moves with your camera (Copycat)","Mirror","Copycat"
 end
 if aw and ad-aw.t>=.35 then
+if aw.face and not aw.all then
+if aw.off0>45 then
+return 2,"Its head jumped to face you while you looked away (The Watcher)","Watcher","The Watcher"
+end
+return 2,"Its head snapped round to face you (Sudden Stare)","HeadFollow","Sudden Stare"
+end
 if aw.off0>45 then
 return 1,"Its neck jumped while you looked away (The Watcher)","Watcher","The Watcher"
 end
@@ -41080,6 +41109,20 @@ end
 F.LONG,F.KNOWN,F.HOLD=20,10,.4
 aa.held=_q({},{__mode="k"})
 local ok4=_q({},{__mode="k"})
+function F.Lone(ao)
+if aa.When.Dead()or not F.rows then
+return false
+end
+for _,o in U(F.rows)do
+if o~=ao and not o.clean and o.e.key.Parent==ao.e.key.Parent then
+local n=((o.t or 0)>=2 and 1 or 0)+((o.x or 0)>=2 and 1 or 0)+((o.bt or 0)>=2 and 1 or 0)+((o.s or 0)>=1.8 and 1 or 0)+((o.i or 0)>=2 and 1 or 0)
+if n>=2 then
+return false
+end
+end
+end
+return true
+end
 function F.Sure(ao,ad)
 local m=ao.e.key
 if _I(m)~=_X then
@@ -41087,6 +41130,7 @@ return false
 end
 local n,g,nL,nK,kind=0,0,0,0,{}
 local long,nl={},0
+local mid,nm={},0
 local function put(k,l,aJ,fam,r,w)
 if l<2 or not aJ or(fam==2 or fam==4)and aa.Lend.Is(aJ)then
 return
@@ -41112,6 +41156,15 @@ if not kind[fam]then
 kind[fam]=true
 g=g+1
 end
+if not mid[fam]then
+local same=false
+for _,o in _g(mid)do
+same=same or o==tx
+end
+if not same then
+mid[fam],nm=tx,nm+1
+end
+end
 end
 end
 local one=X.saved.who or(ab.Core and ab.Core.pure and"t")or nil
@@ -41136,7 +41189,7 @@ if iv and iv.id and iv.tier>=2 then
 put("i",iv.tier,iv.why or"",4,aa.Index.Rec(iv.id))
 end
 local off=aa.event=="Off"
-local yes=(n>=3 and g>=2 and nL>=1 and(off or nK>=3)or off and nl>=2)and ad-(ao.s0.born or ad)>=1 and not aa.Closer.Settling(m,ad)
+local yes=(n>=3 and g>=2 and nL>=1 and(off or nK>=3)or off and nl>=2 or off and nm>=2 and F.Lone(ao))and ad-(ao.s0.born or ad)>=1 and not aa.Closer.Settling(m,ad)
 local h=ok4[m]
 if yes then
 h=h or{t=ad}
@@ -41590,6 +41643,7 @@ _t(aQ,function(a,b)
 return a.key>b.key
 end)
 local jN,lB,kZ=0,0,0
+F.rows=aQ
 local Fz={}
 for _,ao in U(aQ)do
 if not ao.vague and not ao.clean and ao.L>.6 then
@@ -41710,6 +41764,16 @@ if w[2]>=2 and w[3]and ab.Score:Good(w[1],w[3])then
 t=3
 end
 end
+end
+if t==2 and mF+vA<=1 and not ao.sure and not ao.clean and not X.saved.who and ao.ev<.3 and ao.back==0 and aa.event=="Off"and aa.When.Dead()then
+local old=false
+for _,w in U({{"t",ao.t,ao.ownWhy},{"x",ao.x,ao.xwhy},{"b",ao.bt,ao.bwhy},{ao.photo and"photo"or"s",ao.s>=1.8 and 2 or 0,ao.swhy}})do
+if w[2]>=2 and w[3]then
+local r,q=ab.Score:Rec(w[1],w[3])
+old=old or r>=F.LONG and q<=0
+end
+end
+t=old and 2 or 1
 end
 if ao.keen and ao.keen~=0 and not X.saved.who then
 t=aa.Keen.Weigh(ao,t,mF+vA)
@@ -42179,6 +42243,7 @@ r.scored=true
 _k(self.Detail,self,r,x,t)
 local L=ab.Ledger
 local p=r.ms[x]
+_k(aa.When.Learn,r,p,t)
 local t0=_e(r.t0,(aa.watchAt and aa.watchAt>=r.t0 and aa.watchAt<=t)and aa.watchAt or r.t0)
 local hK
 local ff={}
@@ -42312,6 +42377,136 @@ end)()
 -- Rush: in Endless Nightmare the hardest tells come once, late and at about the same second.
 -- It learns that second per stretch of wagons and tells the Hunt when to look.
 aa.RushShot={On=X.saved.rushShot==true}
+aa.When=(function()
+local W={len={}}
+local function data(mode)
+local d=X.saved.when
+if _z(d)~=_V then
+d={}
+X.saved.when=d
+end
+d[mode]=_z(d[mode])==_V and d[mode]or{}
+return d[mode]
+end
+-- seconds since the watch began, and the whole clock of this wagon
+function W.Clock()
+local at=aa.watchAt
+if not at or not aa.watching()then
+return nil
+end
+local el=_f()-at
+local t=aa.timeLeft()
+-- fixed once, and only moved when a card or the game gives or takes time
+if t and el>=1 and(W.at~=at or _j(el+t-W.full)>2.5)then
+W.at,W.full=at,el+t
+end
+return el,W.at==at and W.full or nil
+end
+-- between which seconds the late signs come. From 82 filmed wagons in Endless Nightmare and 38 in Endless, then from this player's own
+function W.Window(mode,no,full)
+local own={}
+for _,q in U(data(mode))do
+if _j(q[1]-no)<=25 and(q[1]<20)==(no<20)and q[2]>4 and q[3]>0 then
+own[#own+1]=(mode=="endlessNightmare"and no>=20 and full)and q[2]/q[3]*full or q[2]
+end
+end
+if#own>=20 then
+_t(own)
+return own[_e(1,_N(#own*.05))]-1,own[_l(#own,_N(#own*.95))]+1.5,#own
+end
+if mode=="endlessNightmare"then
+if no<20 then
+return 12,22,0
+end
+full=full or 45.5-.165*no
+return .45*full,.85*full,0
+elseif mode=="endless"then
+return 4.4,10.5,0
+end
+return nil
+end
+function W.Zone()
+if aa.event~="Off"then
+return nil
+end
+local el,full=W.Clock()
+local no,mode=as.wagonNumber,c9.mode
+if not(el and no and mode)then
+return nil
+end
+if el<=4 then
+return"start",el,full
+end
+local lo,hi=W.Window(mode,no,full)
+if not lo then
+return nil
+end
+return el<lo and"dead"or el<=hi and"window"or"after",el,full,lo,hi
+end
+function W.Dead()
+return W.Zone()=="dead"
+end
+-- the real one of this wagon is known: remember when its first engine said orange
+function W.Learn(r,p,t)
+local at,no,mode=aa.watchAt,_s(r.no),c9.mode
+if aa.event~="Off"or not(p and at and at<=t and no and mode)or r.when then
+return
+end
+r.when=true
+local f
+for _,k in U({"t","x","b","s","i"})do
+local v=ab.Ledger.First(p,k,2)
+if v and v<=t then
+f=_l(f or v,v)
+end
+end
+if f then
+local d=data(mode)
+d[#d+1]={no,_p((f-at)*10+.5)/10,W.at==at and W.full and _p(W.full+.5)or 0}
+while#d>80 do
+_u(d,1)
+end
+if aa.SaveSettings then
+_H(1,function()
+_k(aa.SaveSettings)
+end)
+end
+end
+end
+local function mmss(t)
+t=_e(0,_p(t+.5))
+return _c("%d:%02d",_p(t/60),t%60)
+end
+function W.Line()
+local z,el,full,lo,hi=W.Zone()
+if not(z and lo and full)or hi-lo>25 then
+return nil
+end
+if z=="dead"then
+return _c("nothing yet · late signs come between %s and %s",mmss(full-lo),mmss(full-hi))
+elseif z=="window"then
+return _c("<b>now is when late signs come</b>, until %s",mmss(full-hi))
+end
+return"nearly every sign has shown by now, go by the best suspect"
+end
+function W.Report()
+local o={}
+for mode,d in _g(_z(X.saved.when)==_V and X.saved.when or{})do
+local s,l,x={},0,{}
+for _,q in U(d)do
+if q[2]<=4 then
+l=l+1
+else
+x[#x+1]=_c("%d:%.0f/%d",q[1],q[2],q[3])
+end
+end
+o[#o+1]=_c("%s: %d of %d at the start, the late ones wagon:seconds/clock %s",mode,l,#d,_h(x," "))
+end
+_t(o)
+return"WHEN THE FIRST SIGN CAME\n"..(#o>0 and _h(o,"\n")or"nothing learned yet")
+end
+return W
+end)()
 aa.Prior=(function()
 local P={at=-99}
 local SEED={Phone={113,211},SleepL={49,126},Newspaper={74,226},SleepR={43,133},Notebook={71,239},LegsCrossed={63,227},Pole={56,220},Read={64,252},Headphones={63,250},Sandwich={119,513},Pen={49,237},Coffee={143,702},Rummage={50,254},Still={430,2249},TalkR={18,100},Ceiling={35,224},TalkL={13,112}}
@@ -43567,7 +43762,7 @@ end
 end
 end)
 local BP=aa.Blueprint
-local aw={d4[1][1].." short report","FILMS: "..ab.Film.Status(),"AUTOS\n"..aa.View.Report(),aa.Pay.Report(),aa.Prior.Report(),_r(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._r(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._r(_o(aa.Photo.Report(),"\n"," "),1,260)}
+local aw={d4[1][1].." short report","FILMS: "..ab.Film.Status(),"AUTOS\n"..aa.View.Report(),aa.Pay.Report(),aa.When.Report(),aa.Prior.Report(),_r(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._r(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._r(_o(aa.Photo.Report(),"\n"," "),1,260)}
 local bq=#_h(aw,"\n")
 for Ln=1,2 do
 for i=#B.brief,1,-1 do
@@ -43604,7 +43799,7 @@ return aw
 end
 function B.Summary()
 local bm={"Find the Anomaly Hub "..d4[1][1].." · learning summary","#SCORE\n"..ab.Score:Report(),"#TOGETHER\n"..ab.Fuse.Report(),"#BLUEPRINT\n"..aa.Blueprint.Report(),
-"#SIGNALS\n"..aa.Signals.Report().."\n".._h(aa.Signals.Top(40),"\n"),"#AUTOS\n"..aa.View.Report().."\n"..aa.Pay.Report().."\n"..aa.Prior.Report(),"#CARDS\n"..aa.Cards:Book().."\n"..(#aa.Cards.seen>0 and _h(aa.Cards.seen,"\n")or"no offer seen since the hub started"),"#LOADING\n"..aa.Birth.Report(),"#PAIRS\n"..aa.Pairs.Report(),"#EXPERIMENTAL\n"..aa.Exp.Report(),"#SYSTEM\n"..ab.System.Report().."\n"..ab.System.Short(),"#INDEX\n"..aa.Index.Report().."\n"..aa.Index.Notes(),"#YOURENGINE\n"..ab.Core.Report().."\n"..ab.Core.RuleReport(60),
+"#SIGNALS\n"..aa.Signals.Report().."\n".._h(aa.Signals.Top(40),"\n"),"#AUTOS\n"..aa.View.Report().."\n"..aa.Pay.Report().."\n"..aa.When.Report().."\n"..aa.Prior.Report(),"#CARDS\n"..aa.Cards:Book().."\n"..(#aa.Cards.seen>0 and _h(aa.Cards.seen,"\n")or"no offer seen since the hub started"),"#LOADING\n"..aa.Birth.Report(),"#PAIRS\n"..aa.Pairs.Report(),"#EXPERIMENTAL\n"..aa.Exp.Report(),"#SYSTEM\n"..ab.System.Report().."\n"..ab.System.Short(),"#INDEX\n"..aa.Index.Report().."\n"..aa.Index.Notes(),"#YOURENGINE\n"..ab.Core.Report().."\n"..ab.Core.RuleReport(60),
 "#ANOMALIES number|mode|event|result|idle/animation|name|tiers|clues\n".._h(B.Digest(),"\n")}
 return dj(_h(bm,"\n\n"))
 end
