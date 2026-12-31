@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.76","Auto pick chooses cards by what you want. In the Auto tab you open a list and tick your goals: More wagons, More coins, More time, Safer mistakes. The first one you tick counts first, and each goal shows its place. Auto pick takes the offered card that helps your first goal the most, then goes down the list: for More wagons that is Loud Tell first, then Keen Eye, time cards, Lucky Shot and Fast Feet; for More coins the card with the highest percent, so Gold Rush before Coin Bonus, then Bounty and Scavenger. What a card is good for comes from its own words, so a new card is sorted as soon as the game shows its text. Cards can stack: the hub counts the copies you hold, reads the limit like 1/3 off the card, and never takes one that is full. New switch: Pick curse cards in Nightmare, off at the start. On, it takes the one that does the least harm. With More coins it takes the one that pays the most, read from the card, or the most harmful one if the card doesn't say. With More wagons it skips them, and with both the one ticked first decides. A card you switched off is never taken. A Card book lists every card with its text, your copies, and what isn't known yet: the stack limits and what curses pay, until the game shows them. Correction for v5.75: your films do show Keen Eye. The game sends the type by itself in the same instant as the wagon's number, and the hub now reads it there instead of off the screen. In your films the type fit the main clue on the real passenger in 9 of 9 wagons, while 7 of the 10 normal passengers with a clue there had one of another type. The card picks were tested with 28 made-up offers, not in the real game"},
 {"v5.75","Keen Eye steers every engine now. Until this version the hub read the type the card shows, but only used it to pick a name: no color ever changed because of it. Now, when you hold Keen Eye and the game shows Distorted Limb, Illogical Motion or Supernatural, all engines weigh their clues by it. A clue of that type counts more, and if only one passenger has one for a second, a yellow becomes orange. A clue of another type needs three engines to stay orange; one or two show yellow, and a lone yellow is hidden. The pose clue has no type and works as before, and Keen Eye never makes anything red. When the type is Event nothing changes, because the event engine handles those. The panel says which type was read and what to look for, and it says so when the type can't be read. A type is only taken from texts that belong to this wagon, and two types at once count as a list, not as the card's answer. Played on all 29 filmed wagons with each of the three types: with the right type, or even a wrong one, every real one the hub had found stayed orange, and the one normal passenger that was orange went to yellow when its clue didn't fit the type. No film was made while holding Keen Eye, so how the game writes the type is a guess; films now keep that text"},
 {"v5.74","The event engine knows more, reads new events and remembers them. Every known event now has a note: what the normal passengers do, what the real one does and which signs mislead there. The note also says what it rests on: 14 of the 23 are backed by your films, reports or the game's own files, and 9 are still partly a guess and marked so. You can read all of it in the Event book on the engines page. When the game starts an event the hub doesn't know, it reads the name and the sentence off the screen, like Lights Out - Keep your eyes on them, and turns the words into things to check: breath in the cold, a flame of another color, someone who moves while the others stand still, someone who doesn't clap or has no ticket, a changed face and more. The words are only a hint for where to look. What they call for can go orange, everything else stays yellow, and nothing learned ever turns red by itself. After each event wagon it writes down what set the real one apart and trusts that more or less with every right or wrong one; a sign that was wrong in a new event drops to yellow after one time and is gone after two. All of it is kept across runs. When the text says not to shoot anyone, nobody is marked and Auto shot holds, and while a new event's words are still unread Auto shot waits for red. Index joins in with its own event checks. Films now keep each event's text, so new events can be studied later. Tested on every event wagon in your films with that event taken away first, and on made-up events: both Cold Snaps and the Mannequins wagon were found without the hub knowing the event, and no normal passenger went orange when every check ran at once on ordinary wagons. Flashlight can't be tested on films: what the lamp shows isn't in them. The real game's screen may show the text in a way the hub doesn't expect"},
 {"v5.73","Wagon numbers and coin cards follow the game's own rules now. Endless starts at wagon 1 and counts up, but Normal, Hard and Nightmare start at their highest number, count down to 1 and end in the driver's cabin. The hub thought every run began at wagon 1: a new Normal run said WAGON 1 instead of WAGON 10, and when you really reached wagon 1 it took that for a new run and wiped \"+x this run\". Both are fixed, and the panel says how many wagons are left before the cabin. The first number of a mode (10, 15 and 20) comes from fan sites, so the game's own numbers win: two in a row show which way it counts, and the highest one it ever says is remembered. Coin cards count from the next wagon on, never backwards: pick Gold Rush after wagon 20 and the Cards line says from which wagon it adds, with the percent read from the card's own text. \"+x this run\" is still what the game really paid you, so a card's bonus is already inside it and is never added twice. When a run ends the game sends its own total: the panel shows it too if it differs from the hub's count, and the log keeps both. A lasting coin bonus the game keeps in the lobby is no longer shown as a card. Tested with made-up runs only, because no film holds a whole run"},
@@ -1539,6 +1540,7 @@ ha(true)
 return qZ
 end
 function uA:CreateDropdown(fB)
+-- Checks: every option shows a box, ticked ones carry their place in the order
 local o3=fB.Options or{}
 local FP=fB.MultipleOptions==true
 local bP=fB.CurrentOption or{}
@@ -1589,6 +1591,9 @@ local function oZ(jc)
 pB.Text=(#bP==0)and"None"or _h(bP,", ")
 for o,b in _g(gh)do
 local on=xA(o)
+if fB.Checks then
+b.Text=on and _c("☑ %d. %s",table.find(bP,o),_d(o))or"☐ ".._d(o)
+end
 cC(b,{
 BackgroundColor3=on and T.AccentDark or T.Background,
 TextColor3=on and T.Text or T.SubText,
@@ -12708,6 +12713,7 @@ if Z.elimAt and at-Z.elimAt<3 then
 return
 end
 Z.elimAt,aa.elimAt=at,at
+_k(aa.Keen.Over)
 local w0=bT.w
 if aa.offerAt and at-aa.offerAt<45 then
 local hI,n=nil,0
@@ -13161,7 +13167,7 @@ end
 -- Keen Eye tells the type of the wagon's anomaly. The type is a fact about the wagon, so every engine's clues are weighed by it:
 -- a clue of that type counts more, one of another type needs several engines. It never makes red by itself
 aa.Keen=(function()
-local K={got={},shown=nil}
+local K={got={},shown=nil,endAt=0}
 local LOOK={DL="necks, arms, hands and legs that are too long, bent, missing or one too many",IM="moves that make no sense: a head that copies you or turns when you look away, props used the wrong way",SN="things that can't be: floating, see-through, moved seats, wrong reflections, lights and sounds"}
 -- names the hub gave itself, with the type of the game's own closest one
 local OWN={["second helping"]="IM"}
@@ -13179,6 +13185,24 @@ ag=de
 end
 end
 return ag
+end
+-- the game itself says the type, in the same instant as the wagon's number: Cards("KeenEye","SUPERNATURAL")
+function K.Told(...)
+for _,v in U({...})do
+local de=_z(v)==_0 and typeIn(_P(v))
+if de then
+K.sure={de,_f(),_P(v)}
+K.at=nil
+return
+end
+end
+end
+-- the wagon is over: what comes in the next second still speaks of it
+function K.Over()
+local ad=_f()
+if ad-K.endAt>10 then
+K.endAt=ad
+end
 end
 -- a text that came up on the screen or through the game's hint
 function K.Read(t)
@@ -13222,11 +13246,15 @@ if not aa.inRun()then
 return nil
 end
 local held=K.Held()
-if not held and#K.got==0 then
+local s=K.sure
+if s and s[2]>=(aa.numAt and aa.numAt>K.endAt and aa.numAt-2 or K.endAt+1)then
+K.now=s[1]
+end
+if not held and#K.got==0 and not K.now then
 return nil
 end
 local t0=since()
-local a,b,kw=nil,false,nil
+local a,b,kw=nil,false,K.now
 for _,g in U(K.got)do
 if g[2]>=t0 then
 if g[3]then
@@ -13253,10 +13281,10 @@ end
 end
 end
 K.now=n
-if n and aa.watching()and K.told~=aa.watchAt then
-K.told=aa.watchAt
+if n and aa.watching()and K.said~=aa.watchAt then
+K.said=aa.watchAt
 bh:Add("game","Keen Eye: "..bf[n].." · clues of that type count more in this wagon")
-local g=K.got[#K.got]
+local g=s and s[1]==n and{0,0,0,s[3]}or K.got[#K.got]
 if ab.Film and ab.Film.Note then
 _k(ab.Film.Note,"keen "..n..(g and" "..g[4]or""))
 end
@@ -13348,7 +13376,7 @@ local n=K.Type()
 if n then
 return"<b>"..bf[n].."</b>"..(LOOK[n]and(" · looking for that first: "..LOOK[n])or"")
 end
-return aa.watching()and _f()-(aa.watchAt or _f())>5 and"the type isn't readable on the screen yet"or nil
+return aa.watching()and _f()-(aa.watchAt or _f())>5 and K.endAt<aa.watchAt and"the game hasn't said the type yet"or nil
 end
 return K
 end)()
@@ -13557,7 +13585,8 @@ local e8={}
 for id,c in _g(aa.Cards.held)do
 local aZ=aa.Cards.INFO[id]
 if c>0 and not aa.CURSES[id]then
-_a(e8,(aZ and aZ[1]or id)..(c>1 and(" x"..c)or""))
+local mx=aa.Cards.max[id]
+_a(e8,(aZ and aZ[1]or id)..(c>1 and(" x"..c)or"")..(mx and _c(" (%d of %d)",c,mx)or""))
 end
 end
 if#e8>0 then
@@ -13902,6 +13931,7 @@ if n then
 self.wagon=_s(n)
 as.wagonNumber,as.fromGame=self.wagon,true
 aa.Count.Told(self.wagon)
+aa.numAt=_f()
 local lb=aY.current
 if lb and _f()-(lb.started or 0)<6 then
 lb.n=self.wagon
@@ -13969,6 +13999,7 @@ LoudTell={"Loud Tell","Common","The anomaly gives itself away 10% more often"},
 ExtraTime={"Extra Time","Common","+3 seconds in every wagon"},
 LuckyShot={"Lucky Shot","Common","+3% chance to escape the scare after a wrong pick"},
 LuckyCharm={"Lucky Charm","not checked","Its text shows here once the game offers it"},
+TimeDilation={"Time Dilation","new","Its text shows here once the game offers it"},
 GoldRush={"Gold Rush","new","+8% coins from the run"},
 Overtime={"Overtime","Rare","The last 10 seconds tick 50% slower"},
 DealMaker={"Deal Maker","new","Its text shows here once the game offers it"},
@@ -13985,7 +14016,11 @@ held={},
 pend={},
 unknown={},
 allow={},
-NEW={GoldRush=true,Overtime=true,DealMaker=true},
+NEW={DealMaker=true,LuckyCharm=true,TimeDilation=true},
+GOALS={"More wagons","More coins","More time","Safer mistakes"},
+goals={"More wagons"},
+curse=false,
+max={},
 text={},
 takeUnknown=false,
 }
@@ -13997,6 +14032,27 @@ aa.Cards.allow[k]=v
 end
 end
 aa.Cards.takeUnknown=sv.takeUnknown==true
+if _z(sv.goals)==_V then
+local t={}
+for _,g in U(sv.goals)do
+if table.find(aa.Cards.GOALS,g)and not table.find(t,g)then
+t[#t+1]=g
+end
+end
+aa.Cards.goals=t
+end
+aa.Cards.curse=sv.curse==true
+-- whoever had switched single curse cards on keeps taking them
+if sv.curse==nil then
+for k in _g(aa.CURSES)do
+aa.Cards.curse=aa.Cards.curse or aa.Cards.allow[k]==true
+end
+end
+for k,v in _g(_z(sv.max)==_V and sv.max or{})do
+if _z(k)==_0 and _z(v)=="number"and v>=1 and v<=99 then
+aa.Cards.max[k]=v
+end
+end
 for k,v in _g(_z(sv.text)==_V and sv.text or{})do
 if _z(k)==_0 and _z(v)==_V and _z(v[1])==_0 and _z(v[2])==_0 and _z(v[3])==_0 then
 aa.Cards.text[k]=v
@@ -14029,13 +14085,153 @@ id=C.idOf(_d(id))or _d(id)
 if self.allow[id]~=nil then
 return self.allow[id]
 end
-if aa.CURSES[id]then
-return false
+if self:IsCurse(id)then
+return self.curse
 end
-if not self.INFO[id]or self.NEW[id]or(self.text[id]and aa.CARD_PRIO[id]==nil)then
-return self.takeUnknown and not _b(_m(id),"curse",1,true)
+-- a card whose words are known is taken like any other, one nobody has read yet only on request
+if self.text[id]then
+return true
+end
+if not self.INFO[id]or self.NEW[id]then
+return self.takeUnknown
 end
 return true
+end
+function C:IsCurse(id)
+if aa.CURSES[id]then
+return true
+end
+local x=self.INFO[id]
+return x~=nil and _b(_m(x[2]or""),"curse",1,true)~=nil or _b(_m(id),"curse",1,true)~=nil
+end
+-- what a card is good for, from its own words: goal -> how much, 1 to 99
+function C:Worth(id)
+local x=self.INFO[id]
+local t=x and _m(x[3]or"")or""
+if x==nil or _b(t,"its text shows here",1,true)then
+return{}
+end
+local n=_s(_i(t,"(%d+%.?%d*)"))or 0
+local aw={}
+if _b(t,"coin",1,true)then
+aw["More coins"]=_b(t,"%d%%[^%.]*coins")and not _b(t,"chance",1,true)and _l(60+n,99)or(_b(t,"shot",1,true)or _b(t,"every",1,true)or _b(t,"each",1,true))and 45+_l(n,10)or 30+_l(n/10,9)
+end
+if not aw["More coins"]and _b(t,"price",1,true)then
+aw["More coins"]=35
+end
+if _b(t,"gives itself away",1,true)or _b(t,"tell",1,true)or _b(t,"anomal",1,true)and(_b(t,"show",1,true)or _b(t,"reveal",1,true)or _b(t,"type",1,true))then
+aw["More wagons"]=id=="LoudTell"and 95 or 90
+end
+if(_b(t,"second",1,true)or _b(t,"slow",1,true)or _b(t,"timer",1,true)or _b(t," time ",1,true))and not _b(t,"walk",1,true)then
+local s=_b(t,"slow",1,true)and 80 or 70+_l(n,9)
+aw["More time"]=s
+aw["More wagons"]=aw["More wagons"]or s-5
+end
+if _b(t,"escape",1,true)or _b(t,"wrong",1,true)or _b(t,"heart",1,true)or _b(t," life",1,true)or _b(t,"reviv",1,true)or _b(t,"surviv",1,true)then
+aw["Safer mistakes"]=60+_l(n,30)
+aw["More wagons"]=aw["More wagons"]or 55
+end
+if _b(t,"walk",1,true)or _b(t,"faster",1,true)and not next(aw)then
+aw["More wagons"]=aw["More wagons"]or 20
+end
+return aw
+end
+-- the first ticked goal a card helps decides, inside a goal the card that adds more. A copy that can't add anything is worth nothing
+function C:Value(id)
+id=C.idOf(_d(id))or _d(id)
+local h,m=self:Count(id),self.max[id]
+if m and h>=m or id=="KeenEye"and h>=1 then
+return-60,"already at its limit"
+end
+local w=self:Worth(id)
+for i,g in U(self.goals)do
+if w[g]then
+return 1000-100*i+w[g]*.9,g
+end
+end
+return aa.CARD_PRIO[id]or(next(w)and 4 or 1),"none of your goals"
+end
+-- "+15% coins" on a curse card. Nothing when the card doesn't say it
+function C:Pays(id)
+local x=self.INFO[id]
+local t=x and _m(x[3]or"")or""
+return _s(_i(t,"(%d+%.?%d*)%%[^%d%.]*coin"))or _s(_i(t,"coins[^%d]*(%d+%.?%d*)%%"))or(_b(t,"double coins",1,true)or _b(t,"2x coins",1,true))and 100 or nil
+end
+local HARM={Blackout=2,Crowd=3,ShortFuse=4,NoTell=5}
+-- which of the offered curses, 0 for none, and why
+function C:PickCurse(ids,n)
+if not self.curse then
+return 0,"curse cards are switched off"
+end
+local goal=nil
+for _,g in U(self.goals)do
+if g=="More wagons"or g=="More coins"then
+goal=g
+break
+end
+end
+if goal=="More wagons"then
+return 0,"More wagons comes first, so no curse"
+end
+local best,bv,why,all=0,nil,nil,true
+for i=1,n do
+all=all and(ids[i]==nil or self:Pays(C.idOf(_d(ids[i]))or _d(ids[i]))~=nil)
+end
+for i=1,n do
+local id=ids[i]~=nil and(C.idOf(_d(ids[i]))or _d(ids[i]))
+if id and self.allow[id]~=false then
+local h=HARM[id]or 6
+local v=-h
+if goal=="More coins"then
+v=all and self:Pays(id)*10-h or h
+end
+if not bv or v>bv then
+best,bv=i,v
+end
+end
+end
+why=goal=="More coins"and(all and"it pays the most coins"or"what they pay isn't known yet, so the most harmful one")or"it does the least harm"
+return best,best>0 and why or"every offered curse is switched off"
+end
+-- the card to take now, 0 to skip, and why
+function C:Choose(ids,n,cursed)
+if _z(ids)~=_V then
+return 1,"the offer couldn't be read"
+end
+local all=true
+for i=1,n do
+all=all and(ids[i]==nil or self:IsCurse(C.idOf(_d(ids[i]))or _d(ids[i])))
+end
+if cursed or all then
+return self:PickCurse(ids,n)
+end
+local best,bv,why=0,nil,"nothing offered is switched on"
+for i=1,n do
+if ids[i]~=nil and self:Allowed(ids[i])and not self:IsCurse(C.idOf(_d(ids[i]))or _d(ids[i]))then
+self:Score(ids[i])
+local v,g=self:Value(ids[i])
+if v>-50 and(not bv or v>bv)then
+best,bv,why=i,v,g
+elseif v<=-50 and best==0 then
+why="what is left is at its limit"
+end
+end
+end
+return best,why
+end
+-- the card book for the menu
+function C:Book()
+local aw={}
+for id,x in _g(self.INFO)do
+local h,m=self:Count(id),self.max[id]
+local cu=self:IsCurse(id)
+aw[#aw+1]=(cu and"2"or"1").._c("%s (%s): %s%s%s",x[1],x[2],x[3],cu and(self:Pays(id)and""or" · what it pays isn't known yet")or (m and _c(" · stacks up to %d",m)or id=="KeenEye"and" · one is enough"or" · stack limit not known yet"),h>0 and _c(" · you hold %d",h)or"")
+end
+_t(aw)
+for i,s in U(aw)do
+aw[i]=_r(s,2)
+end
+return _h(aw,"\n")
 end
 function C:Add(id,n,aJ)
 if not id then
@@ -14079,9 +14275,14 @@ if not up or up==pg or up:IsA("ScreenGui")then
 break
 end
 local ax,ra,hits=nil,nil,0
+local lim=nil
 for _,o in U(up:GetDescendants())do
 if o:IsA("TextLabel")and o.Text~=""then
 local w=_o(o.Text,"<[^>]+>","")
+local _,mx=_i(w,"^%D-(%d+)%s*/%s*(%d+)%D*$")
+if mx and _s(mx)>=1 and _s(mx)<=20 then
+lim=_s(mx)
+end
 if RARE[_m(w)]then
 ra=w
 elseif o~=d and want[f3(w)]and want[f3(w)]~=id then
@@ -14093,6 +14294,9 @@ end
 end
 if hits>0 then
 break
+end
+if ax and lim then
+self.max[id]=lim
 end
 if ax then
 local jF=self.INFO[id]
@@ -14234,21 +14438,14 @@ end
 end
 function aa:OnCards(ak,n,a3,a4,a5,o6,fP)
 local C=aa.Cards
+if ak=="KeenEye"then
+aa.Keen.Told(n,a3,a4)
+return
+end
 if ak=="Offer"then
 local HU=_z(fP)==_V and fP.curse
-local ag,bs=1,nil
 n=_s(n)or 3
-if _z(o6)==_V then
-for i=1,n do
-local sc=o6[i]~=nil and C:Score(o6[i])or-99
-if o6[i]~=nil and not C:Allowed(o6[i])then
-sc=-50
-end
-if not bs or sc>bs then
-ag,bs=i,sc
-end
-end
-end
+local ag=C:Choose(o6,n,HU)
 self.offer={ids=o6,forced=HU,best=ag,t=_f()}
 self.offerAt=_f()
 for _,at in U({.8,1.5})do
@@ -14258,10 +14455,17 @@ end)
 end
 if aa.on("Cards")then
 _H(1.6,function()
-local dm=(not bs or bs<=-50)and 0 or ag
+local dm,y=C:Choose(o6,n,HU)
+if self.offer then
+self.offer.best,self.offer.why=dm,y
+end
 aa.fire("Cards","Pick",dm)
+if dm>0 and _z(o6)==_V then
+local id=C.idOf(_d(o6[dm]))or _d(o6[dm])
+bh:Add("game",_c("Auto pick took %s: %s",C.INFO[id]and C.INFO[id][1]or id,y or"best offered"))
+end
 if dm==0 then
-bh:Add("game","Skipped the card offer (nothing offered is switched on)")
+bh:Add("game","Skipped the card offer ("..(y or"nothing offered is switched on")..")")
 _H(3,function()
 if aa.attr("CardPickOpen")==true and self.offer and self.offer.t and _f()-self.offer.t<30 then
 bh:Add("game","The game didn't take the skip: its own timer will pick a card")
@@ -14468,6 +14672,9 @@ on("PartyUI",function(t)
 _k(aa.Queue.OnPartyUI,aa.Queue,t)
 end)
 _a(am,af:GetAttributeChangedSignal("Phase"):Connect(function()
+if aa.attr("Phase")~="Watching"then
+aa.Keen.Over()
+end
 if aa.attr("Phase")=="Watching"then
 aa.watchAt=_f()
 table.clear(aa.Cards.pend)
@@ -17162,7 +17369,7 @@ end})
 end
 A6("Auto scan suspects (scanner)","Scan")
 A6("Auto walk to the next wagon","NextWagon")
-A6("Auto pick cards (only the ones switched on below; skips the rest)","Cards")
+A6("Auto pick cards (by your goals below)","Cards")
 A6("Auto ready at stations","Ready")
 A6("Auto skip cutscenes","Skip")
 A6("Back away from the Runner","Runner")
@@ -17172,13 +17379,34 @@ A6("Grab hidden seat coins","Scavenge")
 co:CreateDropdown({Name="After the run",Options={"Off","Ride again","Back to lobby"},CurrentOption=aa.Auto.AfterRun,Callback=function(v)
 aa.Auto.AfterRun=v
 end})
+co:CreateSection("Cards: what auto pick goes for")
+co:CreateLabel("Open the list and tick what you want most, first tick first. Auto pick takes the offered card that helps your first goal the most, then the second, and so on. To change the order, untick and tick again.")
+co:CreateDropdown({Name="Your goals, most important first",Options=aa.Cards.GOALS,MultipleOptions=true,Checks=true,CurrentOption=_L(aa.Cards.goals),Callback=function(v)
+aa.Cards.goals=_z(v)==_V and v or{v}
+if aa.SaveSettings then
+_k(aa.SaveSettings)
+end
+end})
+co:CreateToggle({Name="Pick curse cards in Nightmare",CurrentValue=aa.Cards.curse,Callback=function(v)
+aa.Cards.curse=v
+if aa.SaveSettings then
+_k(aa.SaveSettings)
+end
+end})
+co:CreateLabel("Curse cards come every 10 wagons in Endless Nightmare. Switched on, it takes the one that does the least harm. With More coins ticked it takes the one that pays the most, read from the card. With More wagons ticked it skips them. With both, the one ticked first decides.")
+do
+local pb=co:CreateParagraph({Title="Card book",Content=aa.Cards:Book()})
+co:CreateButton({Name="Refresh the card book",Callback=function()
+pb:Set({Title="Card book",Content=aa.Cards:Book()})
+end})
+end
 co:CreateSection("Cards: take or skip each one")
-co:CreateLabel("Auto pick only takes cards switched on here, best first. If none of the three offered is on, it skips the offer (if the game doesn't allow that, the game's own timer picks).")
-local x8={"KeenEye","LoudTell","ExtraTime","LuckyShot","LuckyCharm","Bounty","CoinBonus","GoldRush","Overtime","DealMaker","Scavenger","FastFeet","Blackout","Crowd","NoTell","ShortFuse"}
+co:CreateLabel("A card switched off here is never taken, whatever your goals say. If nothing offered fits, auto pick skips the offer (if the game doesn't allow that, the game's own timer picks). Curse cards also need the switch above.")
+local x8={"LoudTell","KeenEye","Overtime","ExtraTime","TimeDilation","LuckyShot","LuckyCharm","GoldRush","CoinBonus","Bounty","Scavenger","DealMaker","FastFeet","Blackout","Crowd","ShortFuse","NoTell"}
 local function qN(id)
 local aZ=aa.Cards.INFO[id]
 local aE=aZ and _c("Take %s (%s): %s",aZ[1],aZ[2],aZ[3])or("Take new card '"..id.."' (from an update, unknown effect)")
-co:CreateToggle({Name=aE,CurrentValue=aa.Cards:Allowed(id),Callback=function(v)
+co:CreateToggle({Name=aE,CurrentValue=aa.Cards:IsCurse(id)and aa.Cards.allow[id]~=false or not aa.Cards:IsCurse(id)and aa.Cards:Allowed(id),Callback=function(v)
 aa.Cards.allow[id]=v
 end})
 end
@@ -18446,7 +18674,7 @@ local function E6()
 return{
 auto=aa.Auto,
 hunt={GuessAt=bT.GuessAt,Alerts=bT.Alerts},
-cards={allow=aa.Cards.allow,takeUnknown=aa.Cards.takeUnknown,text=aa.Cards.text,top=aa.Count.top},
+cards={allow=aa.Cards.allow,takeUnknown=aa.Cards.takeUnknown,text=aa.Cards.text,top=aa.Count.top,goals=aa.Cards.goals,curse=aa.Cards.curse,max=aa.Cards.max},
 tips=jE.On,autoLook=jE.AutoLook,tipsNotify=jE.Notify,
 codes=aa.Codes and aa.Codes.done or nil,
 lobby={Claim=cJ.Claim,Spin=cJ.Spin,Chest=cJ.Chest,Gifts=cJ.Gifts,Group=cJ.Group,Keep=cJ.Keep},
@@ -18577,7 +18805,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
