@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.75","Keen Eye steers every engine now. Until this version the hub read the type the card shows, but only used it to pick a name: no color ever changed because of it. Now, when you hold Keen Eye and the game shows Distorted Limb, Illogical Motion or Supernatural, all engines weigh their clues by it. A clue of that type counts more, and if only one passenger has one for a second, a yellow becomes orange. A clue of another type needs three engines to stay orange; one or two show yellow, and a lone yellow is hidden. The pose clue has no type and works as before, and Keen Eye never makes anything red. When the type is Event nothing changes, because the event engine handles those. The panel says which type was read and what to look for, and it says so when the type can't be read. A type is only taken from texts that belong to this wagon, and two types at once count as a list, not as the card's answer. Played on all 29 filmed wagons with each of the three types: with the right type, or even a wrong one, every real one the hub had found stayed orange, and the one normal passenger that was orange went to yellow when its clue didn't fit the type. No film was made while holding Keen Eye, so how the game writes the type is a guess; films now keep that text"},
 {"v5.74","The event engine knows more, reads new events and remembers them. Every known event now has a note: what the normal passengers do, what the real one does and which signs mislead there. The note also says what it rests on: 14 of the 23 are backed by your films, reports or the game's own files, and 9 are still partly a guess and marked so. You can read all of it in the Event book on the engines page. When the game starts an event the hub doesn't know, it reads the name and the sentence off the screen, like Lights Out - Keep your eyes on them, and turns the words into things to check: breath in the cold, a flame of another color, someone who moves while the others stand still, someone who doesn't clap or has no ticket, a changed face and more. The words are only a hint for where to look. What they call for can go orange, everything else stays yellow, and nothing learned ever turns red by itself. After each event wagon it writes down what set the real one apart and trusts that more or less with every right or wrong one; a sign that was wrong in a new event drops to yellow after one time and is gone after two. All of it is kept across runs. When the text says not to shoot anyone, nobody is marked and Auto shot holds, and while a new event's words are still unread Auto shot waits for red. Index joins in with its own event checks. Films now keep each event's text, so new events can be studied later. Tested on every event wagon in your films with that event taken away first, and on made-up events: both Cold Snaps and the Mannequins wagon were found without the hub knowing the event, and no normal passenger went orange when every check ran at once on ordinary wagons. Flashlight can't be tested on films: what the lamp shows isn't in them. The real game's screen may show the text in a way the hub doesn't expect"},
 {"v5.73","Wagon numbers and coin cards follow the game's own rules now. Endless starts at wagon 1 and counts up, but Normal, Hard and Nightmare start at their highest number, count down to 1 and end in the driver's cabin. The hub thought every run began at wagon 1: a new Normal run said WAGON 1 instead of WAGON 10, and when you really reached wagon 1 it took that for a new run and wiped \"+x this run\". Both are fixed, and the panel says how many wagons are left before the cabin. The first number of a mode (10, 15 and 20) comes from fan sites, so the game's own numbers win: two in a row show which way it counts, and the highest one it ever says is remembered. Coin cards count from the next wagon on, never backwards: pick Gold Rush after wagon 20 and the Cards line says from which wagon it adds, with the percent read from the card's own text. \"+x this run\" is still what the game really paid you, so a card's bonus is already inside it and is never added twice. When a run ends the game sends its own total: the panel shows it too if it differs from the hub's count, and the log keeps both. A lasting coin bonus the game keeps in the lobby is no longer shown as a card. Tested with made-up runs only, because no film holds a whole run"},
 {"v5.72","Index and Blueprint see more, and weak clues weigh less. Index missed many real ones because it had no measure for them. Both engines now also read four things that were proven elsewhere in the hub: a pose changed while the wagon loads, a cookie that is bitten but stays whole, a pen that scribbles without writing, and a see-through copy rising out of a body. Counted on the 154 real ones in your films, Index sees 105 instead of 90 and Blueprint 92 instead of 73. These borrowed readings never count as one more engine for red. The added-up Copycat score has its own record now, so the older Copycat check, which was wrong as often as right, no longer drags it down. When one engine gives two passengers the same mark within half a second, it saw something of the whole wagon, such as items loading late or a jolt, so that engine only shows yellow for them; in 204 filmed wagons this never hit the real one. And a clue that was nearly always wrong in your games can no longer lift another weak clue to orange: in the films that takes away two oranges, both on normal passengers. All 29 films: no normal passenger got a new color, and two real ones turn orange a little sooner."},
@@ -2718,6 +2719,9 @@ end
 end
 end
 for _,t in U(cG)do
+if self.Keen then
+self.Keen(t)
+end
 local n=_i(t,"^%s*WAGON%s*#?%s*(%d+)%s*$")
 if n and not self.fromGame then
 self.wagonNumber=_s(n)
@@ -13154,6 +13158,200 @@ end
 end
 end
 end
+-- Keen Eye tells the type of the wagon's anomaly. The type is a fact about the wagon, so every engine's clues are weighed by it:
+-- a clue of that type counts more, one of another type needs several engines. It never makes red by itself
+aa.Keen=(function()
+local K={got={},shown=nil}
+local LOOK={DL="necks, arms, hands and legs that are too long, bent, missing or one too many",IM="moves that make no sense: a head that copies you or turns when you look away, props used the wrong way",SN="things that can't be: floating, see-through, moved seats, wrong reflections, lights and sounds"}
+-- names the hub gave itself, with the type of the game's own closest one
+local OWN={["second helping"]="IM"}
+function K.Held()
+return aa.Cards:Count("KeenEye")>0
+end
+local function typeIn(t)
+local ag=nil
+for de,ah in _g(bf)do
+if de~="?"and _b(t,_P(ah),1,true)and(de~="EV"or t=="EVENT"or _b(t,"KEEN",1,true)or _b(t,"TYPE",1,true))then
+if ag then
+return nil
+end
+ag=de
+end
+end
+return ag
+end
+-- a text that came up on the screen or through the game's hint
+function K.Read(t)
+if _z(t)~=_0 or#t>80 then
+return
+end
+t=_P(_o(t,"<[^>]->",""))
+local kw=_b(t,"KEEN",1,true)~=nil
+if not kw and not K.Held()then
+return
+end
+local de=typeIn(t)
+if de then
+K.got[#K.got+1]={de,_f(),kw,_r(t,1,40)}
+if#K.got>12 then
+_u(K.got,1)
+end
+end
+end
+as.Keen=K.Read
+-- from when on a text speaks of this wagon and not of the last one's anomaly
+local function since()
+local r=ab.Ledger and ab.Ledger.cur
+local t=(aa.watchAt or _f())-4
+if r and r.t0 and r.t0<t and aa.watching()then
+t=r.t0
+end
+local e=aa.elimAt
+if e and t<e+3 then
+t=_l(e+3,(aa.watchAt or _f())-1)
+end
+return t
+end
+function K.Type()
+local ad=_f()
+if K.at and ad-K.at<.25 then
+return K.now
+end
+K.at,K.now=ad,nil
+if not aa.inRun()then
+return nil
+end
+local held=K.Held()
+if not held and#K.got==0 then
+return nil
+end
+local t0=since()
+local a,b,kw=nil,false,nil
+for _,g in U(K.got)do
+if g[2]>=t0 then
+if g[3]then
+kw=g[1]
+end
+b=b or a~=nil and a~=g[1]
+a=g[1]
+end
+end
+-- two types at once is a list (the index), not Keen Eye's answer
+local n=kw or(not b and a or nil)
+if not n and held and not b and aa.watching()then
+-- a label that simply stayed on the screen
+for t in _g(as.visible)do
+if#t<=80 then
+local de=typeIn(t)
+if de then
+if n and n~=de then
+return nil
+end
+n=de
+end
+end
+end
+end
+K.now=n
+if n and aa.watching()and K.told~=aa.watchAt then
+K.told=aa.watchAt
+bh:Add("game","Keen Eye: "..bf[n].." · clues of that type count more in this wagon")
+local g=K.got[#K.got]
+if ab.Film and ab.Film.Note then
+_k(ab.Film.Note,"keen "..n..(g and" "..g[4]or""))
+end
+end
+return n
+end
+function K.Cat(aJ)
+local ah=aJ and _i(aJ,"%(([^()]+)%)%s*$")
+local c=ah and bD[ah]
+local de=c and c.cat~="?"and c.cat or ah and OWN[_m(ah)]or nil
+-- the signs of an event say nothing about the type
+return de~="EV"and de or nil
+end
+-- 1 a clue of the type, -1 only clues of another type, 0 nothing to say
+function K.Fit(ao,n)
+local m,o,z=0,0,0
+for _,w in U({{ao.t>0 and ao.t or(ao.own or 0),ao.ownWhy},{ao.x,ao.xwhy},{ao.b,ao.bwhy},{ao.s>.3 and ao.s or 0,ao.swhy},{ao.i or 0,ao.iwhy}})do
+if(w[1]or 0)>0 and w[2]then
+local de=K.Cat(w[2])
+if de==n then
+m=m+1
+elseif de then
+o=o+1
+else
+z=z+1
+end
+end
+end
+return m>0 and 1 or o>0 and z==0 and-1 or 0,m
+end
+-- before the engines' marks are compared inside the wagon
+function K.Lean(aQ)
+local n=K.Type()
+if not n or n=="EV"then
+return
+end
+for _,ao in U(aQ)do
+ao.keen=nil
+if not ao.sure and not ao.clean then
+local f=K.Fit(ao,n)
+ao.keen=f
+if f>0 then
+ao.L=ao.L+.9
+elseif f<0 then
+ao.L=_e(ao.L-1.2,_l(ao.L,.06))
+end
+end
+end
+end
+-- the final color: 3 red, 2 orange, 1 yellow
+function K.Weigh(ao,t,strong)
+if not ao.keen or ao.sure or ao.clean then
+return t
+end
+if ao.keen<0 then
+if t>=2 then
+return strong>=3 and 2 or 1
+end
+return 0
+end
+if ao.keen>0 and t==1 and not ao.soft and not ao.vague and K.alone==ao.e.key then
+return 2
+end
+return t
+end
+-- the one passenger of the wagon whose clue fits the type, for a second or more
+function K.Count(aQ,ad)
+local one,n=nil,0
+for _,ao in U(aQ)do
+if(ao.keen or 0)>0 and not ao.clean then
+n=n+1
+one=ao
+end
+end
+if n~=1 then
+K.who,K.alone=nil,nil
+return
+end
+if K.who~=one.e.key then
+K.who,K.whoAt=one.e.key,ad
+end
+K.alone=ad-K.whoAt>=1 and one.e.key or nil
+end
+function K.Line()
+if not K.Held()and not K.Type()then
+return nil
+end
+local n=K.Type()
+if n then
+return"<b>"..bf[n].."</b>"..(LOOK[n]and(" · looking for that first: "..LOOK[n])or"")
+end
+return aa.watching()and _f()-(aa.watchAt or _f())>5 and"the type isn't readable on the screen yet"or nil
+end
+return K
+end)()
 aa.Purse={got=0}
 function aa.Purse.Read()
 local P,v=aa.Purse,_s(aa.attr("Coins"))
@@ -13241,7 +13439,7 @@ end
 if db and db.tier>=2 and db.case and db.case.clue then
 return db.case.clue
 end
-if aa.event=="Off"and aa.watching()and(not db or db.tier==0)and ab.Ledger.cur and aa.Neck.swung~=ab.Ledger.cur and ad-(aa.watchAt or ad)>4 then
+if aa.event=="Off"and aa.watching()and(aa.Keen.Type()or"IM")=="IM"and(not db or db.tier==0)and ab.Ledger.cur and aa.Neck.swung~=ab.Ledger.cur and ad-(aa.watchAt or ad)>4 then
 return"Up close, look left and right once: a Copycat follows your head."
 end
 local cM=ab:NextSteps()
@@ -13338,6 +13536,10 @@ if ev then
 _a(aG,c9.line("Event:","<b>"..ev.name.."</b>"..(ev.hint and(" · "..ev.hint)or"")..(aa.EvWatch.Active()and" · event engine on"or"")))
 elseif aa.EvBook.New(aa.event)then
 _a(aG,c9.line("Event:",aa.EvBook.Line(aa.event)))
+end
+local ke=aa.Keen.Line()
+if ke then
+_a(aG,c9.line("Keen Eye:",ke))
 end
 local fO={}
 local h6=aa.curses
@@ -14178,6 +14380,9 @@ self:SetEvent(e)
 end)
 on("Hint",function(t,...)
 self.hintSeen=true
+for _,v in U({t,...})do
+_k(aa.Keen.Read,v)
+end
 _k(aa.EvBook.Hear,t,...)
 _k(aa.Know.Scan,aa.Know,{_d(t)})
 self:OnHint(_d(t))
@@ -18372,7 +18577,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -40836,6 +41041,8 @@ if ao.L>.3 and not ao.clean and _I(ao.e.key)==_X then
 aa.focus[ao.e.key]=_f()
 end
 end
+_k(aa.Keen.Lean,aQ)
+_k(aa.Keen.Count,aQ,_f())
 _k(ab.Judge.Side,aQ)
 local cT,ad={},_f()
 for _,ao in U(aQ)do
@@ -41002,6 +41209,9 @@ if w[2]>=2 and w[3]and ab.Score:Good(w[1],w[3])then
 t=3
 end
 end
+end
+if ao.keen and ao.keen~=0 and not X.saved.who then
+t=aa.Keen.Weigh(ao,t,mF+vA)
 end
 local posed=t>=1 and jN==0 and not ao.sure and not ao.clean and F.Posed(ao,ad,aQ)or 0
 t=_e(t,posed)
