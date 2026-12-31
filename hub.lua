@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.78","The autos work again, also together. Explore stopped at the first red or strong orange and left you standing at the door, so Auto shot had nobody in a clear line and seemed dead. Now only a real red stops Explore, and it walks you up to that passenger until the line is clear. In 24 made-up wagons in a row Auto shot fired in 23, it was 5 before. How far you are doesn't matter, so wagon 20 and later work the same. Explore, auto turn, the Copycat trick and the wiggle also never ran when the game steers the camera itself; they now share one way of turning that works with both kinds of camera, and the Copycat trick works while Explore walks. Auto shot no longer gives up after three shots without an answer: it tries again every 4 seconds. The Auto tab shows what each switch is doing or waiting for, second by second, and the short report has it too. Red comes a bit sooner: two engines of a different kind are enough when both clues were right 20 times and never wrong. Fewer wrong oranges: people who look at their watch turn their neck fast by themselves, that made 4 of the 7 wrong ones in your last films, and a cup of cocoa is only compared with cocoa. Curse cards start with what you told me: No Tell 10, Crowd 8 and Blackout 8 percent, marked from you, until the card's own words say it. Short Fuse is still unknown. Every card the game offers is saved with its full text, so your next copy shows it. All switches that move you are still off at the start."},
 {"v5.77","Clues that are wrong more often than a blind guess no longer count. In a wagon of five, pointing at someone blindly is right one time in five. Your newest report has clues that do far worse: my tuned engine's Hand inside the body was right 2 times in 59, Experimental's Missing or extra object 2 in 23 and its Neck bends further 11 in 75, and the tuned engine's Missing or extra object 0 in 9. Such a clue now stays out of the vote: it colors nobody, helps no other clue and can't sway a last-second pick. The engines still see it and keep counting, so it comes back by itself once it is right more often. The rule uses your own saved record, so it is ready from the first wagon. Experimental's own rules are untouched: this happens where the engines are combined. All 29 films keep their colors, with your records too. One more idea fell away: hands that stay still while the others move. In the films the real ones moved their arms as much as normal passengers in the same pose"},
 {"v5.76","Auto pick chooses cards by what you want. In the Auto tab you open a list and tick your goals: More wagons, More coins, More time, Safer mistakes. The first one you tick counts first, and each goal shows its place. Auto pick takes the offered card that helps your first goal the most, then goes down the list: for More wagons that is Loud Tell first, then Keen Eye, time cards, Lucky Shot and Fast Feet; for More coins the card with the highest percent, so Gold Rush before Coin Bonus, then Bounty and Scavenger. What a card is good for comes from its own words, so a new card is sorted as soon as the game shows its text. Cards can stack: the hub counts the copies you hold, reads the limit like 1/3 off the card, and never takes one that is full. New switch: Pick curse cards in Nightmare, off at the start. On, it takes the one that does the least harm. With More coins it takes the one that pays the most, read from the card, or the most harmful one if the card doesn't say. With More wagons it skips them, and with both the one ticked first decides. A card you switched off is never taken. A Card book lists every card with its text, your copies, and what isn't known yet: the stack limits and what curses pay, until the game shows them. Correction for v5.75: your films do show Keen Eye. The game sends the type by itself in the same instant as the wagon's number, and the hub now reads it there instead of off the screen. In your films the type fit the main clue on the real passenger in 9 of 9 wagons, while 7 of the 10 normal passengers with a clue there had one of another type. The card picks were tested with 28 made-up offers, not in the real game"},
 {"v5.75","Keen Eye steers every engine now. Until this version the hub read the type the card shows, but only used it to pick a name: no color ever changed because of it. Now, when you hold Keen Eye and the game shows Distorted Limb, Illogical Motion or Supernatural, all engines weigh their clues by it. A clue of that type counts more, and if only one passenger has one for a second, a yellow becomes orange. A clue of another type needs three engines to stay orange; one or two show yellow, and a lone yellow is hidden. The pose clue has no type and works as before, and Keen Eye never makes anything red. When the type is Event nothing changes, because the event engine handles those. The panel says which type was read and what to look for, and it says so when the type can't be read. A type is only taken from texts that belong to this wagon, and two types at once count as a list, not as the card's answer. Played on all 29 filmed wagons with each of the three types: with the right type, or even a wrong one, every real one the hub had found stayed orange, and the one normal passenger that was orange went to yellow when its clue didn't fit the type. No film was made while holding Keen Eye, so how the game writes the type is a guess; films now keep that text"},
@@ -12705,6 +12706,20 @@ return s.who
 end
 end
 end
+-- what Auto shot fired at just before
+function Z.Auto(at)
+local l=aa.Shooter and aa.Shooter.last
+return l and l.t<=at+.35 and at-l.t<5 and l.m or nil
+end
+-- nobody else alive could have shot
+function Z.Alone()
+for _,p in U(cm:GetPlayers())do
+if p~=af and not p:GetAttribute("Down")then
+return false
+end
+end
+return true
+end
 function Z.Elim()
 local at=_f()
 if Z.stationAt and at-Z.stationAt<60 and not(Z.dead[1]and Z.dead[1].t>Z.stationAt)then
@@ -12744,7 +12759,7 @@ if x and not me and kJ and not(aa.teamKill and aa.teamKill.m==x)then
 aa.teamKill={m=x,t=_f()}
 bh:Add("learn","A teammate caught "..bh:Name(x)..": learning from it as the anomaly")
 end
-aa.Score.Elim(x,me and"you"or(by or"a teammate"),kJ)
+aa.Score.Elim(x,(me or by==nil and x and(Z.Auto(at)==x or Z.Alone()))and"you"or(by or"a teammate"),kJ)
 local hw=w0 or bT.w
 local hs=hw and hw.shot
 if hs and x and hs.key~=x then
@@ -12811,6 +12826,13 @@ end
 aa.lostAt=at
 if eQ=="you"then
 local y=kP()
+if not y then
+y=Z.Auto(at)
+local r=y and ab.Ledger.of[y]
+if r and r.x==y then
+y=nil
+end
+end
 if y then
 ab.Dismissed[y]=true
 bh:Add("learn",bh:Name(y).." was normal (the game said wrong passenger)")
@@ -14152,8 +14174,20 @@ end
 end
 return aa.CARD_PRIO[id]or(next(w)and 4 or 1),"none of your goals"
 end
--- "+15% coins" on a curse card. Nothing when the card doesn't say it
+-- what the player told: used until the card itself says it
+C.TOLD={NoTell=10,Crowd=8,Blackout=8}
+-- "+15% coins" on a curse card. Nothing when neither the card nor the player says it
 function C:Pays(id)
+local n=self:Printed(id)
+if n then
+return n,"on the card"
+end
+if C.TOLD[id]then
+return C.TOLD[id],"from you"
+end
+return nil
+end
+function C:Printed(id)
 local x=self.INFO[id]
 local t=x and _m(x[3]or"")or""
 return _s(_i(t,"(%d+%.?%d*)%%[^%d%.]*coin"))or _s(_i(t,"coins[^%d]*(%d+%.?%d*)%%"))or(_b(t,"double coins",1,true)or _b(t,"2x coins",1,true))and 100 or nil
@@ -14174,9 +14208,10 @@ end
 if goal=="More wagons"then
 return 0,"More wagons comes first, so no curse"
 end
-local best,bv,why,all=0,nil,nil,true
+local best,bv,why,any=0,nil,nil,false
 for i=1,n do
-all=all and(ids[i]==nil or self:Pays(C.idOf(_d(ids[i]))or _d(ids[i]))~=nil)
+local id=ids[i]~=nil and(C.idOf(_d(ids[i]))or _d(ids[i]))
+any=any or id and self.allow[id]~=false and self:Pays(id)~=nil
 end
 for i=1,n do
 local id=ids[i]~=nil and(C.idOf(_d(ids[i]))or _d(ids[i]))
@@ -14184,14 +14219,20 @@ if id and self.allow[id]~=false then
 local h=HARM[id]or 6
 local v=-h
 if goal=="More coins"then
-v=all and self:Pays(id)*10-h or h
+-- known pay first, the less harmful one when two pay the same; a curse nobody knows comes after them
+local pay=self:Pays(id)
+v=any and(pay and pay*10-h or-100-h)or not any and h or v
 end
 if not bv or v>bv then
 best,bv=i,v
 end
 end
 end
-why=goal=="More coins"and(all and"it pays the most coins"or"what they pay isn't known yet, so the most harmful one")or"it does the least harm"
+local pay,by=nil,nil
+if best>0 then
+pay,by=self:Pays(C.idOf(_d(ids[best]))or _d(ids[best]))
+end
+why=goal=="More coins"and(pay and _c("it pays the most coins that are known, +%g%% (%s)",pay,by)or"what they pay isn't known yet, so the most harmful one")or"it does the least harm"
 return best,best>0 and why or"every offered curse is switched off"
 end
 -- the card to take now, 0 to skip, and why
@@ -14226,7 +14267,9 @@ local aw={}
 for id,x in _g(self.INFO)do
 local h,m=self:Count(id),self.max[id]
 local cu=self:IsCurse(id)
-aw[#aw+1]=(cu and"2"or"1").._c("%s (%s): %s%s%s",x[1],x[2],x[3],cu and(self:Pays(id)and""or" · what it pays isn't known yet")or (m and _c(" · stacks up to %d",m)or id=="KeenEye"and" · one is enough"or" · stack limit not known yet"),h>0 and _c(" · you hold %d",h)or"")
+local p,by=self:Pays(id)
+local pay=p==nil and" · what it pays isn't known yet"or by=="from you"and _c(" · pays +%g%% coins (from you)",p)or""
+aw[#aw+1]=(cu and"2"or"1").._c("%s (%s): %s%s%s",x[1],x[2],x[3],cu and pay or (m and _c(" · stacks up to %d",m)or id=="KeenEye"and" · one is enough"or" · stack limit not known yet"),h>0 and _c(" · you hold %d",h)or"")
 end
 _t(aw)
 for i,s in U(aw)do
@@ -14251,6 +14294,46 @@ bh:Add("game",_c("Card %s: %s x%d (%s)",aJ or"held",aZ and aZ[1]or id,self.held[
 end
 if aa.CURSES[id]then
 aa.curses[id]=self.held[id]>0 or nil
+end
+end
+-- offers as they were: what each card said, for the summary and the film copy
+C.seen={}
+function C:Keep(ids,up)
+if _z(ids)~=_V then
+return
+end
+local a={}
+for i=1,5 do
+if ids[i]~=nil then
+local id=C.idOf(_d(ids[i]))or _d(ids[i])
+local x=self.text[id]
+a[#a+1]=x and _c("%s [%s] %s%s",id,x[2],x[3],self.max[id]and _c(" (up to %d)",self.max[id])or"")or id.." [words not found]"
+end
+end
+local s=_c("wagon %s: %s",_d(as.wagonNumber or"?"),_h(a," / "))
+if _b(s,"words not found",1,true)then
+local t,n={},0
+for v in _g(as.visible)do
+local ok=n<14 and#v>=8 and#v<=120 and not(up and up[v])and _b(v,"%a%s+%a")
+for _,p in U(ok and cm:GetPlayers()or{})do
+ok=ok and not _b(v,_P(p.Name),1,true)and not _b(v,_P(p.DisplayName),1,true)
+end
+if ok then
+n=n+1
+t[n]=v
+end
+end
+s=s.." · on the screen: "..(n>0 and _h(t," / ")or"nothing new")
+end
+if self.seen[#self.seen]~=s then
+self.seen[#self.seen+1]=s
+if#self.seen>12 then
+_u(self.seen,1)
+end
+bh:Add("game","Cards offered at "..s)
+end
+if aa.SaveSettings then
+_k(aa.SaveSettings)
 end
 end
 -- the card's own words, read off the screen while the game offers it
@@ -14449,9 +14532,13 @@ n=_s(n)or 3
 local ag=C:Choose(o6,n,HU)
 self.offer={ids=o6,forced=HU,best=ag,t=_f()}
 self.offerAt=_f()
+local up=_L(as.visible)
 for _,at in U({.8,1.5})do
 _H(at,function()
 _k(C.ReadScreen,C,o6)
+if at>1 then
+_k(C.Keep,C,o6,up)
+end
 end)
 end
 if aa.on("Cards")then
@@ -17351,6 +17438,14 @@ return aa.Probe
 end,function()
 _k(function()aa.Turn.Stop()end)
 end)
+local now=co:CreateParagraph({Title="What they are doing right now",Content="All of them are switched off."})
+aa.ShowAutos=function()
+local s=aa.View.Say()
+if s~=aa.autosWas then
+aa.autosWas=s
+now:Set({Title="What they are doing right now",Content=s})
+end
+end
 co:CreateSection("Hunt (works everywhere)")
 co:CreateLabel("The Hunt gets more careful as a wagon goes on: it watches, focuses on yellow / orange passengers (their evidence stays longer, so a Tell that blinks still adds up), tells you to inspect them, alerts you when a second Tell shows, and at the deadline takes the most suspicious one. A wrong pick makes it wait longer before acting next time.")
 co:CreateToggle({Name="Hunt alerts (inspect / second Tell / time's up)",CurrentValue=bT.Alerts,Callback=function(v)
@@ -18806,7 +18901,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.76","1fde7fd44e532f5edba45a18c637521971ded4dd"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.77","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.76","1fde7fd44e532f5edba45a18c637521971ded4dd"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -30462,7 +30557,7 @@ local function plain(s)
 s=_o(_o(_d(s),"<br%s*/?>","\n"),"<[^>]->","")
 return(_o(_o(_o(s,"[ \t]+"," "),"^%s+",""),"%s+$",""))
 end
-local JUNK={"^%W*$","^%d","^wagon","^car %d","^station","coins?$","^%+","picked the wrong","eliminated","missed","reloading","it gets harder","hearts?$","lives","^press","^skip","ready","^index","^shop","revive","^x%d"}
+local JUNK={"^%W*$","^%d","^wagon","^car %d","^station","coins?$","^%+","picked the wrong","eliminated","missed","reloading","it gets harder","hearts?$","lives","^press","^skip","ready","^index","^shop","revive","^x%d","quest","candy","unlocked","achievement"}
 local function junk(s)
 local l=_m(s)
 if#s<3 or#s>160 or not _b(s,"%a%a")then
@@ -34894,7 +34989,7 @@ end
 s.steam=n8
 local H2=0
 for _,o in U(ac)do
-if o~=s and o.props.cup then
+if o~=s and o.props.cup and o.m:GetAttribute(_3)==s.m:GetAttribute(_3)then
 H2,ay=H2+1,ay+(o.steam and 1 or 0)
 end
 end
@@ -38875,6 +38970,9 @@ if s.pose~=cw or(_s(m:GetAttribute("GestureUntil"))or 0)>(_v.DistributedGameTime
 s.pose,s.busy=cw,ad
 end
 end
+if m:GetAttribute(_3)=="Watch"then
+quick=36
+end
 if s.own~=own then
 s.own,s.h,s.leg,s.farAt=own,{},nil,nil
 s.v,s.vn={},0
@@ -40858,6 +40956,7 @@ if _I(m)~=_X then
 return false
 end
 local n,g,nL,nK,kind=0,0,0,0,{}
+local long,nl={},0
 local function put(k,l,aJ,fam,r,w)
 if l<2 or not aJ or(fam==2 or fam==4)and aa.Lend.Is(aJ)then
 return
@@ -40869,6 +40968,16 @@ end
 if w<=0 and r>=F.KNOWN then
 nK=nK+1
 nL=nL+(r>=F.LONG and 1 or 0)
+local tx=_o(_o(_o(_o(_m(aJ),"^suspect %+ ",""),"^learned · ",""),"^proven in your games · ",""),"%s*%b()%s*$","")
+if r>=F.LONG and not long[fam]then
+local same=false
+for _,o in _g(long)do
+same=same or o==tx
+end
+if not same then
+long[fam],nl=tx,nl+1
+end
+end
 if not kind[fam]then
 kind[fam]=true
 g=g+1
@@ -40897,7 +41006,7 @@ if iv and iv.id and iv.tier>=2 then
 put("i",iv.tier,iv.why or"",4,aa.Index.Rec(iv.id))
 end
 local off=aa.event=="Off"
-local yes=n>=3 and g>=2 and nL>=1 and(off or nK>=3)and ad-(ao.s0.born or ad)>=1 and not aa.Closer.Settling(m,ad)
+local yes=(n>=3 and g>=2 and nL>=1 and(off or nK>=3)or off and nl>=2)and ad-(ao.s0.born or ad)>=1 and not aa.Closer.Settling(m,ad)
 local h=ok4[m]
 if yes then
 h=h or{t=ad}
@@ -41185,6 +41294,10 @@ end
 ao.i,ao.iwhy=iv and iv.tier or 0,iv and iv.why
 if ao.i==2 and iv.semi and(two or ao.s>=1.8 and not _b(ao.iwhy or"","(Copycat)",1,true))then
 ao.i=3
+end
+local JX=aa.Copy.on[ao.e.key]
+if ao.i==2 and not two and not(JX and JX.sure)and not eQ and _b(ao.iwhy or"","(Copycat)",1,true)and not aa.Neck.Agrees(ao.e.key)then
+ao.i=1
 end
 local li=(ao.i>0 and((not eQ and aa.Index.Votes())or eQ=="i"))and aa.Index.L(ao.i)or 0
 ao.L0=rj
@@ -42292,7 +42405,46 @@ end
 return ac[1],ac
 end
 local cK=0
+-- why nothing is fired right now, in words
+local function why()
+if aa.paused then
+return"the hub is paused"
+elseif not aa.inRun()then
+return"not in a run"
+elseif aa.attr("Down")then
+return"you are down"
+elseif aa.attr("Phase")~="Watching"and not Iq[aa.event]then
+return"between wagons"
+elseif fA()=="never"then
+return aa.EvBook.Hold()and"nobody should be shot in this event"or aa.event~="Off"and"off in this event"or"this wagon is not covered by the switches that are on"
+end
+for _,a in U({"Reloading","ScannerOut","BrakeDown","BrakeCam","FightCam"})do
+if aa.attr(a)then
+return a=="Reloading"and"reloading"or a=="ScannerOut"and"the scanner is out"or"the game moves you"
+end
+end
+local ac=S.List()
+local a=ac[1]
+if a and a.red then
+return not(aa.ShotEarly.On or zn()or aa.Rush.CanShoot())and"someone is red, but instantly on red is off"or S.Clear(a.m)==nil and"someone is red, but something is in the way"or not aa.ShotEarly.On and"someone is red, waiting for the last seconds"or"someone is red, firing"
+end
+return a and a.t==2 and"only orange so far"or"nobody is suspicious yet"
+end
+local tA=0
+function S.Tell(dt)
+tA=tA+(dt or 0)
+if tA<.5 then
+return
+end
+local d=tA
+tA=0
+if S.On or aa.ShotEv.On or aa.ShotEarly.On or aa.RushShot.On then
+aa.View.Tell("shot",S.state or why(),d)
+end
+S.state=nil
+end
 function S.Step(dt)
+S.Tell(dt)
 cK=cK+(dt or 0)
 if cK<.05 and not aa.ShotEarly.On then
 return
@@ -42346,13 +42498,15 @@ end
 if S.triedM~=aM.m then
 S.triedM,S.tries=aM.m,0
 end
-if S.tries>=3 and not(d6 and d6<=S.sec)then
+if S.tries>=3 and not(d6 and d6<=S.sec)and ad-S.at<4 then
+S.state="three shots brought no answer, trying again every 4 s"
 return
 end
 S.tries=S.tries+1
 S.at=ad
 if aa.fire("Fire",o,d)then
 S.last={m=aM.m,t=ad,tier=aM.t}
+S.fired=(S.fired or 0)+1
 local ir=aM.red and"certain"or(aM.t>0 and"best suspect"or"nobody was flagged, most suspicious one")
 bh:Add("game",_c("Auto shot%s: %s (%s%s)",d6 and _c(" with %.0f s left",d6)or"",bh:Name(aM.m),ir,aM.why and aM.t>0 and", ".._d(aM.why)or""))
 if ab.Film and ab.Film.Note then
@@ -43197,7 +43351,7 @@ end
 end
 end)
 local BP=aa.Blueprint
-local aw={d4[1][1].." short report","FILMS: "..ab.Film.Status(),_r(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._r(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._r(_o(aa.Photo.Report(),"\n"," "),1,260)}
+local aw={d4[1][1].." short report","FILMS: "..ab.Film.Status(),"AUTOS\n"..aa.View.Report(),_r(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._r(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._r(_o(aa.Photo.Report(),"\n"," "),1,260)}
 local bq=#_h(aw,"\n")
 for Ln=1,2 do
 for i=#B.brief,1,-1 do
@@ -43234,7 +43388,7 @@ return aw
 end
 function B.Summary()
 local bm={"Find the Anomaly Hub "..d4[1][1].." · learning summary","#SCORE\n"..ab.Score:Report(),"#TOGETHER\n"..ab.Fuse.Report(),"#BLUEPRINT\n"..aa.Blueprint.Report(),
-"#SIGNALS\n"..aa.Signals.Report().."\n".._h(aa.Signals.Top(40),"\n"),"#LOADING\n"..aa.Birth.Report(),"#PAIRS\n"..aa.Pairs.Report(),"#EXPERIMENTAL\n"..aa.Exp.Report(),"#SYSTEM\n"..ab.System.Report().."\n"..ab.System.Short(),"#INDEX\n"..aa.Index.Report().."\n"..aa.Index.Notes(),"#YOURENGINE\n"..ab.Core.Report().."\n"..ab.Core.RuleReport(60),
+"#SIGNALS\n"..aa.Signals.Report().."\n".._h(aa.Signals.Top(40),"\n"),"#AUTOS\n"..aa.View.Report(),"#CARDS\n"..aa.Cards:Book().."\n"..(#aa.Cards.seen>0 and _h(aa.Cards.seen,"\n")or"no offer seen since the hub started"),"#LOADING\n"..aa.Birth.Report(),"#PAIRS\n"..aa.Pairs.Report(),"#EXPERIMENTAL\n"..aa.Exp.Report(),"#SYSTEM\n"..ab.System.Report().."\n"..ab.System.Short(),"#INDEX\n"..aa.Index.Report().."\n"..aa.Index.Notes(),"#YOURENGINE\n"..ab.Core.Report().."\n"..ab.Core.RuleReport(60),
 "#ANOMALIES number|mode|event|result|idle/animation|name|tiers|clues\n".._h(B.Digest(),"\n")}
 return dj(_h(bm,"\n\n"))
 end
@@ -44171,6 +44325,14 @@ aw[3]="I|a|".._h(kl,"~")
 for k,v in _g(K.looks or{})do
 aw[#aw+1]="I|u|"..k.."|"..v
 end
+_k(function()
+for l in _F(aa.View.Report(),"[^\n]+")do
+aw[#aw+1]="I|o|"..aA(l,400)
+end
+for _,v in U(aa.Cards.seen)do
+aw[#aw+1]="I|c|"..aA(v,700)
+end
+end)
 for _,v in U(K.notes)do
 aw[#aw+1]="I|n|"..v
 end
@@ -44541,6 +44703,165 @@ end
 end
 return W
 end)()
+-- one place that turns the view and the body. The game may have its own camera that writes the view later in the same frame, so the wanted view is put back after it
+aa.View=(function()
+local W={kept=0,lost=0,body=0,blost=0,why={}}
+local rot,yaw,upd=nil,nil,0
+local function put()
+local bi,r=_v.CurrentCamera,aa.root()
+if rot and bi then
+bi.CFrame=CFrame.new(bi.CFrame.Position)*rot
+end
+if yaw and r then
+r.CFrame=CFrame.new(r.Position)*CFrame.Angles(0,yaw,0)
+end
+end
+function W.Set(c)
+rot,upd=c,_f()
+put()
+end
+function W.Body(a)
+yaw,upd=a,_f()
+put()
+end
+function W.Drop()
+rot,yaw=nil,nil
+end
+-- nothing else has the view: no cutscene (the camera is at my own head) and no text box
+function W.Ok()
+local bi,c=_v.CurrentCamera,af.Character
+local h=c and c:FindFirstChild(_Y)
+if not bi or not h or a8:GetFocusedTextBox()then
+return false
+end
+return bi.CameraType~=Enum.CameraType.Scriptable or(h.Position-bi.CFrame.Position).Magnitude<6
+end
+-- why an auto that is switched on does nothing right now; nil when it is free to go
+function W.Wait(quiet)
+if aa.paused then
+return"the hub is paused"
+elseif not aa.inRun()then
+return"not in a run"
+elseif aa.attr("Down")then
+return"you are down"
+elseif aa.attr("Phase")~="Watching"then
+return"between wagons"
+elseif aa.event~="Off"then
+return"off during events"
+end
+for _,a in U({"ScannerOut","CardPickOpen","BrakeDown","BrakeCam","FightCam",quiet and"Reloading"or nil})do
+if aa.attr(a)then
+return a=="CardPickOpen"and"cards are on offer"or a=="ScannerOut"and"the scanner is out"or a=="Reloading"and"you are reloading"or"the game moves you"
+end
+end
+if not W.Ok()then
+return"the game holds the camera"
+end
+return nil
+end
+-- seconds an auto spent doing or waiting for what: for the report
+function W.Tell(k,s,dt)
+W.now=W.now or{}
+W.now[k]=s
+local t=W.why[k]or{}
+W.why[k]=t
+if aa.inRun()then
+t[s]=(t[s]or 0)+(dt or 0)
+end
+end
+function W.Line(k)
+local t={}
+for s,n in _g(W.why[k]or{})do
+if n>=1 then
+t[#t+1]={s,n}
+end
+end
+_t(t,function(a,b)
+return a[2]>b[2]
+end)
+local o={}
+for i=1,_l(6,#t)do
+o[i]=_c("%s %.0f s",t[i][1],t[i][2])
+end
+return#o>0 and _h(o,", ")or"nothing yet"
+end
+W.NAMES={{"shot","Auto shot"},{"explore","Explore"},{"trick","Copycat trick"},{"probe","Copycat check"},{"turn","Auto turn"}}
+function W.IsOn(k)
+if k=="shot"then
+return aa.Shooter.On or aa.ShotEv.On or aa.ShotEarly.On or aa.RushShot.On
+end
+local e=k=="explore"and aa.Explore or k=="trick"and aa.Silent or k=="probe"and aa.Probe or k=="turn"and aa.Turn or nil
+return e~=nil and e.On==true
+end
+-- for the Auto tab: one line per switch that is on
+function W.Say()
+local o={}
+for _,q in U(W.NAMES)do
+if W.IsOn(q[1])then
+o[#o+1]=q[2]..": "..(aa.inRun()and W.now and W.now[q[1]]or"waits for a run")
+end
+end
+return#o>0 and _h(o,"\n")or"All of them are switched off."
+end
+-- for the reports: how long each did or waited for what since the hub started
+function W.Report()
+local o={}
+for _,q in U(W.NAMES)do
+if W.IsOn(q[1])or W.why[q[1]]then
+o[#o+1]=q[2]..(W.IsOn(q[1])and" (on"or" (off")..(q[1]=="shot"and _c(", fired %d times",aa.Shooter.fired or 0)or q[1]=="trick"and _c(", %d turns",aa.Silent.all or 0)or q[1]=="turn"and _c(", %d looks away",aa.Turn.all or 0)or"").."): "..W.Line(q[1])
+end
+end
+return(#o>0 and _h(o,"\n")or"all off").."\n"..W.Cam()
+end
+function W.Cam()
+local bi=_v.CurrentCamera
+local n=W.kept+W.lost
+local b=W.body+W.blost
+local ty="?"
+_k(function()
+ty=bi.CameraType.Name
+end)
+return _c("camera %s, the view stayed as the hub turned it in %s, the body in %s",ty,n>0 and _c("%.0f%% of %d frames",100*W.kept/n,n)or"no frame yet",b>0 and _c("%.0f%% of %d",100*W.body/b,b)or"no frame yet")
+end
+_k(aC.UnbindFromRenderStep,aC,"FTAHubView")
+aC:BindToRenderStep("FTAHubView",2001,function()
+if rot or yaw then
+_k(put)
+end
+end)
+_a(am,aC.RenderStepped:Connect(function()
+if rot or yaw then
+_k(put)
+end
+end))
+_a(am,aC.Heartbeat:Connect(function()
+if not(rot or yaw)then
+return
+end
+_k(function()
+local bi,r=_v.CurrentCamera,aa.root()
+if rot and bi then
+if bi.CFrame.LookVector:Dot(rot.LookVector)>.9995 then
+W.kept=W.kept+1
+else
+W.lost=W.lost+1
+end
+end
+if yaw and r then
+local l=r.CFrame.LookVector
+if l.X*-math.sin(yaw)+l.Z*-math.cos(yaw)>.995 then
+W.body=W.body+1
+else
+W.blost=W.blost+1
+end
+end
+end)
+if _f()-upd>.25 then
+rot,yaw=nil,nil
+end
+end))
+return W
+end)()
 aa.Turn=(function()
 local V={On=X.saved.turnUse==true,at=-99,touch=-99,n=0,faced=_q({},{__mode="k"})}
 local e2="FTAHubTurn"
@@ -44548,22 +44869,13 @@ local FU,dJ,ec,cB=nil,nil,0,nil
 local function jN()
 local r=ab.Ledger.cur
 for m,e in _g(ab.Entries)do
-if _I(m)==_X and m.Parent and e.coreView and(e.coreView.final==3 or e.coreView.was==3)and not aa.dead(m)and ab.Ledger.of[m]==r then
+if _I(m)==_X and m.Parent and e.coreView and e.coreView.final==3 and aa.Closer.pick~=m and not aa.dead(m)and ab.Ledger.of[m]==r then
 return m
 end
 end
 end
 local function Al()
-if not(V.On and aa.watching()and not aa.paused)or aa.event~="Off"then
-return false
-end
-for _,a in U({"Reloading","ScannerOut","CardPickOpen","BrakeDown","BrakeCam","FightCam","Down"})do
-if aa.attr(a)then
-return false
-end
-end
-local bi=_v.CurrentCamera
-return bi~=nil and bi.CameraType~=Enum.CameraType.Scriptable and not a8:GetFocusedTextBox()
+return V.On and aa.View.Wait(true)==nil
 end
 local function yj()
 local c=af.Character
@@ -44581,9 +44893,8 @@ if Ar==nil then
 Ar={im,im.AutoRotate}
 im.AutoRotate=false
 end
-local f=_x(l.X,0,l.Z)
-if f.Magnitude>.05 then
-r.CFrame=CFrame.lookAt(r.Position,r.Position+f)
+if _x(l.X,0,l.Z).Magnitude>.05 then
+aa.View.Body(_K(-l.X,-l.Z))
 end
 end
 V.Body=Body
@@ -44591,6 +44902,7 @@ function V.Stop()
 if FU then
 FU=nil
 _k(aC.UnbindFromRenderStep,aC,e2)
+aa.View.Drop()
 end
 if Ar then
 local q=Ar
@@ -44609,7 +44921,7 @@ return
 end
 local t=_f()-t0
 local kO=t>=hj
-bi.CFrame=CFrame.new(bi.CFrame.Position)*(kO and cF or bF(dM,t))
+aa.View.Set(kO and cF or bF(dM,t))
 dJ=bi.CFrame.LookVector
 _k(Body,dJ)
 if kO then
@@ -44653,16 +44965,7 @@ end
 aa.Probe=aa.Probe or{On=X.saved.copyProbe==true}
 local Pq,PN,Pat=_q({},{__mode="k"}),0,-99
 local function Pok(any)
-if not((any or aa.Probe.On)and aa.watching()and not aa.paused)or aa.event~="Off"then
-return false
-end
-for _,a in U({"Reloading","ScannerOut","CardPickOpen","BrakeDown","BrakeCam","FightCam","Down"})do
-if aa.attr(a)then
-return false
-end
-end
-local bi=_v.CurrentCamera
-return bi~=nil and bi.CameraType~=Enum.CameraType.Scriptable and not a8:GetFocusedTextBox()
+return(any or aa.Probe.On)and aa.View.Wait(true)==nil
 end
 aa.Silent={On=X.saved.copySilent==true,n=0,at=-99}
 local SB,SU="FTAHubBody",nil
@@ -44670,15 +44973,19 @@ function aa.Silent.Stop()
 if SU then
 local q=SU
 SU=nil
+aa.View.Drop()
 _k(aC.UnbindFromRenderStep,aC,SB)
 _k(function()q[1].AutoRotate=q[2]end)
 end
+end
+function aa.Silent.Busy()
+return SU~=nil
 end
 function aa.Silent.Go()
 local r,bi=aa.root(),_v.CurrentCamera
 local im=r and r.Parent:FindFirstChildOfClass("Humanoid")
 local hd=r and r.Parent:FindFirstChild(_Y)
-if not(im and hd and bi)or im.Sit or SU or(hd.Position-bi.CFrame.Position).Magnitude>2 then
+if not(im and hd and bi)or im.Sit or SU or(hd.Position-bi.CFrame.Position).Magnitude>4 then
 return false
 end
 local t0,way=_f(),aa.Swing.Short()
@@ -44691,7 +44998,7 @@ local t=_f()-t0
 local l=_v.CurrentCamera.CFrame.LookVector
 local a,over=aa.Swing.At(way,t)
 if _j(l.Y)<.97 then
-r.CFrame=CFrame.new(r.Position)*CFrame.Angles(0,_K(-l.X,-l.Z)+math.rad(a),0)
+aa.View.Body(_K(-l.X,-l.Z)+math.rad(a))
 end
 aa.Neck.silentAt=_f()
 if over then
@@ -44727,7 +45034,10 @@ end
 end
 return bm
 end
-_a(am,a8.InputBegan:Connect(function()
+_a(am,a8.InputBegan:Connect(function(i)
+if aa.realInput and not aa.realInput(i)then
+return
+end
 V.touch=_f()
 V.Stop()
 _k(aa.Silent.Stop)
@@ -44748,7 +45058,23 @@ end
 return
 end
 V.mode=nil
-if not bi or(aa.Explore and aa.Explore.active)then
+if not bi then
+return
+end
+local ex=aa.Explore and aa.Explore.active
+local w=aa.View.Wait(true)
+local red=w==nil and jN()or nil
+local tr,pr,tu=w or red and"someone is already red",w or ex and"Explore looks around itself"or red and"someone is already red",w or ex and"Explore looks around itself"
+local function tell()
+for _,q in U({{aa.Silent,"trick",tr},{aa.Probe,"probe",pr},{V,"turn",tu}})do
+if q[1].On then
+aa.View.Tell(q[2],q[3]or"between two turns",.1)
+end
+end
+end
+if SU then
+tr="turning your body"
+tell()
 return
 end
 local l=bi.CFrame.LookVector
@@ -44763,7 +45089,11 @@ local S=aa.Silent
 if S.car~=ab.Ledger.cur then
 S.car,S.n=ab.Ledger.cur,0
 end
-if S.On and Pok(true)and S.n<8 and ad-S.at>=3.5 and ad-V.touch>=.8 and ad-(aa.watchAt or ad)>=2.5 and not jN()and not yj()then
+local mv=not ex and yj()
+if S.On and not tr then
+tr=S.n>=8 and"did its 8 turns in this wagon"or ad-V.touch<.8 and"you just moved or looked around"or mv and"you are walking"or nil
+end
+if S.On and Pok(true)and S.n<8 and ad-S.at>=3.5 and ad-V.touch>=.8 and ad-(aa.watchAt or ad)>=2.5 and not red and not mv then
 S.met=S.met or _q({},{__mode="k"})
 local by,new={},0
 for m,e in _g(ab.Entries)do
@@ -44778,8 +45108,16 @@ S.at,S.n=ad,S.n+1
 for _,m in U(by)do
 S.met[m]=true
 end
+S.all=(S.all or 0)+1
+tr="turning your body"
+tell()
 return
 end
+tr=tr or new==0 and S.n>0 and"nobody new is close"or nil
+end
+tell()
+if ex then
+return
 end
 if Pok()and ad-V.touch>=1.5 and ad-ec>=1 and ad-Pat>=4 and PN<3 and not yj()then
 local d6=aa.timeLeft()
@@ -44793,7 +45131,7 @@ end
 if not Al()or ad-V.touch<.8 then
 return
 end
-local m=jN()
+local m=red
 if m then
 if not V.faced[m]and ad-ec>=.5 then
 V.faced[m]=true
@@ -44805,7 +45143,7 @@ local d6=aa.timeLeft()
 if not d6 or d6<8 or ad-ec<1.5 or ad-V.at<(V.gap or 9)or V.n>=4 or ad-(aa.watchAt or ad)<4 then
 return
 end
-V.at,V.n=ad,V.n+1
+V.at,V.n,V.all=ad,V.n+1,(V.all or 0)+1
 V.Away()
 end)
 if not ok and not V.err then
@@ -44818,7 +45156,7 @@ return V
 end)()
 aa.Explore=(function()
 local rnd=aa.Swing.rnd
-local E={On=X.saved.explore==true,active=false,dir=1,yaw=nil,t0=0,touch=-99}
+local E={On=X.saved.explore==true,active=false,dir=1,yaw=nil,t0=0,touch=-99,state="off"}
 local Ar=nil
 local function Free(im)
 if im then
@@ -44829,76 +45167,162 @@ local q=Ar
 Ar=nil
 _k(function()q[1].AutoRotate=q[2]end)
 end
+if E.active then
+aa.View.Drop()
+end
 E.active,E.yaw,E.swing,E.last=false,nil,nil,nil
 E.pace,E.lane,E.tilt,E.over,E.back=nil,nil,nil,nil,nil
+E.pit=nil
 end
 function E.Free()
 local r=aa.root()
 Free(r and r.Parent:FindFirstChildOfClass("Humanoid"))
 end
+-- a finger that rests on the screen still steers, though it sends nothing
+local held={}
+local function real(i)
+local n=""
+_k(function()
+n=i.UserInputType.Name
+end)
+return not(n=="Accelerometer"or n=="Gyro"or n=="Focus"or n=="TextInput"or n=="InputMethod"),n
+end
+aa.realInput=real
 _a(am,a8.InputBegan:Connect(function(i)
+local ok,n=real(i)
+if ok then
 E.touch=_f()
+if n=="Touch"then
+held[i]=_f()
+end
+end
+end))
+_a(am,a8.InputEnded:Connect(function(i)
+if held[i]then
+held[i],E.touch=nil,_f()
+end
 end))
 _a(am,a8.InputChanged:Connect(function(i)
 local t=i.UserInputType
 if t==Enum.UserInputType.Touch or t==Enum.UserInputType.MouseMovement or t==Enum.UserInputType.Gamepad1 then
 E.touch=_f()
+if held[i]then
+held[i]=_f()
+end
 end
 end))
-local function Ok()
-if not(E.On and aa.watching()and not aa.paused)or aa.event~="Off"or aa.walkGoal or aa.scanning then
-return false
+local function Wait()
+local w=aa.View.Wait()
+if w then
+return w
+elseif aa.walkGoal then
+return"another helper walks"
+elseif aa.scanning then
+return"the scanner is out"
 end
-for _,a in U({"ScannerOut","CardPickOpen","BrakeDown","BrakeCam","FightCam","Down"})do
-if aa.attr(a)then
-return false
+for i,t in _g(held)do
+if _f()-t<20 then
+return"your finger is on the screen"
 end
+held[i]=nil
 end
-if _f()-E.touch<2 or#a8:GetKeysPressed()>0 or a8:GetFocusedTextBox()then
-return false
+if _f()-E.touch<2 or#a8:GetKeysPressed()>0 then
+return"you just moved or looked around"
 end
-local bi=_v.CurrentCamera
-return bi~=nil and bi.CameraType~=Enum.CameraType.Scriptable
+return nil
 end
 local function Seats(r)
-local lo,hi,red=nil,nil,false
+local lo,hi,red,rd=nil,nil,nil,1e9
 for m,e in _g(ab.Entries)do
 local h=_I(m)==_X and e.kind=="npc"and m.Parent and not aa.dead(m)and(ab.Ledger.of[m]==nil or ab.Ledger.of[m]==ab.Ledger.cur)and m:FindFirstChild(_Y)
-if h and _j(h.Position.X-r.Position.X)<45 and _j(h.Position.Y-r.Position.Y)<12 then
+if h and _j(h.Position.X-r.Position.X)<70 and _j(h.Position.Y-r.Position.Y)<12 then
 lo,hi=_l(lo or h.Position.X,h.Position.X),_e(hi or h.Position.X,h.Position.X)
-red=red or(e.coreView and(e.coreView.final==3 or e.coreView.was==3))
+if e.coreView and e.coreView.final==3 and aa.Closer.pick~=m then
+local d=(h.Position-r.Position).Magnitude
+if d<rd then
+red,rd=m,d
+end
+end
 end
 end
 return lo,hi,red
 end
+local function lane(r)
+return _s(aa.attr("LaneZ"))or r.Position.Z
+end
+local function spin(a,b,m)
+local d=((b-a+math.pi)%(2*math.pi))-math.pi
+return a+_C(d,-m,m)
+end
+-- someone is red: walk until nothing stands between, then look at them. That gives Auto shot, or you, a clear line
+local function ToRed(m,r,im,bi,dt,ad)
+local h=m:FindFirstChild(_Y)
+if not E.see or E.see.m~=m or ad-E.see.t>.15 then
+E.see={m=m,t=ad,ok=aa.Shooter.Clear(m)~=nil}
+end
+local d=h.Position-bi.CFrame.Position
+local flat=_x(d.X,0,d.Z).Magnitude
+local l=bi.CFrame.LookVector
+E.yaw=spin(E.yaw or _K(-l.X,-l.Z),_K(-d.X,-d.Z),4*dt)
+local p0=E.pit or math.asin(_C(l.Y,-1,1))
+E.pit=p0+_C(_K(d.Y,_e(flat,.1))-p0,-2.5*dt,2.5*dt)
+aa.View.Set(CFrame.Angles(0,E.yaw,0)*CFrame.Angles(E.pit,0,0))
+aa.View.Body(E.yaw)
+if E.see.ok or _j(d.X)<2.5 then
+im:Move(_x(),false)
+return E.see.ok and"looking at the red one"or"beside the red one, something is in the way"
+end
+im:Move(_x(d.X>0 and 1 or-1,0,_C((lane(r)-r.Position.Z)*.4,-.6,.6)).Unit*.8,false)
+return"walking to the red one"
+end
 _k(aC.UnbindFromRenderStep,aC,"FTAHubExplore")
 aC:BindToRenderStep("FTAHubExplore",(Enum.RenderPriority.Character.Value or 300)+2,function()
-local ok=_k(function()
+if not E.On then
+if E.active then
+E.Free()
+end
+return
+end
+local ad=_f()
+local dt=_C(ad-(E.tick or ad),0,.2)
+E.tick=ad
+local ok,why=_k(function()
 local r=aa.root()
 local im=r and r.Parent:FindFirstChildOfClass("Humanoid")
 local bi=_v.CurrentCamera
-if not(im and bi and not im.Sit and Ok())then
+local w=not(im and bi)and"no character yet"or im.Sit and"you are sitting"or Wait()
+local lo,hi,red
+if not w then
+lo,hi,red=Seats(r)
+w=not lo and"nobody is in the wagon yet"or nil
+end
+if w then
 if E.active then
 Free(im)
 end
-return
-end
-local lo,hi,red=Seats(r)
-if not lo or red then
-if E.active then
-Free(im)
-end
-return
+return w
 end
 if not E.active then
-E.active,E.t0=true,_f()
+E.active,E.t0=true,ad
 E.dir=(r.Position.X-lo<hi-r.Position.X)and 1 or-1
 _k(function()aa.Turn.Stop()end)
 end
+if Ar==nil then
+Ar={im,im.AutoRotate}
+im.AutoRotate=false
+end
+if red then
+aa.Silent.Stop()
+E.swing,E.tilt=nil,nil
+return ToRed(red,r,im,bi,dt,ad)
+end
+E.pit=nil
+-- the Copycat trick needs the view to stand still for a moment
+if aa.Silent.Busy()then
+im:Move(_x(),false)
+return"standing still for the Copycat trick"
+end
 local x=r.Position.X
-local ad=_f()
-local dt=_C(ad-(E.last or ad),0,.1)
-E.last=ad
 -- both ends are always reached; on the way it varies its speed, its side of the aisle and sometimes goes back a few steps for a second look
 if not E.over then
 E.over,E.back=rnd(1,4),nil
@@ -44916,28 +45340,34 @@ E.dir,E.over=-E.dir,rnd(1,4)
 local gE=hi-lo
 E.back=gE>14 and math.random()<.5 and{at=(E.dir==1 and lo or hi)+E.dir*gE*rnd(.45,.8),len=_l(rnd(4,9),.4*gE)}or nil
 end
-local lz=_s(aa.attr("LaneZ"))or r.Position.Z
+-- a wall or a closed door stops it: turn round instead of pushing against it
+if not E.at or _j(x-E.at.x)>.6 then
+E.at={x=x,t=ad}
+elseif ad-E.at.t>1.6 then
+E.dir,E.back,E.at=-E.dir,nil,{x=x,t=ad}
+end
 E.pace=E.pace or aa.Swing.Drift(.26,.52,1,3)
 E.lane=E.lane or aa.Swing.Drift(-1.5,1.5,1.5,4)
 E.tilt=E.tilt or aa.Swing.Drift(-.2,.02,.8,2.5)
-im:Move(_x(E.dir,0,_C((lz+E.lane(dt)-r.Position.Z)*.4,-.6,.6)).Unit*E.pace(dt),false)
-if Ar==nil then
-Ar={im,im.AutoRotate}
-im.AutoRotate=false
-end
+im:Move(_x(E.dir,0,_C((lane(r)+E.lane(dt)-r.Position.Z)*.4,-.6,.6)).Unit*E.pace(dt),false)
 local base=E.dir==1 and-math.pi/2 or math.pi/2
-E.yaw=E.yaw or base
-local dy=((base-E.yaw+math.pi)%(2*math.pi))-math.pi
-E.yaw=E.yaw+_C(dy,-.06,.06)
+E.yaw=spin(E.yaw or base,base,3.6*dt)
 E.swing=E.swing or aa.Swing.Long()
 local yw=E.yaw+math.rad(E.swing(dt))
-local rot=CFrame.Angles(0,yw,0)
-r.CFrame=CFrame.new(r.Position)*rot
-bi.CFrame=CFrame.new(bi.CFrame.Position)*rot*CFrame.Angles(E.tilt(dt),0,0)
+aa.View.Set(CFrame.Angles(0,yw,0)*CFrame.Angles(E.tilt(dt),0,0))
+aa.View.Body(yw)
+return"walking and looking around"
 end)
 if not ok then
 _k(Free)
+if E.err~=_d(why)then
+E.err=_d(why)
+bh:Add("error","Explore: "..E.err)
 end
+why="an error stopped it"
+end
+E.state=why
+aa.View.Tell("explore",why,dt)
 end)
 return E
 end)()
@@ -45135,6 +45565,7 @@ end
 end
 if bI.deep>=1 then
 bI.deep=0
+_k(aa.ShowAutos)
 local Ls,LY=_k(aa.Deep,aa)
 if not Ls then
 warn("[Find the Anomaly Hub] watch error: ".._d(LY))
