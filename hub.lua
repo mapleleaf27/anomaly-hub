@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.74","The event engine knows more, reads new events and remembers them. Every known event now has a note: what the normal passengers do, what the real one does and which signs mislead there. The note also says what it rests on: 14 of the 23 are backed by your films, reports or the game's own files, and 9 are still partly a guess and marked so. You can read all of it in the Event book on the engines page. When the game starts an event the hub doesn't know, it reads the name and the sentence off the screen, like Lights Out - Keep your eyes on them, and turns the words into things to check: breath in the cold, a flame of another color, someone who moves while the others stand still, someone who doesn't clap or has no ticket, a changed face and more. The words are only a hint for where to look. What they call for can go orange, everything else stays yellow, and nothing learned ever turns red by itself. After each event wagon it writes down what set the real one apart and trusts that more or less with every right or wrong one; a sign that was wrong in a new event drops to yellow after one time and is gone after two. All of it is kept across runs. When the text says not to shoot anyone, nobody is marked and Auto shot holds, and while a new event's words are still unread Auto shot waits for red. Index joins in with its own event checks. Films now keep each event's text, so new events can be studied later. Tested on every event wagon in your films with that event taken away first, and on made-up events: both Cold Snaps and the Mannequins wagon were found without the hub knowing the event, and no normal passenger went orange when every check ran at once on ordinary wagons. Flashlight can't be tested on films: what the lamp shows isn't in them. The real game's screen may show the text in a way the hub doesn't expect"},
 {"v5.73","Wagon numbers and coin cards follow the game's own rules now. Endless starts at wagon 1 and counts up, but Normal, Hard and Nightmare start at their highest number, count down to 1 and end in the driver's cabin. The hub thought every run began at wagon 1: a new Normal run said WAGON 1 instead of WAGON 10, and when you really reached wagon 1 it took that for a new run and wiped \"+x this run\". Both are fixed, and the panel says how many wagons are left before the cabin. The first number of a mode (10, 15 and 20) comes from fan sites, so the game's own numbers win: two in a row show which way it counts, and the highest one it ever says is remembered. Coin cards count from the next wagon on, never backwards: pick Gold Rush after wagon 20 and the Cards line says from which wagon it adds, with the percent read from the card's own text. \"+x this run\" is still what the game really paid you, so a card's bonus is already inside it and is never added twice. When a run ends the game sends its own total: the panel shows it too if it differs from the hub's count, and the log keeps both. A lasting coin bonus the game keeps in the lobby is no longer shown as a card. Tested with made-up runs only, because no film holds a whole run"},
 {"v5.72","Index and Blueprint see more, and weak clues weigh less. Index missed many real ones because it had no measure for them. Both engines now also read four things that were proven elsewhere in the hub: a pose changed while the wagon loads, a cookie that is bitten but stays whole, a pen that scribbles without writing, and a see-through copy rising out of a body. Counted on the 154 real ones in your films, Index sees 105 instead of 90 and Blueprint 92 instead of 73. These borrowed readings never count as one more engine for red. The added-up Copycat score has its own record now, so the older Copycat check, which was wrong as often as right, no longer drags it down. When one engine gives two passengers the same mark within half a second, it saw something of the whole wagon, such as items loading late or a jolt, so that engine only shows yellow for them; in 204 filmed wagons this never hit the real one. And a clue that was nearly always wrong in your games can no longer lift another weak clue to orange: in the films that takes away two oranges, both on normal passengers. All 29 films: no normal passenger got a new color, and two real ones turn orange a little sooner."},
 {"v5.71","Copycat, and Blueprint's two bad clues. One shared Copycat score: every small turn from 4 degrees up is now added up over the whole wagon, up and down as well as left and right, up to 1.6 seconds late, for your own view and for every teammate's head. Before, only turns of 18 degrees or more counted one by one. It lifts a passenger to orange at most, through Index and Photo. In 640 tries with normal passengers and somebody else's way of looking around it marked nobody, and in 15,200 tries on their recorded heads neither. No real Copycat has been filmed yet, so the catching side is only tested with made-up ones: of 20 that copy just a third of your turn it now finds 8 instead of 6; nearly all it still misses are wagons where the view hardly turned or the head was already turned as far as it goes. So the tip now says how many passengers could still be a Copycat, until you have turned enough near them. Blueprint: Wrong Way Round (1 right, 16 wrong) compared passengers with each other; it now measures against the aisle like the other engines, and starts with a clean record. Watching Glass (2 right, 11 wrong) now needs a reflection that keeps looking at you for 2 seconds while its owner's head stays still; Index's own version needs 1.2 seconds. Index no longer marks someone for moving in a pose they had themselves a moment ago. Films: 29 replayed, no normal passenger got a new color."},
@@ -2672,6 +2673,7 @@ return ax
 end
 return _r(ax,1,i-1).." ".._r(ax,j+1)
 end
+as.Shown=qw
 function as:Ignored(e6)
 for _,g in U(self.ignore or{})do
 if e6:IsDescendantOf(g)then
@@ -13334,6 +13336,8 @@ local au=ab.ctx and ab.ctx.key
 local ev=au and au~="normal"and bJ[au]
 if ev then
 _a(aG,c9.line("Event:","<b>"..ev.name.."</b>"..(ev.hint and(" · "..ev.hint)or"")..(aa.EvWatch.Active()and" · event engine on"or"")))
+elseif aa.EvBook.New(aa.event)then
+_a(aG,c9.line("Event:",aa.EvBook.Line(aa.event)))
 end
 local fO={}
 local h6=aa.curses
@@ -13560,6 +13564,9 @@ function aa:SetEvent(ah)
 ah=_d(ah or"Off")
 self.event,self.eventAt=ah,_f()
 table.clear(self.ctxEv)
+if aa.EvBook then
+_k(aa.EvBook.Open,ah)
+end
 local au=self.EVENT_MAP[ah]
 if au then
 self.ctxEv[au]=1
@@ -14169,8 +14176,9 @@ end
 on("RunEvent",function(e)
 self:SetEvent(e)
 end)
-on("Hint",function(t)
+on("Hint",function(t,...)
 self.hintSeen=true
+_k(aa.EvBook.Hear,t,...)
 _k(aa.Know.Scan,aa.Know,{_d(t)})
 self:OnHint(_d(t))
 end)
@@ -18364,7 +18372,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -29047,7 +29055,7 @@ E.Beat(x,e,x.t)
 x.n=(x.n or 0)+1
 if x.n%4==0 then
 x.face,x.look0,x.glow,x.ticket=kI(m),dJ(m),je(m),m:FindFirstChild("Ticket",true)~=nil
-if aa.event=="ColdSnap"or aa.event=="Candlelight"then
+if aa.event=="ColdSnap"or aa.event=="Candlelight"or aa.EvBook.Wants("Candlelight")then
 _k(fx,m,x)
 end
 end
@@ -29196,7 +29204,8 @@ local Co=l5(ac,function(x)return x.breath or false end)
 if Co and not Co.breath then
 b4(Co,3.1,"No breath in the cold","Warm Blooded")
 end
-elseif ev=="Candlelight"then
+elseif ev=="Candlelight"or aa.EvBook.Wants("Candlelight")then
+local new=ev~="Candlelight"
 local Em={}
 for _,x in U(ac)do
 if x.redAt then
@@ -29204,7 +29213,7 @@ Em[#Em+1]=x
 end
 end
 if#Em==1 and#ac>=3 then
-b4(Em[1],3.3,"Its flame burns red","Red Flame")
+b4(Em[1],new and 2.9 or 3.3,"Its flame burns red",not new and"Red Flame"or nil)
 end
 elseif ev=="Doppelganger"then
 b4(l5(ac,function(x)return x.face end),3.1,"Its face isn't the one everyone else has","Doppelganger")
@@ -29617,7 +29626,9 @@ rec(m,ev,k,ad)
 local lv,r,w=L.Level(ev,k)
 if lv>=2 then
 t.fact,t.str,t.known=true,3.5,true
-elseif lv<0 and w>=2 then
+elseif lv<0 and w>=2 and aa.EvBook.New(ev)then
+bM[m]=nil
+elseif lv<0 and(w>=2 or aa.EvBook.New(ev))then
 t.str=_l(t.str,2.5)
 end
 end
@@ -29695,22 +29706,31 @@ end
 elseif not best and not KNOWN[ev]and not next(bM)and bK>=3 then
 local ag,bn,aO=nil,0,0
 for m,ks in _g(q0.since)do
-local n,kk=0,nil
+local n,kk,kn=0,nil,0
 for k,t0 in _g(ks)do
 local kd=_i(k,"^%a+")
-if ad-t0>=1.9 and L.Level(ev,k)>=0 and(kd=="fx"or kd=="light"or kd=="no"or kd=="at"or kd=="pic"or kd=="busy"or kd=="still")and t0>(aa.eventAt or 0)then
-n=n+1
-kk=(not kk or k<kk)and k or kk
+local told=aa.EvBook.Kind(ev,kd)
+if ad-t0>=1.9 and L.Level(ev,k)>=0 and(told or kd=="fx"or kd=="light"or kd=="no"or kd=="at"or kd=="pic"or kd=="busy"or kd=="still")and t0>(aa.eventAt or 0)then
+local z=_z(D.kd)==_V and D.kd[kd]or{0,0}
+local v=1+(told and 1 or 0)+(z[1]>=3 and z[1]>=3*z[2]and 1 or 0)
+v=z[2]>=3 and z[2]>z[1]and .5*v or v
+n=n+v
+if v>kn or v==kn and k<kk then
+kk,kn=k,v
+end
 end
 end
 if n>bn then
-ag,bn,aO={m,kk},n,bn
+ag,bn,aO={m,kk,kn},n,bn
 elseif n>aO then
 aO=n
 end
 end
 if ag and bn>=2*aO+1 then
-bM[ag[1]]={n=1,str=2.6,label=say(ag[2]).." (new event)",labels={say(ag[2])}}
+rec(ag[1],ev,ag[2],ad)
+L.of[ag[1]].shown=L.of[ag[1]].shown or{}
+L.of[ag[1]].shown[ag[2]]=true
+bM[ag[1]]={n=1,str=ag[3]>=2 and bn>=2 and(bn>=4 or not _b(ag[2],"^busy")and not _b(ag[2],"^still"))and 2.9 or 2.6,label=say(ag[2]).." (new event)",labels={say(ag[2])}}
 end
 end
 end
@@ -29727,7 +29747,15 @@ local cut=ab.Ledger.Cut(m)
 for k,t0 in _g(s.keys)do
 if t0<cut then
 local c=e.k[k]
-if c or i==1 then
+local kd=_i(k,"^%a+")
+D.kd=_z(D.kd)==_V and D.kd or{}
+local z=D.kd[kd]or{0,0}
+D.kd[kd]=z
+z[i]=z[i]+1
+if z[1]+z[2]>60 then
+z[1],z[2]=z[1]/2,z[2]/2
+end
+if c or i==1 or _r(k,1,5)=="rule:"or s.shown and s.shown[k]then
 c=c or{0,0}
 e.k[k]=c
 c[i]=c[i]+1
@@ -29842,6 +29870,467 @@ L.D=D
 L.Save()
 end
 return L
+end)()
+aa.EvBook=(function()
+local B={acc=0,common={},gone={}}
+-- n: normal passengers, r: the real one, w: what misleads there, f: what this rests on, g: a guess
+B.KNOW={
+lights={n="stay seated in the dark",r="stands up, glows, has red eyes, or sits elsewhere when the light is back",w="anything about color",f="the game's index"},
+frozen={n="stop in mid-movement",r="its chest keeps moving",w="poses and faces",f="8 wagons in your reports, 1 film"},
+trust={n="everyone is safe while the words are up",r="nobody, so don't shoot until it's over",w="every mark",f="1 film",hold=true},
+birthday={n="clap",r="keeps both hands still",w="moving hands",f="1 film, the game's index"},
+["67"]={n="move their hands up and down in turns",r="moves both hands together",w="moving hands",f="the game's index, not met yet",g=true},
+run={n="are not the anomaly",r="the one running down the aisle",w="marks on seated passengers",f="2 films, the game's index"},
+chase={n="are not the anomaly",r="the one running at you",w="marks on seated passengers",f="2 films"},
+empty={n="there are none",r="hangs from the ceiling",w="the empty seats",f="the game's index, not met yet",g=true},
+ticket={n="hold a ticket",r="has none, or flinches when the conductor stops",w="moving hands",f="the game's index, not met yet",g=true},
+clones={n="look the same down to the last detail",r="one detail differs, and it looks around",w="nothing known",f="the game's index, not met yet",g=true},
+nightshift={n="sleep, heads turned a little",r="its head follows you, or its eyes are open",w="sleepers that stir once",f="4 wagons in your reports, 1 film"},
+mannequins={n="are plastic and don't move",r="breathes",w="odd poses and blank faces",f="2 films"},
+upsidedown={n="hang upside down with the wagon",r="not known yet, most likely an ordinary anomaly",w="everything about up and down",f="1 film without the answer",g=true},
+parasite={n="turn normal again when it leaves them",r="the body it is in right now",w="face changes and static left behind",f="5 films"},
+brake={n="are thrown about and get up again",r="a monster that runs at you, or an ordinary anomaly",w="bodies that lean or fall",f="9 wagons in your reports, 8 films"},
+decoupling={n="stay on your half",r="stands on the half that is leaving",w="bodies that sway",f="4 films that start with a brake, the game's index"},
+doppel={n="all wear one face",r="wears yours or another player's",w="nothing known",f="the game's index, not met yet",g=true},
+flashlight={n="stay seated in the dark",r="an ordinary anomaly, and a limb can turn invisible",w="shadows and color",f="2 films"},
+ambush={n="stay seated",r="gets up and lunges at you",w="nothing known",f="the game's own mark on it, not met yet",g=true},
+coldsnap={n="breathe out white mist",r="shows no breath",w="mist seen on everyone",f="3 films"},
+candlelight={n="hold a flame that burns gold",r="its flame burns red",w="flickering light",f="2 films"},
+krampus={n="are not the anomaly",r="nobody in a seat, it is a boss fight",w="every mark",f="the game's texts, not met yet",hold=true,g=true},
+smoke={n="not known",r="not known",w="see-through bodies",f="the name only",g=true},
+}
+-- words in the game's own sentence: which checks they call for, which kinds of difference count more, and how to say it
+local WORDS={
+{"clap cheer celebrat party applau",{"Birthday"},{"still"},"someone who doesn't join in"},
+{"hands wave waving gestur dance dancing beat rhythm",{"SixSeven","Birthday"},{"still","busy"},"hands that move unlike the others'"},
+{"sleep asleep awake snor dream pretend nap",{"NightShift"},{"busy","stares","pic"},"someone who only pretends"},
+{"still frozen freeze freezes breath breathing breathes chest plastic statue statues doll dolls dummy dummies stopped motionless move moves moving wax",{"Frozen"},{"busy"},"one that moves while the others don't"},
+{"same clone clones copy copies twin twins identical almost different differs detail differ match",{"Clones"},{"pic","mesh","col","size","only","no"},"one detail that differs"},
+{"face faces familiar smile smiles eyes",{"Doppelganger"},{"pic","stares"},"a face that isn't like the others"},
+{"ticket tickets conductor inspector fare",{"Ticket"},{"no","only"},"someone without a ticket"},
+{"cold heating heater ice icy frost winter shiver shivering snow warm",{"ColdSnap"},{"no","fx"},"missing or extra breath"},
+{"flame flames candle candles fire burn burns burning torch lantern lanterns",{"Candlelight"},{"fx","light","col"},"a flame that isn't like the others"},
+{"dark darkness flashlight flashlights lights light glow glows shadow shadows blackout",{},{"light","see","mat"},"something that shows in the dark"},
+{"color colors colour colours red blue green gold paint painted",{"Candlelight"},{"col","light","fx"},"a color that isn't like the others'"},
+{"wear wears wearing hat hats costume costumes mask masks dressed clothes gift gifts present presents flower flowers",{"Clones"},{"only","no","mesh","pic","col"},"what each one wears or holds"},
+{"tall taller small smaller big bigger grow grows shrink shrinks size",{"Clones"},{"size","mesh"},"a body of another size"},
+{"stare stares staring follow follows follows watching watches looking",{"NightShift"},{"stares"},"eyes or a head that follow you"},
+{"missing gone vanish vanished count invisible",{},{"no","only","see"},"something that is missing"},
+{"smoke mist fog bubbles sparks steam",{"ColdSnap"},{"fx","no"},"smoke or sparks unlike the others'"},
+}
+local function low(s)
+return" ".._o(_o(_m(s),"[\226\128\152\226\128\153']",""),"[^%w]+"," ").." "
+end
+local function has(s,w)
+return _b(s," "..w.." ",1,true)~=nil
+end
+-- "don't shoot anyone" means hold; "don't shoot the wrong one" doesn't
+local function holds(s)
+local no=_b(s," dont shoot ",1,true)or _b(s," do not shoot ",1,true)or _b(s," no shooting ",1,true)or _b(s," hold your fire ",1,true)or _b(s," hold fire ",1,true)or _b(s," put the gun ",1,true)or _b(s," put your gun ",1,true)or _b(s," never shoot ",1,true)
+local but=has(s,"wrong")or has(s,"until")or has(s,"unless")or has(s,"first")or has(s,"human")or has(s,"before")or has(s,"too")
+return no~=nil and not but or _b(s," trust me ",1,true)~=nil or _b(s," trust them ",1,true)~=nil or _b(s," everyone is human ",1,true)~=nil or _b(s," they are all human ",1,true)~=nil or _b(s," no anomaly ",1,true)~=nil
+end
+-- what the game says about watching in general is no clue
+local EMPTY={" keep your eyes on them "," keep your eyes open "," keep an eye on them "," eyes on them "," watch them closely "," look closely "," look carefully "," watch closely "," stay calm "," be careful "}
+function B.Read(t,s)
+local x=low((t or"").." "..(s or""))
+for _,p in U(EMPTY)do
+x=_o(x,p," ")
+end
+local r={hold=holds(x),plan={},kinds={},say={}}
+for _,w in U(WORDS)do
+local hit=false
+for v in _F(w[1],"%S+")do
+hit=hit or has(x,v)or#v>=6 and _b(x," "..v,1,true)~=nil
+end
+if hit then
+for _,n in U(w[2])do
+r.plan[n]=true
+end
+for _,k in U(w[3])do
+r.kinds[k]=true
+end
+if#r.say<3 then
+r.say[#r.say+1]=w[4]
+end
+end
+end
+return r
+end
+local function book()
+local D=aa.EvLearn.D
+D.txt=_z(D.txt)==_V and D.txt or{}
+return D.txt
+end
+function B.New(ev)
+return ev~=nil and ev~="Off"and aa.EVENT_MAP[ev]==nil
+end
+-- what the hub knows of the event that is on: its texts and what they ask for
+function B.Of(ev)
+local e=book()[ev]
+if not e then
+return nil
+end
+if B.rd~=e or B.rk~=(e.t or"")..(e.s or"")then
+B.rd,B.rk,B.rv=e,(e.t or"")..(e.s or""),B.Read(e.t,e.s)
+end
+return B.rv,e
+end
+local ALL={"NightShift","Frozen","Birthday","SixSeven","Clones","Doppelganger","Ticket","ColdSnap"}
+-- the checks to run in an event without its own: those its words call for count fully, the rest only as a yellow hint
+function B.Plan(ev)
+if not B.New(ev)then
+return nil
+end
+local r=B.Of(ev)
+local p={}
+for _,n in U(ALL)do
+p[n]=(r and r.plan[n])and 2 or 1
+end
+if r and r.plan.Candlelight then
+p.Candlelight=2
+end
+return p
+end
+function B.Wants(n)
+local p=B.New(aa.event)and B.Plan(aa.event)
+return p and p[n]~=nil or false
+end
+function B.Kind(ev,k)
+local r=B.New(ev)and B.Of(ev)
+return r and r.kinds[k]or false
+end
+function B.Hold()
+local ev=aa.event
+if ev=="Off"or ev==nil then
+return false
+end
+if ev=="NoShoot"or ev=="Krampus"then
+return true
+end
+local k=aa.EVENT_MAP[ev]
+if k then
+return B.KNOW[k]~=nil and B.KNOW[k].hold==true
+end
+local r=B.Of(ev)
+return r~=nil and r.hold
+end
+-- a new event whose words haven't been read yet, or one that has always passed by itself: no shot on a mere suspicion
+function B.Careful()
+local ev=aa.event
+if not B.New(ev)then
+return false
+end
+local _,e=B.Of(ev)
+return not e or not(e.t and e.s)and(e.shot or 0)==0 or(e.n or 0)>=3 and(e.shot or 0)==0
+end
+local function plain(s)
+s=_o(_o(_d(s),"<br%s*/?>","\n"),"<[^>]->","")
+return(_o(_o(_o(s,"[ \t]+"," "),"^%s+",""),"%s+$",""))
+end
+local JUNK={"^%W*$","^%d","^wagon","^car %d","^station","coins?$","^%+","picked the wrong","eliminated","missed","reloading","it gets harder","hearts?$","lives","^press","^skip","ready","^index","^shop","revive","^x%d"}
+local function junk(s)
+local l=_m(s)
+if#s<3 or#s>160 or not _b(s,"%a%a")then
+return true
+end
+for _,p in U(JUNK)do
+if _b(l,p)then
+return true
+end
+end
+for _,pl in U(cm:GetPlayers())do
+for _,w in U({pl.Name,pl.DisplayName})do
+if _z(w)==_0 and#w>2 and _b(l,_m(w),1,true)then
+return true
+end
+end
+end
+return false
+end
+local function code(s)
+return(_o(_o(_m(s),"%d+","#"),"%s+"," "))
+end
+local function add(w,s,sz,up,src)
+local n=0
+for p in _F(plain(s),"[^\n]+")do
+p=_o(_o(p,"^%s+",""),"%s+$","")
+n=n+1
+if not junk(p)and not B.common[code(p)]and#w.got<24 then
+local old=false
+for _,g in U(w.got)do
+old=old or g.s==p
+end
+if not old then
+w.got[#w.got+1]={s=p,sz=sz-n*.01,up=up,src=src,at=_f()-w.t}
+end
+end
+end
+end
+local function words(s)
+local n=0
+for _ in _F(s,"%S+")do
+n=n+1
+end
+return n
+end
+local function split(ev)
+return(_o(_o(_o(ev,"_"," "),"(%l)(%u)","%1 %2"),"^%l",_P))
+end
+B.Split=split
+-- the title is what looks like the event's name or stands biggest, the sentence is what stands with it
+function B.Pick(w)
+local name=_o(_m(w.ev),"[^%w]","")
+local bt,bs,tv,sv=nil,nil,0,0
+for _,g in U(w.got)do
+local n,c=words(g.s),_o(_m(g.s),"[^%w]","")
+local v=(c==name and 8 or(#c>3 and(_b(c,name,1,true)or _b(name,c,1,true))and 4 or 0))+(_P(g.s)==g.s and 1.5 or 0)+(n<=4 and 1.5 or(n<=6 and 0 or-6))+_l(g.sz,80)/40+(g.src=="hint"and 1 or 0)-(_b(g.s,"[%.!%?]$")and n>3 and 1 or 0)
+if v>tv and v>=3 then
+bt,tv=g,v
+end
+end
+for _,g in U(w.got)do
+local n=words(g.s)
+if g~=bt and(n>=3 or n==2 and bt and g.up==bt.up)then
+local v=1+(bt and g.up==bt.up and 4 or 0)+(bt and _j(g.at-bt.at)<=1.5 and 2 or 0)+(_b(g.s,"[%.!%?]$")and 1 or 0)+_l(n,8)/8+(#B.Read("",g.s).say>0 and 1 or 0)
+if v>sv and v>=3 then
+bs,sv=g,v
+end
+end
+end
+return bt and bt.s,bs and bs.s
+end
+function B.Open(ev)
+if ev=="Off"then
+if B.win then
+B.Close()
+end
+return
+end
+B.win={ev=ev,t=_f(),got={},old=_L(as.visible)}
+local e=B.New(ev)and book()[ev]
+if B.New(ev)then
+e=e or{n=0,shot=0}
+e.n=(e.n or 0)+1
+book()[ev]=e
+B.fresh=not e.t
+end
+end
+function B.Hear(...)
+local w=B.win
+local a={}
+for _,v in U({...})do
+if _z(v)==_0 and#v>2 then
+a[#a+1]=v
+end
+end
+if not w then
+B.pend={t=_f(),a=a}
+return
+end
+for i,v in U(a)do
+add(w,v,i==1 and 60 or 30,"hint","hint")
+end
+end
+function B.Scan(w)
+local seen={}
+for d in _g(as.set)do
+if d.Parent and not(as.hubGui and d:IsDescendantOf(as.hubGui))and not as:Ignored(d)and as.Shown(d)then
+local s=d.Text
+if s~=""and#s<=160 then
+local t=plain(s)
+if w then
+if not w.old[_P(t)]then
+local sz=30
+_k(function()
+sz=_e(d.TextScaled and d.AbsoluteSize.Y or d.TextSize,8)
+end)
+add(w,s,sz,d.Parent,"screen")
+end
+else
+seen[#seen+1]=code(t)
+end
+end
+end
+end
+for _,c in U(seen)do
+if not B.common[c]then
+B.nc=(B.nc or 0)+1
+if B.nc>600 then
+B.common,B.nc={},0
+end
+B.common[c]=true
+end
+end
+end
+function B.Keep(w)
+local t,s=B.Pick(w)
+if not t and not s then
+return false
+end
+local e=book()
+local x=e[w.ev]
+if x and x.t and x.s and not(t and s)then
+return true
+end
+x=x or{n=1,shot=0}
+e[w.ev]=x
+x.t,x.s=t and _r(t,1,40)or x.t,s and _r(s,1,140)or x.s
+w.t1,w.s1=x.t,x.s
+return x.t~=nil and x.s~=nil
+end
+function B.Close()
+local w=B.win
+B.win=nil
+if not w then
+return
+end
+B.Keep(w)
+local _,e=B.Of(w.ev)
+if e and(e.t or e.s)then
+if ab.Film and ab.Film.Say then
+_k(ab.Film.Say,w.ev,e.t or"-",e.s or"-")
+end
+_k(aa.EvLearn.Save)
+end
+end
+function B.Name(ev)
+local _,e=B.Of(ev)
+return e and e.t and e.t~=""and e.t or split(ev)
+end
+-- one line for the panel
+function B.Line(ev)
+local r,e=B.Of(ev)
+local a={"<b>".._o(B.Name(ev),"[<>&]","").."</b>"}
+if e and e.s then
+a[#a+1]=_o(e.s,"[<>&]","")
+end
+if r and r.hold then
+a[#a+1]="don't shoot"
+elseif r and#r.say>0 then
+a[#a+1]="watching for ".._h(r.say,", ")
+else
+a[#a+1]=(e and(e.t or e.s))and"new event: watching for anyone who differs"or"new event: reading its text"
+end
+return _h(a," · ")
+end
+function B.Step(dt)
+B.acc=B.acc+dt
+if B.acc<.3 then
+return
+end
+B.acc=0
+local w=B.win
+if not aa.inRun()then
+return
+end
+if not w then
+B.idle=(B.idle or 0)+1
+if aa.event=="Off"and B.idle%5==0 and _f()-(aa.eventAt or-99)>12 then
+B.Scan(nil)
+end
+return
+end
+if B.pend and _f()-B.pend.t<1.5 then
+local a=B.pend.a
+B.pend=nil
+B.Hear(table.unpack(a))
+end
+B.Scan(w)
+local ok=B.Keep(w)
+if B.New(w.ev)and not w.told and(ok or _f()-w.t>3)then
+w.told=true
+local r=B.Of(w.ev)
+bh:Add("game","New event: "..B.Name(w.ev)..(w.s1 and(" · "..w.s1)or" · no text seen")..(r and(r.hold and" · nobody should be shot"or(#r.say>0 and" · watching for ".._h(r.say,", ")or""))or""))
+if B.fresh then
+_k(aj.Notify,aj,{Title="New event: "..B.Name(w.ev),Content=(w.s1 or"It showed no text.").."\n"..(r and r.hold and"Nobody should be shot, so Auto shot holds."or r and#r.say>0 and"The hub watches for ".._h(r.say,", ")..", and remembers what turns out right."or"The hub watches for anyone who differs, and remembers what turns out right."),Duration=7})
+end
+end
+if _f()-w.t>7 then
+B.Close()
+end
+end
+-- after an event wagon: who was shot, and which engine's marks were right or wrong in this event
+local function norm(eg,y)
+return eg..":".._r(_o(_o(y,"^Suspect %+ ",""),"[%d%.]+","#"),1,60)
+end
+function B.After(r,x)
+local ev=r.event
+if not ev or ev=="Off"then
+return
+end
+local D=aa.EvLearn.D
+if B.New(ev)then
+local e=book()[ev]or{n=1,shot=0}
+book()[ev]=e
+e.shot=(e.shot or 0)+1
+end
+D.bad=_z(D.bad)==_V and D.bad or{}
+local b=D.bad[ev]or{}
+D.bad[ev]=b
+for m,p in _g(r.ms)do
+for i,eg in U({"t","x","b","s"})do
+local mx,y=0,p.why and p.why[eg]
+for _,h in U(p.h)do
+mx=_e(mx,h[i+2]or 0)
+end
+if y and mx>=2 then
+local k=norm(eg,y)
+local c=b[k]or{0,0}
+b[k]=c
+c[m==x and 1 or 2]=c[m==x and 1 or 2]+1
+end
+end
+end
+end
+-- a clue of another engine that only ever hit normal passengers in this event
+function B.Weak(eg,y)
+local D=aa.EvLearn.D
+local b=_z(D.bad)==_V and D.bad[aa.event]
+local c=b and y and b[norm(eg,y)]
+return c~=nil and c~=false and c[2]>=2 and c[1]==0
+end
+function B.Report()
+local aw,met={},aa.EvEngine.met
+local rev={}
+for ev,k in _g(aa.EVENT_MAP)do
+rev[k]=rev[k]or{}
+_a(rev[k],ev)
+end
+for k,q in _g(B.KNOW)do
+local a,b=0,0
+for _,ev in U(rev[k]or{})do
+local c=met[ev]
+if c then
+a,b=a+c[1],b+c[1]+c[2]
+end
+end
+local said=nil
+for _,ev in U(rev[k]or{})do
+local e=book()[ev]
+said=said or e and e.s and('"'..e.s..'"')
+end
+aw[#aw+1]=_c("%s: %snormal ones %s. The real one: %s. Misleading there: %s. Rests on %s%s.%s",bJ[k]and bJ[k].name or k,said and("the game says "..said..". ")or"",q.n,q.r,q.w,q.f,q.g and", partly a guess"or"",b>0 and _c(" Caught %d of %d.",a,b)or"")
+end
+_t(aw)
+for ev,e in _g(book())do
+if B.New(ev)then
+local r=B.Read(e.t,e.s)
+aw[#aw+1]=_c("NEW %s: \"%s\". Seen %d times, answered %d.%s",e.t or split(ev),e.s or"no text seen",e.n or 0,e.shot or 0,r.hold and" Nobody should be shot."or(#r.say>0 and" Watching for ".._h(r.say,", ").."."or""))
+end
+end
+return _h(aw,"\n")
+end
+_a(am,aC.Heartbeat:Connect(function(dt)
+if aa.EvEngine.On then
+local ok,hz=_k(B.Step,dt or 0)
+if not ok and not B.err then
+B.err=_d(hz)
+bh:Add("error","Event book: "..B.err)
+end
+end
+end))
+return B
 end)()
 aa.EvWatch=(function()
 local V={st=_q({},{__mode="k"}),acc=0,sleep=34}
@@ -30046,7 +30535,7 @@ for i in _g(iP)do
 ag,n=i,n+1
 end
 if n==1 then
-return ac[ag],hY[ag]
+return ac[ag],hY[ag],aD[ag][hY[ag]]~=nil
 end
 end
 local function qb(ac,pd,r0,u3)
@@ -30203,12 +30692,13 @@ return
 end
 if ad-(V.cloneAt or-99)>.9 then
 V.cloneAt=ad
-V.clone,V.cloneWhat=Hd(ac)
+V.clone,V.cloneWhat,V.cloneHas=Hd(ac)
 end
-if V.clone and eB(V.clone,"clone",ad,1.2)then
+if V.clone and(aa.event=="Clones"or not _b(_d(V.cloneWhat),"^how solid"))and eB(V.clone,"clone",ad,1.2)then
 local w=_d(V.cloneWhat)
 w=_o(_o(w,"HandMesh","hand"),"[%w_]+/","")
-bW(V.clone,3.18,_b(w,"^wears ")and"It is the only clone that "..w or _b(w,"^it has ")and"Only this clone has ".._r(w,8)or"This clone is different: "..w,"Misprint")
+local one=aa.event=="Clones"and"clone"or"one"
+bW(V.clone,3.18,_b(w,"^wears ")and(V.cloneHas and"It is the only "..one.." that "..w or"Every other "..one.." "..w)or _b(w,"^it has ")and(V.cloneHas and"Only this "..one.." has ".._r(w,8)or"Every other "..one.." has ".._r(w,8))or"This "..one.." is different: "..w,"Misprint")
 end
 end
 function lS.Doppelganger(ac,bW,ad,bK)
@@ -30370,9 +30860,42 @@ end
 _t(v)
 return#v>=3 and r.hand/r.handT>=.5*v[_N(#v/2)]
 end
+function V.Fits(n,rs,v)
+if n=="NightShift"then
+local k=0
+for _,r in U(rs)do
+k=k+(_b(_d(r.m:GetAttribute("IdleAnim")or r.m:GetAttribute(_3)),"Sleep",1,true)and 1 or 0)
+end
+return#rs>=3 and k>=.75*#rs
+elseif n=="Frozen"then
+return v==2 and#rs>=3 and _f()-(aa.eventAt or _f())>7
+elseif n=="Clones"then
+-- clones share nearly everything, an ordinary wagon doesn't
+local ad=_f()
+if ad-(V.likeAt or-99)>2 then
+V.likeAt,V.like=ad,false
+local q={}
+for i,r in U(rs)do
+q[i]=IQ(r.m)
+end
+local same,all=0,0
+for k,x in _g(q[1]or{})do
+local n=0
+for i=2,#q do
+n=n+(q[i][k]==x and 1 or 0)
+end
+all,same=all+1,same+(n>=#q-2 and 1 or 0)
+end
+V.like=#rs>=3 and all>0 and same>=.9*all
+end
+return V.like
+end
+return true
+end
 function V.Judge(ac,ev,bK)
 local aw={}
-if not lS[ev]or not V.Active()then
+local plan=not lS[ev]and aa.EvBook.Plan(ev)
+if not(lS[ev]or plan)or not V.Active()then
 return aw,false
 end
 local ad,rs=_f(),{}
@@ -30381,12 +30904,26 @@ if _I(x.m)==_X and not aa.Monsters.set[x.m]and x.m:FindFirstChild(_Y)then
 rs[#rs+1]=az(x.m,ad)
 end
 end
-lS[ev](rs,function(r,dg,aE,bX,cz)
+local lim=nil
+local function hit(r,dg,aE,bX,cz)
 local o=aw[r.m]
+if lim then
+dg,bX,cz=_l(dg,lim),nil,false
+end
 if not o or o.str<dg then
 aw[r.m]={n=1,str=dg,labels={aE},label=aE,case=bX,fact=cz or false}
 end
-end,ad,bK)
+end
+if plan then
+for n,v in _g(plan)do
+if lS[n]and V.Fits(n,rs,v)then
+lim=v==2 and 2.9 or 2.6
+_k(lS[n],rs,hit,ad,bK)
+end
+end
+else
+lS[ev](rs,hit,ad,bK)
+end
 local ag,n=nil,0
 for m,o in _g(aw)do
 n=n+1
@@ -30424,7 +30961,8 @@ V.at,V.st,V.clone,V.cloneAt,V.cond,V.condT,V.walked=aa.eventAt,_q({},{__mode="k"
 end
 local ev,ad=aa.event,_f()
 local bK=ad-(aa.eventAt or ad)
-local Bp,ec,Kd=ev=="NightShift",ev=="Frozen"or ev=="Mannequins",ev=="Birthday"or ev=="SixSeven"
+local new=aa.EvBook.New(ev)
+local Bp,ec,Kd=ev=="NightShift"or new,ev=="Frozen"or ev=="Mannequins"or new,ev=="Birthday"or ev=="SixSeven"or new
 if not(Bp or ec or Kd)or d>.6 then
 return
 end
@@ -30434,9 +30972,11 @@ if m.Parent and not aa.dead(m)and m.Name~="Chaser"and m.Name~="Crawler"then
 local r=az(m,ad)
 if Bp and bK>2 then
 JN(r,eQ,d)
-elseif ec then
+end
+if ec then
 vA(r,ad,bK)
-elseif Kd then
+end
+if Kd then
 JP(r,d,bK)
 end
 end
@@ -34581,6 +35121,7 @@ return(v[1][1]>=r0 and v[1][1]>=ia*jO and v[2][1]<=v[1][1]*.5)and v[1][2]or nil
 end
 return(ia>=r0 and v[#v][1]<=ia*jO and v[#v-1][1]>=ia*.5)and v[#v][2]or nil
 end
+local xK
 local function hL(ac,pd)
 local et,eQ={},{}
 for _,s in U(ac)do
@@ -34600,11 +35141,21 @@ end
 end
 end
 end
-local function xK(ev,ac,ad,bK)
+function xK(ev,ac,ad,bK,new)
 local function b6(s,id,w,ax)
 if s then
-bW(s,id,w,.6,ax,ad)
+bW(s,new or id,new and .85*w or w,.6,ax,ad)
 end
+end
+if not new and aa.EvBook.New(ev)then
+local id="Ev_".._r(_o(ev,"%W",""),1,24)
+e2[id]=e2[id]or"name not known"
+for n,v in _g(aa.EvBook.Plan(ev))do
+if v==2 and aa.EvWatch.Fits(n,ac,v)then
+xK(n,ac,ad,bK,id)
+end
+end
+return
 end
 local function i3(s)
 return s.en/_e(s.enT,.5)
@@ -34636,7 +35187,18 @@ return
 elseif ev=="Birthday"then
 b6(nu(ac,i3,false,.25,.3),"Ev_Birthday",.9,"Isn't clapping")
 elseif ev=="Frozen"or ev=="Mannequins"then
+local still=not new
+if new then
+local v={}
+for i,o in U(ac)do
+v[i]=i3(o)
+end
+_t(v)
+still=#v>=3 and v[_N(#v/2)]<.3
+end
+if still then
 b6(nu(ac,i3,true,4,.05),ev=="Frozen"and"Ev_Frozen"or"Ev_Mannequins",.9,"It still moves")
+end
 elseif ev=="NightShift"then
 b6(nu(ac,function(o)return o.yr and o.yr[2]-o.yr[1]or 0 end,true,3,12),"Ev_NightShift",.95,"Its head moves while everyone sleeps")
 b6(nu(ac,aa.EvEngine.Steady,true,3,.15),"Ev_NightShift",.9,"Moves while everyone sleeps")
@@ -34655,7 +35217,7 @@ t[#t+1]=o.f.face
 _t(t)
 return _h(t,"|")
 end),ev=="Clones"and"Ev_Clones"or"Ev_Doppelganger",.95,ev=="Clones"and"One detail differs from the others"or"Looks different from everyone")
-if ev=="Clones"then
+if ev=="Clones"and not new then
 b6(nu(ac,function(o)return o.yr and o.yr[2]-o.yr[1]or 0 end,true,3,20),"Ev_Clones",.9,"Looks around while the other clones don't")
 b6(nu(ac,i3,true,3,.3),"Ev_Clones",.85,"Moves while the other clones don't")
 end
@@ -38715,7 +39277,7 @@ ao.vague=not mC
 ao.fam=((ao.t>0 or ao.x>0)and 1 or 0)+(ao.b>.3 and not sb and 1 or 0)+(ao.s>.3 and 1 or 0)+(ao.ev>.3 and 1 or 0)+(i>0 and 1 or 0)
 end
 local function Hi()
-if aa.event=="NoShoot"or aa.event=="Krampus"or aa.ctxEv.empty then
+if aa.EvBook.Hold()or aa.EvBook.Careful()or aa.ctxEv.empty then
 return true
 end
 local au=ab.ctx and ab.ctx.key
@@ -39069,6 +39631,7 @@ end
 p.truth,r.x,r.how,r.tShot,r.doneAt,r.late="A",x,ir,t,_f(),nC
 _k(aa.Closer.Judge,r,x,true)
 _k(aa.EvEngine.Met,r.event,L.At(p,"f",t)>=1)
+_k(aa.EvBook.After,r,x)
 _k(aa.Rush.Met,r,x)
 if ab.Score then
 _k(ab.Score.Judge,ab.Score,r,x,t)
@@ -40061,7 +40624,7 @@ aQ[#aQ+1]=ao
 end
 end
 local Jj=C and C.pure
-local Hh=aa.event=="NoShoot"or aa.event=="Krampus"
+local Hh=aa.EvBook.Hold()
 local nh=aa.event=="Parasite"and aa.EvWatch.Active()and aa.parasite or nil
 if nh and nh.to and nh.to.Parent and not aa.dead(nh.to)then
 for _,ao in U(aQ)do
@@ -40077,6 +40640,19 @@ ao.x,ao.xwhy=0,nil
 end
 local au=ao.e.key
 if not ao.sure then
+if aa.event~="Off"then
+for _,w in U({{"t","ownWhy"},{"x","xwhy"},{"b","bwhy"},{"s","swhy"}})do
+if ao[w[2]]and aa.EvBook.Weak(w[1],ao[w[2]])then
+if w[1]=="t"then
+ao.t,ao.own=_l(ao.t,1),_l(ao.own or 0,1)
+elseif w[1]=="b"then
+ao.b,ao.bt,ao.bv=_l(ao.b,1),_l(ao.bt,1),_l(ao.bv or 0,1)
+else
+ao[w[1]]=_l(ao[w[1]],1)
+end
+end
+end
+end
 if F.Void(au,ao.xwhy)then
 ao.x,ao.xwhy=0,nil
 end
@@ -41197,13 +41773,13 @@ return aa.ShotEv.On
 end
 local function fA()
 local au=ab.ctx and ab.ctx.key
-if aa.event=="NoShoot"or aa.event=="Krampus"or au=="trust"or au=="krampus"or bT:TrustEvent()then
+if aa.EvBook.Hold()or au=="trust"or au=="krampus"or bT:TrustEvent()then
 return"never"
 end
 if not aa.ShotEarly.On and not zn()and not aa.Rush.CanShoot()then
 return"never"
 end
-return(aa.event=="Empty"or au=="empty"or aa.ctxEv.empty)and"sure"or nil
+return(aa.event=="Empty"or au=="empty"or aa.ctxEv.empty or aa.EvBook.Careful())and"sure"or nil
 end
 function S.List()
 local ac,hb={},nil
@@ -41445,7 +42021,7 @@ bh:Add("game","Auto ping: the game answered none of the ways to ping. The film n
 end
 end
 end
-if not P.On or P.off or P.wait or aa.paused or not aa.watching()or ad-P.at<2 or#cm:GetPlayers()<2 or aa.event=="NoShoot"or aa.event=="Krampus"then
+if not P.On or P.off or P.wait or aa.paused or not aa.watching()or ad-P.at<2 or#cm:GetPlayers()<2 or aa.EvBook.Hold()then
 return
 end
 local ag
@@ -42863,6 +43439,10 @@ end
 end
 K.tail[#K.tail+1]={_f(),"w~"..aA(id,50).."~"..aA(v,50)}
 end
+-- the event's name and sentence as the game showed them
+function K.Say(ev,t,s)
+K.tail[#K.tail+1]={_f(),"w~event~"..aA(ev,24).."~"..aA(t,40).."~"..aA(s,120)}
+end
 function K.Pack(r,dI)
 local L,B=ab.Ledger,ab.Box
 local cZ,T0,fW={},_A,false
@@ -43950,6 +44530,13 @@ X.saved.eeOn=on
 if aa.EvEngine then
 aa.EvEngine.On=on
 end
+end,
+})
+local evp=ar:CreateParagraph({Title="Event book",Content=aa.EvBook.Report()})
+ar:CreateButton({
+Name="Refresh the event book",
+Callback=function()
+evp:Set({Title="Event book",Content=aa.EvBook.Report()})
 end,
 })
 local m8=ar:CreateParagraph({Title="Benchmark from your real games",Content=ab.Score:Report()})
