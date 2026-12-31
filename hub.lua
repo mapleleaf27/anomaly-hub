@@ -1,4 +1,4 @@
--- Find the Anomaly Hub v5.45
+-- Find the Anomaly Hub
 -- Run it with your executor in Find The Anomaly. RightShift shows or hides the hub.
 -- Layout: changelog, then 1 executor functions, 2 UI library, 3 knowledge base, 4 rig analysis, 5 registries,
 local U,_a,_b,_c,_d,_e,_f,_g,_h,_i,_j,_k,_l,_m,_o,_p,_q,_r,_s,_t,_u,_v,_w,_x,_y,_z,_A,_B,_C,_D,_E,_F,_H,_I,_J,_K,_L,_M,_N,_O,_P,_Q,_R,_S=ipairs,table.insert,string.find,string.format,tostring,math.max,os.clock,pairs,table.concat,string.match,math.abs,pcall,math.min,string.lower,string.gsub,math.floor,setmetatable,string.sub,tonumber,table.sort,table.remove,workspace,UDim2.fromOffset,Vector3.new,UDim2.new,type,math.huge,math.deg,math.clamp,string.split,Color3.fromRGB,string.gmatch,task.delay,typeof,Vector2.new,math.atan2,table.clone,task.spawn,math.ceil,UDim2.fromScale,string.upper,math.sqrt,Instance.new,task.wait
@@ -30,7 +30,7 @@ l.TextColor3=_E(235,235,240)
 l.Font=Enum.Font.GothamMedium
 l.TextSize=13
 l.TextWrapped=true
-l.Text="Find the Anomaly Hub v5.45 is loading..."
+l.Text="Find the Anomaly Hub is loading..."
 l.Parent=g
 local c=_R("UICorner")
 c.CornerRadius=UDim.new(0,8)
@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.67","New in the Extras tab: Older versions. Pick one from the list (v5.45 and up) and press Start this older version now. It downloads that version first and copies your saves away; if either fails, nothing changes. The older one runs on the copy, so what you've learned can't be damaged, and it all comes back when you return. What the older one learns meanwhile isn't kept. It stays on that version when you change servers. To come back, press the small button at the bottom left twice, or start the hub again. In an older version nothing moves your character by itself until you switch it on there, and before v5.54, when red could still be wrong, Auto shot: instantly on red starts switched off. Tested by switching to v5.45, v5.51, v5.58 and v5.66 and back: the saves came back exactly. v5.44 and older were never saved online, so only their notes are left here."},
 {"v5.66","A lost wagon now teaches more. After a wrong pick the real one lunges, so the hub knows who it was. The films and the list of missed anomalies now say so, with everything that stood out about that passenger. Your missed Copycat in wagon 124 shows why this matters: the game named it, but nobody could tell which of the 5 passengers it was, only that none of them had answered more than 2 of your turns. No colour changes."},
 {"v5.65","Copycat: fewer false oranges, and a slower Copycat counts too. In your films every Copycat mark was on a normal passenger or on another anomaly, because a head can match one of your turns by chance (your wagons 12, 24, 78 and 116). One matching turn is now yellow at most; orange needs turns answered both ways. New: a head that answers half a second to 1.6 seconds late is caught too, orange only and with a stricter check. I paired every filmed passenger with other wagons' cameras, 1,152 tries, and none goes orange any more, while the made-up Copycats are found as fast as before. No real Copycat has been filmed yet, so the film copy now puts wagons with a Copycat, Watcher, Sudden Stare or Owl Neck first and keeps up to four of them whole, notes the name the game gives, and records where the other players look (as numbers, no names), since a Copycat may follow one of them."},
 {"v5.64","The pose clue can turn red by itself now, the only clue that may. When the game changes one passenger's pose while the wagon loads, and nobody else's, that has been right 242 times and wrong 0 times in my own games, but it is often the only clue, so those passengers stayed orange and Auto shot: instantly on red never fired. Now they turn red within about 2 seconds of the start of the watch. If you have Auto shot: instantly on red switched on, it fires on these too. It stays orange when anything is in doubt: during events, when the hub didn't hear everybody load, when two passengers were re-posed, when somebody else has two engines against them, before it was right 20 times in your own games, and for good after a single wrong pick. In the 72 wagons with a loading record 21 of the 23 re-posed real ones turn red and none of the 249 normal passengers, and in whole films nobody else changed colour. A pose that was only stopped and started again stays orange: that has been right 4 times out of 4, which is too few. Every other way to red is as strict as before."},
@@ -336,6 +337,82 @@ end
 end)
 end
 X.SETTINGS_FILE="FindTheAnomalyHub_settings.json"
+-- Older versions run on a copy: the real saves wait in the folder "older" and come back when this version starts again
+do
+local D="FindTheAnomalyHub/older"
+local S={DIR=D,PIN=D.."/on.txt",LOAD=D.."/loader.lua",FILES={X.SETTINGS_FILE}}
+for w in _F("brain.txt blueprint.json signals.json exp_learn.json exp_baseline.json eventclues.json rules.json photo.json body.json index.json judge.json together.json scorecard2.json brief.txt","%S+")do
+S.FILES[#S.FILES+1]="FindTheAnomalyHub/"..w
+end
+local function at(f)
+return D.."/".._o(f,"^.*/","")
+end
+local function read(f)
+local ok,s=_k(function()
+return X.isfile(f)and X.readfile(f)or nil
+end)
+return ok and _z(s)==_0 and s or nil
+end
+S.Read=read
+function S.On()
+local s=read(S.PIN)
+return s and#s>3 and s or nil
+end
+-- copies every save away and reads it back; only a complete copy counts
+function S.Keep()
+if not(X.writefile and X.readfile and X.isfile)then
+return nil
+end
+local l={}
+if X.makefolder then
+X.makefolder(_1)
+X.makefolder(D)
+end
+for _,f in U(S.FILES)do
+local s=read(f)
+if s and#s>0 then
+local ok=_k(X.writefile,at(f),s)
+if not ok or read(at(f))~=s then
+return nil
+end
+l[#l+1]=_o(f,"^.*/","")
+end
+end
+return l
+end
+function S.Back()
+local pin=S.On()
+if not pin then
+return
+end
+local bad=0
+for _,f in U(S.FILES)do
+local nm=_o(f,"^.*/","")
+if _b(pin,"\n"..nm.."\n",1,true)then
+local s=read(at(f))
+if not(s and _k(X.writefile,f,s)and read(f)==s)then
+bad=bad+1
+end
+elseif read(f)and _r(nm,-5)==".json"then
+_k(X.writefile,f,"")
+end
+end
+S.did,S.bad=_i(pin,"^%S+"),bad
+if bad==0 then
+_k(X.writefile,S.PIN,"")
+end
+local G=X.genv()
+G.FTAHubOlder,G.FTAHubLoader=nil,nil
+_k(function()
+local g=game:GetService("Players").LocalPlayer.PlayerGui:FindFirstChild("FTAOlder")
+if g then
+g:Destroy()
+end
+end)
+end
+X.Older=S
+_k(S.Back)
+end
 X.saved={}
 _k(function()
 if X.readfile and X.isfile and X.isfile(X.SETTINGS_FILE)then
@@ -17960,7 +18037,8 @@ return nil
 end
 function AL.loader()
 local b=AL.body()
-return b and(DA..b.."\nend")or nil
+local pin="local okP, sP = pcall(readfile, '"..X.Older.PIN.."') if okP and type(sP) == 'string' and #sP > 3 then pcall(function() loadstring(readfile('"..X.Older.LOAD.."'))() end) else\n"
+return b and(DA..pin..b.."\nend\nend")or nil
 end
 function AL.queue()
 if not AL.on or AL.queued then
@@ -18120,6 +18198,162 @@ aj:Notify({Title="No clipboard here",Content="The line is in the Logs tab."})
 end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
+Ex:CreateSection("Older versions")
+local V={LIST={{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+V.LOADER=[==[
+local G = getgenv and getgenv() or _G
+local PIN, ME = "@PIN@", "@LOAD@"
+local ok, pin = pcall(function() return isfile(PIN) and readfile(PIN) or "" end)
+local ver, sha = string.match(ok and pin or "", "^(%S+) (%x+)")
+if not ver or G.FTAHubOlder == ver then return end
+if not (game.GameId == 10774254581 or game.GameId == 10779792441 or G.FTAHubAnyGame) then return end
+G.FTAHubOlder = ver
+G.FTAHubLoader = "loadstring(readfile('" .. ME .. "'))()"
+task.spawn(function()
+  if not game:IsLoaded() then game.Loaded:Wait() end
+  local P = game:GetService("Players")
+  while not P.LocalPlayer do task.wait(0.1) end
+  local function get(x)
+    for i = 1, 4 do
+      local ok2, s = pcall(function() return game:HttpGet("https://raw.githubusercontent.com/mapleleaf27/anomaly-hub/" .. x .. "/hub.lua?nc=" .. tostring(os.time()) .. tostring(i), true) end)
+      if ok2 and type(s) == "string" and #s > 500000 then return s end
+      task.wait(i * 2)
+    end
+  end
+  local function newest()
+    local s = get("main")
+    local f = s and loadstring(s)
+    if f then f() end
+    return f ~= nil
+  end
+  pcall(function()
+    local g = Instance.new("ScreenGui")
+    g.Name, g.ResetOnSpawn, g.DisplayOrder = "FTAOlder", false, 900
+    local b = Instance.new("TextButton")
+    b.Name = "Back"
+    b.AnchorPoint, b.Position, b.Size = Vector2.new(0, 1), UDim2.new(0, 8, 1, -8), UDim2.fromOffset(230, 28)
+    b.BackgroundColor3, b.TextColor3 = Color3.fromRGB(22, 22, 28), Color3.fromRGB(235, 235, 240)
+    b.TextSize = 13
+    local text = "Hub " .. ver .. " · back to the newest"
+    b.Text = text
+    b.Parent = g
+    local armed, busy = 0, false
+    b.MouseButton1Click:Connect(function()
+      if busy then return end
+      if os.clock() - armed > 4 then
+        armed = os.clock()
+        b.Text = "Press again to go back"
+        task.delay(4, function() if not busy then b.Text = text end end)
+        return
+      end
+      busy = true
+      b.Text = "Loading the newest version..."
+      if not newest() then
+        busy = false
+        b.Text = "Couldn't download it, try again"
+      end
+    end)
+    g.Parent = P.LocalPlayer:WaitForChild("PlayerGui")
+  end)
+  local s = get(sha)
+  local f = s and loadstring(s)
+  if f then f() else newest() end
+end)
+]==]
+local vn=Ex:CreateParagraph({Title="Newest version ("..d4[1][1]..")",Content="Pick an older one below to try it. It runs on a copy: what you've learned waits untouched and comes back with the newest version. What the older one learns meanwhile isn't kept."})
+local function vsay(t,x)
+_k(vn.Set,vn,{Title=t,Content=x})
+_k(aj.Notify,aj,{Title=t,Content=x,Duration=8})
+end
+local function vnum(v)
+return _s(_i(v,"^v(%d+%.%d+)")or"")or 0
+end
+local vo={}
+for i,q in U(V.LIST)do
+vo[i]=q[1]
+end
+function V.Go(v)
+local O,sha=X.Older,nil
+for _,q in U(V.LIST)do
+sha=q[1]==v and q[2]or sha
+end
+local ld=loadstring or X.genv().loadstring
+if not sha then
+return vsay("Pick a version first","Choose one in the list above.")
+end
+if not(ld and X.writefile and X.readfile and X.isfile)then
+return vsay("Your executor can't do this","It needs loadstring and file access to keep your saves safe.")
+end
+if V.busy then
+return
+end
+V.busy=true
+vsay("Getting "..v.."...","Nothing changes until it is downloaded and your saves are copied.")
+local ok,src=_k(function()
+return game:HttpGet("https://raw.githubusercontent.com/mapleleaf27/anomaly-hub/"..sha.."/hub.lua",true)
+end)
+local fine=ok and _z(src)==_0 and#src>500000 and _b(src,'{"'..v..'",',1,true)and ld(src)~=nil
+if not fine then
+V.busy=nil
+return vsay("Couldn't download "..v,"Nothing was changed. Try again in a moment.")
+end
+_k(fD)
+if not O.Keep()then
+V.busy=nil
+return vsay("Couldn't copy your saves","Nothing was changed, so "..v.." wasn't started.")
+end
+_M(function()
+local G=X.genv()
+local live=G.FTAHubLive
+G.FTAHubLive=nil
+_k(live and live.close or function()end)
+_S(.5)
+local l=O.Keep()
+local st=l and _k(function()
+X.writefile(O.LOAD,(_o(_o(V.LOADER,"@PIN@",O.PIN),"@LOAD@",O.LOAD)))
+X.writefile(O.PIN,v.." "..sha.."\n".._h(l,"\n").."\n")
+end)
+if st then
+-- in the older one nothing moves the character by itself, and before v5.54 red was less strict, so it never shoots at once on red
+_k(function()
+local t=b9:JSONDecode(X.readfile(X.SETTINGS_FILE))
+t.explore,t.turnUse,t.copySilent,t.copyProbe=false,false,false,false
+if vnum(v)<5.54 then
+t.autoShotEarly=false
+end
+X.writefile(X.SETTINGS_FILE,b9:JSONEncode(t))
+end)
+G.FTAHubOlder=nil
+ld(X.readfile(O.LOAD))()
+else
+-- the second copy failed: start this version again, nothing is lost
+G.FTAHubLoader=nil
+local ok2,s2=_k(function()
+return game:HttpGet(q9,true)
+end)
+local f2=ok2 and ld(s2)
+if f2 then
+f2()
+end
+end
+end)
+end
+if#vo>0 then
+V.pick=vo[1]
+Ex:CreateDropdown({Name="Older version",Options=vo,CurrentOption=V.pick,Callback=function(v)
+V.pick=_z(v)==_V and v[1]or v
+end})
+Ex:CreateButton({Name="Start this older version now",Callback=function()
+_M(V.Go,V.pick)
+end})
+end
+Ex:CreateLabel("To come back, press the small button at the bottom left twice, or just start the hub again. It stays on the older version when you change servers. Going back to a version also takes away what later ones fixed: before v5.54 red could be wrong, so Auto shot on red starts switched off there. v5.44 and older were never saved online, so only their notes are left in the changelog.")
+aa.Vers=V
+if X.Older.did then
+_H(3,function()
+_k(aj.Notify,aj,{Title="Back on the newest version",Content=X.Older.bad==0 and"Your saves are back as they were before "..X.Older.did.."."or _c("%d of your saves couldn't be put back yet. The copies are safe and it tries again next time.",X.Older.bad),Duration=8})
+end)
+end
 _a(am,aC.Heartbeat:Connect(function()
 if(cJ.alAt or 0)+2<_f()then
 cJ.alAt=_f()
