@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.73","Wagon numbers and coin cards follow the game's own rules now. Endless starts at wagon 1 and counts up, but Normal, Hard and Nightmare start at their highest number, count down to 1 and end in the driver's cabin. The hub thought every run began at wagon 1: a new Normal run said WAGON 1 instead of WAGON 10, and when you really reached wagon 1 it took that for a new run and wiped \"+x this run\". Both are fixed, and the panel says how many wagons are left before the cabin. The first number of a mode (10, 15 and 20) comes from fan sites, so the game's own numbers win: two in a row show which way it counts, and the highest one it ever says is remembered. Coin cards count from the next wagon on, never backwards: pick Gold Rush after wagon 20 and the Cards line says from which wagon it adds, with the percent read from the card's own text. \"+x this run\" is still what the game really paid you, so a card's bonus is already inside it and is never added twice. When a run ends the game sends its own total: the panel shows it too if it differs from the hub's count, and the log keeps both. A lasting coin bonus the game keeps in the lobby is no longer shown as a card. Tested with made-up runs only, because no film holds a whole run"},
 {"v5.72","Index and Blueprint see more, and weak clues weigh less. Index missed many real ones because it had no measure for them. Both engines now also read four things that were proven elsewhere in the hub: a pose changed while the wagon loads, a cookie that is bitten but stays whole, a pen that scribbles without writing, and a see-through copy rising out of a body. Counted on the 154 real ones in your films, Index sees 105 instead of 90 and Blueprint 92 instead of 73. These borrowed readings never count as one more engine for red. The added-up Copycat score has its own record now, so the older Copycat check, which was wrong as often as right, no longer drags it down. When one engine gives two passengers the same mark within half a second, it saw something of the whole wagon, such as items loading late or a jolt, so that engine only shows yellow for them; in 204 filmed wagons this never hit the real one. And a clue that was nearly always wrong in your games can no longer lift another weak clue to orange: in the films that takes away two oranges, both on normal passengers. All 29 films: no normal passenger got a new color, and two real ones turn orange a little sooner."},
 {"v5.71","Copycat, and Blueprint's two bad clues. One shared Copycat score: every small turn from 4 degrees up is now added up over the whole wagon, up and down as well as left and right, up to 1.6 seconds late, for your own view and for every teammate's head. Before, only turns of 18 degrees or more counted one by one. It lifts a passenger to orange at most, through Index and Photo. In 640 tries with normal passengers and somebody else's way of looking around it marked nobody, and in 15,200 tries on their recorded heads neither. No real Copycat has been filmed yet, so the catching side is only tested with made-up ones: of 20 that copy just a third of your turn it now finds 8 instead of 6; nearly all it still misses are wagons where the view hardly turned or the head was already turned as far as it goes. So the tip now says how many passengers could still be a Copycat, until you have turned enough near them. Blueprint: Wrong Way Round (1 right, 16 wrong) compared passengers with each other; it now measures against the aisle like the other engines, and starts with a clean record. Watching Glass (2 right, 11 wrong) now needs a reflection that keeps looking at you for 2 seconds while its owner's head stays still; Index's own version needs 1.2 seconds. Index no longer marks someone for moving in a pose they had themselves a moment ago. Films: 29 replayed, no normal passenger got a new color."},
 {"v5.70","The coins and cards of a run are right now, and they reset. The game starts the next run in the same place and never says wagon 1 again, so the hub never noticed that you had died: \"+x this run\", the cards and the wagon number simply went on. Coins: the count started before your save had loaded, so your whole wallet was counted as earned, and shopping was taken off again. Now only what you earn since the run started counts, shopping never lowers it, and with no reliable number the line is hidden. If the hub starts in the middle of a run, it says \"since the hub started\". Dying: the panel shows RUN OVER with that run's numbers, the cards are cleared at once, and the next run starts at wagon 1 with nothing carried over. Going back to the lobby clears it as well. The first wagon of a new run no longer keeps the old wagon number or the old curses, so films, Hunt and the score sheet file it under the right wagon. The timer only shows while a wagon is being watched, not during the walk. Texts: outdated explanations of the colors, wrong picks, the case list and the card pick are corrected. All 29 films replay with the same colors."},
@@ -6712,7 +6713,7 @@ end
 self.lastHealth=im.Health
 end
 local n=as.wagonNumber
-if n and self.lastNumber and n<self.lastNumber then
+if n and self.lastNumber and n==self.lastNumber-1 and aa.Count.Dir()>0 then
 self:Hurt("sent back to wagon "..n)
 end
 self.lastNumber=n or self.lastNumber
@@ -12325,7 +12326,7 @@ tips={"It gets harder at wagon 10, 20, 30 and so on: look twice right after a st
 notes="20 wagons · less time · longer darkness · rarer, harder events · no cards · no revives",
 tips={"Long darkness: look for glowing eyes and anyone still lit.","Timers are short: trust orange/red, check the reflection only if unsure.","No cards and no revives here: a teammate can spot what you miss."}},
 {key="hard",name="Hard",words={"HARD"},
-notes="Harder than Normal · a card pick after every third wagon",
+wagons=15,notes="15 wagons · harder than Normal · a card pick after every third wagon",
 tips={"Protect your hearts, don't guess on yellow.","Extra Time and Overtime both give you longer to look."}},
 {key="normal",name="Normal",words={"NORMAL"},wagons=10,
 notes="10 wagons · two hearts · a card pick after wagons 3 and 6",
@@ -12498,7 +12499,7 @@ end
 if not aa.inRun()and cL.lobbyNow()then
 self.runEndless=nil
 end
-for _,k in U({"Endless","EndlessOn","IsEndless","EndlessMode"})do
+for _,k in U({"Endless","EndlessOn","IsEndless","EndlessMode","EndlessNightmare"})do
 if aa.attr(k)==true then
 dw=true
 end
@@ -13097,6 +13098,60 @@ SC.t0,SC.lost=_f(),nil
 table.clear(SC.log)
 end
 end
+-- Endless counts its wagons up from 1; Normal, Hard and Nightmare count down to 1, and then comes the driver's cabin.
+-- The game's own numbers win: two in a row show the direction, and the highest one it ever said is kept per mode
+aa.Count={TOP={normal=10,hard=15,nightmare=20},top={}}
+do
+local N=aa.Count
+local sv=_z(X.saved.cards)==_V and X.saved.cards.top
+for k,v in _g(_z(sv)==_V and sv or{})do
+if N.TOP[k]and _z(v)=="number"and v>=2 and v<=200 then
+N.top[k]=v
+end
+end
+function N.Dir()
+local r,m=c9.run,c9.mode
+if r and r.dir then
+return r.dir
+end
+if m=="endless"or m=="endlessNormal"or m=="endlessNightmare"then
+return 1
+end
+return N.TOP[m]and-1 or 0
+end
+function N.First()
+local d=N.Dir()
+if d>0 then
+return 1
+end
+return d<0 and _e(N.TOP[c9.mode]or 0,N.top[c9.mode]or 0)or nil
+end
+-- the game said a number
+function N.Told(n)
+local r=c9.run
+if not r then
+return
+end
+local p=r.said
+r.said=n
+if p and _j(n-p)==1 then
+r.dir=n-p
+if r.dir<0 and N.TOP[c9.mode]and p>(N.top[c9.mode]or N.TOP[c9.mode])then
+N.top[c9.mode]=p
+end
+end
+aa.unsaid=nil
+end
+-- the first wagon of a run carries the mode's name instead of a number
+function N.Fill()
+if aa.unsaid and aa.inRun()and not as.wagonNumber then
+local n=N.First()
+if n then
+aa.wagon,as.wagonNumber,as.fromGame=n,n,true
+end
+end
+end
+end
 aa.Purse={got=0}
 function aa.Purse.Read()
 local P,v=aa.Purse,_s(aa.attr("Coins"))
@@ -13132,10 +13187,10 @@ if self.run and not self.run.over then
 self.run.over=aa.over
 end
 end
--- a new run in the same server: the game calls its first wagon by the mode's name and never says "WAGON 1"
+-- a new run in the same server: the game calls its first wagon by the mode's name and gives no number
 function aa.NewRun()
 aa.over,aa.newRunAt=nil,_f()
-aa.wagon,as.wagonNumber,as.fromGame=1,1,true
+aa.wagon,as.wagonNumber,aa.watchNo,aa.unsaid=nil,nil,nil,true
 aa.lostAt,aa.brakeAt,aa.splitAt=nil,nil,nil
 aa.Cards:Clear()
 for _,r in U(ab.Ledger and ab.Ledger.list or{})do
@@ -13145,6 +13200,7 @@ if c9.run then
 c9:EndRun("run ended")
 end
 c9:StartRun()
+aa.Count.Fill()
 end
 function c9:RunStats()
 local r=self.run
@@ -13154,7 +13210,7 @@ end
 local st=ai.stats
 _k(aa.Purse.Read)
 return{
-mode=self.mode or r.mode,wagon=r.maxWagon,coins=aa.Purse.last and aa.Purse.last>0 and aa.Purse.got or nil,whole=r.whole,over=r.over,found=aa.Score.found,
+mode=self.mode or r.mode,wagon=aa.Count.Dir()<0 and r.low or r.maxWagon,down=aa.Count.Dir()<0,cabin=r.cabin,earn=r.earn,coins=aa.Purse.last and aa.Purse.last>0 and aa.Purse.got or nil,whole=r.whole,over=r.over,found=aa.Score.found,
 missed=aa.Score.missed,wrong=aa.Score.wrong,red=aa.Score.red,orange=aa.Score.orange,yellow=aa.Score.yellow,early=aa.Score.early,unclear=aa.Score.unclear,learned=st.wagons-r.wagons0,
 minutes=(_f()-r.t0)/60,
 }
@@ -13213,6 +13269,11 @@ return _c("Curse Card at wagon %d (%d to go)",rT,rT-gq)
 elseif self.mode=="endlessNormal"or self.mode=="endless"then
 local st,cd=_N(gq/10)*10,_N((gq-5)/10)*10+5
 return _c("station after wagon %d%s · cards after wagon %d%s",st,st>gq and _c(" (%d to go)",st-gq)or" (this one)",cd,cd>gq and _c(" (%d to go)",cd-gq)or" (this one)")
+elseif aa.Count.Dir()<0 then
+if self.run and self.run.cabin then
+return"the driver's cabin is open"
+end
+return gq==1 and"last wagon, then the driver's cabin"or _c("%d more wagon%s after this one, then the driver's cabin",gq-1,gq==2 and""or"s")
 end
 return nil
 end
@@ -13223,7 +13284,11 @@ local cK=T.Accent:ToHex()
 if self.where=="train"then
 local gq=as.wagonNumber
 if self.run and gq then
+if aa.watching()then
+aa.watchNo=gq
+end
 self.run.maxWagon=_e(self.run.maxWagon,gq)
+self.run.low=_l(self.run.low or gq,gq)
 end
 local mw=m and m.name or"mode not seen yet"
 self.Title.Text=_c("%sWAGON %s · %s",aa.over and"RUN OVER · "or"",gq and _d(gq)or"?",_P(mw))
@@ -13241,7 +13306,7 @@ end
 end
 local rs=self:RunStats()
 if rs and rs.coins and rs.coins>0 then
-_a(bL,_c("🪙 +%d %s",rs.coins,rs.whole and"this run"or"since the hub started"))
+_a(bL,_c("🪙 +%d %s%s",rs.coins,rs.whole and"this run"or"since the hub started",rs.earn and rs.earn~=rs.coins and rs.earn>0 and _c(" (the game says +%d at the end)",rs.earn)or""))
 end
 if#bL>0 then
 _a(aG,_h(bL,"   "))
@@ -13291,7 +13356,14 @@ end
 end
 if#e8>0 then
 _t(e8)
-_a(aG,c9.line("Cards:",_h(e8," · ")))
+local now,soon=aa.Cards:Coins()
+-- the number may already have moved on when the card is picked
+local nx=gq and aa.Count.Dir()~=0 and(gq==aa.watchNo and gq+aa.Count.Dir()or aa.watchNo and gq)
+local ct=now>0 and _c("coins +%g%%",now)or nil
+if soon>0 and nx~=0 then
+ct=_c("%s+%g%% from %s",ct and ct..", then "or"coins ",now+soon,nx and"wagon "..nx or"the next wagon")
+end
+_a(aG,c9.line("Cards:",_h(e8," · ")..(ct and(" · "..ct)or"")))
 end
 end
 if bT.status then
@@ -13331,8 +13403,8 @@ if mm.key==lr.mode then
 mw=mm.name
 end
 end
-_a(aG,c9.line("Last run:",_c("%s · reached wagon %d · %s coins · found %d · wrong %d · missed %d",
-mw,lr.wagon or 0,lr.coins and("+"..lr.coins)or"?",lr.found,lr.wrong,lr.missed)))
+_a(aG,c9.line("Last run:",_c("%s · %s · %s coins · found %d · wrong %d · missed %d",
+mw,lr.cabin and"reached the driver's cabin"or _c("%s wagon %d",lr.down and"got down to"or"reached",lr.wagon or 0),lr.coins and("+"..lr.coins)or"?",lr.found,lr.wrong,lr.missed)))
 end
 if not self.Compact then
 _a(aG,c9.line("Before you go:",""))
@@ -13361,8 +13433,11 @@ if not self.Enabled then
 return
 end
 local f6=self:Scan()
+aa.Count.Fill()
 local gq=as.wagonNumber
-if self.run and gq and self.run.maxWagon>1 and gq==1 and(as.fromGame or not self.knowsRun)then
+local dr=aa.Count.Dir()
+-- a new run the game's phases didn't show: Endless is back at wagon 1, the other modes jump up again
+if self.run and gq and(as.fromGame or not self.knowsRun)and(dr>0 and gq==1 and self.run.maxWagon>1 or dr<0 and self.run.low and gq>self.run.low)then
 self:EndRun("run ended")
 self:StartRun()
 end
@@ -13617,6 +13692,7 @@ local n=_i(t,"^WAGON (%d+)")
 if n then
 self.wagon=_s(n)
 as.wagonNumber,as.fromGame=self.wagon,true
+aa.Count.Told(self.wagon)
 local lb=aY.current
 if lb and _f()-(lb.started or 0)<6 then
 lb.n=self.wagon
@@ -13631,6 +13707,9 @@ self.splitAt=nil
 if self.event~="Off"and self.eventAt and _f()-self.eventAt>3 then
 self:SetEvent("Off")
 end
+end
+if c9.run and#t<120 and _b(_m(t),"driver's cabin is open",1,true)then
+c9.run.cabin=true
 end
 aa.Result.Text(t)
 end
@@ -13694,6 +13773,7 @@ NoTell={"No Tell","Curse","The anomaly gives itself away less"},
 ShortFuse={"Short Fuse","Curse","Less time in every wagon"},
 },
 held={},
+pend={},
 unknown={},
 allow={},
 NEW={GoldRush=true,Overtime=true,DealMaker=true},
@@ -13754,6 +13834,11 @@ return
 end
 local jF=self.held[id]or 0
 self.held[id]=n or(jF+1)
+if self.held[id]>jF and self.primed then
+self.pend[id]=(self.pend[id]or 0)+self.held[id]-jF
+elseif self.held[id]<jF then
+self.pend[id]=nil
+end
 if self.held[id]~=jF then
 local aZ=self.INFO[id]
 bh:Add("game",_c("Card %s: %s x%d (%s)",aJ or"held",aZ and aZ[1]or id,self.held[id],aZ and aZ[3]or"unknown card"))
@@ -13812,7 +13897,22 @@ end
 end
 return got
 end
+-- percent of extra coins from the cards: what counts in this wagon, and what joins from the next one on.
+-- The numbers come from each card's own text. The coin total above needs none of this: it adds up what the game really paid
+function C:Coins()
+local now,soon=0,0
+for id,c in _g(self.held)do
+local tx=c>0 and self.INFO[id]and self.INFO[id][3]
+local p=tx and _s(_i(_m(tx),"^%+?(%d+%.?%d*)%% coins")or _i(_m(tx),"%+(%d+%.?%d*)%%[^%d]*coins"))
+if p and not _b(_m(tx),"chance",1,true)then
+local w=_l(self.pend[id]or 0,c)
+now,soon=now+p*(c-w),soon+p*w
+end
+end
+return now,soon
+end
 function C:Clear()
+table.clear(self.pend)
 table.clear(self.held)
 table.clear(aa.curses)
 end
@@ -13868,7 +13968,7 @@ if c~=(self.held[id]or 0)then
 self:Add(id,c,"game")
 end
 end
-self.fromGame=true
+self.fromGame,self.primed=true,true
 return
 end
 local ok,at=_k(function()
@@ -13881,11 +13981,13 @@ for k,v in _g(at)do
 local id=C.idOf(k)
 if id then
 local n=(_z(v)=="number"and v)or(v==true and 1)or(v==false and 0)or nil
-if n and n~=(self.held[id]or 0)then
+-- in the lobby the game keeps a lasting bonus under a card's name (CoinBonus = 0.05): that is no card
+if n and aa.inRun()and n==_p(n)and n~=(self.held[id]or 0)then
 self:Add(id,n,"attribute")
 end
 end
 end
+self.primed=true
 local qn=aa.attr("InRun")
 if self.inRun and qn~=true then
 self:Clear()
@@ -14089,6 +14191,18 @@ ai:Hurt("went down",true)
 end
 end))
 end)
+on("Ending",function(a,...)
+local e=_z(a)==_V and _s(a.Earn)
+for i=1,select("#",...)do
+local v=select(i,...)
+e=e or _z(v)==_V and _s(v.Earn)
+end
+if e and c9.run then
+_k(aa.Purse.Read)
+c9.run.earn=e
+bh:Add("game",_c("Run over: the game says +%d coins, the hub counted +%d",e,aa.Purse.got))
+end
+end)
 on("Jumpscare",function(...)
 self:OnJumpscare(...)
 end)
@@ -14143,6 +14257,7 @@ end)
 _a(am,af:GetAttributeChangedSignal("Phase"):Connect(function()
 if aa.attr("Phase")=="Watching"then
 aa.watchAt=_f()
+table.clear(aa.Cards.pend)
 _k(ab.Ledger.Fresh,aa.watchAt)
 end
 _k(aa.RunPhase)
@@ -18118,7 +18233,7 @@ local function E6()
 return{
 auto=aa.Auto,
 hunt={GuessAt=bT.GuessAt,Alerts=bT.Alerts},
-cards={allow=aa.Cards.allow,takeUnknown=aa.Cards.takeUnknown,text=aa.Cards.text},
+cards={allow=aa.Cards.allow,takeUnknown=aa.Cards.takeUnknown,text=aa.Cards.text,top=aa.Count.top},
 tips=jE.On,autoLook=jE.AutoLook,tipsNotify=jE.Notify,
 codes=aa.Codes and aa.Codes.done or nil,
 lobby={Claim=cJ.Claim,Spin=cJ.Spin,Chest=cJ.Chest,Gifts=cJ.Gifts,Group=cJ.Group,Keep=cJ.Keep},
@@ -18249,7 +18364,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
