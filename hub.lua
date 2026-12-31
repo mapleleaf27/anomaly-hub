@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.77","Clues that are wrong more often than a blind guess no longer count. In a wagon of five, pointing at someone blindly is right one time in five. Your newest report has clues that do far worse: my tuned engine's Hand inside the body was right 2 times in 59, Experimental's Missing or extra object 2 in 23 and its Neck bends further 11 in 75, and the tuned engine's Missing or extra object 0 in 9. Such a clue now stays out of the vote: it colors nobody, helps no other clue and can't sway a last-second pick. The engines still see it and keep counting, so it comes back by itself once it is right more often. The rule uses your own saved record, so it is ready from the first wagon. Experimental's own rules are untouched: this happens where the engines are combined. All 29 films keep their colors, with your records too. One more idea fell away: hands that stay still while the others move. In the films the real ones moved their arms as much as normal passengers in the same pose"},
 {"v5.76","Auto pick chooses cards by what you want. In the Auto tab you open a list and tick your goals: More wagons, More coins, More time, Safer mistakes. The first one you tick counts first, and each goal shows its place. Auto pick takes the offered card that helps your first goal the most, then goes down the list: for More wagons that is Loud Tell first, then Keen Eye, time cards, Lucky Shot and Fast Feet; for More coins the card with the highest percent, so Gold Rush before Coin Bonus, then Bounty and Scavenger. What a card is good for comes from its own words, so a new card is sorted as soon as the game shows its text. Cards can stack: the hub counts the copies you hold, reads the limit like 1/3 off the card, and never takes one that is full. New switch: Pick curse cards in Nightmare, off at the start. On, it takes the one that does the least harm. With More coins it takes the one that pays the most, read from the card, or the most harmful one if the card doesn't say. With More wagons it skips them, and with both the one ticked first decides. A card you switched off is never taken. A Card book lists every card with its text, your copies, and what isn't known yet: the stack limits and what curses pay, until the game shows them. Correction for v5.75: your films do show Keen Eye. The game sends the type by itself in the same instant as the wagon's number, and the hub now reads it there instead of off the screen. In your films the type fit the main clue on the real passenger in 9 of 9 wagons, while 7 of the 10 normal passengers with a clue there had one of another type. The card picks were tested with 28 made-up offers, not in the real game"},
 {"v5.75","Keen Eye steers every engine now. Until this version the hub read the type the card shows, but only used it to pick a name: no color ever changed because of it. Now, when you hold Keen Eye and the game shows Distorted Limb, Illogical Motion or Supernatural, all engines weigh their clues by it. A clue of that type counts more, and if only one passenger has one for a second, a yellow becomes orange. A clue of another type needs three engines to stay orange; one or two show yellow, and a lone yellow is hidden. The pose clue has no type and works as before, and Keen Eye never makes anything red. When the type is Event nothing changes, because the event engine handles those. The panel says which type was read and what to look for, and it says so when the type can't be read. A type is only taken from texts that belong to this wagon, and two types at once count as a list, not as the card's answer. Played on all 29 filmed wagons with each of the three types: with the right type, or even a wrong one, every real one the hub had found stayed orange, and the one normal passenger that was orange went to yellow when its clue didn't fit the type. No film was made while holding Keen Eye, so how the game writes the type is a guess; films now keep that text"},
 {"v5.74","The event engine knows more, reads new events and remembers them. Every known event now has a note: what the normal passengers do, what the real one does and which signs mislead there. The note also says what it rests on: 14 of the 23 are backed by your films, reports or the game's own files, and 9 are still partly a guess and marked so. You can read all of it in the Event book on the engines page. When the game starts an event the hub doesn't know, it reads the name and the sentence off the screen, like Lights Out - Keep your eyes on them, and turns the words into things to check: breath in the cold, a flame of another color, someone who moves while the others stand still, someone who doesn't clap or has no ticket, a changed face and more. The words are only a hint for where to look. What they call for can go orange, everything else stays yellow, and nothing learned ever turns red by itself. After each event wagon it writes down what set the real one apart and trusts that more or less with every right or wrong one; a sign that was wrong in a new event drops to yellow after one time and is gone after two. All of it is kept across runs. When the text says not to shoot anyone, nobody is marked and Auto shot holds, and while a new event's words are still unread Auto shot waits for red. Index joins in with its own event checks. Films now keep each event's text, so new events can be studied later. Tested on every event wagon in your films with that event taken away first, and on made-up events: both Cold Snaps and the Mannequins wagon were found without the hub knowing the event, and no normal passenger went orange when every check ran at once on ordinary wagons. Flashlight can't be tested on films: what the lamp shows isn't in them. The real game's screen may show the text in a way the hub doesn't expect"},
@@ -18805,7 +18806,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.76","1fde7fd44e532f5edba45a18c637521971ded4dd"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -41102,6 +41103,35 @@ if F.Void(au,ao.swhy)then
 ao.s,ao.swhy=0,nil
 end
 end
+-- the engines keep seeing and counting such a clue, so it comes back when it gets better; only the vote leaves it out
+if not ao.sure and not X.saved.who then
+local dr={}
+if ao.ownWhy and _e(ao.own or 0,ao.t or 0)>0 and ab.Score:Useless("t",ao.ownWhy)then
+dr.t,dr.tw=ao.own,ao.ownWhy
+if _e(ao.own or 0,ao.t or 0)<=1 then
+ao.own,ao.t,ao.ownWhy=0,0,nil
+else
+ao.own,ao.t=1,_l(ao.t or 0,1)
+end
+end
+if ao.xwhy and(ao.x or 0)>0 and ab.Score:Useless("x",ao.xwhy)then
+dr.x,dr.xw=ao.x,ao.xwhy
+if ao.x<=1 then
+ao.x,ao.xwhy=0,nil
+else
+ao.x=1
+end
+end
+if ao.bwhy and(ao.b or 0)>0 and ab.Score:Useless("b",ao.bwhy)then
+dr.b,dr.bw=ao.bv,ao.bwhy
+ao.b,ao.bt,ao.bv,ao.bwhy=0,0,0,nil
+end
+if ao.swhy and(ao.s or 0)>0 and ab.Score:Useless(ao.photo and"photo"or"s",ao.swhy)then
+dr.s,dr.sw=ao.s,ao.swhy
+ao.s,ao.swhy=0,nil
+end
+ao.dr=dr
+end
 ao.ownWhy,ao.xwhy,ao.bwhy,ao.swhy=F.Gate(au,ao.ownWhy),F.Gate(au,ao.xwhy),F.Gate(au,ao.bwhy),F.Gate(au,ao.swhy)
 for k,w in _g({t="ownWhy",x="xwhy",b="bwhy",s="swhy"})do
 local y=ao[w]and _m(ao[w])
@@ -41486,7 +41516,8 @@ _k(aa.Signals.React,e.key,was)
 end
 local sp=I5(DT+ao.s)
 local iv=aa.Index.View(e.key)
-e.fz={i=iv and iv.tier or 0,f=t,t=ao.own,x=ao.x,b=ao.bv or 0,s=ao.s>0 and(ao.s>=4 and 3 or sp>=.42 and 2 or(sp>=.13 and 1))or 0,feat=ao.z,photo=ao.photo,hush=ao.hush,why={f=t>0 and v.why or nil,t=ao.ownWhy,x=ao.xwhy,b=ao.bwhy,s=ao.swhy,i=iv and iv.why or nil}}
+local dr=ao.dr or{}
+e.fz={i=iv and iv.tier or 0,f=t,t=dr.t or ao.own,x=dr.x or ao.x,b=dr.b or ao.bv or 0,s=dr.s and 1 or ao.s>0 and(ao.s>=4 and 3 or sp>=.42 and 2 or(sp>=.13 and 1))or 0,feat=ao.z,photo=ao.photo,hush=ao.hush,dr=dr,why={f=t>0 and v.why or nil,t=dr.tw or ao.ownWhy,x=dr.xw or ao.xwhy,b=dr.bw or ao.bwhy,s=dr.sw or ao.swhy,i=iv and iv.why or nil}}
 end
 if not Jj then
 _k(aa.Closer.Step,aQ)
@@ -41838,6 +41869,16 @@ r,w=r+(c and _s(c[1])or 0),w+(c and _s(c[2])or 0)
 end
 return w>=5 and w>=4*r or w>=3 and r==0
 end
+-- in a wagon of five a blind guess is right one time in five: a clue that did worse than that over a dozen times says nothing about anyone
+function S:Useless(k,aJ)
+local ax=_o(_o(_o(aJ,"^Suspect %+ ",""),"^Learned · ",""),"^Proven in your games · ","")
+local r,w=0,0
+for _,BX in U({"","Learned · ","Suspect + Learned · ","Proven in your games · "})do
+local c=self.clue[k.." ".._r(_o(BX..ax,"[%d%.]+","#"),1,60)]
+r,w=r+(c and _s(c[1])or 0),w+(c and _s(c[2])or 0)
+end
+return r+w>=12 and r<=.15*(r+w)or r==0 and w>=9
+end
 function S:Extra()
 local aw,a={},self.solo
 local function n(k,i)
@@ -42087,7 +42128,7 @@ return false
 end
 local n=0
 for _,k in U({"t","x","b","s","i"})do
-n=n+((z[k]or 0)>=2 and 1 or 0)
+n=n+((z[k]or 0)>=2 and not(z.dr and z.dr[k])and 1 or 0)
 end
 if n<2 and not _b(w,"pose as the wagon loaded",1,true)then
 return false
