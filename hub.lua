@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.68","New general clue, a cousin of the pose clue: some real ones arrive with their pose already running, while everyone else's starts about a tenth of a second later. I found it in the first 37 quiet wagons with a loading record (19 real ones) and checked it on the 18 that came after (8 more), across at least 13 kinds of anomalies. No normal passenger in those wagons did it. Most of these were already caught by the pose clue; this one adds the ones that keep the same pose, such as Wrong Way Up and Topsy-Turvy. Together the loading clues now mark 29 of 60 real ones and 0 of 249 normal ones. It is orange at most, keeps its own record, and the hub shows it before the watch starts. The rule for red is unchanged. Also: Rush now learns late Tells from 4.5 seconds on outside Endless Nightmare, because in your Endless films most came 5.5 to 10 seconds in, and it only learned from 8 seconds on. All 29 films replay with the same colors."},
 {"v5.67","New in the Extras tab: Older versions. Pick one from the list (v5.45 and up) and press Start this older version now. It downloads that version first and copies your saves away; if either fails, nothing changes. The older one runs on the copy, so what you've learned can't be damaged, and it all comes back when you return. What the older one learns meanwhile isn't kept. It stays on that version when you change servers. To come back, press the small button at the bottom left twice, or start the hub again. In an older version nothing moves your character by itself until you switch it on there, and before v5.54, when red could still be wrong, Auto shot: instantly on red starts switched off. Tested by switching to v5.45, v5.51, v5.58 and v5.66 and back: the saves came back exactly. v5.44 and older were never saved online, so only their notes are left here."},
 {"v5.66","A lost wagon now teaches more. After a wrong pick the real one lunges, so the hub knows who it was. The films and the list of missed anomalies now say so, with everything that stood out about that passenger. Your missed Copycat in wagon 124 shows why this matters: the game named it, but nobody could tell which of the 5 passengers it was, only that none of them had answered more than 2 of your turns. No colour changes."},
 {"v5.65","Copycat: fewer false oranges, and a slower Copycat counts too. In your films every Copycat mark was on a normal passenger or on another anomaly, because a head can match one of your turns by chance (your wagons 12, 24, 78 and 116). One matching turn is now yellow at most; orange needs turns answered both ways. New: a head that answers half a second to 1.6 seconds late is caught too, orange only and with a stricter check. I paired every filmed passenger with other wagons' cameras, 1,152 tries, and none goes orange any more, while the made-up Copycats are found as fast as before. No real Copycat has been filmed yet, so the film copy now puts wagons with a Copycat, Watcher, Sudden Stare or Owl Neck first and keeps up to four of them whole, notes the name the game gives, and records where the other players look (as numbers, no names), since a Copycat may follow one of them."},
@@ -18199,7 +18200,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -36384,7 +36385,7 @@ end
 -- beyond doubt: everybody in this wagon was heard loading, only this one got another pose, and no event was on since
 function P.Firm(m)
 local q,up,n=P.of[m],m.Parent,0
-if not q or not q.live or not up or(P.evAt or-99)>q.t0-1 or P.Of(m)==nil or aa.Birth.Swap(m)=="same"or kind(m,q)~=2 and aa.Birth.Swap(m)~="other"then
+if not q or not q.live or not up or(P.evAt or-99)>q.t0-1 or P.Re(m)==nil or aa.Birth.Swap(m)=="same"or kind(m,q)~=2 and aa.Birth.Swap(m)~="other"then
 return false
 end
 for _,o in U(up:GetChildren())do
@@ -36398,7 +36399,7 @@ end
 end
 return n>=2
 end
-function P.Of(m)
+function P.Re(m)
 local sw=aa.Birth.Swap(m)
 if sw then
 return sw=="same"and"The game restarted its pose as the wagon loaded, nobody else's"or"The game changed its pose as the wagon loaded, nobody else's",sw=="same"and"pose3"or"pose2"
@@ -36437,6 +36438,13 @@ elseif ad-q.t0>4 then
 q.tell=false
 end
 return q.tell or nil
+end
+function P.Of(m)
+local s,k=P.Re(m)
+if not s and aa.Birth.Early(m)then
+return"The game started its pose before everyone else's while the wagon loaded","pose4"
+end
+return s,k
 end
 _a(am,aC.Heartbeat:Connect(function()
 if ab.Enabled and not cL.lobbyNow()then
@@ -36494,12 +36502,16 @@ local function idle(tr)
 local id=tr.Animation and _i(_d(tr.Animation.AnimationId),"%d%d%d%d+")
 return id and aa.Signals.AnimName(id)or id or"?"
 end
-local function play(b,tr)
+local function play(b,tr,poll)
 if b.tr[tr]then
 return
 end
 b.tr[tr]=_f()
 local nm=idle(tr)
+if _r(nm,1,5)=="Idle_"and not b.i0 then
+-- found by the later look round means its start was not heard
+b.i0=poll and 0 or _f()
+end
 local ok,pr=_k(function()
 return tr.Priority.Name
 end)
@@ -36566,6 +36578,31 @@ b.alone="other"
 end
 end
 return b.alone
+end
+-- did it arrive with its pose already running, while everybody else's started later
+function K.Early(m)
+local b,ad,up=K.of[m],_f(),m.Parent
+if not b or b.late or not up or ad-b.t0<.7 or(b.i0 or 0)<=0 or b.i0-b.t0>.04 then
+return false
+end
+if b.early~=nil then
+return b.early
+end
+local n=0
+for _,o in U(up:GetChildren())do
+if o~=m and o:IsA(_Z)and o:FindFirstChildOfClass("Humanoid")then
+local z=K.of[o]
+if not z or z.late or ad-z.t0<.7 or z.swap or(z.i0 or 0)<=0 or z.i0-z.t0<.05 or z.i0-b.i0<.05 then
+return false
+end
+n=n+1
+end
+end
+if n<2 then
+return false
+end
+b.early=true
+return true
 end
 local add
 local function attr(b,d,k)
@@ -36767,7 +36804,7 @@ if not b.phase and ad-b.t0>.5 then
 b.phase=false
 _k(function()
 for _,tr in U(b.an and b.an:GetPlayingAnimationTracks()or{})do
-play(b,tr)
+play(b,tr,true)
 local nm=idle(tr)
 if _r(nm,1,5)=="Idle_"and(tr.Speed or 0)>.05 then
 b.phase=ad-b.t0-tr.TimePosition/tr.Speed
@@ -40556,7 +40593,7 @@ end
 for _,h in U(p.h)do
 if h[2]>=2 or _e(h[3],h[4],h[5],h[6],h[7])>=2 then
 local t=h[1]-r.w0
-if t>=8 and t<90 then
+if t>=(mode()=="endlessNightmare"and 8 or 4.5)and t<90 then
 D[#D+1]={mode(),_s(r.no),_p(t*10)/10}
 while#D>80 do
 _u(D,1)
