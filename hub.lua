@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.69","Films now note the seats. I searched the seats, the game's own marks and the events for patterns. Seats: side, place, bench, neighbors and seat with pose or wagon number show nothing, but only 24 filmed wagons still had their seats. So every wagon's loading record now holds each passenger's seat marker, place and facing, plus any marks the game puts on the seat or the wagon. The film copy also keeps up to 2 event wagons whole, of different events. Marks: every one on passengers, props, wagon and players was compared. One new pattern: real ones whose pose starts early never wore a party hat (0 of 27, against 40 of 193 normal ones). The pose clue already marks them, so the hat adds nothing and isn't used. Events: each has its own sign, such as no breath in Cold Snap or a red flame in Candlelight; only the pose clue also worked in Emergency Brake and Lights Out. No color changes in this version: all 29 films replay the same."},
 {"v5.68","New general clue, a cousin of the pose clue: some real ones arrive with their pose already running, while everyone else's starts about a tenth of a second later. I found it in the first 37 quiet wagons with a loading record (19 real ones) and checked it on the 18 that came after (8 more), across at least 13 kinds of anomalies. No normal passenger in those wagons did it. Most of these were already caught by the pose clue; this one adds the ones that keep the same pose, such as Wrong Way Up and Topsy-Turvy. Together the loading clues now mark 29 of 60 real ones and 0 of 249 normal ones. It is orange at most, keeps its own record, and the hub shows it before the watch starts. The rule for red is unchanged. Also: Rush now learns late Tells from 4.5 seconds on outside Endless Nightmare, because in your Endless films most came 5.5 to 10 seconds in, and it only learned from 8 seconds on. All 29 films replay with the same colors."},
 {"v5.67","New in the Extras tab: Older versions. Pick one from the list (v5.45 and up) and press Start this older version now. It downloads that version first and copies your saves away; if either fails, nothing changes. The older one runs on the copy, so what you've learned can't be damaged, and it all comes back when you return. What the older one learns meanwhile isn't kept. It stays on that version when you change servers. To come back, press the small button at the bottom left twice, or start the hub again. In an older version nothing moves your character by itself until you switch it on there, and before v5.54, when red could still be wrong, Auto shot: instantly on red starts switched off. Tested by switching to v5.45, v5.51, v5.58 and v5.66 and back: the saves came back exactly. v5.44 and older were never saved online, so only their notes are left here."},
 {"v5.66","A lost wagon now teaches more. After a wrong pick the real one lunges, so the hub knows who it was. The films and the list of missed anomalies now say so, with everything that stood out about that passenger. Your missed Copycat in wagon 124 shows why this matters: the game named it, but nobody could tell which of the 5 passengers it was, only that none of them had answered more than 2 of your turns. No colour changes."},
@@ -18200,7 +18201,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -36455,7 +36456,7 @@ return P
 end)()
 -- everything the game does to a passenger from the moment it appears until the watch starts
 aa.Birth=(function()
-local K={of=_q({},{__mode="k"}),cars=_q({},{__mode="k"}),hot={},LEN=20,CAP=60,at=0}
+local K={of=_q({},{__mode="k"}),cars=_q({},{__mode="k"}),hot={},rows=_q({},{__mode="k"}),LEN=20,CAP=60,at=0}
 local BODY={}
 for w in _F("Part MeshPart Motor6D Weld WeldConstraint Attachment SpecialMesh Decal Texture WrapTarget WrapLayer SurfaceAppearance Shirt Pants ShirtGraphic BodyColors CharacterMesh Humanoid HumanoidDescription Vector3Value CFrameValue StringValue NumberValue Animator TextLabel ImageLabel Frame UICorner Bone Keyframe","%a[%w]*")do
 BODY[w]=true
@@ -36709,9 +36710,52 @@ end
 end
 return aw
 end
+local function marks(d,n)
+local l={}
+for k,v in _g(d:GetAttributes())do
+l[#l+1]=cl(k).."="..val(k,v)
+end
+_t(l)
+return _h(l,",",1,_l(#l,n))
+end
+local function seat(b,m)
+local h,car=m:FindFirstChild(_U),m.Parent and m.Parent.Parent
+if not h or not car or car==_v then
+return
+end
+-- plain numbers only: a kept part would keep an old wagon in memory
+local q=K.rows[car]
+if not q or _f()-q.t>1 then
+local f=car:FindFirstChild("SeatSpots",true)
+q={t=_f(),mid=_x(0,0,0)}
+for _,d in U(f and f:GetChildren()or{})do
+if d:IsA(_T)and#q<80 then
+q[#q+1]={d.Position,cl(d.Name,12)..(next(d:GetAttributes())and"~"..marks(d,5)or"")}
+q.mid=q.mid+d.Position
+end
+end
+q.mid=#q>0 and q.mid/#q or nil
+q.at=marks(car,12)..(f and next(f:GetAttributes())and";"..marks(f,6)or"")
+K.rows[car]=q
+end
+b.car=q.at
+if not q.mid then
+return
+end
+local p,ag,bd=h.Position,nil,5
+for i,d in U(q)do
+local e=((d[1]-p)*_x(1,0,1)).Magnitude
+if e<bd then
+ag,bd=i,e
+end
+end
+local v,w=p-q.mid,h.CFrame.LookVector
+b.seat=_c("S~%d/%d~%.1f~%.1f~%.0f",ag or 0,#q,v.X,v.Z,_B(_K(w.X,w.Z)))..(ag and"~"..q[ag][2]or"")
+end
 local function finish(b)
 local m,ad=b.m,_f()
 K.hot[m]=nil
+_k(seat,b,m)
 _k(function()
 local n=0
 for d,q in _g(b.j)do
@@ -36929,7 +36973,10 @@ local aw={_c("%.2f%s%s",b.t0-T0,b.late and" late"or"",b.cut and" cut"or"")}
 for i,e in U(b.ev)do
 aw[i+1]=_c("%.2f %s",e[1],e[2])
 end
-return aw
+if b.seat then
+aw[#aw+1]="0.00 "..b.seat
+end
+return aw,b.car
 end
 _a(am,_v.DescendantAdded:Connect(function(d)
 if d.ClassName==_Z and ab.Enabled then
@@ -42388,6 +42435,13 @@ fW=fW or(m==r.x and f<1)or(m~=r.x and f>=1)or r.wrong[m]~=nil
 end
 fW=fW or(r.x==nil and r.result~=nil and r.result~="none")
 local aw={_c("#W|3|%s|%s|%s|%s|%s|n=%d|fps=%.0f|shot=%s|end=%s|%s|by=%s%s",_d(r.no or"?"),aA(r.event or"Off"),aA(c9.mode or aa.attr("Difficulty")or"?"),aA(r.result or"none"),d4[1][1],#cZ,(K.sum or 0)>0 and K.frames/K.sum or 0,r.tShot and _c("%.2f",r.tShot-T0)or"?",_c("%.2f",GM-T0),fW and"bad"or"ok",aA(r.how or"?"),(r.case and"|case="..aA(r.case)or"")..(sc and"|lunged="..sc or""))}
+for _,o in U(cZ)do
+local ok,_,at=_k(aa.Birth.Film,o[1],T0)
+if ok and at and at~=""then
+aw[1]=aw[1].."|car="..aA(at,200)
+break
+end
+end
 local qc,kS={},{}
 for _,o in U(cZ)do
 local ok,l=_k(B.PartsOf,o[1])
@@ -42773,6 +42827,15 @@ end
 end
 return false
 end
+-- a wagon with an event and a known real one: what does it do there that the others don't
+function K.Event(hI,had)
+local ev=_i(hI,"^#W|[^|]*|[^|]*|([^|]*)")
+if not ev or ev=="Off"or had[ev]or not _b(hI,"\nP|%d+|A|")then
+return false
+end
+had[ev]=true
+return true
+end
 K.LINES,K.WIDE=1400,100
 function K.Short(dI,sJ)
 local ax,n=K.Collect(4000000)
@@ -42802,7 +42865,7 @@ cu={E.n+8,hj,cX}
 return true
 end
 b4(K.Info())
-local cH,FF,nks={},{},0
+local cH,FF,nks,evs,nev={},{},0,{},0
 for hI in _F(ax,"(#W|.-\n#E)\n")do
 local ir=_i(hI,"^#W|[^|]*|[^|]*|[^|]*|[^|]*|([^|]*)")or""
 local GD=_b(ir,"missed",1,true)or _b(ir,"wrong",1,true)
@@ -42810,6 +42873,9 @@ local ok,nk=_k(K.Neck,hI)
 if ok and nk and nks<4 and not sJ then
 nks=nks+1
 _a(cH,nks,hI)
+elseif nev<2 and not sJ and K.Event(hI,evs)then
+nev=nev+1
+_a(cH,nks+nev,hI)
 else
 _a(GD and cH or FF,hI)
 end
