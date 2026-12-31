@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.60","The event engine no longer marks normal passengers in a splitting wagon. When the wagon tears in two (Decoupling), everybody turns their head, and the hub read that as Owl Neck: it happened in all 4 splits in your films (wagons 4, 33, 54 and 105). From the first shake on, a turned head doesn't count there; Owl Neck everywhere else works as before. The split's signals were also taken for an emergency brake, and that label stuck while the next wagon loaded; fixed too. Night Shift: a normal sleeper who stirs once is no longer marked for moving (your wagon 62), only one who keeps moving. And the Light Sleeper is found sooner: the game already turns its neck while the wagon loads, so it goes orange the moment the event starts instead of almost 4 seconds later."},
 {"v5.59","The pose clue sees more now. Your new films show that the game doesn't only change the real one's pose while the wagon loads: on some it stops the pose and starts the very same one again. The hub couldn't see that before, so those took more than 20 seconds to go orange. Now it marks them orange as soon as the watch starts. In the 72 wagons with a loading record it finds 27 of the 60 real ones this way, up from 23, and marks none of the 249 normal ones. Orange only, red stays as strict as before."},
 {"v5.58","The film copy now holds the loading record of every wagon in it. Before, only the 12 wagons it keeps whole would have had one; the other 80 or so are trimmed, and now keep it too. The copy stays under 1,500 lines."},
 {"v5.57","The hub now looks for more loading traces like the pose change by itself: things the game does to only one passenger while the wagon loads. It counts every trace on real and normal passengers in my own games. A trace stays silent until it was on at least 3 real ones and none, or nearly none, of 40 or more normal ones. Then it can turn someone orange. It can only help with a red under the strict rules of v5.54. The learning summary lists every trace with its counts under LOADING."},
@@ -13430,7 +13431,14 @@ end
 c.list,c.at,c.dirty=m:GetDescendants(),ad,false
 return c.list
 end
+-- the wagon is splitting in two: everybody turns their head, and the "brake" signals are the split's
+function aa.Splitting()
+return aa.splitAt~=nil and _f()-aa.splitAt<30
+end
 function aa:BrakeSeen()
+if self.Splitting()then
+return
+end
 self.brakeAt=_f()
 if self.event=="Off"or self.event=="Red"or self.event=="Run"then
 self:SetEvent("Brake")
@@ -13500,6 +13508,7 @@ cr.number=self.wagon
 end
 self.lostAt=nil
 self.brakeAt=nil
+self.splitAt=nil
 if self.event~="Off"and self.eventAt and _f()-self.eventAt>3 then
 self:SetEvent("Off")
 end
@@ -13904,7 +13913,10 @@ bh:Add("game",bh:Name(m).." was shot, but Lucky Shot saved you: it is human, so 
 _k(aa.Score.Wrong,m,"Lucky Shot")
 end
 end)
-on("Brake",function()
+on("Brake",function(k)
+if k=="Decouple"or k=="Recouple"or self.event=="Decouple"then
+self.splitAt=_f()
+end
 self:BrakeSeen()
 end)
 self.found={}
@@ -28393,6 +28405,21 @@ x.redAt=x.redAt or _f()
 end
 end
 end
+-- movement second by second; Steady is the middle one, so one stir or a change of pose doesn't count
+function E.Beat(x,e,t)
+local k=_p(t)
+x.bk=x.bk or{}
+x.bk[k]=(x.bk[k]or 0)+e
+x.bk.n=k
+end
+function E.Steady(x)
+local q={}
+for k=1,(x.bk and x.bk.n or 0)-1 do
+q[#q+1]=x.bk[k]or 0
+end
+_t(q)
+return#q>=4 and q[_N(#q/2)]or 0
+end
 local function iZ(m,x,dt)
 local ds=aa.Monsters.part(m)
 local e=0
@@ -28439,6 +28466,7 @@ end
 end
 end
 x.energy,x.t,x.dt=x.energy+e,x.t+dt,dt
+E.Beat(x,e,x.t)
 x.n=(x.n or 0)+1
 if x.n%4==0 then
 x.face,x.look0,x.glow,x.ticket=kI(m),dJ(m),je(m),m:FindFirstChild("Ticket",true)~=nil
@@ -28611,7 +28639,7 @@ local id=dc(x.anim)
 local n=id and aa.Signals.AnimName(_i(id,"%d%d%d%d+")or id)or id
 return n and _b(n,"Sleep",1,true)and"Sleep"or id
 end),2.9,"Not doing the sleeping animation","Light Sleeper")
-b4(nu(ac,i3,3,.15),2.9,"Moves while everyone sleeps","Light Sleeper")
+b4(nu(ac,E.Steady,3,.15),2.9,"Moves while everyone sleeps","Light Sleeper")
 elseif ev=="Frozen"or ev=="Mannequins"then
 local bX=ev=="Mannequins"and"Display Model"or"Still Breathing"
 b4(nu(ac,i3,4,.05),3.0,"Moves while everyone is frozen",bX)
@@ -29504,8 +29532,9 @@ end
 return
 end
 for _,r in U(ac)do
-local v=(r.most>=5 and 2 or 0)+(r.follow and 2 or 0)+((r.neck or 0)>=10 and 1 or 0)
-iP[r]=v
+local up=aa.Birth.Neck(r.m)>=5
+local v=(r.most>=5 and 2 or 0)+(r.follow and 2 or 0)+((r.neck or 0)>=10 and 1 or 0)+(up and 2 or 0)
+iP[r],r.up=v,up
 if v>aM then
 aM,aO=v,aM
 else
@@ -29514,7 +29543,7 @@ end
 end
 for _,r in U(ac)do
 if iP[r]==aM and aM>=1 and aO<=aM-2 or(iP[r]==aM and aM>=1 and aO==0)then
-bW(r,aM>=4 and 3.5 or(aM>=2 and 3.18 or 2.9),r.follow and"Its head follows you while it pretends to sleep"or(r.most>=5 and"Its head is turned too far for someone asleep")or"Its head is being moved while it sleeps","Light Sleeper",aM>=4)
+bW(r,aM>=4 and 3.5 or(aM>=2 and 3.18 or 2.9),r.follow and"Its head follows you while it pretends to sleep"or(r.most>=5 and"Its head is turned too far for someone asleep")or(r.up and"Its head was already turning while the wagon loaded, and the others slept")or"Its head is being moved while it sleeps","Light Sleeper",aM>=4)
 end
 end
 local s=bK>1.5 and dF(ac,function(r)
@@ -34022,7 +34051,7 @@ elseif ev=="Frozen"or ev=="Mannequins"then
 b6(nu(ac,i3,true,4,.05),ev=="Frozen"and"Ev_Frozen"or"Ev_Mannequins",.9,"It still moves")
 elseif ev=="NightShift"then
 b6(nu(ac,function(o)return o.yr and o.yr[2]-o.yr[1]or 0 end,true,3,12),"Ev_NightShift",.95,"Its head moves while everyone sleeps")
-b6(nu(ac,i3,true,3,.15),"Ev_NightShift",.9,"Moves while everyone sleeps")
+b6(nu(ac,aa.EvEngine.Steady,true,3,.15),"Ev_NightShift",.9,"Moves while everyone sleeps")
 b6(hL(ac,function(o)return o.f.face end),"Ev_NightShift",.9,"Its face is awake")
 elseif ev=="Clones"or ev=="Doppelganger"then
 b6(hL(ac,function(o)
@@ -34212,6 +34241,9 @@ if s.many>.15 then
 s.soft=ad
 end
 s.en,s.enT=s.en+cX,s.enT+dt
+if aa.event=="NightShift"then
+aa.EvEngine.Beat(s,cX,s.enT)
+end
 local ut,hd=p.UpperTorso,p.Head
 if aa.event=="SixSeven"and p.LeftHand and p.RightHand then
 local a,b=ut.CFrame:PointToObjectSpace(p.LeftHand.Position).Y,ut.CFrame:PointToObjectSpace(p.RightHand.Position).Y
@@ -34694,6 +34726,7 @@ local bK=ad-(aa.eventAt or-99)
 if I.ev~=ev then
 I.ev=ev
 for _,s in _g(bj)do
+s.bk=nil
 s.en,s.enT,s.hs,s.yaws,s.box,s.watched,s.back,s.yr=0,0,nil,{},nil,nil,nil,nil
 end
 end
@@ -35266,7 +35299,7 @@ s.pose,s.set,s.on,s.last,s.far,s.owl=cw,ad,nil,nil,nil,nil
 s.top,s.turn,s.up,s.down,s.deg=0,0,0,0,nil
 end
 local gR=(_s(m:GetAttribute("GestureUntil"))or 0)>(_v.DistributedGameTime or 0)
-if gR or aa.event=="Brake"or ad-(aa.eventAt or-99)<2 then
+if gR or aa.event=="Brake"or aa.Splitting()or ad-(aa.eventAt or-99)<2 then
 s.set,s.on,s.last,s.far=_e(s.set,ad-.8),nil,nil,nil
 return
 end
@@ -35447,7 +35480,7 @@ end
 local ok,Ff=_k(uS,m)
 if ok and Ff then
 return 2,"Its head turns with the game's own move (Owl Neck)"
-elseif aa.event=="Brake"then
+elseif aa.event=="Brake"or aa.Splitting()then
 return 0
 elseif s.n<8 then
 return 0
@@ -35471,7 +35504,7 @@ local e=ak=="up"and s.up-(s.pose=="Ceiling"and 10 or 0)or s.down
 return e>=30 and 2 or(e>=15 and 1 or 0),nil
 end
 function H.Owl(m)
-local s=H.of[m]
+local s=not aa.Splitting()and H.of[m]
 if s and s.wide and not s.owl then
 return _c("Its head is turned %d° and stays there (Owl Neck)",_p(s.wide))
 end
@@ -36207,6 +36240,17 @@ b.swap[nm]=true
 end
 end)
 end
+-- how often the game turned its neck while the wagon loaded
+function K.Neck(m)
+local b=K.of[m]
+local n=b and b.neck or 0
+for d,q in _g(b and not b.late and b.j or{})do
+if d.Name=="Neck"then
+n=_e(n,q[2])
+end
+end
+return n
+end
 -- was this passenger, and nobody else here, given its pose twice: "other" pose, "same" pose or nil
 function K.Swap(m)
 local b,ad=K.of[m],_f()
@@ -36354,7 +36398,9 @@ if q[2]>0 and d.Parent and n<12 then
 n=n+1
 local _,a=(q[1]:Inverse()*d.C0):ToAxisAngle()
 put(b,_c("J~%s~%d~%.0f~%.2f",cl(d.Name),q[2],_B(a),(d.C0.Position-q[1].Position).Magnitude))
-if d.Name~="Neck"then
+if d.Name=="Neck"and not b.late then
+b.neck=q[2]
+elseif d.Name~="Neck"then
 key(b,"joint "..gen(d.Name),"The game bent its "..gen(d.Name).." joint")
 end
 end
