@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.72","Index and Blueprint see more, and weak clues weigh less. Index missed many real ones because it had no measure for them. Both engines now also read four things that were proven elsewhere in the hub: a pose changed while the wagon loads, a cookie that is bitten but stays whole, a pen that scribbles without writing, and a see-through copy rising out of a body. Counted on the 154 real ones in your films, Index sees 105 instead of 90 and Blueprint 92 instead of 73. These borrowed readings never count as one more engine for red. The added-up Copycat score has its own record now, so the older Copycat check, which was wrong as often as right, no longer drags it down. When one engine gives two passengers the same mark within half a second, it saw something of the whole wagon, such as items loading late or a jolt, so that engine only shows yellow for them; in 204 filmed wagons this never hit the real one. And a clue that was nearly always wrong in your games can no longer lift another weak clue to orange: in the films that takes away two oranges, both on normal passengers. All 29 films: no normal passenger got a new color, and two real ones turn orange a little sooner."},
 {"v5.71","Copycat, and Blueprint's two bad clues. One shared Copycat score: every small turn from 4 degrees up is now added up over the whole wagon, up and down as well as left and right, up to 1.6 seconds late, for your own view and for every teammate's head. Before, only turns of 18 degrees or more counted one by one. It lifts a passenger to orange at most, through Index and Photo. In 640 tries with normal passengers and somebody else's way of looking around it marked nobody, and in 15,200 tries on their recorded heads neither. No real Copycat has been filmed yet, so the catching side is only tested with made-up ones: of 20 that copy just a third of your turn it now finds 8 instead of 6; nearly all it still misses are wagons where the view hardly turned or the head was already turned as far as it goes. So the tip now says how many passengers could still be a Copycat, until you have turned enough near them. Blueprint: Wrong Way Round (1 right, 16 wrong) compared passengers with each other; it now measures against the aisle like the other engines, and starts with a clean record. Watching Glass (2 right, 11 wrong) now needs a reflection that keeps looking at you for 2 seconds while its owner's head stays still; Index's own version needs 1.2 seconds. Index no longer marks someone for moving in a pose they had themselves a moment ago. Films: 29 replayed, no normal passenger got a new color."},
 {"v5.70","The coins and cards of a run are right now, and they reset. The game starts the next run in the same place and never says wagon 1 again, so the hub never noticed that you had died: \"+x this run\", the cards and the wagon number simply went on. Coins: the count started before your save had loaded, so your whole wallet was counted as earned, and shopping was taken off again. Now only what you earn since the run started counts, shopping never lowers it, and with no reliable number the line is hidden. If the hub starts in the middle of a run, it says \"since the hub started\". Dying: the panel shows RUN OVER with that run's numbers, the cards are cleared at once, and the next run starts at wagon 1 with nothing carried over. Going back to the lobby clears it as well. The first wagon of a new run no longer keeps the old wagon number or the old curses, so films, Hunt and the score sheet file it under the right wagon. The timer only shows while a wagon is being watched, not during the walk. Texts: outdated explanations of the colors, wrong picks, the case list and the card pick are corrected. All 29 films replay with the same colors."},
 {"v5.69","Films now note the seats. I searched the seats, the game's own marks and the events for patterns. Seats: side, place, bench, neighbors and seat with pose or wagon number show nothing, but only 24 filmed wagons still had their seats. So every wagon's loading record now holds each passenger's seat marker, place and facing, plus any marks the game puts on the seat or the wagon. The film copy also keeps up to 2 event wagons whole, of different events. Marks: every one on passengers, props, wagon and players was compared. One new pattern: real ones whose pose starts early never wore a party hat (0 of 27, against 40 of 193 normal ones). The pose clue already marks them, so the hat adds nothing and isn't used. Events: each has its own sign, such as no breath in Cold Snap or a red flame in Candlelight; only the pose clue also worked in Emergency Brake and Lights Out. No color changes in this version: all 29 films replay the same."},
@@ -18248,7 +18249,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -25971,6 +25972,9 @@ s.root0,s.moved=s.rel,nil
 else
 zP(s)
 end
+for _,k in U(aa.Lend.Of(s.m))do
+ev(s,"lent:"..k,2,eS(aa.Lend.TEXT[k],aa.Lend.ID[k]),aa.Lend.ID[k],2)
+end
 Ak(s,s.m)
 end
 end
@@ -32476,7 +32480,7 @@ b6(s,"PenSpin",pl==2 and 3.6 or 2.6,pw,ad)
 end
 local JX=aa.Copy.on[s.m]
 if JX then
-b6(s,"Mirror",JX.sure and 4.2 or 3.0,"Its head follows yours",ad)
+b6(s,"Mirror",JX.sure and 4.2 or 3.0,JX.key~="sum"and"Its head follows yours"or JX.me and"Turn after turn, its head goes with yours"or"Turn after turn, its head goes with a teammate's",ad)
 end
 local Lu,Ff=_k(uS,s.m)
 if Lu and Ff and _b(Ff,"HeadTurn",1,true)then
@@ -32863,6 +32867,7 @@ e2[id]=ah
 end
 e2.BlankNotebook="Blank Notebook"
 e2.Bones,e2.Puff,e2.HeadSound,e2.OtherPose="name not known","name not known","name not known","name not known"
+e2.PoseSwap,e2.MirrorSum="name not known","Copycat"
 I.NAME=e2
 for id in _g(D.new)do
 if e2[id]then
@@ -32873,6 +32878,7 @@ local zt={Watcher=true,PoleWrap=true,PageTurn=true,Whisper=true,PenSpin=true,Hea
 local DG={TallHead={"BalloonHead"},LongLimbs={"LongArm"},HandsStretch={"LongArm"},DeepBag={"LongArm"},PoleWrap={"LongArm"},Folded={"LegSwap","BackKnees"},FaceSlide={"HeadTurn","Smile"},BackFace={"HeadTurn","Smile"},
 HeadTurn={"Twitch","Watcher","Odd"},CeilingBend={"Twitch","Watcher","Odd"},SleepDrop={"Twitch","Watcher","Odd"},HeadFollow={"Twitch","HeadTurn","Watcher","Odd"},Mirror={"Twitch","HeadTurn","HeadFollow","Watcher","Odd"},
 LongNeck={"NeckJut","Watcher","Odd"},NeckJut={"Watcher","Odd"},BalloonHead={"TallHead"},StandDark={"Hover","Teleport","DarkPose","BackKnees","Folded","LegSwap"},Teleport={"Watcher"},SoulLeak={"ThirdArm"},BagHand={"ThirdArm"},Twitch={"Watcher"},WristSpin={"UpsideCoffee","LegSwap"},ArmsThrough={"LongArm"},LiveFeed={"PhoneFace"},LegSwap={"BackKnees"}}
+DG.MirrorSum={"Mirror","Twitch","HeadTurn","HeadFollow","Watcher","Odd"}
 DG.ArmBend=DG.ArmBend or{}
 for _,id in U({"UpsideCoffee","UpsidePaper","UpsideCall","WristSpin"})do
 _a(DG.ArmBend,id)
@@ -34219,6 +34225,9 @@ local ay=0
 for _,o in U(ac)do
 ay=ay+((o~=s and o.f and o.f.puff)and 1 or 0)
 end
+for _,k in U(aa.Lend.Of(s.m))do
+bW(s,aa.Lend.ID[k],1,0,aa.Lend.TEXT[k],ad)
+end
 if aa.event~="ColdSnap"and s.f.puff and ay==0 and#ac>=3 then
 bW(s,"ColdBreath",.9,.6,"You can see its breath in a warm wagon",ad)
 end
@@ -34265,8 +34274,9 @@ bW(s,"HeadFollow",.9,0,"Its head keeps snapping towards you",ad)
 elseif s.ev.HeadFollow and cE>=2 and s.snaps<=aM+1 then
 s.ev.HeadFollow=nil
 end
-if aa.Copy.on[s.m]then
-bW(s,"Mirror",.95,.8,"Its head copies yours",ad)
+local cs=aa.Copy.on[s.m]
+if cs then
+bW(s,cs.key=="sum"and"MirrorSum"or"Mirror",.95,.8,cs.key~="sum"and"Its head copies yours"or cs.me and"Turn after turn, its head goes with yours"or"Turn after turn, its head goes with a teammate's",ad)
 end
 local l=bi.CFrame.LookVector
 local h=s.yaws
@@ -36655,6 +36665,80 @@ _k(P.Step)
 end
 end))
 return P
+end)()
+-- facts one reader proved and Index and Blueprint had no measure for. They add votes, but never count as one more engine for red
+aa.Lend=(function()
+local K={TEXT={pose="Got another pose while the wagon loaded, nobody else did",food="Bites, but nothing comes off its food",ink="Scribbles, but writes nothing",soul="A copy rises out of its body"},
+ID={pose="PoseSwap",food="Gingerbread",ink="BlankNotebook",soul="SoulLeak"},at=0,cars={}}
+local function ghosts(car)
+local ad=_f()
+local c=K.cars[car]
+if not c or ad-c.t>=.25 then
+c={t=ad}
+for _,d in U(car:GetChildren())do
+local h=d:IsA(_Z)and d.Name~="Passengers"and d.Name~="Chaser"and d.Name~="Crawler"and d:FindFirstChild(_Y)
+if h and h:IsA(_T)and h.Transparency>.05 and h.Transparency<.97 and not cm:GetPlayerFromCharacter(d)then
+c[#c+1]=h
+end
+end
+for k,x in _g(K.cars)do
+if ad-x.t>20 then
+K.cars[k]=nil
+end
+end
+K.cars[car]=c
+end
+return c
+end
+-- the passenger whose head is nearest to a see-through copy
+local function soul(m)
+local car=m.Parent and m.Parent.Parent
+local h=m:FindFirstChild(_Y)
+for _,g in U(car and h and ghosts(car)or{})do
+local d=g.Parent and(g.Position-h.Position).Magnitude or 9
+if d<3 then
+local near=true
+for _,o in U(m.Parent:GetChildren())do
+local x=o~=m and o:FindFirstChild(_Y)
+near=near and not(x and(g.Position-x.Position).Magnitude<d)
+end
+if near then
+return true
+end
+end
+end
+return false
+end
+function K.Of(m)
+if aa.event~="Off"or _f()-(aa.eventAt or-99)<3 or aa.dead(m)then
+return{}
+end
+local o={}
+if aa.Pose2.Re(m)then
+o[1]="pose"
+end
+local f=aa.Novel and aa.Novel.flagged and aa.Novel.flagged[m]
+if _z(f)==_V and f.kind=="propstate"and _z(f.sig)==_0 then
+if _b(f.sig,"/foodgingerbread",1,true)then
+o[#o+1]="food"
+elseif _b(f.sig,"/inknotebook",1,true)then
+o[#o+1]="ink"
+end
+end
+if soul(m)then
+o[#o+1]="soul"
+end
+return o
+end
+function K.Is(aJ)
+for _,t in _g(K.TEXT)do
+if _b(aJ or"",t,1,true)then
+return true
+end
+end
+return false
+end
+return K
 end)()
 -- everything the game does to a passenger from the moment it appears until the watch starts
 aa.Birth=(function()
@@ -39559,6 +39643,44 @@ end
 local function FN(w)
 return aa.Names.Of(w)~=nil
 end
+-- one engine giving two passengers the same mark in the same half second saw something of the whole wagon (props loading late, a jolt):
+-- that engine goes down to yellow for them. In 204 filmed wagons this never hit the real one
+F.first=_q({},{__mode="k"})
+function F.Crowd(aQ,ad)
+for _,w in U({{"t","ownWhy"},{"x","xwhy"},{"bt","bwhy"},{"s","swhy"}})do
+local g={}
+for _,ao in U(aQ)do
+local m,y=ao.e.key,ao[w[2]]
+if y and _I(m)==_X and m.Parent and(ao[w[1]]or 0)>(w[1]=="s"and .3 or 0)and not ao.sure then
+y=w[1].._o(_o(y,"[%d%.]+","#"),"^A%a* [%w_]+ appeared.*$","appeared")
+local f=F.first[m]or{}
+F.first[m]=f
+f[y]=f[y]or ad
+g[y]=g[y]or{}
+_a(g[y],{ao,f[y],m.Parent})
+end
+end
+for _,l in _g(g)do
+for i=1,#l do
+for j=1,#l do
+if i~=j and l[i][3]==l[j][3]and _j(l[i][2]-l[j][2])<=.5 then
+local ao=l[i][1]
+if w[1]=="s"then
+ao.s=_l(ao.s,1)
+else
+ao[w[1]]=_l(ao[w[1]],1)
+if w[1]=="t"then
+ao.own=_l(ao.own or 0,1)
+elseif w[1]=="bt"then
+ao.b,ao.bv=_l(ao.b or 0,1),ao.bt
+end
+end
+end
+end
+end
+end
+end
+end
 function F.Void(m,aJ)
 if _z(aJ)~=_0 then
 return false
@@ -39625,7 +39747,7 @@ return false
 end
 local n,g,nL,nK,kind=0,0,0,0,{}
 local function put(k,l,aJ,fam,r,w)
-if l<2 or not aJ then
+if l<2 or not aJ or(fam==2 or fam==4)and aa.Lend.Is(aJ)then
 return
 end
 n=n+1
@@ -39833,6 +39955,7 @@ ao.clean=true
 end
 end
 end
+_k(F.Crowd,aQ,_f())
 for _,ao in U(aQ)do
 if ao.xwhy and(xw[ao.xwhy]or 0)>=3 then
 ao.x,ao.xwhy=0,nil
@@ -40161,6 +40284,19 @@ fW=fW+(w[3]and ab.Score:Bad(w[1],w[3])and 1 or 0)
 end
 end
 t=n>0 and fW==n and 1 or t
+end
+if t==2 and not ao.sure and not X.saved.who and ao.ev<.3 and aa.event=="Off"and ao.back==0 then
+local good,bad,big=0,0,false
+for _,w in U({{"t",ao.t,ao.ownWhy},{"x",ao.x,ao.xwhy},{"b",ao.bt>0 and ao.bt or ao.b>0 and 1 or 0,ao.bwhy},{ao.photo and"photo"or"s",ao.s>=1.8 and 2 or ao.s>.3 and 1 or 0,ao.swhy},{"i",ao.i or 0,ao.iwhy}})do
+if w[2]>0 then
+if w[1]~="i"and w[3]and ab.Score:Bad(w[1],w[3])then
+bad=bad+1
+else
+good,big=good+1,big or w[2]>=2
+end
+end
+end
+t=bad>0 and good<=1 and not big and 1 or t
 end
 if t==3 and not ao.sure and not X.saved.who and aa.Float.on[ao.e.key]and ao.e.key:GetAttribute(_3)=="Read"and ao.ev<.3 and not(ao.t>=1 and ao.x>=1 and _b(ao.ownWhy or"","not in the hands",1,true)and _b(ao.xwhy or"","not in the hands",1,true))then
 local hL=true
