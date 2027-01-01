@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.84",{"I added a switch, Learn new anomalies. It marks everything odd at once in light blue, even if it may be normal, so I spot new anomalies sooner. It starts switched off.","It ignores everything that fits an anomaly the Index already has, and it stays quiet once anyone is red or strong orange.","When a light blue one was real, the hub saves the clue and reads the game's Index again by itself.","The light blue marks never turn red, Auto shot ignores them, and they don't touch the records of my engines."},{"I made the hub remember what normal passengers are made of, so something really new stands out. It needs about ten wagons for that."}},
 {"v5.83",{"I made The Watcher much harder to miss. The hub remembers how everyone sits, and marks whoever moved while I looked away.","I added the Watcher trick to the Auto tab: it looks away from everyone on purpose, then back, again and again. It starts switched off.","I made auto turn look away long enough, 2 to 3 and a half seconds.","I threw out the old clue that blamed people for moving their arms, because normal passengers sip and bite."},{"I measure what every auto really did in each wagon: studs walked, degrees turned, shots, and whether the game pushed back. It's in the Auto tab and the short report.","I regrouped this changelog: 152 versions became 74, and small updates now sit inside the version they belong to."}},
 {"v5.82",{"I made Rush hit fewer normal passengers. It still gets more sensitive every second, but it's pickier about shooting.","With only one engine sure, it waits until 6 seconds are left. I can change that in the Auto tab.","When nobody is marked, it guesses in the very last second. I can switch that off.","I let a ping from somebody decide between equals in that guess."}},
 {"v5.81",{"I found out when signs come: in the first seconds, or late at one set part of the clock. A new Timing line says when to look.","I marked The Watcher's head jump, when it turns to me while I look away.","I let more oranges turn red: two engines of a different kind, with clues that were right 10 times and never wrong."}},
@@ -5893,6 +5894,9 @@ s.longArm,s.wristBend,s.wristWobble,s.armCurl,s.propWrongWay,s.handInBody=0,0,0,
 s.uneven=_l(s.uneven or 0,zs("legAsym",3))
 end
 _k(aa.Tok.Gate,aa.Tok,s,f,e.model:GetAttribute(_3)or(aa.W[e.model]and aa.W[e.model].idleName))
+if aa.Scout and aa.Scout.On then
+_k(aa.Scout.Range,e.model,f,e.model:GetAttribute(_3)or(aa.W[e.model]and aa.W[e.model].idleName))
+end
 if aa.event~="Empty"then
 s.ceiling=0
 end
@@ -8712,6 +8716,9 @@ if not aa.Rules.Flag(aX,ak,bM,e6)then
 return
 end
 local dW=aA(ak.."/"..bM)
+if aa.Scout then
+aa.Scout.Raw(aX,aE)
+end
 if(ak=="appear"or ak=="vanish"or(ak=="change"and ir~="Text"))then
 local m0=self.mem[qh(dW)[1]]
 local cW=N.KnownObj(e6)
@@ -17483,6 +17490,11 @@ return aa.Lure
 end,function()
 _k(function()aa.Turn.Stop()end)
 end)
+AD("Learn new anomalies: mark everything odd in light blue, even if it may be normal","scoutOn",false,function()
+return aa.Scout
+end,function(e)
+_k(e.Stop)
+end)
 AD("Copycat check: wiggle my camera next to passengers","copyProbe",false,function()
 aa.Probe=aa.Probe or{On=X.saved.copyProbe==true}
 return aa.Probe
@@ -18952,7 +18964,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -19400,6 +19412,9 @@ return{(x and _s(x[1])or 0)+(y and _s(y[1])or 0),(x and _s(x[2])or 0)+(y and _s(
 end
 local function Gm()
 return aI.np+(O.learn and O.learn.np or 0),aI.nn+(O.learn and O.learn.nn or 0)
+end
+function C.Seen(t)
+return D7(t)
 end
 C.FLAGS={"bridge","crowd","orient","fastBL","hardBL","motionGuard","fastLearn","hardView","weakCap"}
 C.DEFAULT={bridge=true,crowd=true,orient=true,fastBL=false,hardBL=false,motionGuard=true,fastLearn=false,hardView=false,weakCap=true}
@@ -34092,6 +34107,9 @@ function I.Usual(ah)
 ah=_d(ah)
 return ah~=_Z and ah~="Part"and ah~="MeshPart"and(D.tk["object "..ah]or 0)>=3
 end
+function I.Had()
+return D.had
+end
 function I.Save()
 I.stale=true
 if X.writefile then
@@ -36944,6 +36962,30 @@ end
 D.ver=IK
 end
 I.Save()
+end
+function I.NameOf(id)
+return e2[id]or id
+end
+-- is this the name of an anomaly the hub already knew before the game added something new
+function I.Known(n)
+if not n then
+return false
+end
+for id,w in _g(e2)do
+if w==n and not D.new[id]then
+return true
+end
+end
+return false
+end
+function I.Named2(t)
+for id in _g(e2)do
+local k=_m(id)
+if not D.new[id]and(t==k or#k>=6 and _r(t,1,#k)==k)then
+return true
+end
+end
+return false
 end
 function I.Notes()
 local aw={"INDEX UPDATE LIST (game version ".._d(D.ver)..")"}
@@ -40404,6 +40446,7 @@ p.truth,r.x,r.how,r.tShot,r.doneAt,r.late="A",x,ir,t,_f(),nC
 _k(aa.Closer.Judge,r,x,true)
 _k(aa.EvEngine.Met,r.event,L.At(p,"f",t)>=1)
 _k(aa.EvBook.After,r,x)
+_k(aa.Scout.Met,r,x)
 _k(aa.Rush.Met,r,x)
 if aa.View.car==r then
 _k(aa.View.Close,r,x)
@@ -43882,7 +43925,7 @@ end
 end
 end)
 local BP=aa.Blueprint
-local aw={d4.Now().." short report","FILMS: "..ab.Film.Status(),"AUTOS\n"..aa.View.Report(),aa.Pay.Report(),aa.When.Report(),aa.Prior.Report(),_r(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._r(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._r(_o(aa.Photo.Report(),"\n"," "),1,260)}
+local aw={d4.Now().." short report","FILMS: "..ab.Film.Status(),"AUTOS\n"..aa.View.Report(),"NEW CLUES\n".._r(aa.Scout.Report(),1,1500),aa.Pay.Report(),aa.When.Report(),aa.Prior.Report(),_r(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._r(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._r(_o(aa.Photo.Report(),"\n"," "),1,260)}
 local bq=#_h(aw,"\n")
 for Ln=1,2 do
 for i=#B.brief,1,-1 do
@@ -43919,7 +43962,7 @@ return aw
 end
 function B.Summary()
 local bm={"Find the Anomaly Hub "..d4.Now().." · learning summary","#SCORE\n"..ab.Score:Report(),"#TOGETHER\n"..ab.Fuse.Report(),"#BLUEPRINT\n"..aa.Blueprint.Report(),
-"#SIGNALS\n"..aa.Signals.Report().."\n".._h(aa.Signals.Top(40),"\n"),"#AUTOS\n"..aa.View.Report().."\n"..aa.Pay.Report().."\n"..aa.When.Report().."\n"..aa.Prior.Report(),"#CARDS\n"..aa.Cards:Book().."\n"..(#aa.Cards.seen>0 and _h(aa.Cards.seen,"\n")or"no offer seen since the hub started"),"#LOADING\n"..aa.Birth.Report(),"#PAIRS\n"..aa.Pairs.Report(),"#EXPERIMENTAL\n"..aa.Exp.Report(),"#SYSTEM\n"..ab.System.Report().."\n"..ab.System.Short(),"#INDEX\n"..aa.Index.Report().."\n"..aa.Index.Notes(),"#YOURENGINE\n"..ab.Core.Report().."\n"..ab.Core.RuleReport(60),
+"#SIGNALS\n"..aa.Signals.Report().."\n".._h(aa.Signals.Top(40),"\n"),"#AUTOS\n"..aa.View.Report().."\n"..aa.Pay.Report().."\n"..aa.When.Report().."\n"..aa.Prior.Report(),"#CARDS\n"..aa.Cards:Book().."\n"..(#aa.Cards.seen>0 and _h(aa.Cards.seen,"\n")or"no offer seen since the hub started"),"#NEWCLUES\n"..aa.Scout.Report(),"#LOADING\n"..aa.Birth.Report(),"#PAIRS\n"..aa.Pairs.Report(),"#EXPERIMENTAL\n"..aa.Exp.Report(),"#SYSTEM\n"..ab.System.Report().."\n"..ab.System.Short(),"#INDEX\n"..aa.Index.Report().."\n"..aa.Index.Notes(),"#YOURENGINE\n"..ab.Core.Report().."\n"..ab.Core.RuleReport(60),
 "#ANOMALIES number|mode|event|result|idle/animation|name|tiers|clues\n".._h(B.Digest(),"\n")}
 return dj(_h(bm,"\n\n"))
 end
@@ -45235,6 +45278,482 @@ end
 return W
 end)()
 -- one place that turns the view and the body. The game may have its own camera that writes the view later in the same frame, so the wanted view is put back after it
+aa.Scout=(function()
+local S={On=X.saved.scoutOn==true,raw=_q({},{__mode="k"}),of=_q({},{__mode="k"}),gui=_q({},{__mode="k"}),acc=0,file="FindTheAnomalyHub/newclues.json",MIN=150}
+local hG=game:GetService("HttpService")
+local D={v=1,mem={},found={},right=0,wrong=0,read=0,norm={},nn=0}
+_k(function()
+if X.isfile and X.isfile(S.file)then
+local t=hG:JSONDecode(X.readfile(S.file))
+if _z(t)==_V and t.v==1 and _z(t.mem)==_V and _z(t.found)==_V then
+D=t
+D.norm,D.nn=D.norm or{},D.nn or 0
+end
+end
+end)
+local function save()
+if X.writefile then
+_k(function()
+X.writefile(S.file,hG:JSONEncode(D))
+end)
+end
+end
+S.D=D
+-- the same clue in other words: without numbers and names in brackets
+local function key(w)
+w=_o(_o(_m(w),"%b()",""),"[%d%.]+","#")
+if _b(w,"^switched from")then
+return"switched from one pose to another"
+end
+return _r(_o(_o(w,"^%d* ?engines? ?",""),"%s+"," "),1,90)
+end
+local KIND={a="It makes a movement",snd="It makes the sound",fx="It gives off",img="It shows a picture",face="It has a face",mat="It is made of something",pobj="It has an object",acc="It wears something",dif="It differs in",print="It has a print",gname="The game gives it a name",rem="The game sent a message about it:"}
+local function say(t)
+local k,v=_i(t,"^(%w+):(.*)$")
+local a=KIND[k]
+if not a then
+return nil
+end
+v=_i(v,"%a")and k~="a"and k~="face"and _r(_o(v,"[:_]"," "),1,30)or nil
+return a..(v and" '"..v.."'"or"").." no normal passenger ever had"
+end
+-- your own record of an odd clue: after two times on a normal passenger and never on a real one it isn't odd any more
+function S.Odd(k)
+local r=D.mem[k]
+-- it belonged to an anomaly the Index already has
+if r and r[3]then
+return false
+end
+return not r or r[1]>0 and r[1]*4>=r[2]or r[2]<2
+end
+-- what a passenger is made of, by name: sounds that play, effects, marks of the game and parts. Kept for the normal ones of every wagon, so that something really new stands out
+local FX={ParticleEmitter=true,Beam=true,Trail=true,Fire=true,Smoke=true,Sparkles=true,PointLight=true,SpotLight=true,SurfaceLight=true}
+S.own=_q({},{__mode="k"})
+function S.Own(m)
+local q=S.own[m]
+if not q then
+q={k={},t=0}
+S.own[m]=q
+end
+q.t=_f()
+local function add(a,n)
+n=_r(_o(_d(n),"%d+",""),1,40)
+if n~=""and not _b(n,"FTAHub",1,true)then
+q.k[a.." '"..n.."'"]=true
+end
+end
+for _,d in U(m:GetDescendants())do
+local c=d.ClassName
+if c=="Sound"then
+if d.IsPlaying then
+add("makes the sound",d.Name)
+end
+elseif FX[c]then
+add("gives off",d.Name)
+elseif d:IsA(_T)then
+add("has the part",d.Name)
+end
+end
+for a in _g(m:GetAttributes())do
+add("has the mark",a)
+end
+return q.k
+end
+local PART={neck="neck is longer",headOff="head sits further off",headYaw="head is turned further",pitchUp="head is tilted further up",headScale="head has another size",reach="arm reaches further",armAsym="arms differ more",legAsym="legs differ more",wrist="wrist is bent further",armBend="arm is bent further",legFold="legs are folded another way",height="body is higher up",float="body floats higher",yawVar="head turns to and fro more",wristVar="wrist moves more",transp="body is easier to see through"}
+S.range=_q({},{__mode="k"})
+function S.Range(m,f,av)
+if aa.event~="Off"or not aa.watching()then
+return
+end
+local q=S.range[m]
+if not q or q.av~=av then
+q={av=av,t=_f(),s={},k={}}
+S.range[m]=q
+end
+if _f()-q.t<1.5 then
+return
+end
+for k,w in _g(PART)do
+local v=f[k]
+if _z(v)=="number"then
+local hi,lo=aa.Tok:Limits(av,k)
+if hi and(v>hi or k=="legFold"and v<lo or k=="headScale"and v<lo)then
+q.s[k]=q.s[k]or _f()
+if _f()-q.s[k]>=.6 then
+q.k[k]="Its "..w.." than every normal passenger in this pose so far"
+end
+else
+q.s[k]=nil
+end
+end
+end
+end
+function S.Raw(m,w)
+if S.On and w then
+S.raw[m]=S.raw[m]or{}
+S.raw[m][key(w)]=w
+end
+end
+local function bad(k,w)
+return ab.Score~=nil and ab.Score:Bad(k,w)
+end
+-- does a clue, or the thing a token names, belong to an anomaly the game's Index already has
+local function known(w)
+if not w then
+return false
+end
+if aa.Names.Of(w)or aa.Index.Known(_i(w,"%(([^()]+)%)%s*$"))then
+return true
+end
+local t=_i(w,"'(%w[^']*)'")
+t=t and _m(_o(t,"[^%w]+",""))or nil
+return t~=nil and aa.Index.Named2(t)
+end
+local function best(l,v,w,t)
+if known(w)then
+l.known=l.known or(t or 0)>=2
+return
+end
+if w and w~=""and not _b(w,"pose as the wagon loaded",1,true)then
+local k=key(w)
+if S.Odd(k)then
+l[#l+1]={v=v+((D.mem[k]or{0})[1]>0 and 2 or 0),w=w,k=k}
+end
+end
+end
+-- everything any engine noticed on this one, however weak, and everything about it that no normal passenger had in all your games
+function S.Clues(ao,toks,own)
+local m,l,e=ao.e.key,{},ao.e
+local dr=e.fz and e.fz.dr or{}
+for _,q in U({{"t",ao.t or 0,ao.ownWhy,dr.tw},{"x",ao.x or 0,ao.xwhy,dr.xw},{"b",(ao.b or 0)>.3 and 1 or 0,ao.bwhy,dr.bw},{ao.photo and"photo"or"s",(ao.s or 0)>.3 and 1 or 0,ao.swhy,dr.sw}})do
+if _z(q[3])==_0 and q[2]>=1 and not bad(q[1],q[3])then
+best(l,1,q[3],q[2])
+end
+if _z(q[4])==_0 and not bad(q[1],q[4])then
+best(l,.6,q[4])
+end
+end
+local iv=aa.Index.View(m)
+if iv and iv.tier>=1 and iv.why and not bad("i",iv.why)then
+best(l,1,iv.why,iv.tier)
+end
+for _,w in _g(S.raw[m]or{})do
+best(l,.8,w)
+end
+for _,w in _g(S.range[m]and S.range[m].k or{})do
+best(l,.9,w)
+end
+if D.nn>=40 then
+for w in _g(S.own[m]and S.own[m].k or{})do
+if own[w]==1 and not D.norm[w]then
+best(l,1.1,"Only this one "..w)
+end
+end
+end
+local C=ab.Core
+local st=C and C.sus[m]
+if st and C.Seen then
+for t in _g(st.tok)do
+if toks[t]==1 then
+local p,n,np,nn=C.Seen(t)
+if nn>=S.MIN and n==0 then
+local w=say(t)
+if w then
+best(l,p>0 and 1.5 or 1.2,w)
+end
+end
+end
+end
+end
+-- somebody who clearly fits a known anomaly isn't a new one: all its other odd things belong to that
+if iv and iv.tier>=2 and iv.id and aa.Index.Known(aa.Index.NameOf(iv.id))then
+l.known=true
+end
+if l.known then
+return{}
+end
+_t(l,function(a,b)
+return a.v>b.v or a.v==b.v and a.w<b.w
+end)
+return l
+end
+local function hide(m)
+local g=S.gui[m]
+if g then
+S.gui[m]=nil
+_k(function()
+g.hl:Destroy()
+g.bb:Destroy()
+end)
+end
+end
+-- its own look: a light blue outline without filling and a tag higher up than the hub's own
+local function show(m,x,yellow)
+local g=S.gui[m]
+if not g then
+local hl=_R("Highlight")
+hl.Name,hl.FillTransparency,hl.OutlineColor="FTAHub_Odd",1,_E(90,220,255)
+hl.Adornee,hl.Parent=m,m
+local bb=_R("BillboardGui")
+bb.Name,bb.AlwaysOnTop,bb.Size,bb.StudsOffset="FTAHub_OddTag",true,_w(220,30),_x(0,4.2,0)
+local tx=_R("TextLabel")
+tx.BackgroundTransparency,tx.Size,tx.Font,tx.TextSize,tx.TextColor3,tx.TextStrokeTransparency=1,_O(1,1),Enum.Font.GothamBold,12,_E(90,220,255),.3
+tx.TextWrapped,tx.Parent=true,bb
+bb.Adornee,bb.Parent=m:FindFirstChild(_Y)or m,m
+g={hl=hl,bb=bb,tx=tx}
+S.gui[m]=g
+end
+g.hl.Enabled=not yellow
+g.tx.Text=x.text
+end
+function S.Step()
+local r=ab.Ledger.cur
+if S.car~=r then
+for m in _g(S.gui)do
+hide(m)
+end
+S.car=r
+end
+if not S.On and r and not r.x and aa.watching()and aa.event=="Off"and(S.idle or 0)<_f()then
+S.idle=_f()+1
+for _,ao in U(aa.Closer.rows or{})do
+local m=ao.e.key
+if _I(m)==_X and m.Parent and not S.own[m]then
+S.Own(m)
+break
+end
+end
+end
+local go=S.On and r and not r.x and not r.boxed and aa.watching()and aa.event=="Off"and not aa.paused
+if not go then
+for m in _g(S.gui)do
+hide(m)
+end
+return
+end
+local rows,toks,own={},{},{}
+local old=nil
+for _,ao in U(aa.Closer.rows or{})do
+local m=ao.e.key
+if _I(m)==_X and m.Parent and not aa.dead(m)and ab.Ledger.of[m]==r then
+rows[#rows+1]=ao
+local st=ab.Core and ab.Core.sus[m]
+for t in _g(st and st.tok or{})do
+toks[t]=(toks[t]or 0)+1
+end
+for t in _g(S.own[m]and S.own[m].k or{})do
+own[t]=(own[t]or 0)+1
+end
+-- one passenger each time, whoever was read longest ago
+local at=S.own[m]and S.own[m].t or 0
+if not old or at<old[2]then
+old={m,at}
+end
+end
+end
+if old and _f()-old[2]>.6 then
+S.Own(old[1])
+end
+-- the first look at everybody takes a moment
+for _,ao in U(rows)do
+if not S.own[ao.e.key]then
+return
+end
+end
+if#rows<4 then
+return
+end
+-- once anybody is red or strong orange there is nothing new to look for
+for _,ao in U(rows)do
+if(ao.v.final or 0)>=2 and aa.Closer.pick~=ao.e.key and(ao.v.final==3 or ao.v.was==3 or aa.Rush.Count(ao)>=2 or _b(ao.v.why or"","pose as the wagon loaded",1,true))then
+for m in _g(S.gui)do
+hide(m)
+end
+return
+end
+end
+-- what several have at the same moment is the wagon and not a passenger
+local all,n={},{}
+for _,ao in U(rows)do
+local l=S.Clues(ao,toks,own)
+all[ao]=l
+local once={}
+for _,c in U(l)do
+if not once[c.k]then
+once[c.k]=true
+n[c.k]=(n[c.k]or 0)+1
+end
+end
+end
+for _,ao in U(rows)do
+local m=ao.e.key
+local x=S.of[m]
+for _,c in U(all[ao])do
+if n[c.k]==1 then
+if not x or x.car~=r then
+x={car=r,t=_f(),k={},tier=ao.v.final or 0}
+S.of[m]=x
+end
+if not x.k[c.k]then
+x.k[c.k]=c.w
+local q=D.mem[c.k]
+if not x.text then
+x.w=c.w
+x.text="🔎 Odd: "..aa.Look.Human(c.w)..(q and q[1]>0 and _c(" (right %d of %d before)",q[1],q[1]+q[2])or"")
+S.n=(S.n or 0)+1
+bh:Add("tell",_c("Learn new anomalies: %s is odd: %s",bh:Name(m),_d(c.w)))
+end
+end
+end
+end
+if x and x.car==r and x.text and(ao.v.final or 0)<2 then
+show(m,x,(ao.v.final or 0)>=1)
+else
+hide(m)
+end
+end
+end
+-- reads the game's own list of anomalies again, as if the hub had just started
+function S.Reread()
+local was,n,new={},0,{}
+for id in _g(aa.Index.Had())do
+was[id]=true
+end
+aa.infoFrom,aa.infoOut=nil,nil
+local ok=_k(aa.Index.Update)
+for id in _g(aa.Index.Had())do
+n=n+1
+if not was[id]then
+new[#new+1]=aa.Index.NameOf(id)
+end
+end
+D.read=D.read+1
+return ok and n or 0,new
+end
+-- the wagon is over and x was the real one
+function S.Met(r,x)
+local any=false
+local cs=as.caseSeen and(as.caseSeenAt or 0)>=(aa.elimAt or _A)-1 and as.caseSeen or nil
+local w=nil
+-- the hub's own name for it counts only when it was orange
+for _,ao in U(aa.Closer.rows or{})do
+if ao.e.key==x and _e(ao.v.final or 0,ao.v.was or 0)>=2 then
+w=ao.v.why
+end
+end
+local name=cs and cs.name or _z(w)==_0 and aa.Names.Of(w)or nil
+local old=name~=nil and aa.Index.Known(name)
+for m,q in _g(S.of)do
+if q.car==r then
+any=true
+for k in _g(q.k)do
+local e=D.mem[k]or{0,0}
+D.mem[k]=e
+e[m==x and 1 or 2]=e[m==x and 1 or 2]+1
+if m==x and old then
+e[3]=name
+end
+end
+if m~=x and q.text then
+D.wrong=D.wrong+1
+end
+end
+end
+-- remember what the normal ones of this wagon were made of
+if(r.event or"Off")=="Off"then
+for m in _g(r.ms)do
+local o=m~=x and S.own[m]
+if o then
+any=true
+D.nn=D.nn+1
+for t in _g(o.k)do
+D.norm[t]=(D.norm[t]or 0)+1
+end
+end
+end
+end
+local q=S.of[x]
+if q and q.car==r and q.text then
+if old then
+D.old=(D.old or 0)+1
+bh:Add("learn",_c("Learn new anomalies: %s was real, but it was %s, which the Index already has. Not saved as a new one.",_d(q.w),name))
+else
+D.right=D.right+1
+local n,new=S.Reread()
+name=name or#new==1 and new[1]or nil
+local l={}
+for _,w in _g(q.k)do
+l[#l+1]=_r(w,1,120)
+end
+_t(l)
+D.found[#D.found+1]={no=_d(r.no),mode=_d(c9.mode or"?"),name=name,hub=q.tier,clues=l}
+while#D.found>60 do
+_u(D.found,1)
+end
+bh:Add("learn",_c("Learn new anomalies was right: %s (%s). Saved, and the game's Index was read again: %d anomalies, %s.",_d(q.w),name or"no name seen",n,#new>0 and"new: ".._h(new,", ")or"nothing new in it"))
+_H(2,function()
+_k(aa.Novel.MatchNames,aa.Novel)
+end)
+end
+end
+if any then
+-- forget clues that only ever were on normal passengers and are long silent, when the list gets too long
+local c=0
+for _ in _g(D.mem)do
+c=c+1
+end
+if c>500 then
+for k,e in _g(D.mem)do
+if e[1]==0 and e[2]<2 then
+D.mem[k]=nil
+end
+end
+end
+save()
+end
+for m in _g(S.gui)do
+hide(m)
+end
+end
+function S.Report()
+local o={_c("%s, right on %d new ones, %d were known ones after all, %d marks on normal passengers, Index read again %d times",S.On and"on"or"off",D.right,D.old or 0,D.wrong,D.read)}
+for i=_e(1,#D.found-19),#D.found do
+local f=D.found[i]
+o[#o+1]=_c("wagon %s %s | %s | %s",_d(f.no),_d(f.mode),_d(f.name or"name not seen"),_h(f.clues or{}," + "))
+end
+local l={}
+for k,e in _g(D.mem)do
+if e[1]>0 or e[2]>=2 then
+l[#l+1]={k,e}
+end
+end
+_t(l,function(a,b)
+return a[2][1]*100-a[2][2]>b[2][1]*100-b[2][2]
+end)
+for i=1,_l(25,#l)do
+o[#o+1]=_c("%d right %d wrong | %s",l[i][2][1],l[i][2][2],l[i][1])
+end
+return _h(o,"\n")
+end
+function S.Stop()
+for m in _g(S.gui)do
+hide(m)
+end
+end
+_a(am,aC.Heartbeat:Connect(function(dt)
+S.acc=S.acc+(dt or 0)
+if S.acc<.25 then
+return
+end
+S.acc=0
+local ok,e=_k(S.Step)
+if not ok and not S.err then
+S.err=_d(e)
+bh:Add("error","Learn new anomalies: "..S.err)
+end
+end))
+return S
+end)()
 aa.View=(function()
 local W={kept=0,lost=0,body=0,blost=0,why={}}
 local rot,yaw,upd=nil,nil,0
