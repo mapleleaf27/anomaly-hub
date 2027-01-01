@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.86",{"I made Auto shot stop shooting somebody else when the suspicious one is hidden. It walks until it can see them, and a hidden red gets walked to right away. It never walks while you steer.","I stopped the hub from remembering every passenger it ever saw, so long runs don't fill up the memory any more.","I keep a second copy of everything I learned. If the game closes while saving, the copy comes back and the hub tells you.","I made a small loader, load.lua: if a new version doesn't start, it runs the last one that worked.","I show an error once on the screen and in the short report, and teammates' names never end up in it."}},
 {"v5.85",{"I let many more oranges turn red. Two kinds of engine at red are enough now, or three engines of two kinds with one at red, also for rare anomalies with no record yet.","I kept it strict: only clues that were never wrong, nobody else in the wagon with two engines against them, no events, and no Copycat, Watcher or Sudden Stare clues.","What several engines see of the same thing counts once: a head that moves, or something that hasn't loaded yet.","On my 174 recorded real ones that makes 126 reds, it was 72, and none on 633 normal passengers."},{"I made Explore work with the Watcher trick: it first takes a good look at everyone, then stops at each end of the wagon, looks away for about 4 seconds and walks on.","I put the +5% coins of the group chest into the end-of-run estimate. The hub reads it in the lobby, and there is a switch in the Extras tab in case it can't.","I count my friends in a run. What they add isn't known yet, so the hub learns it from my finished runs.","I fixed the newest switches being forgotten after a rejoin.","I fixed going back to v5.67 and later: those started with my newest saves instead of a copy, and had no button to return."}},
 {"v5.84",{"I added a switch, Learn new anomalies. It marks everything odd at once in light blue, even if it may be normal, so I spot new anomalies sooner. It starts switched off.","It ignores everything that fits an anomaly the Index already has, and it stays quiet once anyone is red or strong orange.","When a light blue one was real, the hub saves the clue and reads the game's Index again by itself.","The light blue marks never turn red, Auto shot ignores them, and they don't touch the records of my engines."},{"I made the hub remember what normal passengers are made of, so something really new stands out. It needs about ten wagons for that."}},
 {"v5.83",{"I made The Watcher much harder to miss. The hub remembers how everyone sits, and marks whoever moved while I looked away.","I added the Watcher trick to the Auto tab: it looks away from everyone on purpose, then back, again and again. It starts switched off.","I made auto turn look away long enough, 2 to 3 and a half seconds.","I threw out the old clue that blamed people for moving their arms, because normal passengers sip and bite."},{"I measure what every auto really did in each wagon: studs walked, degrees turned, shots, and whether the game pushed back. It's in the Auto tab and the short report.","I regrouped this changelog: 152 versions became 74, and small updates now sit inside the version they belong to."}},
@@ -209,6 +210,7 @@ isfile=dm({"isfile","syn_io_isfile","is_file"}),
 isfolder=dm({"isfolder","syn_io_isfolder","is_folder"}),
 makefolder=dm({"makefolder","syn_io_makefolder","make_folder","createfolder"}),
 listfiles=dm({"listfiles","syn_io_listdir","list_files"}),
+delfile=dm({"delfile","syn_io_delfile","delete_file"}),
 setfpscap=dm({"setfpscap","set_fps_cap","syn.set_fps_cap"}),
 queue_on_teleport=dm({"queue_on_teleport","queueonteleport","syn.queue_on_teleport","fluxus.queue_on_teleport"}),
 request=dm({"request","http_request","syn.request","http.request","fluxus.request"}),
@@ -288,8 +290,8 @@ X.SETTINGS_FILE="FindTheAnomalyHub_settings.json"
 -- Older versions run on a copy: the real saves wait in the folder "older" and come back when this version starts again
 do
 local D="FindTheAnomalyHub/older"
-local S={DIR=D,PIN=D.."/on.txt",LOAD=D.."/loader.lua",FILES={X.SETTINGS_FILE}}
-for w in _F("brain.txt blueprint.json signals.json exp_learn.json exp_baseline.json eventclues.json rules.json photo.json body.json index.json judge.json together.json scorecard2.json brief.txt newclues.json","%S+")do
+local S={DIR=D,SAFE="FindTheAnomalyHub/safe/",PIN=D.."/on.txt",LOAD=D.."/loader.lua",FILES={X.SETTINGS_FILE}}
+for w in _F("brain.txt blueprint.json signals.json exp_learn.json exp_baseline.json eventclues.json rules.json photo.json body.json index.json judge.json together.json scorecard2.json brief.txt newclues.json core_learn.json core_baseline.json","%S+")do
 S.FILES[#S.FILES+1]="FindTheAnomalyHub/"..w
 end
 local function at(f)
@@ -326,6 +328,7 @@ end
 l[#l+1]=_o(f,"^.*/","")
 end
 end
+l[#l+1]="core too"
 return l
 end
 function S.Back()
@@ -341,8 +344,9 @@ local s=read(at(f))
 if not(s and _k(X.writefile,f,s)and read(f)==s)then
 bad=bad+1
 end
-elseif read(f)and _r(nm,-5)==".json"then
+elseif read(f)and _r(nm,-5)==".json"and(not _b(nm,"core_",1,true)or _b(pin,"\ncore too\n",1,true))then
 _k(X.writefile,f,"")
+_k(X.writefile,S.SAFE..nm,"")
 end
 end
 S.did,S.bad=_i(pin,"^%S+"),bad
@@ -360,6 +364,69 @@ end)
 end
 X.Older=S
 _k(S.Back)
+local rf,wf,HS=X.readfile,X.writefile,game:GetService("HttpService")
+local own,kept,T0={},{},_f()
+S.fixed={}
+for _,f in U(S.FILES)do
+own[f]=_o(f,"^.*/","")
+end
+local function whole(f,s)
+if _z(s)~=_0 or#s==0 then
+return false
+end
+if _r(f,-5)~=".json"then
+return true
+end
+local ok,t=_k(HS.JSONDecode,HS,s)
+return ok and _z(t)==_V
+end
+local function second(f,s)
+_k(function()
+if X.makefolder then
+X.makefolder(_1)
+X.makefolder("FindTheAnomalyHub/safe")
+end
+local c=S.SAFE..own[f]
+if not(X.isfile(c)and rf(c)==s)then
+wf(c,s)
+end
+end)
+end
+if rf and wf and X.isfile then
+X.readfile=function(f)
+if not own[f]then
+return rf(f)
+end
+local ok,s=_k(rf,f)
+if ok and whole(f,s)then
+if not kept[f]then
+kept[f]=_f()
+second(f,s)
+end
+return s
+end
+local g,o=_k(function()
+return X.isfile(S.SAFE..own[f])and rf(S.SAFE..own[f])
+end)
+if g and whole(f,o)then
+S.fixed[#S.fixed+1]=own[f]
+kept[f]=_f()
+_k(wf,f,o)
+return o
+end
+if not ok then
+error(s,0)
+end
+return s
+end
+X.writefile=function(f,s)
+if own[f]and _f()-(kept[f]or T0)>600 and _z(s)==_0 and#s>2 then
+kept[f]=_f()
+second(f,s)
+end
+return wf(f,s)
+end
+end
 end
 X.saved={}
 _k(function()
@@ -14349,6 +14416,9 @@ end
 -- the card to take now, 0 to skip, and why
 function C:Choose(ids,n,cursed)
 if _z(ids)~=_V then
+if cursed and not self.curse then
+return 0,"curse cards are switched off"
+end
 return 1,"the offer couldn't be read"
 end
 local all=true
@@ -17021,6 +17091,18 @@ end
 return a
 end
 function bh:Add(ak,ax)
+if ak=="error"then
+self.errs=self.errs or{}
+local s=_r(_o(_d(ax),"%s+"," "),1,150)
+if not self.errs[s]then
+self.errs[s]=0
+self.errs[#self.errs+1]=s
+end
+self.errs[s]=self.errs[s]+1
+if#self.errs==1 then
+_k(aj.Notify,aj,{Title="A part of the hub had an error",Content=s.."\nThe rest keeps working. It's in the short report, so send me that one.",Duration=9})
+end
+end
 if not self.Enabled then
 return
 end
@@ -18876,8 +18958,8 @@ local wait="if not game:IsLoaded() then game.Loaded:Wait() end local P = game:Ge
 if _i(AL.url,"^https?://")then
 return lU.."task.spawn(function() "..wait.."local src for i = 1, 4 do local u = ".._c("%q",AL.url).." u = u .. (string.find(u, '?', 1, true) and '&' or '?') .. 'nc=' .. tostring(os.time()) .. tostring(i) "
 .."local ok, r = pcall(game.HttpGet, game, u, true) if ok and type(r) == 'string' and #r > 1000 then src = r break end task.wait(i * 2) end "
-.."if src and writefile and isfile and isfile('FindTheAnomalyHub.lua') then pcall(writefile, 'FindTheAnomalyHub.lua', src) end "
-.."if not src and isfile and isfile('FindTheAnomalyHub.lua') then src = readfile('FindTheAnomalyHub.lua') end if src then loadstring(src)() end end) end"
+.."local f = src and loadstring(src) if f and writefile and isfile and isfile('FindTheAnomalyHub.lua') then pcall(writefile, 'FindTheAnomalyHub.lua', src) end "
+.."if not f then for _, n in ipairs({'FindTheAnomalyHub.lua', 'FindTheAnomalyHub_good.lua'}) do if not f and isfile and isfile(n) then f = loadstring(readfile(n)) end end end if f then f() end end) end"
 end
 if X.isfile and X.isfile("FindTheAnomalyHub.lua")then
 return lU.."task.spawn(function() "..wait.."loadstring(readfile('FindTheAnomalyHub.lua'))() end) end"
@@ -19048,7 +19130,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -19202,6 +19284,30 @@ end})
 end
 Ex:CreateLabel("To come back, press the small button at the bottom left twice, or just start the hub again. It stays on the older version when you change servers. Going back to a version also takes away what later ones fixed: before v5.54 red could be wrong, so Auto shot on red starts switched off there. v5.44 and older were never saved online, so only their notes are left in the changelog.")
 aa.Vers=V
+_H(9,function()
+if#X.Older.fixed>0 then
+_k(aj.Notify,aj,{Title="A damaged save was repaired",Content=_h(X.Older.fixed,", ").." was cut off while saving. I put the second copy back.",Duration=9})
+bh:Add("game","Repaired a damaged save: ".._h(X.Older.fixed,", "))
+end
+if not(X.delfile and X.listfiles)then
+return
+end
+for _,q in U({{"logs",14},{"research",14},{"training",40},{"wagons",60}})do
+_k(function()
+local l={}
+for _,f in U(X.listfiles("FindTheAnomalyHub/"..q[1]))do
+local nm=_i(_d(f),"([%d_%-]+%.txt)$")
+if nm then
+l[#l+1]=nm
+end
+end
+_t(l)
+for i=1,#l-q[2]do
+X.delfile("FindTheAnomalyHub/"..q[1].."/"..l[i])
+end
+end)
+end
+end)
 if X.Older.did then
 _H(3,function()
 _k(aj.Notify,aj,{Title="Back on the newest version",Content=X.Older.bad==0 and"Your saves are back as they were before "..X.Older.did.."."or _c("%d of your saves couldn't be put back yet. The copies are safe and it tries again next time.",X.Older.bad),Duration=8})
@@ -39430,6 +39536,9 @@ use[#use+1]={au,q.v}
 end
 end
 for m,s in _g(K.st)do
+if not m.Parent then
+K.st[m]=nil
+end
 s.q,s.by,s.l,s.r=0,nil,0,0
 s.big=false
 if m.Parent and s.v[k]and(s.vn or 0)>=30 and use[1]then
@@ -43172,7 +43281,8 @@ if not i1 and(not d6 or d6<=0 or ad-(aa.watchAt or-99)<((aa.ShotEarly.On or rs)a
 return
 end
 local nC=(zn()or rs)and d6~=nil and d6>0 and d6<=S.sec+1
-if not nC and not aa.ShotEarly.On and not rs then
+local nW=(zn()or rs)and d6~=nil and d6>0 and d6<=S.sec+4
+if not nW and not aa.ShotEarly.On and not rs then
 return
 end
 if aa.attr("Reloading")or aa.attr("ScannerOut")or aa.attr("BrakeDown")or aa.attr("BrakeCam")or aa.attr("FightCam")or aa.attr("Down")or ad-S.at<1.5 then
@@ -43184,13 +43294,15 @@ return
 end
 local aM,ac=S.Pick()
 local cz=aM~=nil and(aM.red and aa.ShotEarly.On or rs and aM.sharp)
-if not aM or not(nC or cz)then
+if not aM or not(nW or cz)then
 return
 end
 local o,d=S.Clear(aM.m)
 if not o and nC and d6<=S.sec and not aM.strong then
 for _,q in U(ac)do
+if q.t>=_l(aM.t,2)then
 o,d=S.Clear(q.m)
+end
 if o then
 aM=q
 break
@@ -43199,7 +43311,7 @@ end
 end
 if not o then
 local h,r=aM.m:FindFirstChild(_Y),aa.root()
-if nC and h and r and aM.t>0 then
+if h and r and(nC and aM.t>0 or nW and aM.t>=2 or cz and aM.red and not Iq[aa.event]and ad-aa.Explore.touch>=.8)then
 aa.walk(_x(h.Position.X,r.Position.Y,_s(aa.attr("LaneZ"))or r.Position.Z))
 end
 return
@@ -44007,7 +44119,7 @@ fQ[#fQ+1]=_c("ALSO %s F%d%s %s",aA(q.p.anim,18),f,at and _c("@%.1f",at-t0)or"",a
 end
 end
 end
-_k(B.Brief,HA,r,o.p,_c("%s shot@%s by %s n%d",_d(l8),r.tShot and _c("%.1f",r.tShot-t0)or"?",_d(o.p.how or r.how or"?")=="you"and"you"or aA(_d(o.p.how or r.how or"?"),10),r.n),bU,o.m==r.x and bX or"",_h(fQ," ; "))
+_k(B.Brief,HA,r,o.p,_c("%s shot@%s by %s n%d",_d(l8),r.tShot and _c("%.1f",r.tShot-t0)or"?",_d(o.p.how or r.how or"?")=="you"and"you"or _r(dj(_d(o.p.how or r.how or"?")),1,10),r.n),bU,o.m==r.x and bX or"",_h(fQ," ; "))
 end
 if ok and i==1 and r.x then
 local d=_c("%d|%s|%s|%s|%s/%s|%s|%s|%s",B.n,_d(c9.mode or"?"),_d(r.event or"Off"),_d(r.result or"none"),aA(o.p.idle,20),aA(o.p.anim,24),bX,l8,tN(bU,", ",420))
@@ -44064,7 +44176,11 @@ end
 end
 end)
 local BP=aa.Blueprint
-local aw={d4.Now().." short report","FILMS: "..ab.Film.Status(),"AUTOS\n"..aa.View.Report(),"NEW CLUES\n".._r(aa.Scout.Report(),1,1500),aa.Pay.Report(),aa.When.Report(),aa.Prior.Report(),_r(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._r(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._r(_o(aa.Photo.Report(),"\n"," "),1,260)}
+local er={}
+for i,s in U(bh.errs or{})do
+er[i]=i<=8 and _c("%s x%d",s,bh.errs[s])or nil
+end
+local aw={d4.Now().." short report","ERRORS: "..(#er>0 and _h(er," ; ")or"none"),"FILMS: "..ab.Film.Status(),"AUTOS\n"..aa.View.Report(),"NEW CLUES\n".._r(aa.Scout.Report(),1,1500),aa.Pay.Report(),aa.When.Report(),aa.Prior.Report(),_r(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._r(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._r(_o(aa.Photo.Report(),"\n"," "),1,260)}
 local bq=#_h(aw,"\n")
 for Ln=1,2 do
 for i=#B.brief,1,-1 do
@@ -47180,6 +47296,9 @@ local hH=setclipboard or(getgenv and getgenv().toclipboard)
 if hH then
 hH(_d(q6))
 end
+end)
+_k(function()
+getgenv().FTAHubFail=_d(q6)
 end)
 hX.say("Find the Anomaly Hub failed to load (the error is copied to your clipboard if your executor allows it):\n".._r(_d(q6),1,400),true)
 elseif _z(q6)==_0 then
