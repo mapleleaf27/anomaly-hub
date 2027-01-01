@@ -29439,7 +29439,7 @@ a0=nil
 end
 local w=a0 and _r(aJ,#a0+1)or aJ
 local ah=aa.Names.Of(w)
-if ah then
+while ah and aa.Names.Of(w)==ah and _b(w,"%)%s*$")do
 w=_o(w,"%s*%([^()]+%)%s*$","")
 end
 if ah and _r(w,1,#ah+2)==ah..": "then
@@ -31210,7 +31210,9 @@ if n==1 then
 for _,c in _g(et)do
 if c==#ac-1 then
 iP[eQ[v]]=(iP[eQ[v]]or 0)+1
-hY[eQ[v]]=hY[eQ[v]]or k
+if not hY[eQ[v]]or _b(k,"^wears ")and not _b(hY[eQ[v]],"^wears ")then
+hY[eQ[v]]=k
+end
 end
 end
 end
@@ -31383,6 +31385,7 @@ end
 if V.clone and(aa.event=="Clones"or not _b(_d(V.cloneWhat),"^how solid"))and eB(V.clone,"clone",ad,1.2)then
 local w=_d(V.cloneWhat)
 w=_o(_o(w,"HandMesh","hand"),"[%w_]+/","")
+w=_o(w,"(%l)(%u)","%1 %2")
 local one=aa.event=="Clones"and"clone"or"one"
 bW(V.clone,3.18,_b(w,"^wears ")and(V.cloneHas and"It is the only "..one.." that "..w or"Every other "..one.." "..w)or _b(w,"^it has ")and(V.cloneHas and"Only this "..one.." has ".._r(w,8)or"Every other "..one.." has ".._r(w,8))or"This "..one.." is different: "..w,"Misprint")
 end
@@ -39950,6 +39953,16 @@ end
 end
 _k(ab.Fuse.Save)
 end
+function N.Event(aJ,c)
+if not aJ or not(c and Ip[c])then
+return nil
+end
+aJ=_o(_o(aJ,"^Event: ",""),"%s%+ %d+ more$","")
+if aJ==c or aJ==""then
+return nil
+end
+return _o(aJ,"%s*%([^()]+%)%s*$","").." ("..c..")"
+end
 local Fp={["Wrong Knees"]=true,["Backhand"]=true}
 function N.Pick(m,h6)
 if _I(m)~=_X then
@@ -39973,7 +39986,7 @@ end
 end
 for id,q in _g(N.Seen(m))do
 local n=aa.Index.NAME[id]
-b4(n,1.3*q[1],q[2].." ("..n..")")
+b4(n,1.3*q[1],_o(q[2],"%s*%([^()]+%)%s*$","").." ("..n..")")
 end
 for _,s in U(h6)do
 local aJ=s[2]>.3 and JL(m,s[3])
@@ -39992,8 +40005,13 @@ ag=to[1]
 return to[2].." ("..ag..")",ag,1
 end
 local i=aa.Index.sus[m]
-if ag and Fp[ag]and i and i.dark and _b(ax[ag],"differently from the others",1,true)or ag and Fp[ag]and i and i.dark and _b(ax[ag],"unlike the others",1,true)then
-return"It changed its pose in the dark (Dark Pose)","Dark Pose",1
+local said=ag and ax[ag]or""
+local dk=i and i.ev and i.ev.DarkPose
+if i and(i.dark or dk)and ag and Fp[ag]and(_b(said,"differently from the others",1,true)or _b(said,"unlike the others",1,true))or dk and ag=="The Watcher"and _b(said," moved while you looked away",1,true)then
+return"It changed its pose in the dark (Shuffle)","Shuffle",1
+end
+if ag=="The Watcher"and _b(said,"leg moved while you looked away",1,true)and aa.Labels.Hears(m,"BoneCrack")and i and i.ev and i.ev.Folded then
+return"Its legs aren't on the floor (Folded Man)","Folded Man",1
 end
 return ag and ax[ag],ag,ag and cX[ag]
 end
@@ -41582,6 +41600,7 @@ local dK=aa.EvEngine and aa.EvEngine.live and aa.EvEngine.live[e.key]
 local le,lm=CY(dK),CY(mk)
 ao.ev=_e(le,lm)
 ao.ewhy=ao.ev>0 and(le>=lm and dK or mk).label or nil
+ao.ecase=ao.ev>0 and(le>=lm and dK or mk).case or nil
 local st=C and C.sus[e.key]
 ao.sure=(st and st.confirmed)or(aa.Monsters and aa.Monsters.set[e.key])or(st and st.monster)or false
 local lr=ab.Ledger.of[e.key]
@@ -41630,7 +41649,7 @@ if F.Void(au,ao.ownWhy)then
 ao.own,ao.t,ao.ownWhy=0,0,nil
 end
 if F.Void(au,ao.ewhy)then
-ao.ev,ao.ewhy=0,nil
+ao.ev,ao.ewhy,ao.ecase=0,nil,nil
 end
 if F.Void(au,ao.bwhy)then
 ao.b,ao.bt,ao.bv,ao.bwhy=0,0,0,nil
@@ -41807,13 +41826,16 @@ if w and dm[1]~="e"and ao.L>.3 then
 local ok,ax=_k(aa.Names.Pick,ao.e.key,h6)
 w=aa.Names.Clean(ok and ax or w)
 end
+if w and ao.ev>.3 and(dm[1]=="e"or ao.ev>=.55*h6[1][2])then
+w=aa.Names.Event(ao.ewhy,ao.ecase)or w
+end
 if w then
 w=_o(w,"^Suspect %+ Learned · ","")
-local Ec=dm[1]~="e"and aa.Signals and aa.Signals.Swapped(ao.e.key)
+local Ec=dm[1]~="e"and not(ao.ev>.3 and ao.ecase)and aa.Signals and aa.Signals.Swapped(ao.e.key)
 w=Ec or w
 if n>=2 then
 w=n.." engines ("..F.Who(h6,ao.photo and not ao.sig)..") · "..w
-elseif dm[1]~="t"and dm[1]~="e"then
+elseif dm[1]~="t"then
 w=(dm[1]=="s"and ao.photo and"Photo"or e2[dm[1]]).." · "..w
 end
 end
