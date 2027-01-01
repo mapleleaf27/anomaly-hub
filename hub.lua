@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.89",{"I trust a check that was right at least 8 times in my wagons and never wrong: on one passenger in a quiet wagon it can now say red on its own. Films show it makes real ones red sooner, and it was never on a normal one.","I no longer call a reader The Twitcher only because its arms move during a gesture."},{"I spread heavy work over more frames, so the game stutters less."}},
 {"v5.88",{"I let Auto turn and the Watcher trick rest while nothing comes yet, and when somebody is marked already. So they turn my view less, and only when it can show something."},{"I made films note what every passenger did while I looked at them and while I didn't. That tells me more about Copycat, The Watcher and Sudden Stare.","When nobody is suspicious in the last second, the guess now knows which poses were the real one more often. That never colours anybody."}},
 {"v5.87",{"I brought the sure reds of v5.51 back: in a normal wagon, whoever all my engines together call red is red again. I only keep it at orange when somebody else is suspicious too, or when that clue was wrong before. In my reports the reds of that time were right 207 times and wrong 3 times.","I rebuilt Explore. It walks at full speed from one end of the wagon to the other, so the start, the middle and the end are all seen in a few seconds. It steps around poles and people instead of turning back.","I made every turn glide: Explore, Auto turn and the Watcher trick speed up and slow down softly, never jump after a lag, and never spin round and round.","I stopped the hub from pushing my body around while it turns. That made my arms swing into the picture like someone checking a watch.","I let real ones turn red in Upside Down and Flashlight too, and The Ambush when the game itself marks him."},{"I made new players start with what I learned in 493 wagons.","If a game update renames its labels, the hub finds them again by what they hold.","After a game update, a clue that starts being wrong loses its old record.","Four engines at orange, three of them with the same name, make a red."}},
 {"v5.86",{"I made Auto shot stop shooting somebody else when the suspicious one is hidden. It walks until it can see them, and a hidden red gets walked to right away. It never walks while you steer.","I stopped the hub from remembering every passenger it ever saw, so long runs don't fill up the memory any more.","I keep a second copy of everything I learned. If the game closes while saving, the copy comes back and the hub tells you.","I made a small loader, load.lua: if a new version doesn't start, it runs the last one that worked.","I show an error once on the screen and in the short report, and teammates' names never end up in it."}},
@@ -4738,7 +4739,11 @@ end
 if rq>0 and ro>0 then
 f.height=(rq+ro)/2+ts.Y+a0.Size.Y
 end
-if st.samples%4==1 or st.float==nil then
+if not st.lane then
+self.lanes=((self.lanes or 0)+1)%4
+st.lane=self.lanes
+end
+if(st.samples+st.lane)%4==1 or st.float==nil then
 kw.FilterDescendantsInstances={aX,dh,af.Character}
 local qb,JC=d7,_A
 for _,p in U(dN.body)do
@@ -4779,7 +4784,7 @@ else
 gE=qx(qb)
 end
 st.float=gE and gE/Fu or false
-local up=_v:Raycast(a0.Position,_x(0,6,0),kw)
+local up=st.float and st.float>2.5 and _v:Raycast(a0.Position,_x(0,6,0),kw)or nil
 st.ceilGap=up and(up.Position.Y-a0.Position.Y)or nil
 end
 if st.float then
@@ -8554,12 +8559,20 @@ N.MAYBE={size=true,color=true,material=true,clear=true,parts=true,fx=true,diff=t
 N.SOFT={size=true,color=true,material=true,clear=true,fx=true,diff=true,vanish=true}
 local Kr={BasePart=true,Decal=true,Texture=true,SurfaceGui=true,BillboardGui=true,Accessory=true,Tool=true,Model=true,
 TextLabel=true,TextBox=true}
+local KC={}
 local function l4(d)
+local n=d.ClassName
+local k=KC[n]
+if k~=nil then
+return k or nil
+end
 for c in _g(Kr)do
 if d:IsA(c)then
+KC[n]=c
 return c
 end
 end
+KC[n]=false
 return nil
 end
 local function aA(x)
@@ -19310,7 +19323,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -24174,7 +24187,8 @@ s.n,s.all,s.wild=n,bY,(n>=5 and bY>=12 and s.odd>=.4*s.turn and ak[2]and(ak[3]or
 if n>=1 and bY>(s.most and s.most[2]or 3)then
 s.most={n,bY}
 end
-s.fit=not s.wild and n>=(gR and 4 or 3)and bY>=(gR and 11 or 8)and s.odd>=.5*s.turn
+-- arms alone while the game says it makes a gesture: that is the gesture
+s.fit=not s.wild and n>=(gR and 4 or 3)and bY>=(gR and 11 or 8)and s.odd>=.5*s.turn and(not gR or ak[1]or ak[3])and true or false
 end
 function W.Step(dt)
 W.acc=W.acc+(dt or 0)
@@ -37024,6 +37038,7 @@ if I.slow>=.12 then
 I.pace=I.pace*.9+_l(I.slow,.3)*.1
 I.slow=0
 I.Tick(ad)
+aa.BusyAt=_f()
 end
 end
 local function u7(q,i)
@@ -41684,6 +41699,22 @@ end
 end
 return true
 end
+-- a check that was right again and again in my wagons and never wrong may say red on its own
+F.CLEAN=8
+function F.Proven(ao,ad)
+local m=ao.e.key
+local iv=_I(m)==_X and aa.Index.View(m)
+if not(iv and iv.id and iv.tier>=3 and F.AG.on and not ao.clean and not ao.bad)or X.saved.who or not(aa.event=="Off"or aa.Plain())or not aa.watching()then
+return false
+end
+for _,q in U(HEAD)do
+if _b(iv.why or"",q,1,true)then
+return false
+end
+end
+local r,w=aa.Index.Rec(iv.id)
+return w<=0 and r>=F.CLEAN and ad-(ao.s0.born or ad)>=1 and not aa.Closer.Settling(m,ad)and F.Lone(ao,true)
+end
 function F.Sure(ao,ad)
 local m=ao.e.key
 if _I(m)~=_X then
@@ -42379,6 +42410,12 @@ end
 if t==1 and kZ>=2 then
 t=0
 end
+local pr=false
+if jN==0 and not ao.sure then
+local ok,q=_k(F.Proven,ao,ad)
+pr=ok and q or false
+t=pr and 3 or t
+end
 jN,lB,kZ=jN+(t==3 and 1 or 0),lB+(t==2 and 1 or 0),kZ+(t==1 and 1 or 0)
 local v,e=ao.v,ao.e
 local was=t
@@ -42388,7 +42425,7 @@ was=v.final or 0
 end
 t=was
 local gok,gy=true,true
-if t==3 and not ao.sure and posed<3 then
+if t==3 and not ao.sure and not pr and posed<3 then
 gok,gy=_k(F.Sure,ao,ad)
 if not gok then
 aa.gateErr=gy
@@ -45171,6 +45208,11 @@ end
 end
 return
 end
+if not K.wait and ad-(aa.BusyAt or-9)<.004 then
+K.wait=true
+return
+end
+K.wait=nil
 K.frames,K.sum=(K.frames or 0)+1,(K.sum or 0)+_l(ad-(K.at or ad),1)
 K.at=ad
 local ac,dx,dy,dz={},{},{},{}
@@ -47647,6 +47689,7 @@ local uW=bI.woken or bI.engine
 bI.woken=nil
 bI.engine=0
 local ok,gC=_k(ab.Tick,ab,uW)
+aa.BusyAt=_f()
 if ok then
 if gC or bI.ui>=.5 then
 bI.ui=0
