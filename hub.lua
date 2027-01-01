@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.82","Rush hits fewer normal passengers. It still gets more sensitive every second under 15 seconds, but it now separates marking from shooting: marking gets loose, shooting stays picky. Two engines that agree, or the pose clue, may shoot at once. When only one engine is sure, it waits until 6 seconds are left, because in your recorded wagons acting on one engine earlier hit a normal passenger 3 times and never found one more real one. A passenger that only Rush itself made orange waits for the last 5 seconds. Clues that have been wrong more often than a blind guess no longer count in the last seconds, and a Copycat clue only counts when the neck really followed your turns both ways. When nobody is marked, the last guess now waits until 1 second is left instead of 2, which gives a late sign more time. That guess stays, because the run ends anyway when the clock hits zero. If somebody pinged a passenger in the last 40 seconds, that decides between equals in that guess. With a fair clock, where the real one shows itself as late as it does in the game, it shot 22 right and none wrong in the tests, it was 21 and 1. There are two new controls in the Auto tab: how many seconds may be left before one engine is enough (6 at the start), and a switch for the last guess. Auto shot in Rush itself is still off until you turn it on. Correction to v5.81: 8 of the 9 wrong oranges fell in between the two times when signs come, not all of them."},
 {"v5.81","Two new patterns from your films. The first: signs don't come at any moment. A real one shows it in the first seconds, or late at one set part of the clock: in Endless Nightmare after wagon 20 that is from about half of the clock to four fifths, before wagon 20 between 12 and 22 seconds, in Endless between 5 and 10 seconds. In the newest films 77 of 82 real ones did so, while all 6 wrong oranges fell in between. So the panel has a new line, Timing, that says when to look, in the numbers of your own clock. In the time between, one new clue of one engine stays yellow until a second engine agrees. The hub writes down when each real one showed itself and goes by your own numbers once it has 20 of them. The second: The Watcher's head jumps to face you while you look away, and jumps back when you look. The first jump is now enough for orange when it ends on you, up to half a second sooner than before. More reds: when two engines of a different kind agree at a time when signs really come, both clues only need 10 right ones and none wrong, not 20, and nobody else in the wagon may have two engines against them. On your 174 filmed real ones that gives 88 reds where it was 40, and none on the 633 normal ones."},
 {"v5.80","The coins of a run are right now. The game pays in two parts: a few coins right away for each real one, and the big part only when the run ends. The hub showed the first part as this run, so it was far too low until the very end. The panel now says so far this run, and next to it what the end will bring: the cabin's coins in Normal, Hard and Nightmare, and in Endless an estimate from your own finished runs. After the run it shows both parts, on the way and at the end. It keeps the last 24 runs with mode, wagon and both parts, also in the short report, and a film of the end of a run now keeps the numbers of the end screen. The mode page lists what each mode pays: 3, 4 and 6 coins for each real one in Normal, Hard and Nightmare, and 220, 500 and 800 at the cabin. Endless isn't written down anywhere I trust: by your films it is about 4 in Endless and 8 in Endless Nightmare for each real one, plus 2 for every level of Sharpshooter, and about 50 a wagon when an Endless Nightmare run ends."},
 {"v5.79","Rush gets more and more sensitive. From 15 seconds left the hub asks for less and less proof on its best suspect, and close to zero in the last seconds it takes the faintest sign. That passenger turns orange and the tag says Rush, best suspect. Never red, and never more than one. The engines also look about twice as often in those seconds. The switch Auto shot in Rush now shoots the most suspicious one: the earlier it is, the bigger the lead has to be, and in the last second it takes the best guess. It is off at the start, so switch it on in the Auto tab if you want it. I tried it on 58 made-up short clocks from your films: it shot the real one 30 times, a blind guess would get about 13. Before this version it shot 6 right, 8 wrong and nobody in the other 44. When nobody shows any sign, the last guess goes by the pose: in your reports someone holding a phone is the real one more than twice as often as average, a newspaper reader or a sleeper about one and a half times, and it held in the wagons that came after."},
@@ -17501,6 +17502,14 @@ end
 AD("Auto shot in Rush: the most suspicious one, from 15 seconds left","rushShot",false,function()
 return aa.RushShot
 end)
+co:CreateSlider({Name="Rush: with only one engine sure, wait until",Range={1,15},Increment=1,Suffix="s left",CurrentValue=_s(X.saved.rushOne)or 6,Callback=function(v)
+X.saved.rushOne=v
+aa.Rush.P.one=v
+_k(aa.SaveSettings)
+end})
+AD("Rush: guess in the last second when nobody is marked","rushGuess",true,function()
+return aa.RushGuess
+end)
 AD("Auto shot: normal wagons","autoShot",false,function()
 return aa.Shooter
 end)
@@ -19007,7 +19016,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.77","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.76","1fde7fd44e532f5edba45a18c637521971ded4dd"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.77","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.76","1fde7fd44e532f5edba45a18c637521971ded4dd"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -23010,6 +23019,9 @@ _k(ab.Box.Event,az.name.."(".._h(ss,", ")..")"..(#aV>0 and(" about "..(#aV<=3 an
 end
 if az.name=="Ping"and aa.Pinger and _f()-aa.Pinger.at<3 then
 return
+end
+if az.name=="Ping"and k==1 and aa.Rush then
+aa.Rush.pings[hI]=_f()
 end
 local ls=aa.lastShot
 if k~=1 or not R.active()or(ls and ms[ls.m]and _f()-ls.t<4)then
@@ -40007,7 +40019,7 @@ qI=qI or t>0
 end
 for _,ao in U(aQ)do
 local iv=aa.Index.View(ao.e.key)
-if not ao.clean and((ao.v.final or 0)>0 or(not qI and iv and iv.tier>=2)or(not qI and rush and d6<=8 and((ao.b or 0)>.3 or(ao.s or 0)>.3 or iv~=nil and iv.tier>=1)))then
+if not ao.clean and((ao.v.final or 0)>0 or(not qI and iv and iv.tier>=2)or(not qI and rush and d6<=8 and aa.Rush.Sign(ao,iv)))then
 ac[#ac+1]={row=ao,v=be(ao),iv=iv}
 end
 end
@@ -42637,6 +42649,31 @@ end
 end
 return true
 end
+-- lead: how far ahead of the second one; weak: seconds left from which one engine or a Rush mark is enough; blind: seconds left for a guess on nobody
+R.P={lead=.12,weak=5,one=_s(X.saved.rushOne)or 6,bad=true,blind=1,copy=true}
+aa.RushGuess={On=X.saved.rushGuess~=false}
+-- who a player pinged lately: only a tie-break for the last guess
+R.pings=_q({},{__mode="k"})
+function R.Ping(m)
+local t=R.pings[m]
+return t and _f()-t<40 and .8 or 0
+end
+-- a clue that has been wrong more often than a blind guess says nothing, not even in the last second
+function R.Good(ao,k,w)
+return not(R.P.bad and w and ab.Score:Bad(k,w))
+end
+-- a weak sign that isn't from such a clue
+function R.Sign(ao,iv)
+return(ao.b or 0)>.3 and R.Good(ao,"b",ao.bwhy)or(ao.s or 0)>.3 and R.Good(ao,ao.photo and"photo"or"s",ao.swhy)or iv~=nil and iv.tier>=1 and not _b(iv.why or"","(Copycat)",1,true)
+end
+-- how many engines say orange
+function R.Count(ao)
+local n,z=0,ao.e.fz
+for _,k in U({"t","x","b","s","i"})do
+n=n+(z and(z[k]or 0)>=2 and not(z.dr and z.dr[k])and 1 or 0)
+end
+return n
+end
 function R.Late()
 if not aa.watching()or aa.event~="Off"then
 return nil
@@ -42651,11 +42688,21 @@ end
 function R.Ready(ao)
 local t,m=R.Late(),ao.e.key
 local w=ao.v.why
-local ok=t~=nil and(ao.v.final or 0)>=2 and not ao.clean and(t<=6 or not _b(w or"","(Copycat)",1,true))
+local ok=t~=nil and(ao.v.final or 0)>=2 and not ao.clean
+-- a Copycat clue counts only when the neck itself followed your turns both ways
+if ok and _b(w or"","(Copycat)",1,true)then
+ok=R.P.copy and aa.Neck.Agrees(m)or not R.P.copy and t<=6
+end
+-- two engines may shoot at once. One engine waits until the time for late signs is nearly over, a passenger that only Rush made orange waits for the last seconds
+if ok and aa.Closer.pick==m then
+ok=t<=R.P.weak
+elseif ok and R.Count(ao)<2 and not _b(w or"","pose as the wagon loaded",1,true)then
+ok=t<=R.P.one
+end
 if ok then
 local v0=aa.Closer.Score(ao)
 for _,o in U(aa.Closer.rows or{})do
-if o~=ao and not o.clean and(o.v.final or 0)>0 and v0-aa.Closer.Score(o)<.12*t then
+if o~=ao and not o.clean and(o.v.final or 0)>0 and v0-aa.Closer.Score(o)<R.P.lead*t then
 ok=false
 end
 end
@@ -42795,7 +42842,7 @@ local pk=aa.Closer.pick==m
 local jN=t==3 and not pk
 local st=not pk and(jN or ao.v.was==3)
 local i=aa.Index.View(m)
-ac[#ac+1]={m=m,t=t,red=jN,sharp=aa.RushShot.On and(aa.Rush.Strong(ao)or aa.Rush.Ready(ao)),strong=st,why=ao.v.why,v=((st or pk)and 3 or t)*10+(st and 20 or 0)+(pk and 3 or 0)+_C(aa.Closer.Score(ao),-6,6)+(i and i.tier*.5 or 0)+(t==0 and 1.2*math.log(aa.Prior.Of(m))or 0)}
+ac[#ac+1]={m=m,t=t,red=jN,sharp=aa.RushShot.On and(aa.Rush.Strong(ao)or aa.Rush.Ready(ao)),strong=st,why=ao.v.why,v=((st or pk)and 3 or t)*10+(st and 20 or 0)+(pk and 3 or 0)+_C(aa.Closer.Score(ao),-6,6)+(i and i.tier*.5 or 0)+(t==0 and 1.2*math.log(aa.Prior.Of(m))+aa.Rush.Ping(m)or 0)}
 hb=hb or jN
 end
 end
@@ -42903,7 +42950,7 @@ aa.walk(_x(h.Position.X,r.Position.Y,_s(aa.attr("LaneZ"))or r.Position.Z))
 end
 return
 end
-if not cz and d6>S.sec then
+if not cz and(d6>S.sec or aM.t==0 and(d6>aa.Rush.P.blind or aa.RushShot.On and not aa.Shooter.On and not aa.RushGuess.On))then
 return
 end
 if S.triedM~=aM.m then
