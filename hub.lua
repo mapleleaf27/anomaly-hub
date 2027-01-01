@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.85",{"I let many more oranges turn red. Two kinds of engine at red are enough now, or three engines of two kinds with one at red, also for rare anomalies with no record yet.","I kept it strict: only clues that were never wrong, nobody else in the wagon with two engines against them, no events, and no Copycat, Watcher or Sudden Stare clues.","What several engines see of the same thing counts once: a head that moves, or something that hasn't loaded yet.","On my 174 recorded real ones that makes 126 reds, it was 72, and none on 633 normal passengers."}},
 {"v5.84",{"I added a switch, Learn new anomalies. It marks everything odd at once in light blue, even if it may be normal, so I spot new anomalies sooner. It starts switched off.","It ignores everything that fits an anomaly the Index already has, and it stays quiet once anyone is red or strong orange.","When a light blue one was real, the hub saves the clue and reads the game's Index again by itself.","The light blue marks never turn red, Auto shot ignores them, and they don't touch the records of my engines."},{"I made the hub remember what normal passengers are made of, so something really new stands out. It needs about ten wagons for that."}},
 {"v5.83",{"I made The Watcher much harder to miss. The hub remembers how everyone sits, and marks whoever moved while I looked away.","I added the Watcher trick to the Auto tab: it looks away from everyone on purpose, then back, again and again. It starts switched off.","I made auto turn look away long enough, 2 to 3 and a half seconds.","I threw out the old clue that blamed people for moving their arms, because normal passengers sip and bite."},{"I measure what every auto really did in each wagon: studs walked, degrees turned, shots, and whether the game pushed back. It's in the Auto tab and the short report.","I regrouped this changelog: 152 versions became 74, and small updates now sit inside the version they belong to."}},
 {"v5.82",{"I made Rush hit fewer normal passengers. It still gets more sensitive every second, but it's pickier about shooting.","With only one engine sure, it waits until 6 seconds are left. I can change that in the Auto tab.","When nobody is marked, it guesses in the very last second. I can switch that off.","I let a ping from somebody decide between equals in that guess."}},
@@ -18964,7 +18965,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -41235,9 +41236,15 @@ end
 -- whose clue was never wrong, one right 20 times or more and one 10 times or more. In events all three need such a clue.
 F.LONG,F.KNOWN,F.HOLD=20,10,.4
 aa.held=_q({},{__mode="k"})
+-- a third way to red, in a quiet wagon: two kinds of engine at red, or three engines of two kinds with one at red, and nobody else with two engines against them.
+-- only clues that were never wrong. In the time when signs seldom come they must have been right 3 times. One movement of the head reaches several engines, so all clues about head and neck together count as one kind
+F.AG={on=true,w=0,min=0,dead=3}
+-- what several engines may see of one and the same thing: a head that moves, or something that isn't loaded yet
+local ONE={{"head","head"},{"neck","head"},{"stare","head"},{"with no ","gone"},{"without a","gone"},{"missing","gone"},{"no longer","gone"},{"isn't there","gone"},{"not there","gone"},{"is gone","gone"},{"has no ","gone"},{"nothing in","gone"},{"lacks","gone"},{"lost","gone"},{"empty","gone"}}
+local HEAD={"(Copycat)","(The Watcher)","(Sudden Stare)"}
 local ok4=_q({},{__mode="k"})
-function F.Lone(ao)
-if aa.When.Dead()or not F.rows then
+function F.Lone(ao,any)
+if not any and aa.When.Dead()or not F.rows then
 return false
 end
 for _,o in U(F.rows)do
@@ -41258,6 +41265,8 @@ end
 local n,g,nL,nK,kind=0,0,0,0,{}
 local long,nl={},0
 local mid,nm={},0
+local say,nS,kS,kR={},0,0,0
+local least=_e(F.AG.min,aa.When.Dead()and F.AG.dead or 0)
 local function put(k,l,aJ,fam,r,w)
 if l<2 or not aJ or(fam==2 or fam==4)and aa.Lend.Is(aJ)then
 return
@@ -41265,6 +41274,25 @@ end
 n=n+1
 if not r then
 r,w=ab.Score:Rec(k,aJ)
+end
+local A=F.AG
+if A.on and r>=least and(w<=0 or A.w>0 and r>=A.w*w)then
+local head=false
+for _,q in U(HEAD)do
+head=head or _b(aJ,q,1,true)~=nil
+end
+if not head then
+local h=_m(aJ)
+local f=fam
+for _,q in U(ONE)do
+f=_b(h,q[1],1,true)and q[2]or f
+end
+local o=say[f]or 0
+nS=nS+1
+kS=kS+(o<2 and 1 or 0)
+kR=kR+(o<3 and l>=3 and 1 or 0)
+say[f]=_e(o,l)
+end
 end
 if w<=0 and r>=F.KNOWN then
 nK=nK+1
@@ -41310,13 +41338,13 @@ end
 put("t",ao.t or 0,ao.ownWhy,1)
 put("x",ao.x or 0,ao.xwhy,1)
 put("b",ao.bt or 0,ao.bwhy,2)
-put(ao.photo and"photo"or"s",(ao.s or 0)>=1.8 and 2 or 0,ao.swhy,3)
+put(ao.photo and"photo"or"s",(ao.s or 0)>=4 and 3 or(ao.s or 0)>=1.8 and 2 or 0,ao.swhy,3)
 local iv=aa.Index.View(m)
 if iv and iv.id and iv.tier>=2 then
 put("i",iv.tier,iv.why or"",4,aa.Index.Rec(iv.id))
 end
 local off=aa.event=="Off"
-local yes=(n>=3 and g>=2 and nL>=1 and(off or nK>=3)or off and nl>=2 or off and nm>=2 and F.Lone(ao))and ad-(ao.s0.born or ad)>=1 and not aa.Closer.Settling(m,ad)
+local yes=(n>=3 and g>=2 and nL>=1 and(off or nK>=3)or off and nl>=2 or off and nm>=2 and F.Lone(ao)or off and F.AG.on and aa.watching()and(kR>=2 or nS>=3 and kS>=2 and kR>=1)and F.Lone(ao,true))and ad-(ao.s0.born or ad)>=1 and not aa.Closer.Settling(m,ad)
 local h=ok4[m]
 if yes then
 h=h or{t=ad}
