@@ -18537,7 +18537,7 @@ if hD>4 and aa.event=="Off"then
 local all=ab.Core.passengers()
 local n=aa.Copy.Open(all)
 if n>0 then
-_a(ac,#bj==0 and 1 or#ac+1,_c("Turn left and right a few times, near each one: %d of %d could still be a Copycat.",n,#all))
+_a(ac,#bj==0 and 1 or#ac+1,_c("Near each one, turn a bit left and right 5 or 6 times, not too wide, with a short and then a longer pause: %d of %d could still be a Copycat.",n,#all))
 end
 end
 if hD>4 and not self.lookedAway then
