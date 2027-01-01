@@ -57,7 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
-{"v5.85",{"I let many more oranges turn red. Two kinds of engine at red are enough now, or three engines of two kinds with one at red, also for rare anomalies with no record yet.","I kept it strict: only clues that were never wrong, nobody else in the wagon with two engines against them, no events, and no Copycat, Watcher or Sudden Stare clues.","What several engines see of the same thing counts once: a head that moves, or something that hasn't loaded yet.","On my 174 recorded real ones that makes 126 reds, it was 72, and none on 633 normal passengers."}},
+{"v5.85",{"I let many more oranges turn red. Two kinds of engine at red are enough now, or three engines of two kinds with one at red, also for rare anomalies with no record yet.","I kept it strict: only clues that were never wrong, nobody else in the wagon with two engines against them, no events, and no Copycat, Watcher or Sudden Stare clues.","What several engines see of the same thing counts once: a head that moves, or something that hasn't loaded yet.","On my 174 recorded real ones that makes 126 reds, it was 72, and none on 633 normal passengers."},{"I made Explore work with the Watcher trick: it first takes a good look at everyone, then stops at each end of the wagon, looks away for about 4 seconds and walks on.","I put the +5% coins of the group chest into the end-of-run estimate. The hub reads it in the lobby, and there is a switch in the Extras tab in case it can't.","I count my friends in a run. What they add isn't known yet, so the hub learns it from my finished runs.","I fixed the newest switches being forgotten after a rejoin."}},
 {"v5.84",{"I added a switch, Learn new anomalies. It marks everything odd at once in light blue, even if it may be normal, so I spot new anomalies sooner. It starts switched off.","It ignores everything that fits an anomaly the Index already has, and it stays quiet once anyone is red or strong orange.","When a light blue one was real, the hub saves the clue and reads the game's Index again by itself.","The light blue marks never turn red, Auto shot ignores them, and they don't touch the records of my engines."},{"I made the hub remember what normal passengers are made of, so something really new stands out. It needs about ten wagons for that."}},
 {"v5.83",{"I made The Watcher much harder to miss. The hub remembers how everyone sits, and marks whoever moved while I looked away.","I added the Watcher trick to the Auto tab: it looks away from everyone on purpose, then back, again and again. It starts switched off.","I made auto turn look away long enough, 2 to 3 and a half seconds.","I threw out the old clue that blamed people for moving their arms, because normal passengers sip and bite."},{"I measure what every auto really did in each wagon: studs walked, degrees turned, shots, and whether the game pushed back. It's in the Auto tab and the short report.","I regrouped this changelog: 152 versions became 74, and small updates now sit inside the version they belong to."}},
 {"v5.82",{"I made Rush hit fewer normal passengers. It still gets more sensitive every second, but it's pickier about shooting.","With only one engine sure, it waits until 6 seconds are left. I can change that in the Auto tab.","When nobody is marked, it guesses in the very last second. I can switch that off.","I let a ping from somebody decide between equals in that guess."}},
@@ -13353,9 +13353,9 @@ X.saved.pay=_z(X.saved.pay)==_V and X.saved.pay or{}
 return X.saved.pay
 end
 -- a finished run: mode, wagon, coins for shots, coins at the end, and what the game's own end screen said
-function aa.Pay.Keep(mode,wagon,shots,last,earn)
+function aa.Pay.Keep(mode,wagon,shots,last,earn,friends)
 local d=aa.Pay.Runs()
-d[#d+1]={_d(mode or"?"),wagon or 0,shots or 0,last or 0,earn or-1}
+d[#d+1]={_d(mode or"?"),wagon or 0,shots or 0,last or 0,earn or-1,(aa.Pay.Bonus()),friends or-1}
 while#d>24 do
 _u(d,1)
 end
@@ -13363,26 +13363,96 @@ if aa.SaveSettings then
 _k(aa.SaveSettings)
 end
 end
--- what the end of an endless run will pay, going by this player's own earlier runs
-function aa.Pay.Guess(mode,wagon)
+-- the lasting bonus: the game keeps it as a number on the player, but only shows it in the lobby, so it is remembered. Without that the switch in the Extras tab decides
+function aa.Pay.Bonus()
+local v=_s(aa.attr("CoinBonus"))
+if not aa.inRun()and v and v>=0 and v<=2 then
+if X.saved.coinBonus~=v then
+X.saved.coinBonus=v
+if aa.SaveSettings then
+_k(aa.SaveSettings)
+end
+end
+elseif not aa.inRun()and aa.attr("GroupReward")==true and not X.saved.coinBonus then
+X.saved.coinBonus=.05
+end
+if X.saved.coinBonus then
+return X.saved.coinBonus,true
+end
+return X.saved.groupChest==true and .05 or 0,false
+end
+-- friends of yours in this run
+aa.Pay.pals={}
+function aa.Pay.Friends()
+local n=0
+for _,p in U(cm:GetPlayers())do
+if p~=af then
+local id=p.UserId
+if aa.Pay.pals[id]==nil then
+aa.Pay.pals[id]=false
+_M(function()
+local ok,f=_k(af.IsFriendsWith,af,id)
+aa.Pay.pals[id]=ok and f==true
+end)
+end
+n=n+(aa.Pay.pals[id]and 1 or 0)
+end
+end
+return n
+end
+local function mid(l)
+_t(l)
+return l[_N(#l/2)]
+end
+-- coins a wagon at the end, without the lasting bonus. with: only runs with friends, or only without, nil for all
+function aa.Pay.Rate(mode,with)
 local l={}
 for _,q in U(aa.Pay.Runs())do
-if q[1]==mode and(q[2]or 0)>=3 and(q[4]or 0)>0 then
-l[#l+1]=q[4]/q[2]
+if q[1]==mode and(q[2]or 0)>=3 and(q[4]or 0)>0 and(with==nil or(q[7]or-1)>=0 and((q[7]or 0)>0)==with)then
+l[#l+1]=q[4]/q[2]/(1+(q[6]or(aa.Pay.Bonus())))
 end
 end
-_t(l)
--- two filmed runs in Endless Nightmare paid 48 and 54 a wagon
-if#l==0 and mode=="endlessNightmare"then
-l[1]=50
+return#l>0 and mid(l)or nil,#l
 end
-return#l>0 and wagon and l[_N(#l/2)]*wagon or nil,#l
+-- how much more runs with friends paid, learned from your own runs
+function aa.Pay.Friend(mode)
+local a,n=aa.Pay.Rate(mode,true)
+local b,k=aa.Pay.Rate(mode,false)
+return a and b and n>=2 and k>=2 and a/b or nil
+end
+-- what the end of an endless run will pay, going by this player's own earlier runs. Coins on the way are never in it, they are already counted
+function aa.Pay.Guess(mode,wagon)
+local f=aa.Pay.Friends()>0
+local r,n=aa.Pay.Rate(mode,f)
+if not r then
+r,n=aa.Pay.Rate(mode)
+end
+-- two filmed runs in Endless Nightmare paid 48 and 54 a wagon, with the 5% of the group chest in it
+if not r and mode=="endlessNightmare"then
+r=50/1.05
+end
+return r and wagon and r*(1+(aa.Pay.Bonus()))*wagon or nil,n
+end
+function aa.Pay.Extras(mode)
+local o={}
+local b=aa.Pay.Bonus()
+if b>0 then
+o[1]=_c("+%.0f%% bonus in it",b*100)
+end
+local f=aa.Pay.Friends()
+if f>0 then
+local k=aa.Pay.Friend(mode)
+o[#o+1]=_c("%d friend%s: %s",f,f==1 and""or"s",k and _c("about %+.0f%%",(k-1)*100)or"bonus not known yet")
+end
+return#o>0 and" ("..(_h(o,", "))..")"or""
 end
 function aa.Pay.Report()
 local o={}
+local b,sure=aa.Pay.Bonus()
 for _,q in U(aa.Pay.Runs())do
-o[#o+1]=_c("%s to wagon %d: %d on the way, %d at the end, end screen %s",q[1],q[2],q[3],q[4],q[5]>=0 and _d(q[5])or"?")
+o[#o+1]=_c("%s to wagon %d: %d on the way, %d at the end, end screen %s%s%s",q[1],q[2],q[3],q[4],q[5]>=0 and _d(q[5])or"?",q[6]and _c(", bonus %.0f%%",q[6]*100)or"",(q[7]or-1)>=0 and _c(", %d friends",q[7])or"")
 end
+o[#o+1]=_c("lasting bonus now %.0f%% (%s), friends in this run %d",b*100,sure and"the game says so"or"from your switch",aa.Pay.Friends())
 return"RUNS AND COINS\n"..(#o>0 and _h(o,"\n")or"no finished run seen yet")
 end
 aa.Purse={got=0,inc={}}
@@ -13401,7 +13471,7 @@ local P,r=aa.Purse,c9.run
 if P.endAt and r and not P.kept then
 P.kept=true
 local n=aa.Purse.Last()
-aa.Pay.Keep(r.mode or c9.mode,aa.Count.Dir()<0 and r.low or r.maxWagon,P.got-n,n,r.earn)
+aa.Pay.Keep(r.mode or c9.mode,aa.Count.Dir()<0 and r.low or r.maxWagon,P.got-n,n,r.earn,_e(r.pals or 0,aa.Pay.Friends()))
 end
 end
 function aa.Purse.Read()
@@ -13424,6 +13494,12 @@ end
 _a(am,af:GetAttributeChangedSignal("Coins"):Connect(function()
 _k(aa.Purse.Read)
 end))
+_a(am,af:GetAttributeChangedSignal("CoinBonus"):Connect(function()
+_k(aa.Pay.Bonus)
+end))
+_H(3,function()
+_k(aa.Pay.Bonus)
+end)
 function c9:StartRun()
 local st=ai.stats
 _k(aa.Purse.Read)
@@ -13581,9 +13657,12 @@ if rs and not rs.over and not self.Compact then
 local cb=aa.Count.Dir()<0 and aa.Pay.CABIN[rs.mode or""]
 local g,n=aa.Pay.Guess(rs.mode,aa.Count.Dir()>0 and rs.wagon or nil)
 if cb then
-_a(bL,_c("cabin +%d",cb))
+_a(bL,_c("cabin about +%d%s",_p(cb*(1+(aa.Pay.Bonus()))+.5),aa.Pay.Extras(rs.mode)))
 elseif g and g>=1 then
-_a(bL,_c("about +%d more when it ends",_p(g+.5)))
+_a(bL,_c("about +%d more when it ends%s",_p(g+.5),aa.Pay.Extras(rs.mode)))
+end
+if self.run then
+self.run.pals=_e(self.run.pals or 0,aa.Pay.Friends())
 end
 end
 if#bL>0 then
@@ -17946,6 +18025,10 @@ local ok,hK=_k(r.InvokeServer,r,"Claim",true)
 aj:Notify({Title="Group reward",Content=(ok and _z(hK)==_V and hK.Ok)and"Claimed!"or"Couldn't claim (join the group and favourite the game first)"})
 end)
 end})
+bZ:CreateToggle({Name="I opened the group chest (+5% coins for good)",CurrentValue=X.saved.groupChest==true or aa.Pay.Bonus()>0,Callback=function(v)
+X.saved.groupChest=v
+_k(aa.SaveSettings)
+end})
 bZ:CreateSection("Quests")
 local kz=bZ:CreateParagraph({Title="Daily and weekly",Content="Loading…"})
 local function BN()
@@ -18839,7 +18922,7 @@ tips=jE.On,autoLook=jE.AutoLook,tipsNotify=jE.Notify,
 codes=aa.Codes and aa.Codes.done or nil,
 lobby={Claim=cJ.Claim,Spin=cJ.Spin,Chest=cJ.Chest,Gifts=cJ.Gifts,Group=cJ.Group,Keep=cJ.Keep},
 ui={win=aj.GetLayout and aj:GetLayout()or nil,hud=aj.udim and aj.udim(c9.Frame.Position)or nil},
-gameSignalsOnly=ab.GameSignalsOnly,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,watchTrick=X.saved.watchTrick,pay=X.saved.pay,when=X.saved.when,evMet=X.saved.evMet,rush=X.saved.rush,rushShot=X.saved.rushShot,clk=X.saved.clk,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
+gameSignalsOnly=ab.GameSignalsOnly,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,rushOne=X.saved.rushOne,rushGuess=X.saved.rushGuess,scoutOn=X.saved.scoutOn,autoProof=X.saved.autoProof,coinBonus=X.saved.coinBonus,groupChest=X.saved.groupChest,watchTrick=X.saved.watchTrick,pay=X.saved.pay,when=X.saved.when,evMet=X.saved.evMet,rush=X.saved.rush,rushShot=X.saved.rushShot,clk=X.saved.clk,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
 tokOn=aa.Tok.On,tokResearch=aa.Tok.Research,recOn=ai.Rec.On,
 autoload=AL.on,alV=2,loaderUrl=(AL.url~=""and AL.url~=q9)and AL.url or nil,afk=X.afkOn==true,reconnect=aa.Reconnect and aa.Reconnect.on==true,
 }
@@ -46203,12 +46286,8 @@ end
 end
 return bd,n,#l,got
 end
-function aa.Lure.Go(late)
-local off,n,all=aa.Lure.Aim(true)
-if all==0 or n==0 then
-return false
-end
--- first a good look at everybody it has no picture of yet, one side after the other
+-- a good look at everybody it has no picture of yet, one side after the other
+function aa.Lure.Path()
 local seen,path={},{}
 for i=1,3 do
 local r,c,_,g=aa.Lure.Aim(false,i>1 and seen or nil)
@@ -46225,6 +46304,14 @@ if not new then
 break
 end
 end
+return path
+end
+function aa.Lure.Go(late)
+local off,n,all=aa.Lure.Aim(true)
+if all==0 or n==0 then
+return false
+end
+local path=aa.Lure.Path()
 local a,stay=.25,late and 4 or 3.4
 path[#path+1]={r=off,d=stay}
 path[#path+1]={r=path[#path-1].r,d=.7}
@@ -46387,7 +46474,7 @@ if _I(m)==_X and m.Parent and e.coreView and(e.coreView.final or 0)>=2 and aa.Cl
 hit=m
 end
 end
-local lu=w or ex and"Explore looks away by itself while it walks"or hit and"someone is marked already"or mv and"you are walking"or ad-_e(V.touch,aa.Explore.touch)<1 and"you just moved or looked around"or SU and"the Copycat trick turns you"or ad-(aa.watchAt or ad)<2.5 and"the wagon just started"or d6 and d6<2 and"the time is nearly over"or ad-U0.at<(late and .4 or 6)and"between two looks away"or nil
+local lu=w or ex and"Explore does it: it stops at each end of the wagon and looks away"or hit and"someone is marked already"or mv and"you are walking"or ad-_e(V.touch,aa.Explore.touch)<1 and"you just moved or looked around"or SU and"the Copycat trick turns you"or ad-(aa.watchAt or ad)<2.5 and"the wagon just started"or d6 and d6<2 and"the time is nearly over"or ad-U0.at<(late and .4 or 6)and"between two looks away"or nil
 if hit and lu=="someone is marked already"and U0.seen~=hit and ad-V.touch>.8 and not mv then
 -- a Watcher goes back when you look: that is the second proof
 U0.seen=hit
@@ -46657,6 +46744,9 @@ elseif q and(x-q.at)*E.dir>=0 then
 q.stop=x-E.dir*q.len
 E.dir=-E.dir
 elseif E.dir==1 and x>=hi+E.over or E.dir==-1 and x<=lo-E.over then
+if aa.Lure.On and E.REST~="none"then
+E.rest="end"
+end
 E.dir,E.over=-E.dir,rnd(1,4)
 local gE=hi-lo
 E.back=gE>14 and math.random()<.5 and{at=(E.dir==1 and lo or hi)+E.dir*gE*rnd(.45,.8),len=_l(rnd(4,9),.4*gE)}or nil
@@ -46666,6 +46756,60 @@ if not E.at or _j(x-E.at.x)>.6 then
 E.at={x=x,t=ad}
 elseif ad-E.at.t>1.6 then
 E.dir,E.back,E.at=-E.dir,nil,{x=x,t=ad}
+end
+if aa.Lure.On and E.REST~="none"then
+if E.restCar~=ab.Ledger.cur then
+E.restCar,E.rest=ab.Ledger.cur,"start"
+end
+if E.REST=="middle"and E.rest~="start"and E.mid~=E.dir and(x-(lo+hi)/2)*E.dir>=0 then
+E.mid,E.rest=E.dir,"end"
+elseif E.REST=="middle"and E.rest=="end"and _j(x-(lo+hi)/2)>3 then
+E.rest=nil
+end
+end
+if _z(E.rest)==_0 then
+-- looks at the ones it hasn't watched long enough, and at an end then away from everybody
+local z={t=ad,path={},from=bi.CFrame-bi.CFrame.Position,away=E.rest=="end"}
+for _,q in U(aa.Lure.Path())do
+if q.d>1 then
+z.path[#z.path+1]=q
+end
+end
+if z.away then
+local w=aa.When.Zone()
+local off,n=aa.Lure.Aim(true)
+if off and n>0 then
+z.path[#z.path+1]={r=off,d=(w=="window"or w=="after")and 4 or 3.4}
+end
+end
+E.rest=#z.path>0 and z or nil
+end
+if E.rest then
+local z=E.rest
+local q=z.path[1]
+local t=ad-z.t
+if t>.25+q.d then
+_u(z.path,1)
+z.t,z.from=ad,q.r
+q=z.path[1]
+t=0
+end
+if q then
+im:Move(_x(),false)
+E.at=nil
+local r0=z.from:Lerp(q.r,_C(t/.25,0,1))
+local l=r0.LookVector
+aa.View.Set(r0,"explore")
+if _j(l.X)+_j(l.Z)>.2 then
+E.yaw=_K(-l.X,-l.Z)
+aa.View.Body(E.yaw,"explore")
+end
+return#z.path==1 and z.away and"standing still, looking away from everybody for the Watcher trick"or"standing still, looking at everybody for the Watcher trick"
+end
+if z.away then
+aa.Lure.n,aa.Lure.all=aa.Lure.n+1,(aa.Lure.all or 0)+1
+end
+E.rest=nil
 end
 E.pace=E.pace or aa.Swing.Drift(.26,.52,1,3)
 E.lane=E.lane or aa.Swing.Drift(-1.5,1.5,1.5,4)
