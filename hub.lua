@@ -57,7 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
-{"v5.85",{"I let many more oranges turn red. Two kinds of engine at red are enough now, or three engines of two kinds with one at red, also for rare anomalies with no record yet.","I kept it strict: only clues that were never wrong, nobody else in the wagon with two engines against them, no events, and no Copycat, Watcher or Sudden Stare clues.","What several engines see of the same thing counts once: a head that moves, or something that hasn't loaded yet.","On my 174 recorded real ones that makes 126 reds, it was 72, and none on 633 normal passengers."},{"I made Explore work with the Watcher trick: it first takes a good look at everyone, then stops at each end of the wagon, looks away for about 4 seconds and walks on.","I put the +5% coins of the group chest into the end-of-run estimate. The hub reads it in the lobby, and there is a switch in the Extras tab in case it can't.","I count my friends in a run. What they add isn't known yet, so the hub learns it from my finished runs.","I fixed the newest switches being forgotten after a rejoin."}},
+{"v5.85",{"I let many more oranges turn red. Two kinds of engine at red are enough now, or three engines of two kinds with one at red, also for rare anomalies with no record yet.","I kept it strict: only clues that were never wrong, nobody else in the wagon with two engines against them, no events, and no Copycat, Watcher or Sudden Stare clues.","What several engines see of the same thing counts once: a head that moves, or something that hasn't loaded yet.","On my 174 recorded real ones that makes 126 reds, it was 72, and none on 633 normal passengers."},{"I made Explore work with the Watcher trick: it first takes a good look at everyone, then stops at each end of the wagon, looks away for about 4 seconds and walks on.","I put the +5% coins of the group chest into the end-of-run estimate. The hub reads it in the lobby, and there is a switch in the Extras tab in case it can't.","I count my friends in a run. What they add isn't known yet, so the hub learns it from my finished runs.","I fixed the newest switches being forgotten after a rejoin.","I fixed going back to v5.67 and later: those started with my newest saves instead of a copy, and had no button to return."}},
 {"v5.84",{"I added a switch, Learn new anomalies. It marks everything odd at once in light blue, even if it may be normal, so I spot new anomalies sooner. It starts switched off.","It ignores everything that fits an anomaly the Index already has, and it stays quiet once anyone is red or strong orange.","When a light blue one was real, the hub saves the clue and reads the game's Index again by itself.","The light blue marks never turn red, Auto shot ignores them, and they don't touch the records of my engines."},{"I made the hub remember what normal passengers are made of, so something really new stands out. It needs about ten wagons for that."}},
 {"v5.83",{"I made The Watcher much harder to miss. The hub remembers how everyone sits, and marks whoever moved while I looked away.","I added the Watcher trick to the Auto tab: it looks away from everyone on purpose, then back, again and again. It starts switched off.","I made auto turn look away long enough, 2 to 3 and a half seconds.","I threw out the old clue that blamed people for moving their arms, because normal passengers sip and bite."},{"I measure what every auto really did in each wagon: studs walked, degrees turned, shots, and whether the game pushed back. It's in the Auto tab and the short report.","I regrouped this changelog: 152 versions became 74, and small updates now sit inside the version they belong to."}},
 {"v5.82",{"I made Rush hit fewer normal passengers. It still gets more sensitive every second, but it's pickier about shooting.","With only one engine sure, it waits until 6 seconds are left. I can change that in the Auto tab.","When nobody is marked, it guesses in the very last second. I can switch that off.","I let a ping from somebody decide between equals in that guess."}},
@@ -289,7 +289,7 @@ X.SETTINGS_FILE="FindTheAnomalyHub_settings.json"
 do
 local D="FindTheAnomalyHub/older"
 local S={DIR=D,PIN=D.."/on.txt",LOAD=D.."/loader.lua",FILES={X.SETTINGS_FILE}}
-for w in _F("brain.txt blueprint.json signals.json exp_learn.json exp_baseline.json eventclues.json rules.json photo.json body.json index.json judge.json together.json scorecard2.json brief.txt","%S+")do
+for w in _F("brain.txt blueprint.json signals.json exp_learn.json exp_baseline.json eventclues.json rules.json photo.json body.json index.json judge.json together.json scorecard2.json brief.txt newclues.json","%S+")do
 S.FILES[#S.FILES+1]="FindTheAnomalyHub/"..w
 end
 local function at(f)
@@ -19105,6 +19105,10 @@ task.spawn(function()
     g.Parent = P.LocalPlayer:WaitForChild("PlayerGui")
   end)
   local s = get(sha)
+  if s then
+    s = string.gsub(s, "X%.Older=S\n_k%(S%.Back%)\n", "X.Older=S\n", 1)
+    s = string.gsub(s, "function V%.Go%(v%)\n", function() return "function V.Go(v)\nif true then\nreturn vsay('Go back to the newest first','Press the button at the bottom left, then pick another version.')\nend\n" end, 1)
+  end
   local f = s and loadstring(s)
   if f then f() else newest() end
 end)
