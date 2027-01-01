@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.87",{"I brought the sure reds of v5.51 back: in a normal wagon, whoever all my engines together call red is red again. I only keep it at orange when somebody else is suspicious too, or when that clue was wrong before. In my reports the reds of that time were right 207 times and wrong 3 times.","I rebuilt Explore. It walks at full speed from one end of the wagon to the other, so the start, the middle and the end are all seen in a few seconds. It steps around poles and people instead of turning back.","I made every turn glide: Explore, Auto turn and the Watcher trick speed up and slow down softly, never jump after a lag, and never spin round and round.","I stopped the hub from pushing my body around while it turns. That made my arms swing into the picture like someone checking a watch.","I let real ones turn red in Upside Down and Flashlight too, and The Ambush when the game itself marks him."},{"I made new players start with what I learned in 493 wagons.","If a game update renames its labels, the hub finds them again by what they hold.","After a game update, a clue that starts being wrong loses its old record.","Four engines at orange, three of them with the same name, make a red."}},
 {"v5.86",{"I made Auto shot stop shooting somebody else when the suspicious one is hidden. It walks until it can see them, and a hidden red gets walked to right away. It never walks while you steer.","I stopped the hub from remembering every passenger it ever saw, so long runs don't fill up the memory any more.","I keep a second copy of everything I learned. If the game closes while saving, the copy comes back and the hub tells you.","I made a small loader, load.lua: if a new version doesn't start, it runs the last one that worked.","I show an error once on the screen and in the short report, and teammates' names never end up in it."}},
 {"v5.85",{"I let many more oranges turn red. Two kinds of engine at red are enough now, or three engines of two kinds with one at red, also for rare anomalies with no record yet.","I kept it strict: only clues that were never wrong, nobody else in the wagon with two engines against them, no events, and no Copycat, Watcher or Sudden Stare clues.","What several engines see of the same thing counts once: a head that moves, or something that hasn't loaded yet.","On my 174 recorded real ones that makes 126 reds, it was 72, and none on 633 normal passengers."},{"I made Explore work with the Watcher trick: it first takes a good look at everyone, then stops at each end of the wagon, looks away for about 4 seconds and walks on.","I put the +5% coins of the group chest into the end-of-run estimate. The hub reads it in the lobby, and there is a switch in the Extras tab in case it can't.","I count my friends in a run. What they add isn't known yet, so the hub learns it from my finished runs.","I fixed the newest switches being forgotten after a rejoin.","I fixed going back to v5.67 and later: those started with my newest saves instead of a copy, and had no button to return."}},
 {"v5.84",{"I added a switch, Learn new anomalies. It marks everything odd at once in light blue, even if it may be normal, so I spot new anomalies sooner. It starts switched off.","It ignores everything that fits an anomaly the Index already has, and it stays quiet once anyone is red or strong orange.","When a light blue one was real, the hub saves the clue and reads the game's Index again by itself.","The light blue marks never turn red, Auto shot ignores them, and they don't touch the records of my engines."},{"I made the hub remember what normal passengers are made of, so something really new stands out. It needs about ten wagons for that."}},
@@ -2495,6 +2496,9 @@ local m=aP.Parent
 if m and m:IsA(_Z)and not cL.set[m]and not cm:GetPlayerFromCharacter(m)then
 cL.set[m]=true
 cL.dirty=true
+if cL.hook then
+cL.hook(m)
+end
 end
 end
 end
@@ -13972,6 +13976,153 @@ function aa.timeLeft()
 local t=aa.attr("TimeLeft")
 return _z(t)=="number"and t or nil
 end
+-- when a game update renames one of its labels, the label is found again by what it says and kept under its old name too, only on this device
+aa.START={c="t Bones crack=103=0|b Its bones crack=60=0|x Bones crack=46=0|b A face appeared on it=41=0|t Proven in your games · Phone held the wrong way round (Wron=38=0|b Holds its phone a different way round from everyone (Wrong S=37=0|s A strange sound comes from its head=33=0|x Face flashes=31=0|t Suspect + Learned · Hand inside the body (Through and Throu=2=42|x Neck bends further than normal=7=33|b Faces the other way from every seat (Wrong Way Round)=1=16|t Learned · the game sent 'Ping' about it only=14=26|b Its reflection looks at you (Watching Glass)=2=11|t Proven in your games · Missing or extra object=0=8|t Suspect + Learned · Hip changes pose=2=9|x Missing or extra object=1=8|t Learned · Hand inside the body (Through and Through)=0=6|x Head points the wrong way (Look Up)=0=5|t Coffee held at the face too long (Bottomless Cup)=0=4|t Suspect + Learned · Elbow shivers=0=4|t Suspect + Learned · Legs change pose=0=4|photo Its head follows yours (Copycat)=0=3|s Back of the head in the reflection (Back of the Head)=1=4|t Proven in your games · Arm reaches too far (Long Reach)=4=7|t Suspect + Learned · Knee shivers=0=3|b Holds its coffee a different way round from everyone (Upside=0=2|b Its book or paper floats away from its hands (Weightless Rea=0=2|s Its book or paper floats away from its hands (Weightless Rea=0=2|t Doesn't move at all=0=2|t Learned · Doesn't move at all=1=3|t Suspect + Learned · Head bent back too far=0=2|t Suspect + Learned · Head snaps round=0=2",
+k="Afterglow=21=0|Back of the Head=15=0|Backhand=17=0|Bad Playlist=20=2|Balloon Head=14=0|Blank Notebook=11=0|Boiling Cup=4=2|Boneless Grip=7=0|Bottomless Bag=11=0|Bottomless Cup=12=1|Breathing Luggage=15=0|Caller ID=10=0|Cold Skin=11=0|Copycat=4=1|Dead Asleep=13=0|Ear to Ear=8=0|Extra Hand=12=0|Folded Man=7=0|Frost Touch=3=0|Glass Face=15=0|Leg Swap=11=0|Levitator=5=0|Light Sleeper=4=0|Live Feed=3=0|Long Reach=19=0|Look Up=6=0|Loose Wrist=6=0|Neck Out=20=0|Night Eyes=8=0|No Reflection=18=0|Odd=21=0|Owl Neck=19=0|Phantom Watch=15=0|Pocket Snowman=7=0|Seat Thief=17=1|See-Through=11=0|Self-Reading Paper=6=0|Straight Reflection=9=0|Tall Order=17=0|The Grin=23=0|The Murmur=13=2|The Stretcher=8=0|The Twitcher=14=0|The Watcher=3=0|Topsy-Turvy=11=0|Uneven=19=0|Upside Cup=23=0|Wandering Face=20=0|Watching Glass=12=0|Wrong End=7=0|Wrong Knees=17=0|Wrong Screen=13=0|Wrong Way Up=7=0|Wrong Year=10=0",
+r="arm=12=0|down=19=0|feet=19=0|foot=11=0|fore=15=4|hip=14=3|item=17=1|itemturn=13=0|jut=17=0|knee=11=2|leg=16=0|lift=7=0"}
+function aa.Starter(s)
+for k,r,w in _F(aa.START.c,"([^|=]+)=(%d+)=(%d+)")do
+s.clue[k]={_s(r),_s(w)}
+end
+end
+aa.Relabel=(function()
+local L={map={},new={},acc=0,bad=0}
+local POSE,PH,done={},{Watching=true,Moving=true,Station=true,Starting=true,Ended=true,Break=true},_q({},{__mode="k"})
+for w in _F("Still Cocoa Snowman Sleep ArmsCrossed ElbowsKnees Pole Notebook Sandwich Newspaper Read Gingerbread Watch PhoneCall Ceiling Pen Phone Rummage Coffee HeadInHands Bag Talk Headphones LegsCrossed Dead WindowLean","%a+")do
+POSE[w]=true
+end
+local function follow(o,new,old)
+local d=done[o]or{}
+done[o]=d
+if d[old]then
+return
+end
+d[old]=true
+local function put()
+local v=o:GetAttribute(new)
+if o:GetAttribute(old)~=v then
+o:SetAttribute(old,v)
+end
+end
+put()
+local c=o:GetAttributeChangedSignal(new):Connect(put)
+if o==af then
+_a(am,c)
+end
+end
+local function found(new,old)
+L.map[old]=new
+L.new[new]=true
+bh:Add("game","The game renamed '"..old.."' to '"..new.."'")
+if not L.told then
+L.told=true
+_H(2,function()
+_k(aj.Notify,aj,{Title="The game was changed",Content="It renamed some of its labels. I found them again, so everything keeps working.",Duration=8})
+end)
+end
+end
+function L.Add(m)
+for old,new in _g(L.map)do
+if old~="Phase"and old~="TimeLeft"and old~="InRun"and m:GetAttribute(old)==nil and m:GetAttribute(new)~=nil then
+follow(m,new,old)
+end
+end
+end
+cL.hook=function(m)
+if next(L.map)then
+_k(L.Add,m)
+end
+end
+local function passengers()
+local l=cL:List()
+if#l<2 then
+return
+end
+local idle,anim=0,0
+for _,m in U(l)do
+idle=idle+(m:GetAttribute(_3)~=nil and 1 or 0)
+anim=anim+(m:GetAttribute("IdleAnim")~=nil and 1 or 0)
+end
+if idle>0 and anim>0 then
+L.bad,L.seen=0,true
+return
+end
+for _,w in U({{_3,idle,function(v)return POSE[v]==true end},{"IdleAnim",anim,function(v)return _b(v,"^Idle_%a")~=nil end}})do
+if w[2]==0 and not L.map[w[1]]then
+local has,good,best={},{},nil
+for _,m in U(l)do
+for k,v in _g(m:GetAttributes())do
+if _z(v)==_0 and k~=_3 and k~="IdleAnim"then
+has[k]=(has[k]or 0)+1
+good[k]=(good[k]or 0)+(w[3](v)and 1 or 0)
+end
+end
+end
+for k,n in _g(has)do
+if n>=.7*#l and good[k]>=.6*n and(not best or good[k]>good[best])then
+best=k
+end
+end
+if best then
+found(best,w[1])
+end
+end
+end
+for _,m in U(l)do
+L.Add(m)
+end
+if idle==0 and not L.map[_3]and#l>=3 then
+L.bad=L.bad+1
+if L.bad==40 and not L.warned then
+L.warned=true
+bh:Add("game","The passengers have no pose label any more")
+_k(aj.Notify,aj,{Title="The game was changed",Content="The passengers lost a label I use. I'll make more mistakes until I'm updated.",Duration=9})
+end
+end
+end
+local function mine(ad)
+if#cL:List()<2 then
+L.cnt=nil
+return
+end
+local phase,run,left=af:GetAttribute("Phase"),af:GetAttribute("InRun"),af:GetAttribute("TimeLeft")
+if phase~=nil and run~=nil and left~=nil then
+return
+end
+for k,v in _g(af:GetAttributes())do
+if phase==nil and not L.map.Phase and _z(v)==_0 and PH[v]then
+found(k,"Phase")
+follow(af,k,"Phase")
+elseif run==nil and not L.map.InRun and v==true and _b(_m(k),"run",1,true)then
+found(k,"InRun")
+follow(af,k,"InRun")
+elseif left==nil and not L.map.TimeLeft and af:GetAttribute("Phase")=="Watching"and _z(v)=="number"and v>0 and v<400 then
+L.cnt=L.cnt or{}
+local c=L.cnt[k]
+if not c then
+L.cnt[k]={v,0,ad}
+elseif v~=c[1]then
+c[2]=(_j(c[1]-v-1)<.3 and ad-c[3]<2)and c[2]+1 or 0
+c[1],c[3]=v,ad
+if c[2]>=4 then
+found(k,"TimeLeft")
+follow(af,k,"TimeLeft")
+end
+end
+end
+end
+end
+_a(am,aC.Heartbeat:Connect(function(dt)
+L.acc=L.acc+dt
+if L.acc<.25 then
+return
+end
+L.acc=0
+_k(passengers)
+_k(mine,_f())
+end))
+return L
+end)()
 function aa.root()
 local c=af.Character
 return c and c:FindFirstChild(_U)
@@ -14080,6 +14231,34 @@ end
 function aa.darkEvent()
 local e=aa.event
 return e=="Flashlight"or e=="Lights"or e=="LightsOut"or e=="Blackout"or aa.curses.Blackout==true
+end
+-- the wagon or everybody in it hangs upside down: what is up for them
+local up9=_q({},{__mode="k"})
+function aa.Up(m)
+if aa.event~="UpsideDown"then
+return 1
+end
+local car,ad=m.Parent,_f()
+if not car then
+return 1
+end
+local c=up9[car]
+if not c or ad-c.t>.5 then
+local n=0
+for _,o in U(car:GetChildren())do
+local r=o:IsA(_Z)and o:FindFirstChild(_U)
+if r then
+n=n+(r.CFrame.UpVector.Y<-.3 and-1 or 1)
+end
+end
+c={t=ad,v=n<0 and-1 or 1}
+up9[car]=c
+end
+return c.v
+end
+-- events in which the passengers behave like on any other day
+function aa.Plain()
+return aa.darkEvent()or aa.event=="UpsideDown"and _f()-(aa.eventAt or-99)>2
 end
 aa.hatOff=_q({},{__mode="k"})
 function aa.HatName(cK)
@@ -19130,7 +19309,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -22768,7 +22947,7 @@ for m,at in _g(cB)do
 local st=C.sus[m]
 for k,v in _g(at)do
 local xS=_i(k,"([^%.]+)$")
-local x=not wo[xS or k]and jX(v,true)
+local x=not wo[xS or k]and not aa.Relabel.new[xS or k]and jX(v,true)
 if x and xb[k.."=".._d(v)]==1 then
 qy(m,"attr",x.id,_c("The game marked it as %s (%s)",x.name or x.id,x.id),x.name or x.id)
 end
@@ -25317,7 +25496,7 @@ local function hB()
 return aa.darkEvent and aa.darkEvent()or false
 end
 local function cy()
-return(aa.event=="Off"and _f()-(aa.eventAt or-99)>3)or hB()
+return(aa.event=="Off"and _f()-(aa.eventAt or-99)>3)or hB()or aa.Plain()
 end
 local wp={Pole=true,WindowLean=true}
 local Ix={HeadTurnL="HeadTurn",HeadTurnR="HeadTurn",LongNeck="LongNeck",ArmBend="ArmBend",Folded="Folded"}
@@ -27368,7 +27547,7 @@ local function r7(s,d,b7)
 local cF={}
 for k,v in _g(d:GetAttributes())do
 cF[k]=v
-if not DF[k]then
+if not DF[k]and not aa.Relabel.new[k]then
 j9(s,"has:"..b7.."."..eb(k)..(v==true and"=true"or""),_c("Has the attribute '%s' and nobody else does",k))
 end
 end
@@ -30247,7 +30426,7 @@ local on=up and _o((up==m or _b(up.Name,"^%x%x%x%x%x%x%x%x$"))and d.Name or(up.N
 if on and not _b(on,"FTAHub",1,true)and not daily(on)then
 if d:IsA(_2)then
 has[on]=true
-t["fx:"..on]=(d.Enabled and"on "or"off ")..q(d.Color.Keypoints[1].Value)
+t["fx:"..on]=(d.Enabled and"on "or"off ")..(d.Color and d.Color.Keypoints and q(d.Color.Keypoints[1].Value)or"?")
 elseif d:IsA("Fire")then
 has[on]=true
 t["fx:"..on]=(d.Enabled and"on "or"off ")..q(d.Color)
@@ -30269,7 +30448,7 @@ end
 end
 end
 for k,v in _g(m:GetAttributes())do
-if not SKIP[k]then
+if not SKIP[k]and not aa.Relabel.new[k]then
 t["at:"..k]=_z(v)=="number"and _d(_p(v*10+.5))or _d(v)
 end
 end
@@ -32106,6 +32285,17 @@ function R.Ambush()
 local ev=_m(_d(aa.event))
 return _b(ev,"follower",1,true)~=nil or _b(ev,"ambush",1,true)~=nil
 end
+function R.Marked(m)
+if not R.Ambush()or _I(m)~=_X or not m.Parent or m:GetAttribute("FollowerUp")~=true then
+return false
+end
+for _,o in U(m.Parent:GetChildren())do
+if o~=m and o:GetAttribute("FollowerUp")then
+return false
+end
+end
+return true
+end
 function R.Follow(m)
 if R.Ambush()then
 return true,"Waiting to lunge (The Ambush)"
@@ -32285,7 +32475,7 @@ end
 local zA={gap=.45,tilt=80,face=80,front=80,size=.25,pieces=.9,pictures=.9,wobble=.02}
 local AJ={gap=true,tilt=true,face=true,front=true}
 local Gp={size=true,pieces=true,pictures=true}
-local KS={UpsideDown=true,Parasite=true,Brake=true,Clones=true,Krampus=true,NoShoot=true,Red=true,Run=true}
+local KS={Parasite=true,Brake=true,Clones=true,Krampus=true,NoShoot=true,Red=true,Run=true}
 local function lX(x)
 return _B(math.acos(_C(x,-1,1)))
 end
@@ -32595,7 +32785,7 @@ local semi=q~=nil and aa.Likely(q[1],q[2])
 if q and aa.Proven(q[1],q[2],4)then
 L=_e(L,4.5)
 end
-if aa.event~="Off"and not aa.darkEvent()then
+if aa.event~="Off"and not aa.Plain()then
 L=_l(L,.9)
 end
 return L>.05 and{semi=semi,L=L,why=ac[1].e.label,obj=ac[1].e.obj,agree=ac[1].agree}or nil
@@ -32771,7 +32961,7 @@ for _,c in _g(B.cars)do
 B.Drop(c)
 end
 end})
-local KE={UpsideDown=true,Parasite=true,Brake=true,Krampus=true,NoShoot=true,Red=true,Run=true,Chase=true,SixSeven=true,Birthday=true,Mannequins=true,Doppelganger=true,Clones=true}
+local KE={Parasite=true,Brake=true,Krampus=true,NoShoot=true,Red=true,Run=true,Chase=true,SixSeven=true,Birthday=true,Mannequins=true,Doppelganger=true,Clones=true}
 local wp={WindowLean=true}
 local function gS(a,b)
 return _B(math.acos(_C(a:Dot(b),-1,1)))
@@ -33465,7 +33655,7 @@ if pm:IsA(_Z)then
 local KX,Ic=pm:FindFirstChild("Mug"),pm:FindFirstChild("Bubble")
 local aM=KX and pm:FindFirstChild("Surface")or pm:FindFirstChild("Coffee_Lid")
 local AU=KX or pm:FindFirstChild("Coffee_Cup")
-if AU and aM and(aM.Position-AU.Position).Magnitude>.05 and(aM.Position-AU.Position).Unit.Y<-.35 then
+if AU and aM and(aM.Position-AU.Position).Magnitude>.05 and(aM.Position-AU.Position).Unit.Y*aa.Up(s.m)<-.35 then
 b6(s,"UpsideCoffee",3.0,"Its cup is upside down",ad)
 end
 local ut=s.p.UpperTorso
@@ -34329,6 +34519,22 @@ e2.BlankNotebook="Blank Notebook"
 e2.Bones,e2.Puff,e2.HeadSound,e2.OtherPose="name not known","name not known","name not known","name not known"
 e2.PoseSwap,e2.MirrorSum="name not known","Copycat"
 I.NAME=e2
+if D.wagons==0 then
+local id9={}
+for id,ah in _g(e2)do
+if D.k[id.."|*"]then
+id9[ah]=id
+end
+end
+for ah,r,w in _F(aa.START.k,"([^|=]+)=(%d+)=(%d+)")do
+if id9[ah]then
+D.k[id9[ah].."|*"]={_s(r),_s(w)}
+end
+end
+for k,r,w in _F(aa.START.r,"([^|=]+)=(%d+)=(%d+)")do
+D.r[k]={_s(r),_s(w)}
+end
+end
 for id in _g(D.new)do
 if e2[id]then
 D.new[id]=nil
@@ -34346,7 +34552,7 @@ end
 I.OVER=DG
 local AQ={HeadTurnL="HeadTurn",HeadTurnR="HeadTurn",LongNeck="LongNeck",ArmBend="ArmBend",Folded="Folded"}
 local q1={WindowLean=true}
-local zw={Run=true,Red=true,Chase=true,Empty=true,Brake=true,Decouple=true,Decoupling=true,Parasite=true,Krampus=true,NoShoot=true,UpsideDown=true}
+local zw={Run=true,Red=true,Chase=true,Empty=true,Brake=true,Decouple=true,Decoupling=true,Parasite=true,Krampus=true,NoShoot=true}
 local xV=_x(0,0,0)
 local function gS(a,b)
 return _B(math.acos(_C(a:Dot(b),-1,1)))
@@ -35180,8 +35386,9 @@ if ak=="phone"then
 local aM,MX,Li,bi=kP(pr,"Phone_Speaker"),kP(pr,"Phone_Port"),kP(pr,"Screen"),kP(pr,"Phone_CamModule")
 if cy and aM and MX and s.idle=="PhoneCall"then
 local v=(aM.Position-MX.Position)
-iD(s,"callflip",v.Magnitude>.1 and-v.Unit.Y or 0)
-if v.Magnitude>.1 and-v.Unit.Y>ei(s,ac,"callflip",.55,.2)then
+local u8=aa.Up(s.m)
+iD(s,"callflip",v.Magnitude>.1 and-v.Unit.Y*u8 or 0)
+if v.Magnitude>.1 and-v.Unit.Y*u8>ei(s,ac,"callflip",.55,.2)then
 bW(s,"UpsideCall",1,.8,mX.UpsideCall,ad)
 end
 elseif cy and Li and bi and s.idle=="Phone"then
@@ -35224,7 +35431,7 @@ local AU=kP(pr,"Coffee_Cup")or kP(pr,"Mug")
 local aM=kP(pr,"Coffee_Lid")or kP(pr,"Surface")
 if AU and aM then
 local v=aM.Position-AU.Position
-if v.Magnitude>.05 and v.Unit.Y<-.5 then
+if v.Magnitude>.05 and v.Unit.Y*aa.Up(s.m)<-.5 then
 bW(s,"UpsideCoffee",1,.7,mX.UpsideCoffee,ad)
 end
 end
@@ -36704,7 +36911,7 @@ if zw[ev]or ad-(I.lagAt or-99)<.5 then
 return
 end
 local hB=aa.darkEvent()
-local eY=ev=="Off"or hB
+local eY=ev=="Off"or aa.Plain()
 for a7,ac in _g(cT)do
 local c=Dd(a7)
 if not c.b or c.b.n~=#ac or I.n%2==0 then
@@ -37794,7 +38001,7 @@ end)()
 aa.Lag=(function()
 local K={of=_q({},{__mode="k"})}
 local st=_q({},{__mode="k"})
-local Ny={Brake=true,Krampus=true,Run=true,Red=true,Parasite=true,Clones=true,UpsideDown=true}
+local Ny={Brake=true,Krampus=true,Run=true,Red=true,Parasite=true,Clones=true}
 local function eT(a,b)
 return(a.Position-b.Position).Magnitude+math.acos(_C(a.LookVector:Dot(b.LookVector),-1,1))*.6
 end
@@ -38853,7 +39060,7 @@ end
 end
 local function marks(b,d,w)
 on(b,d.AttributeChanged,function(k)
-if not QUIET[k]and _z(k)==_0 then
+if not QUIET[k]and _z(k)==_0 and not aa.Relabel.new[k]then
 put(b,"set "..w.."."..cl(k))
 end
 end)
@@ -41452,9 +41659,12 @@ end
 -- whose clue was never wrong, one right 20 times or more and one 10 times or more. In events all three need such a clue.
 F.LONG,F.KNOWN,F.HOLD=20,10,.4
 aa.held=_q({},{__mode="k"})
+-- a fourth way: four engines at orange and three of them give it the same name. That never happened to one of 354 real normal passengers
 -- a third way to red, in a quiet wagon: two kinds of engine at red, or three engines of two kinds with one at red, and nobody else with two engines against them.
 -- only clues that were never wrong. In the time when signs seldom come they must have been right 3 times. One movement of the head reaches several engines, so all clues about head and neck together count as one kind
 F.AG={on=true,w=0,min=0,dead=3}
+-- the red of v5.51 is back for quiet wagons: whoever the vote calls red is red, when nobody else is suspicious and the clue was never wrong, either right 3 times or seen by two engines
+F.V51=3
 -- what several engines may see of one and the same thing: a head that moves, or something that isn't loaded yet
 local ONE={{"head","head"},{"neck","head"},{"stare","head"},{"with no ","gone"},{"without a","gone"},{"missing","gone"},{"no longer","gone"},{"isn't there","gone"},{"not there","gone"},{"is gone","gone"},{"has no ","gone"},{"nothing in","gone"},{"lacks","gone"},{"lost","gone"},{"empty","gone"}}
 local HEAD={"(Copycat)","(The Watcher)","(Sudden Stare)"}
@@ -41482,6 +41692,7 @@ local n,g,nL,nK,kind=0,0,0,0,{}
 local long,nl={},0
 local mid,nm={},0
 local say,nS,kS,kR={},0,0,0
+local one9,nE,rB=0,{},0
 local least=_e(F.AG.min,aa.When.Dead()and F.AG.dead or 0)
 local function put(k,l,aJ,fam,r,w)
 if l<2 or not aJ or(fam==2 or fam==4)and aa.Lend.Is(aJ)then
@@ -41490,6 +41701,11 @@ end
 n=n+1
 if not r then
 r,w=ab.Score:Rec(k,aJ)
+end
+local nm9=_i(aJ,"%((%u[^()]+)%)%s*$")
+if nm9 and(w<=0 or r>=10*w)then
+nE[nm9]=(nE[nm9]or 0)+1
+one9=_e(one9,(nm9=="Copycat"or nm9=="The Watcher"or nm9=="Sudden Stare")and nE[nm9]-1 or nE[nm9])
 end
 local A=F.AG
 if A.on and r>=least and(w<=0 or A.w>0 and r>=A.w*w)then
@@ -41505,6 +41721,7 @@ f=_b(h,q[1],1,true)and q[2]or f
 end
 local o=say[f]or 0
 nS=nS+1
+rB=_e(rB,r)
 kS=kS+(o<2 and 1 or 0)
 kR=kR+(o<3 and l>=3 and 1 or 0)
 say[f]=_e(o,l)
@@ -41559,8 +41776,8 @@ local iv=aa.Index.View(m)
 if iv and iv.id and iv.tier>=2 then
 put("i",iv.tier,iv.why or"",4,aa.Index.Rec(iv.id))
 end
-local off=aa.event=="Off"
-local yes=(n>=3 and g>=2 and nL>=1 and(off or nK>=3)or off and nl>=2 or off and nm>=2 and F.Lone(ao)or off and F.AG.on and aa.watching()and(kR>=2 or nS>=3 and kS>=2 and kR>=1)and F.Lone(ao,true))and ad-(ao.s0.born or ad)>=1 and not aa.Closer.Settling(m,ad)
+local off=aa.event=="Off"or aa.Plain()
+local yes=(n>=3 and g>=2 and nL>=1 and(off or nK>=3)or off and nl>=2 or off and nm>=2 and F.Lone(ao)or off and F.AG.on and aa.watching()and(kR>=2 or nS>=3 and kS>=2 and kR>=1)and F.Lone(ao,true)or off and F.AG.on and n>=4 and one9>=3 and F.Lone(ao,true)or off and F.AG.on and aa.watching()and(rB>=F.V51 or nS>=2)and F.Lone(ao,true))and ad-(ao.s0.born or ad)>=1 and not aa.Closer.Settling(m,ad)
 local h=ok4[m]
 if yes then
 h=h or{t=ad}
@@ -41711,7 +41928,7 @@ ao.ev=_e(le,lm)
 ao.ewhy=ao.ev>0 and(le>=lm and dK or mk).label or nil
 ao.ecase=ao.ev>0 and(le>=lm and dK or mk).case or nil
 local st=C and C.sus[e.key]
-ao.sure=(st and st.confirmed)or(aa.Monsters and aa.Monsters.set[e.key])or(st and st.monster)or false
+ao.sure=(st and st.confirmed)or(aa.Monsters and aa.Monsters.set[e.key])or(st and st.monster)or aa.Rules.Marked(e.key)or false
 local lr=ab.Ledger.of[e.key]
 local lp=lr and lr.ms[e.key]
 if lp then
@@ -42369,6 +42586,10 @@ end
 end
 end
 end)
+if not next(S.clue)and not S.more.start then
+S.more.start=1
+_k(aa.Starter,S)
+end
 function S:Save()
 _k(function()
 if X.writefile then
@@ -42402,6 +42623,20 @@ local function GP(ah)
 S.more[ah]=_z(S.more[ah])==_V and S.more[ah]or{}
 return S.more[ah]
 end
+-- what each clue did since the game's last update. A clue that was right a hundred times in an older version can be wrong in every wagon of the new one
+local function now9()
+local v=0
+_k(function()
+v=_s(game.PlaceVersion)or 0
+end)
+local n=GP("now")
+if n.v~=v or _z(n.c)~=_V then
+n.old=_s(n.v)~=nil and n.v>0 and v>0
+n.v,n.c=v,{}
+end
+return n
+end
+S.Now=now9
 local function Bh(ah,au,i)
 local hH=GP(ah)
 local c=hH[au]or{0,0,0,0}
@@ -42495,7 +42730,9 @@ end
 for _,k in U({"t","x","b","s"})do
 local aJ=L.At(p,k,t)>=1 and p.why and p.why[k]
 if aJ then
-aL(self.clue,(k=="s"and p.photo and"photo"or k).." ".._r(_o(_d(aJ),"[%d%.]+","#"),1,60),i)
+local au=(k=="s"and p.photo and"photo"or k).." ".._r(_o(_d(aJ),"[%d%.]+","#"),1,60)
+aL(self.clue,au,i)
+aL(now9().c,au,i)
 end
 end
 if i==2 and p.why and not aa.left[m]then
@@ -42559,7 +42796,19 @@ for _,BX in U({"","Learned · ","Suspect + Learned · ","Proven in your games ·
 local c=self.clue[k.." ".._r(_o(BX..ax,"[%d%.]+","#"),1,60)]
 r,w=r+(c and _s(c[1])or 0),w+(c and _s(c[2])or 0)
 end
-return r+w>=12 and r<=.15*(r+w)or r==0 and w>=9
+if r+w>=12 and r<=.15*(r+w)or r==0 and w>=9 then
+return true
+end
+local n=self.more.now
+if n and n.old and _z(n.c)==_V then
+r,w=0,0
+for _,BX in U({"","Learned · ","Suspect + Learned · ","Proven in your games · "})do
+local c=n.c[k.." ".._r(_o(BX..ax,"[%d%.]+","#"),1,60)]
+r,w=r+(c and _s(c[1])or 0),w+(c and _s(c[2])or 0)
+end
+return r+w>=6 and r<=.15*(r+w)
+end
+return false
 end
 function S:Extra()
 local aw,a={},self.solo
@@ -45503,6 +45752,64 @@ end
 function W.At(p,t)
 return ease(p,t),t>=p[#p][1]
 end
+function W.Soft(u)
+u=_C(u,0,1)
+return u*u*u*(u*(6*u-15)+10)
+end
+function W.YP(c)
+local l=c.LookVector
+return _K(-l.X,-l.Z),math.asin(_C(l.Y,-1,1))
+end
+function W.Rot(y,p)
+return CFrame.Angles(0,y,0)*CFrame.Angles(p,0,0)
+end
+function W.Near(a,b)
+return((b-a+math.pi)%(2*math.pi))-math.pi
+end
+-- from one view to another along the shortest way, soft at both ends and never tilted sideways
+function W.Mix(a,b,u)
+local y0,p0=W.YP(a)
+local y1,p1=W.YP(b)
+u=W.Soft(u)
+return W.Rot(y0+W.Near(y0,y1)*u,p0+(p1-p0)*u)
+end
+function W.Time(a,b,speed)
+return .3+_B(math.acos(_C(a.LookVector:Dot(b.LookVector),-1,1)))/speed
+end
+-- a view that follows a goal like something heavy on a spring: it never starts, stops or changes its mind with a jerk, at any frame rate
+function W.Glide(c)
+local y,p=W.YP(c)
+local g={y=y,p=p,vy=0,vp=0,gy=y,gp=p}
+local function one(x,v,to,w,dt)
+local a=x-to
+local b=v+w*a
+local e=math.exp(-w*dt)
+return to+(a+b*dt)*e,(v-w*b*dt)*e
+end
+function g.To(ty,tp,dt,top,w)
+dt=_C(dt,0,.05)
+local d=W.Near(g.gy,ty)
+if _j(d)>2.7 then
+-- half a turn: back the way it came last time, so it never spins round and round
+g.way=g.way or g.done and-g.done or(d>0 and 1 or-1)
+d=d*g.way>0 and d or d+g.way*2*math.pi
+g.half=true
+elseif _j(d)<.05 then
+if g.half then
+g.done=g.way
+end
+g.way,g.half=nil,nil
+elseif not g.half then
+g.way=nil
+end
+g.gy=g.gy+_C(d,-top*dt,top*dt)
+g.gp=g.gp+_C(tp-g.gp,-top*dt*.6,top*dt*.6)
+g.y,g.vy=one(g.y,g.vy,g.gy,w or 7,dt)
+g.p,g.vp=one(g.p,g.vp,g.gp,w or 7,dt)
+return W.Rot(g.y,g.p),_j(W.Near(g.y,ty))+_j(g.p-tp)
+end
+return g
+end
 function W.Short()
 local sd=math.random()<.5 and-1 or 1
 local p,t,a={{0,0}},0,0
@@ -46018,7 +46325,10 @@ if rot and bi then
 bi.CFrame=CFrame.new(bi.CFrame.Position)*rot
 end
 if yaw and r then
+local l=r.CFrame.LookVector
+if l.X*-math.sin(yaw)+l.Z*-math.cos(yaw)<.99995 then
 r.CFrame=CFrame.new(r.Position)*CFrame.Angles(0,yaw,0)
+end
 end
 end
 function W.Set(c,k)
@@ -46028,6 +46338,24 @@ end
 function W.Body(a,k)
 yaw,upd,W.by=a,_f(),k or W.by or"turn"
 put()
+end
+-- the game turns the body along with the view by itself. Writing the body on top of that every frame shakes the arms, so the hub only steps in when the body stays behind
+function W.Follow(y,dt,k)
+local r=aa.root()
+if not r then
+return
+end
+local l=r.CFrame.LookVector
+local b=_K(-l.X,-l.Z)
+if not W.bodyG then
+W.lag=_j(aa.Swing.Near(b,y))>1 and(W.lag or 0)+dt or 0
+if W.lag<.45 then
+return
+end
+W.bodyG=aa.Swing.Glide(r.CFrame)
+end
+W.bodyG.To(y,0,dt,4,9)
+W.Body(W.bodyG.y,k)
 end
 -- lets an auto walk, and remembers how fast it asked to go
 function W.Move(im,v)
@@ -46131,6 +46459,7 @@ bh:Add("game","Autos, "..s)
 end
 function W.Drop()
 rot,yaw=nil,nil
+W.bodyG,W.lag=nil,0
 end
 -- nothing else has the view: no cutscene (the camera is at my own head) and no text box
 function W.Ok()
@@ -46300,48 +46629,37 @@ local c=af.Character
 local h=c and c:FindFirstChildOfClass("Humanoid")
 return h~=nil and h.MoveDirection.Magnitude>.1
 end
-local Ar=nil
-local function Body(l)
+function V.Stand()
 local r=aa.root()
 local im=r and r.Parent:FindFirstChildOfClass("Humanoid")
-if not im or im.Sit then
-return
+return im~=nil and not im.Sit
 end
-if Ar==nil then
-Ar={im,im.AutoRotate}
-im.AutoRotate=false
-end
-if _x(l.X,0,l.Z).Magnitude>.05 then
-aa.View.Body(_K(-l.X,-l.Z))
-end
-end
-V.Body=Body
 function V.Stop()
 if FU then
 FU=nil
 _k(aC.UnbindFromRenderStep,aC,e2)
 aa.View.Drop()
 end
-if Ar then
-local q=Ar
-Ar=nil
-_k(function()q[1].AutoRotate=q[2]end)
-end
 end
 local function rH(bF,hj,cF)
 V.Stop()
 local bi,aN=_v.CurrentCamera,{}
-local dM,t0=bi.CFrame-bi.CFrame.Position,_f()
+local dM,t,last=bi.CFrame-bi.CFrame.Position,0,_f()
 FU=aN
-aC:BindToRenderStep(e2,(Enum.RenderPriority.Camera.Value or 200)+1,function()
+aC:BindToRenderStep(e2,(Enum.RenderPriority.Camera.Value or 200)+1,function(dt)
 if FU~=aN then
 return
 end
-local t=_f()-t0
+-- a frame that takes long must not turn into a jump
+local ad=_f()
+dt=_C(_z(dt)=="number"and dt or ad-last,0,.05)
+t,last=t+dt,ad
 local kO=t>=hj
 aa.View.Set(kO and cF or bF(dM,t),V.mode)
 dJ=bi.CFrame.LookVector
-_k(Body,dJ)
+if _x(dJ.X,0,dJ.Z).Magnitude>.05 and V.Stand()then
+_k(aa.View.Follow,_K(-dJ.X,-dJ.Z),dt)
+end
 if kO then
 V.Stop()
 end
@@ -46353,17 +46671,13 @@ end
 function V.Away()
 local bi=_v.CurrentCamera
 local rnd=aa.Swing.rnd
-local far=(math.random()<.5 and-1 or 1)*rnd(140,180)
-local go,stay=rnd(.22,.4),rnd(2.2,3.4)
-local p={{0,0},{go,far},{go+stay,far},{2*go+stay,0}}
-local t0=2*go+stay
-for _,q in U(aa.Swing.Short())do
-p[#p+1]={t0+.01+q[1],q[2]}
-end
-V.gap=rnd(7,12)
+local far=(math.random()<.5 and-1 or 1)*rnd(140,175)
+local go,stay=_j(far)/rnd(105,125),rnd(2,2.8)
+local sum=2*go+stay
+V.gap=rnd(8,12)
 rH(function(dM,t)
-return Ef(dM,(aa.Swing.At(p,t)))
-end,p[#p][1],bi.CFrame-bi.CFrame.Position)
+return Ef(dM,far*aa.Swing.Soft(t<go+stay and t/go or(sum-t)/go))
+end,sum,bi.CFrame-bi.CFrame.Position)
 end
 function V.Face(m)
 local bi,h=_v.CurrentCamera,m:FindFirstChild(_Y)or m:FindFirstChild(_U)
@@ -46376,9 +46690,10 @@ if bi.CFrame.LookVector:Dot(to.LookVector)>.8 then
 return
 end
 to=to-to.Position
+local T=aa.Swing.Time(bi.CFrame,to,230)
 rH(function(dM,t)
-return dM:Lerp(to,_C(t/.35,0,1))
-end,.35,to)
+return aa.Swing.Mix(dM,to,t/T)
+end,T,to)
 end
 aa.Probe=aa.Probe or{On=X.saved.copyProbe==true}
 local Pq,PN,Pat=_q({},{__mode="k"}),0,-99
@@ -46456,19 +46771,19 @@ if all==0 or n==0 then
 return false
 end
 local path=aa.Lure.Path()
-local a,stay=.25,late and 4 or 3.4
+local stay=late and 4 or 3.4
 path[#path+1]={r=off,d=stay}
 path[#path+1]={r=path[#path-1].r,d=.7}
-local sum=0
+local sum,was=0,_v.CurrentCamera.CFrame
 for _,q in U(path)do
-q.t=sum
-sum=sum+a+q.d
+q.t,q.a=sum,aa.Swing.Time(was,q.r,160)
+was,sum=q.r,sum+q.a+q.d
 end
 rH(function(dM,t)
 local was=dM
 for i,q in U(path)do
-if t<q.t+a+q.d or i==#path then
-return was:Lerp(q.r,_C((t-q.t)/a,0,1))
+if t<q.t+q.a+q.d or i==#path then
+return aa.Swing.Mix(was,q.r,(t-q.t)/q.a)
 end
 was=q.r
 end
@@ -46479,10 +46794,25 @@ return true,n,all,sum
 end
 aa.Silent={On=X.saved.copySilent==true,n=0,at=-99}
 local SB,SU="FTAHubBody",nil
+local function arms(c,hide)
+local l={}
+for _,d in U(c and c:GetDescendants()or{})do
+if d:IsA(_T)and not d:IsDescendantOf(_v.CurrentCamera)then
+local n,p=d.Name,d.Parent
+if _b(n,"Arm",1,true)or _b(n,"Hand",1,true)or p and p~=c and(_b(p.Name,"Arm",1,true)or _b(p.Name,"Hand",1,true)or p:IsA("Tool"))or n=="Gun"or p and p.Name=="Gun"then
+l[#l+1]=d
+end
+end
+end
+return l
+end
 function aa.Silent.Stop()
 if SU then
 local q=SU
 SU=nil
+for d,v in _g(q.hid or{})do
+_k(function()d.LocalTransparencyModifier=v end)
+end
 aa.View.Drop()
 _k(aC.UnbindFromRenderStep,aC,SB)
 _k(function()q[1].AutoRotate=q[2]end)
@@ -46499,8 +46829,13 @@ if not(im and hd and bi)or im.Sit or SU or(hd.Position-bi.CFrame.Position).Magni
 return false
 end
 local t0,way=_f(),aa.Swing.Short()
-SU={im,im.AutoRotate}
+SU={im,im.AutoRotate,hid={}}
 im.AutoRotate=false
+_k(function()
+for _,d in U(arms(r.Parent))do
+SU.hid[d]=d.LocalTransparencyModifier
+end
+end)
 aa.Neck.silentAt=t0
 aC:BindToRenderStep(SB,(Enum.RenderPriority.Character.Value or 300)+3,function()
 local ok=SU and _k(function()
@@ -46509,6 +46844,9 @@ local l=_v.CurrentCamera.CFrame.LookVector
 local a,over=aa.Swing.At(way,t)
 if _j(l.Y)<.97 then
 aa.View.Body(_K(-l.X,-l.Z)+math.rad(a),"trick")
+end
+for d in _g(SU.hid)do
+d.LocalTransparencyModifier=1
 end
 aa.Neck.silentAt=_f()
 if over then
@@ -46709,22 +47047,16 @@ end)()
 aa.Explore=(function()
 local rnd=aa.Swing.rnd
 local E={On=X.saved.explore==true,active=false,dir=1,yaw=nil,t0=0,touch=-99,state="off"}
-local Ar=nil
+-- turning: degrees a second on the way, and when somebody is red. Speed of the walk: 1 is as fast as I can walk
+E.TURN,E.FAST,E.PACE,E.know=math.rad(150),math.rad(250),1,{}
 local function Free(im)
 if im then
 _k(function()im:Move(_x(),false)end)
 end
-if Ar then
-local q=Ar
-Ar=nil
-_k(function()q[1].AutoRotate=q[2]end)
-end
 if E.active then
 aa.View.Drop()
 end
-E.active,E.yaw,E.swing,E.last=false,nil,nil,nil
-E.pace,E.lane,E.tilt,E.over,E.back=nil,nil,nil,nil,nil
-E.pit=nil
+E.active,E.look,E.go,E.at,E.side,E.rest=false,nil,nil,nil,nil,nil
 end
 function E.Free()
 local r=aa.root()
@@ -46783,12 +47115,30 @@ return"you just moved or looked around"
 end
 return nil
 end
+-- where the wagon itself begins and ends: the people at the far end may not have loaded yet
+local cars=_q({},{__mode="k"})
+local function Car(w)
+local c=cars[w]
+if c and(c.x or _f()-c.t<2)then
+return c
+end
+c={t=_f()}
+cars[w]=c
+_k(function()
+local cf,s=w:GetBoundingBox()
+if s.X>=50 and s.X<=95 and s.X>s.Z then
+c.x,c.z,c.h=cf.Position.X,cf.Position.Z,_l(s.X/2,33.5)-4.5
+end
+end)
+return c
+end
 local function Seats(r)
-local lo,hi,red,rd=nil,nil,nil,1e9
+local lo,hi,red,rd,w=nil,nil,nil,1e9,nil
 for m,e in _g(ab.Entries)do
 local h=_I(m)==_X and e.kind=="npc"and m.Parent and not aa.dead(m)and(ab.Ledger.of[m]==nil or ab.Ledger.of[m]==ab.Ledger.cur)and m:FindFirstChild(_Y)
-if h and _j(h.Position.X-r.Position.X)<70 and _j(h.Position.Y-r.Position.Y)<12 then
+if h and _j(h.Position.X-r.Position.X)<80 and _j(h.Position.Y-r.Position.Y)<12 then
 lo,hi=_l(lo or h.Position.X,h.Position.X),_e(hi or h.Position.X,h.Position.X)
+w=w or m.Parent.Name=="Passengers"and m.Parent.Parent or nil
 if e.coreView and e.coreView.final==3 and aa.Closer.pick~=m then
 local d=(h.Position-r.Position).Magnitude
 if d<rd then
@@ -46797,14 +47147,67 @@ end
 end
 end
 end
+local c=lo and w and Car(w)or nil
+if c and c.x and lo>c.x-40 and hi<c.x+40 then
+lo,hi=_l(lo,c.x-c.h),_e(hi,c.x+c.h)
+E.mid=c.z
+else
+E.mid=nil
+end
 return lo,hi,red
 end
 local function lane(r)
-return _s(aa.attr("LaneZ"))or r.Position.Z
+local z=_s(aa.attr("LaneZ"))
+if E.mid and(not z or _j(z-E.mid)>3)then
+z=E.mid
 end
-local function spin(a,b,m)
-local d=((b-a+math.pi)%(2*math.pi))-math.pi
-return a+_C(d,-m,m)
+return z or r.Position.Z
+end
+-- walks along the wagon and keeps to the aisle. Something in the way: a step aside, and past it
+local function Walk(r,im,dir,dt,ad)
+local x=r.Position.X
+local q=E.at
+if not q or q.dir~=dir then
+q={x=x,gx=x,t=ad,dir=dir,n=0}
+E.at=q
+end
+if(x-q.x)*dir>.8 then
+q.x,q.t=x,ad
+if(x-q.gx)*dir>3 then
+if q.n>0 and q.hit then
+E.know[#E.know+1]=q.hit
+end
+q.gx,q.n,q.hit=x,0,nil
+end
+elseif ad-q.t>.3 then
+q.t,q.n=ad,q.n+1
+E.side={z=({1.7,-1.7,3,-3})[(q.n-1)%4+1],till=ad+.7}
+q.hit={x=x+dir*1.3,z=E.side.z}
+end
+if E.side and ad>E.side.till then
+E.side=nil
+end
+local z=E.side and E.side.z or 0
+-- what was in the way the first time is walked around from then on
+for _,k in U(E.side and{}or E.know)do
+local a=(k.x-x)*dir
+if a>-1.6 and a<5.5 then
+z=k.z
+end
+end
+local dz=lane(r)+z-r.Position.Z
+local v=_j(dz)>2.6 and not E.side and _x(dir*.35,0,dz>0 and 1 or-1)or _x(dir,0,_C(dz*(E.side and 1.2 or .45),-1,1))
+v=v.Unit*E.PACE
+E.go=(E.go or _x()):Lerp(v,1-math.exp(-9*_l(dt,.05)))
+aa.View.Move(im,E.go)
+return q.n
+end
+local function Look(y,p,dt,top,w)
+E.look=E.look or aa.Swing.Glide(_v.CurrentCamera.CFrame)
+local c,off=E.look.To(y,p,dt,top,w)
+aa.View.Set(c,"explore")
+aa.View.Follow(E.look.y,dt,"explore")
+return off
 end
 -- someone is red: walk until nothing stands between, then look at them. That gives Auto shot, or you, a clear line
 local function ToRed(m,r,im,bi,dt,ad)
@@ -46813,22 +47216,17 @@ if not E.see or E.see.m~=m or ad-E.see.t>.15 then
 E.see={m=m,t=ad,ok=aa.Shooter.Clear(m)~=nil}
 end
 local d=h.Position-bi.CFrame.Position
-local flat=_x(d.X,0,d.Z).Magnitude
-local l=bi.CFrame.LookVector
-E.yaw=spin(E.yaw or _K(-l.X,-l.Z),_K(-d.X,-d.Z),4*dt)
-local p0=E.pit or math.asin(_C(l.Y,-1,1))
-E.pit=p0+_C(_K(d.Y,_e(flat,.1))-p0,-2.5*dt,2.5*dt)
-aa.View.Set(CFrame.Angles(0,E.yaw,0)*CFrame.Angles(E.pit,0,0),"explore")
-aa.View.Body(E.yaw,"explore")
+Look(_K(-d.X,-d.Z),_K(d.Y,_e(_x(d.X,0,d.Z).Magnitude,.1)),dt,E.FAST,10)
 if E.see.ok or _j(d.X)<2.5 then
 im:Move(_x(),false)
+E.go,E.at=nil,nil
 return E.see.ok and"looking at the red one"or"beside the red one, something is in the way"
 end
-aa.View.Move(im,_x(d.X>0 and 1 or-1,0,_C((lane(r)-r.Position.Z)*.4,-.6,.6)).Unit*.8)
+Walk(r,im,d.X>0 and 1 or-1,dt,ad)
 return"walking to the red one"
 end
 _k(aC.UnbindFromRenderStep,aC,"FTAHubExplore")
-aC:BindToRenderStep("FTAHubExplore",(Enum.RenderPriority.Character.Value or 300)+2,function()
+aC:BindToRenderStep("FTAHubExplore",(Enum.RenderPriority.Character.Value or 300)+2,function(dt)
 if not E.On then
 if E.active then
 E.Free()
@@ -46836,7 +47234,7 @@ end
 return
 end
 local ad=_f()
-local dt=_C(ad-(E.tick or ad),0,.2)
+dt=_C(_z(dt)=="number"and dt or ad-(E.tick or ad),0,.1)
 E.tick=ad
 local ok,why=_k(function()
 local r=aa.root()
@@ -46854,118 +47252,68 @@ Free(im)
 end
 return w
 end
+local x=r.Position.X
 if not E.active then
 E.active,E.t0=true,ad
-E.dir=(r.Position.X-lo<hi-r.Position.X)and 1 or-1
+-- a wagon is explored from end to end. Already close to one end: off to the other one
+local near=x-lo<hi-x and-1 or 1
+E.dir=_l(x-lo,hi-x)<12 and-near or near
 _k(function()aa.Turn.Stop()end)
 end
-if Ar==nil then
-Ar={im,im.AutoRotate}
-im.AutoRotate=false
+if E.car~=ab.Ledger.cur or not E.saw then
+E.know={}
+E.car,E.saw,E.said,E.ends,E.carAt=ab.Ledger.cur,{},nil,0,ad
+E.dir=_l(x-lo,hi-x)<12 and(x-lo<hi-x and 1 or-1)or E.dir
 end
 if red then
 aa.Silent.Stop()
-E.swing,E.tilt=nil,nil
+E.rest=nil
 return ToRed(red,r,im,bi,dt,ad)
 end
-E.pit=nil
 -- the Copycat trick needs the view to stand still for a moment
 if aa.Silent.Busy()then
 im:Move(_x(),false)
+E.look,E.go,E.at=nil,nil,nil
 return"standing still for the Copycat trick"
 end
-local x=r.Position.X
--- both ends are always reached; on the way it varies its speed, its side of the aisle and sometimes goes back a few steps for a second look
-if not E.over then
-E.over,E.back=rnd(1,4),nil
+local u=(x-lo)/_e(hi-lo,1)
+E.saw[u<1/3 and"start"or u>2/3 and"end"or"middle"]=true
+if not E.said and E.saw.start and E.saw.middle and E.saw["end"]and _l(x-lo,hi-x)<8 then
+E.said=true
+E.full=ad-E.carAt
+bh:Add("game",_c("Explore: saw the start, the middle and the end of the wagon in %.0f s",E.full))
 end
-local q=E.back
-if q and q.stop then
-if(x-q.stop)*E.dir>=0 then
-E.dir,E.back=-E.dir,nil
-end
-elseif q and(x-q.at)*E.dir>=0 then
-q.stop=x-E.dir*q.len
-E.dir=-E.dir
-elseif E.dir==1 and x>=hi+E.over or E.dir==-1 and x<=lo-E.over then
-if aa.Lure.On and E.REST~="none"then
-E.rest="end"
-end
-E.dir,E.over=-E.dir,rnd(1,4)
-local gE=hi-lo
-E.back=gE>14 and math.random()<.5 and{at=(E.dir==1 and lo or hi)+E.dir*gE*rnd(.45,.8),len=_l(rnd(4,9),.4*gE)}or nil
-end
--- a wall or a closed door stops it: turn round instead of pushing against it
-if not E.at or _j(x-E.at.x)>.6 then
-E.at={x=x,t=ad}
-elseif ad-E.at.t>1.6 then
-E.dir,E.back,E.at=-E.dir,nil,{x=x,t=ad}
-end
-if aa.Lure.On and E.REST~="none"then
-if E.restCar~=ab.Ledger.cur then
-E.restCar,E.rest=ab.Ledger.cur,"start"
-end
-if E.REST=="middle"and E.rest~="start"and E.mid~=E.dir and(x-(lo+hi)/2)*E.dir>=0 then
-E.mid,E.rest=E.dir,"end"
-elseif E.REST=="middle"and E.rest=="end"and _j(x-(lo+hi)/2)>3 then
-E.rest=nil
-end
-end
-if _z(E.rest)==_0 then
--- looks at the ones it hasn't watched long enough, and at an end then away from everybody
-local z={t=ad,path={},from=bi.CFrame-bi.CFrame.Position,away=E.rest=="end"}
-for _,q in U(aa.Lure.Path())do
-if q.d>1 then
-z.path[#z.path+1]=q
-end
-end
-if z.away then
-local w=aa.When.Zone()
-local off,n=aa.Lure.Aim(true)
-if off and n>0 then
-z.path[#z.path+1]={r=off,d=(w=="window"or w=="after")and 4 or 3.4}
-end
-end
-E.rest=#z.path>0 and z or nil
-end
-if E.rest then
-local z=E.rest
-local q=z.path[1]
-local t=ad-z.t
-if t>.25+q.d then
-_u(z.path,1)
-z.t,z.from=ad,q.r
-q=z.path[1]
-t=0
-end
-if q then
-im:Move(_x(),false)
-E.at=nil
-local r0=z.from:Lerp(q.r,_C(t/.25,0,1))
-local l=r0.LookVector
-aa.View.Set(r0,"explore")
-if _j(l.X)+_j(l.Z)>.2 then
-E.yaw=_K(-l.X,-l.Z)
-aa.View.Body(E.yaw,"explore")
-end
-return#z.path==1 and z.away and"standing still, looking away from everybody for the Watcher trick"or"standing still, looking at everybody for the Watcher trick"
-end
-if z.away then
-aa.Lure.n,aa.Lure.all=aa.Lure.n+1,(aa.Lure.all or 0)+1
-end
-E.rest=nil
-end
-E.pace=E.pace or aa.Swing.Drift(.26,.52,1,3)
-E.lane=E.lane or aa.Swing.Drift(-1.5,1.5,1.5,4)
-E.tilt=E.tilt or aa.Swing.Drift(-.2,.02,.8,2.5)
-aa.View.Move(im,_x(E.dir,0,_C((lane(r)+E.lane(dt)-r.Position.Z)*.4,-.6,.6)).Unit*E.pace(dt))
 local base=E.dir==1 and-math.pi/2 or math.pi/2
-E.yaw=spin(E.yaw or base,base,3.6*dt)
-E.swing=E.swing or aa.Swing.Long()
-local yw=E.yaw+math.rad(E.swing(dt))
-aa.View.Set(CFrame.Angles(0,yw,0)*CFrame.Angles(E.tilt(dt),0,0),"explore")
-aa.View.Body(yw,"explore")
-return"walking and looking around"
+if E.rest then
+-- at the end everybody is behind me: standing there and looking on is the Watcher trick, without a single extra turn
+im:Move(_x(),false)
+Look(base,-.05,dt,E.TURN)
+if ad<E.rest then
+return"standing at the end, looking away from everybody for the Watcher trick"
+end
+E.rest,E.at,E.go=nil,nil,nil
+E.dir=-E.dir
+aa.Lure.n,aa.Lure.all=aa.Lure.n+1,(aa.Lure.all or 0)+1
+base=-base
+end
+local left=E.dir==1 and hi-x or x-lo
+local stuck=Walk(r,im,E.dir,dt,ad)
+if left<=1 or stuck>=(left<7 and 2 or 6)then
+E.ends=E.ends+1
+if aa.Lure.On and E.REST~="none"and left<7 then
+local w=aa.When.Zone()
+E.rest=ad+((w=="window"or w=="after")and 4 or 3.4)
+else
+E.dir=-E.dir
+base=-base
+end
+E.at,E.side=nil,nil
+elseif not(aa.Lure.On and E.REST~="none")and left<(im.WalkSpeed or 16)*.45 then
+-- the turn begins a few steps before the end, so walking and looking change direction together
+base=-base
+end
+Look(base,-.05,dt,E.TURN)
+return E.said and"walking, the whole wagon is seen"or"walking, still to see: "..(E.saw.start and""or"start ")..(E.saw.middle and""or"middle ")..(E.saw["end"]and""or"end")
 end)
 if not ok then
 _k(Free)
