@@ -39281,8 +39281,9 @@ return
 end
 local x,y=nk.C0:ToEulerAnglesYXZ()
 y=_B(y)
+local was,wasAt=s.c0,s.c0At
 local r=s.c0 and _j(hJ(y-s.c0))or 0
-s.c0,s.mv=y,(s.mv or 0)*.985+r
+s.c0,s.c0At,s.mv=y,ad,(s.mv or 0)*.985+r
 K.stir=K.stir+(r>.05 and 1 or 0)
 local own,quick=s.mv>.4,FAST
 if not own then
@@ -39302,7 +39303,8 @@ if m:GetAttribute(_3)=="Watch"then
 quick=36
 end
 if s.own~=own then
-s.own,s.h,s.leg,s.farAt=own,{},nil,nil
+-- the first move of a still neck counts too: start from where it was
+s.own,s.h,s.leg,s.farAt=own,own and was and wasAt and ad-wasAt<=WIN and{{wasAt,was}}or{},nil,nil
 s.v,s.vn={},0
 end
 s.y=y
