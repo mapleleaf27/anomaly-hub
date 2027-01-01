@@ -3,6 +3,20 @@
 -- Layout: changelog, then 1 executor functions, 2 UI library, 3 knowledge base, 4 rig analysis, 5 registries,
 local U,_a,_b,_c,_d,_e,_f,_g,_h,_i,_j,_k,_l,_m,_o,_p,_q,_r,_s,_t,_u,_v,_w,_x,_y,_z,_A,_B,_C,_D,_E,_F,_H,_I,_J,_K,_L,_M,_N,_O,_P,_Q,_R,_S=ipairs,table.insert,string.find,string.format,tostring,math.max,os.clock,pairs,table.concat,string.match,math.abs,pcall,math.min,string.lower,string.gsub,math.floor,setmetatable,string.sub,tonumber,table.sort,table.remove,workspace,UDim2.fromOffset,Vector3.new,UDim2.new,type,math.huge,math.deg,math.clamp,string.split,Color3.fromRGB,string.gmatch,task.delay,typeof,Vector2.new,math.atan2,table.clone,task.spawn,math.ceil,UDim2.fromScale,string.upper,math.sqrt,Instance.new,task.wait
 local _T,_U,_V,_W,_X,_Y,_Z,_0,_1,_2,_3,_4="BasePart","HumanoidRootPart","table","UpperTorso","Instance","Head","Model","string","FindTheAnomalyHub","ParticleEmitter","Idle","SpecialMesh"
+-- every list that keeps notes under a passenger is known here, so the notes can be thrown away once that passenger is long gone
+do
+local q,all=_q,{}
+q(all,{__mode="k"})
+_q=function(t,mt)
+if t==nil then
+return all
+end
+if mt and mt.__mode=="k"then
+all[t]=true
+end
+return q(t,mt)
+end
+end
 ;(function()
 local hX={}
 do
@@ -57,6 +71,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.91",{"I made Explore fit very short clocks. When a wagon has only 10 to 15 seconds left, it runs past everybody and back at full speed and swings my head left and right. In the last seconds it stops and faces the orange one."},{"I fixed a memory leak. The hub kept every passenger of every old wagon, so it got heavier with each wagon. Now it lets them go after 2 minutes, for very long runs.","I made Rush and the last seconds follow the clock. On a 10 to 15 second clock they no longer start right at the beginning, so a lone yellow turns orange later."}},
 {"v5.90",{"I rebuilt Explore. It goes from group to group: it looks at them, swings my head left and right, looks away from them, then walks on to the next group.","I fixed the arm. My body now turns in the very same frame as my view, so the arm stays where it is: it no longer swings over the screen like somebody checking a watch, and it is never hidden.","I made the Copycat trick swing my view softly instead of turning only my body.","A finger that only rests on the screen no longer stops Explore."},{"I fixed wrong oranges: a normal head that wanders a little is no longer The Watcher, a newspaper is no longer something extra, and the guess in the last seconds stays yellow when its only reason says nothing. In Upside Down, a sign I met only once there is yellow.","I let more sure ones turn red: Seat Thief, and any clue of Signals at full strength that was right 3 times and never wrong.","When the game says the anomaly is gone, whoever died in that wagon is now always booked as the real one.","Whoever gets a Lucky Shot bubble is human and is never marked again, no matter who fired."}},
 {"v5.89",{"I trust a check that was right at least 8 times in my wagons and never wrong: on one passenger in a quiet wagon it can now say red on its own. Films show it makes real ones red sooner, and it was never on a normal one.","I no longer call a reader The Twitcher only because its arms move during a gesture."},{"I spread heavy work over more frames, so the game stutters less."}},
 {"v5.88",{"I let Auto turn and the Watcher trick rest while nothing comes yet, and when somebody is marked already. So they turn my view less, and only when it can show something."},{"I made films note what every passenger did while I looked at them and while I didn't. That tells me more about Copycat, The Watcher and Sudden Stare.","When nobody is suspicious in the last second, the guess now knows which poses were the real one more often. That never colours anybody."}},
@@ -4154,6 +4169,15 @@ _a(self.wagons,w)
 if#self.wagons>60 then
 _u(self.wagons,1)
 end
+-- an old wagon only needs its verdict, not the passengers themselves
+local o=self.wagons[#self.wagons-6]
+if o and not o.j then
+o.j=self:Judge(o)or"?"
+o.truthKey,o.wrongKey=nil,nil
+if o.final then
+o.final.key=nil
+end
+end
 self.current=nil
 end
 function aY:Stats()
@@ -4171,6 +4195,9 @@ end
 return s
 end
 function aY:Judge(w)
+if w.j then
+return w.j~="?"and w.j or nil
+end
 local fk=w.final and w.final.key
 if w.truthKey then
 return fk==w.truthKey and"right"or(fk and"wrong"or"missed")
@@ -19341,7 +19368,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -23991,6 +24018,72 @@ local f=W.at[m]
 return W.on[m]or(f and f.loose and _f()-f.loose>=.8)or false
 end
 return W
+end)()
+-- notes that point back at their own passenger are never freed by themselves: without this the hub kept every passenger of every wagon and grew by megabytes each wagon.
+-- Whoever left the game 2 minutes ago is dropped from every list, a little in each step. What is never part of the game (animation tracks, fingers) gets longer, and nothing from the wagon being watched is touched
+aa.Broom=(function()
+local B={KEEP=120,OTHER=400,EVERY=12,n=0,lists=0,at=0,acc=0}
+local gone=_q({},{__mode="k"})
+local LOOSE={AnimationTrack=true,InputObject=true}
+local todo,i=nil,0
+function B.Step(dt)
+B.acc=B.acc+(dt or 0)
+local ad=_f()
+if B.acc<.1 or not todo and ad-B.at<B.EVERY then
+return
+end
+B.acc=0
+if not todo then
+todo,i={},0
+for t in _g(_q())do
+if t~=gone and t~=ab.Ledger.of and t~=ab.Ledger.cars then
+todo[#todo+1]=t
+end
+end
+B.lists=#todo
+end
+local n=0
+while n<250 do
+i=i+1
+local t=todo[i]
+if not t then
+todo,B.at=nil,ad
+return
+end
+local out=nil
+for k in _g(t)do
+n=n+1
+if _I(k)==_X then
+if k:IsDescendantOf(game)then
+gone[k]=nil
+else
+local g=gone[k]
+if not g then
+gone[k]=ad
+elseif ad-g>=(LOOSE[k.ClassName]and B.OTHER or B.KEEP)and(not aa.watchAt or g<aa.watchAt-30 or ad-g>900)and not ab.Ledger.of[k]then
+out=out or{}
+out[#out+1]=k
+end
+end
+end
+end
+for _,k in U(out or{})do
+t[k]=nil
+B.n=B.n+1
+end
+end
+end
+_a(am,aC.Heartbeat:Connect(function(dt)
+local ok,e=_k(B.Step,dt)
+if not ok then
+todo,B.at=nil,_f()+60
+if not B.err then
+B.err=_d(e)
+bh:Add("error","Broom: "..B.err)
+end
+end
+end))
+return B
 end)()
 aa.Ready=(function()
 local R={st=_q({},{__mode="k"}),at=_q({},{__mode="k"}),acc=0}
@@ -40552,19 +40645,23 @@ local au=ab.ctx and ab.ctx.key
 return(bT.NO_GUESS[au]or bT:TrustEvent())and true or false
 end
 -- how much must speak against the best suspect with d6 seconds left: a lot at 15, next to nothing in the last ones. Nothing before that
+function K.Sec()
+local _,full=aa.When.Clock()
+return full and K.sec>0 and _l(K.sec,_e(2.5,.3*full))or K.sec
+end
 function K.Need(d6)
 if not d6 or d6<0 then
 return nil
 end
-if d6<=K.sec then
+if d6<=K.Sec()then
 return-99
 end
 local R=aa.Rush
-if not(R and R.On)or d6>R.FROM or aa.event~="Off"then
+if not(R and R.On)or d6>R.From()or aa.event~="Off"then
 return nil
 end
-local e=_l(K.sec,4)
-local q=(d6-e)/(R.FROM-e)
+local e=_l(K.Sec(),4)
+local q=(d6-e)/_e(R.From()-e,.5)
 return 3.2*q*q
 end
 function K.Left()
@@ -40618,7 +40715,7 @@ if not need or Hi()then
 K.pick,K.text=nil,nil
 return
 end
-local rush=d6>K.sec
+local rush=d6>K.Sec()
 local ac,qI={},false
 for _,ao in U(aQ)do
 local t=_e(ao.v.final or 0,ao.v.was or 0)
@@ -43469,6 +43566,11 @@ seed[#seed+1]={"endlessNightmare",_s(a),_s(b)}
 end
 local D=_z(X.saved.clk)==_V and X.saved.clk or{}
 X.saved.clk=D
+-- on a clock of 10 to 15 seconds everything would be a rush from the first second, so it begins at half of a short clock
+function R.From()
+local _,full=aa.When.Clock()
+return full and _l(R.FROM,_e(4,.5*full))or R.FROM
+end
 local function mode()
 return _d(c9.mode or aa.attr("Difficulty")or"normal")
 end
@@ -43570,7 +43672,7 @@ if not aa.watching()or aa.event~="Off"then
 return nil
 end
 local t=aa.timeLeft()
-return t and t>0 and t<=R.FROM and t or nil
+return t and t>0 and t<=R.From()and t or nil
 end
 function R.CanShoot()
 return aa.RushShot.On and aa.event=="Off"and(R.Short()or R.Late()~=nil)
@@ -47405,7 +47507,7 @@ return c
 end
 local function Seats(r)
 local lo,hi,red,rd,w=nil,nil,nil,1e9,nil
-E.who,E.odd={},false
+E.who,E.odd,E.hot={},false,nil
 for m,e in _g(ab.Entries)do
 local h=_I(m)==_X and e.kind=="npc"and m.Parent and not aa.dead(m)and(ab.Ledger.of[m]==nil or ab.Ledger.of[m]==ab.Ledger.cur)and m:FindFirstChild(_Y)
 if h and _j(h.Position.X-r.Position.X)<80 and _j(h.Position.Y-r.Position.Y)<12 then
@@ -47413,6 +47515,7 @@ lo,hi=_l(lo or h.Position.X,h.Position.X),_e(hi or h.Position.X,h.Position.X)
 w=w or m.Parent.Name=="Passengers"and m.Parent.Parent or nil
 E.who[#E.who+1]={m,h.Position.X}
 E.odd=E.odd or e.coreView~=nil and(e.coreView.final or 0)==2 and aa.Closer.pick~=m
+E.hot=e.coreView~=nil and(e.coreView.final or 0)==2 and(E.hot==nil or aa.Closer.pick==m)and m or E.hot
 if e.coreView and e.coreView.final==3 and aa.Closer.pick~=m then
 local d=(h.Position-r.Position).Magnitude
 if d<rd then
@@ -47494,10 +47597,11 @@ Look(_K(-d.X,-d.Z),_K(d.Y,_e(_x(d.X,0,d.Z).Magnitude,.1)),dt,E.FAST,10)
 if E.see.ok or _j(d.X)<2.5 then
 im:Move(_x(),false)
 E.go,E.at=nil,nil
-return E.see.ok and"looking at the red one"or"beside the red one, something is in the way"
+local c=E.hot==m and"orange"or"red"
+return E.see.ok and"looking at the "..c.." one"or"beside the "..c.." one, something is in the way"
 end
 Walk(r,im,d.X>0 and 1 or-1,dt,ad)
-return"walking to the red one"
+return"walking to the "..(E.hot==m and"orange"or"red").." one"
 end
 -- the next group: up to 17 studs of wagon with people I have not looked at in this round, the nearest end first. I stop just before them, so all of them are ahead
 E.GROUP,E.BEFORE,E.AWAY=17,3.5,2.3
@@ -47530,6 +47634,61 @@ bh:Add("game",_c("Explore: looked at every group in the wagon in %.0f s",E.full)
 end
 E.done,E.dir={},-E.dir
 end
+end
+-- seconds the groups I have not seen yet still need
+E.EACH=5.5
+function E.Need()
+local l,n,at={},0,nil
+for _,q in U(E.who)do
+if not E.done[q[1]]then
+l[#l+1]=q[2]
+end
+end
+_t(l)
+for _,x in U(l)do
+if not at or x-at>E.GROUP then
+n,at=n+1,x
+end
+end
+return n*E.EACH
+end
+-- a short clock leaves no time to stop: at full speed past everybody and back, the head swinging. Whoever I have passed is behind me, so that is the look away
+local function Pass(r,im,x,lo,hi,dt,ad)
+local a,b=nil,nil
+for _,q in U(E.who)do
+a,b=_l(a or q[2],q[2]),_e(b or q[2],q[2])
+end
+lo,hi=_e(lo,a-3),_l(hi,b+3)
+if hi-lo<6 then
+lo,hi=lo-3,hi+3
+end
+local d=E.dir
+local left=((d>0 and hi or lo)-x)*d
+local n=left>.8 and Walk(r,im,d,dt,ad)or 99
+if n>=99 or n>=(left<7 and 2 or 6)then
+E.dir,E.at,E.side=-d,nil,nil
+aa.Lure.n,aa.Lure.all,E.aways=aa.Lure.n+1,(aa.Lure.all or 0)+1,(E.aways or 0)+1
+end
+-- the turn begins half a second before the end
+local view=left<(im.WalkSpeed or 16)*.5 and-d or d
+E.pt=(E.pt or 0)+dt
+Look((view>0 and-1 or 1)*math.pi/2+.5*math.sin(E.pt*2.9),-.05,dt,E.TURN,6)
+local all=true
+for _,q in U(E.who)do
+local o=(q[2]-x)*d
+if view==d and o>1 and o<20 then
+E.near[q[1]]=(E.near[q[1]]or 0)+dt
+if E.near[q[1]]>=.5 then
+E.done[q[1]]=true
+end
+end
+all=all and E.done[q[1]]
+end
+if all and not E.said then
+E.said,E.full=true,ad-E.carAt
+bh:Add("game",_c("Explore: short clock, past everybody in %.0f s",E.full))
+end
+return"short clock: past everybody and back, head left and right"
 end
 _k(aC.UnbindFromRenderStep,aC,"FTAHubExplore")
 aC:BindToRenderStep("FTAHubExplore",(Enum.RenderPriority.Character.Value or 300)+2,function(dt)
@@ -47567,12 +47726,22 @@ E.dir=_l(x-lo,hi-x)<12 and-near or near
 _k(function()aa.Turn.Stop()end)
 end
 if E.car~=ab.Ledger.cur or not E.done then
-E.car,E.done,E.know,E.said,E.carAt,E.ph=ab.Ledger.cur,{},{},nil,ad,nil
+E.car,E.done,E.know,E.said,E.carAt,E.ph,E.fast,E.near=ab.Ledger.cur,{},{},nil,ad,nil,nil,{}
 E.dir=x-lo<hi-x and 1 or-1
 end
 if red then
 E.ph=nil
 return ToRed(red,r,im,bi,dt,ad)
+end
+local d6=aa.timeLeft()
+if not E.fast and not E.ph and d6 and E.Need()>d6-1 then
+E.fast=true
+end
+if E.fast and E.hot and d6 and d6<4.5 then
+return ToRed(E.hot,r,im,bi,dt,ad)
+end
+if E.fast then
+return Pass(r,im,x,lo,hi,dt,ad)
 end
 if not E.ph then
 E.g=E.Next(x,lo,hi)
@@ -47582,7 +47751,6 @@ end
 E.ph,E.phT="go",0
 end
 local g=E.g
-local d6=aa.timeLeft()
 local base=g.d==1 and-math.pi/2 or math.pi/2
 E.phT=E.phT+dt
 if E.ph=="go"then
