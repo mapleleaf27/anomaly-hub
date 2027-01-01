@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.83","The Watcher. It sits still while you look and only moves while you look away, so sitting still says nothing any more. The hub now remembers every position a passenger takes while you watch: head, body, hips and legs. When you look away it compares, and if the head turned to you, or the body or a leg moved, and nobody else did that at the same moment, it goes orange at once. Arms don't count, because normal passengers sip and bite; that is why the old clue about moving while you looked away was wrong so often. New in the Auto tab, off at the start: Watcher trick. It first takes a good look at everyone, one side after the other, then turns your view away from as many passengers as it can for about 4 seconds, looks back, and does that again and again, without a break in the part of the clock when signs come. Made-up Watchers in the test: from the end of the wagon it caught 6 of 6, from the middle 10 of 12. Auto turn looked away for only 1 to 2 seconds and stopped 8 seconds before the end, which is too short for a Watcher. It now looks away for 2 to 3 and a half seconds, more often in the late part, until 5 seconds before the end. In the test it now catches 8 of 8 that move their body, it was none of 6. Explore looks away long enough by itself while it walks, so the Watcher trick waits while Explore is on, and it also waits for the Copycat trick, for you when you move, and once somebody is marked. In all 40 films no normal passenger is marked by this. Smaller changes: proof that the autos work. In every wagon the hub now measures in the game itself what each switch really did, and not what it asked for: how many studs Explore walked of how many it asked for, how many degrees the view and the body turned, how far away from where you looked, whether the game pushed the view back, and whether Auto shot hit the real one. The last wagon stands in the Auto tab under what they are doing right now, and the last ten are in the short report. If something holds you, or the game takes the view back, that line says so, so we know at once which auto doesn't work in the real game and why."},
 {"v5.82","Rush hits fewer normal passengers. It still gets more sensitive every second under 15 seconds, but it now separates marking from shooting: marking gets loose, shooting stays picky. Two engines that agree, or the pose clue, may shoot at once. When only one engine is sure, it waits until 6 seconds are left, because in your recorded wagons acting on one engine earlier hit a normal passenger 3 times and never found one more real one. A passenger that only Rush itself made orange waits for the last 5 seconds. Clues that have been wrong more often than a blind guess no longer count in the last seconds, and a Copycat clue only counts when the neck really followed your turns both ways. When nobody is marked, the last guess now waits until 1 second is left instead of 2, which gives a late sign more time. That guess stays, because the run ends anyway when the clock hits zero. If somebody pinged a passenger in the last 40 seconds, that decides between equals in that guess. With a fair clock, where the real one shows itself as late as it does in the game, it shot 22 right and none wrong in the tests, it was 21 and 1. There are two new controls in the Auto tab: how many seconds may be left before one engine is enough (6 at the start), and a switch for the last guess. Auto shot in Rush itself is still off until you turn it on. Correction to v5.81: 8 of the 9 wrong oranges fell in between the two times when signs come, not all of them."},
 {"v5.81","Two new patterns from your films. The first: signs don't come at any moment. A real one shows it in the first seconds, or late at one set part of the clock: in Endless Nightmare after wagon 20 that is from about half of the clock to four fifths, before wagon 20 between 12 and 22 seconds, in Endless between 5 and 10 seconds. In the newest films 77 of 82 real ones did so, while all 6 wrong oranges fell in between. So the panel has a new line, Timing, that says when to look, in the numbers of your own clock. In the time between, one new clue of one engine stays yellow until a second engine agrees. The hub writes down when each real one showed itself and goes by your own numbers once it has 20 of them. The second: The Watcher's head jumps to face you while you look away, and jumps back when you look. The first jump is now enough for orange when it ends on you, up to half a second sooner than before. More reds: when two engines of a different kind agree at a time when signs really come, both clues only need 10 right ones and none wrong, not 20, and nobody else in the wagon may have two engines against them. On your 174 filmed real ones that gives 88 reds where it was 40, and none on the 633 normal ones."},
 {"v5.80","The coins of a run are right now. The game pays in two parts: a few coins right away for each real one, and the big part only when the run ends. The hub showed the first part as this run, so it was far too low until the very end. The panel now says so far this run, and next to it what the end will bring: the cabin's coins in Normal, Hard and Nightmare, and in Endless an estimate from your own finished runs. After the run it shows both parts, on the way and at the end. It keeps the last 24 runs with mode, wagon and both parts, also in the short report, and a film of the end of a run now keeps the numbers of the end screen. The mode page lists what each mode pays: 3, 4 and 6 coins for each real one in Normal, Hard and Nightmare, and 220, 500 and 800 at the cabin. Endless isn't written down anywhere I trust: by your films it is about 4 in Endless and 8 in Endless Nightmare for each real one, plus 2 for every level of Sharpshooter, and about 50 a wagon when an Endless Nightmare run ends."},
@@ -17547,6 +17548,11 @@ return aa.Silent
 end,function(e)
 _k(e.Stop)
 end)
+AD("Watcher trick: look away from everyone, then back, again and again","watchTrick",false,function()
+return aa.Lure
+end,function()
+_k(function()aa.Turn.Stop()end)
+end)
 AD("Copycat check: wiggle my camera next to passengers","copyProbe",false,function()
 aa.Probe=aa.Probe or{On=X.saved.copyProbe==true}
 return aa.Probe
@@ -18890,7 +18896,7 @@ tips=jE.On,autoLook=jE.AutoLook,tipsNotify=jE.Notify,
 codes=aa.Codes and aa.Codes.done or nil,
 lobby={Claim=cJ.Claim,Spin=cJ.Spin,Chest=cJ.Chest,Gifts=cJ.Gifts,Group=cJ.Group,Keep=cJ.Keep},
 ui={win=aj.GetLayout and aj:GetLayout()or nil,hud=aj.udim and aj.udim(c9.Frame.Position)or nil},
-gameSignalsOnly=ab.GameSignalsOnly,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,evMet=X.saved.evMet,rush=X.saved.rush,rushShot=X.saved.rushShot,clk=X.saved.clk,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
+gameSignalsOnly=ab.GameSignalsOnly,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,watchTrick=X.saved.watchTrick,pay=X.saved.pay,when=X.saved.when,evMet=X.saved.evMet,rush=X.saved.rush,rushShot=X.saved.rushShot,clk=X.saved.clk,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
 tokOn=aa.Tok.On,tokResearch=aa.Tok.Research,recOn=ai.Rec.On,
 autoload=AL.on,alV=2,loaderUrl=(AL.url~=""and AL.url~=q9)and AL.url or nil,afk=X.afkOn==true,reconnect=aa.Reconnect and aa.Reconnect.on==true,
 }
@@ -19016,7 +19022,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.77","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.76","1fde7fd44e532f5edba45a18c637521971ded4dd"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.77","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.76","1fde7fd44e532f5edba45a18c637521971ded4dd"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.69","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.68","7491bf921b2a3b7c8290c1e6e96dd7741a311756"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.66","41020037e43477e8ab94223be031525aec588484"},{"v5.65","10b4fed44548c4dd22941b541e1b9733f1dda9d7"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.60","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.59","2e309d3a45f82d90be0fccb87cb0216c3334cfd0"},{"v5.58","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.57","00b601dcc8bca1cd3849658882cab5363ab491ba"},{"v5.56","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.55","aaf56e7a2eab0abfe09816cb40c6804d9c207140"},{"v5.54","e0771c4c995b09b5e999206d75210b278d031e2c"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.52","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.50","aea56742dbdbc028d02dfefacaa89a878d0a2658"},{"v5.49","9fd95e9dc311b5e3c56392dc912392789d8f0591"},{"v5.48","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.47","8c9e34fff958639c8dc270d40bef53623af2a84b"},{"v5.46","ca622689b6cb693bea2368b0673e47ecdefa1851"},{"v5.45","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -19134,7 +19140,7 @@ if st then
 -- in the older one nothing moves the character by itself, and before v5.54 red was less strict, so it never shoots at once on red
 _k(function()
 local t=b9:JSONDecode(X.readfile(X.SETTINGS_FILE))
-t.explore,t.turnUse,t.copySilent,t.copyProbe=false,false,false,false
+t.explore,t.turnUse,t.copySilent,t.copyProbe,t.watchTrick=false,false,false,false,false
 if vnum(v)<5.54 then
 t.autoShotEarly=false
 end
@@ -39008,6 +39014,128 @@ return _c("%d pairs trusted, broken by %d real and %d normal passengers%s\n",n,t
 end
 return K
 end)()
+-- What a normal passenger never does while you look away. In 75 filmed passengers the arms moved up to 55 degrees then (they sip and bite), but hips, knees and the seat never did,
+-- the waist at most 7 and the head at most 32. So only the quiet joints count, and the head when it turns a lot or ends up facing you
+aa.Unseen=(function()
+local W={st=_q({},{__mode="k"})}
+local J={{"LowerTorso",_U,6,"body"},{_W,"LowerTorso",15,"upper body"},{"LeftUpperLeg","LowerTorso",9,"leg"},{"RightUpperLeg","LowerTorso",9,"leg"},{"LeftLowerLeg","LeftUpperLeg",9,"leg"},{"RightLowerLeg","RightUpperLeg",9,"leg"}}
+local function turn(a,b)
+local r=a:ToObjectSpace(b)
+local x,y,z=r.RightVector,r.UpVector,r.LookVector
+return _B(math.acos(_C((x.X+y.Y-z.Z-1)/2,-1,1)))
+end
+function W.Look(m,s,ad,off)
+local q=W.st[m]
+if not q then
+q={n=0,t={}}
+W.st[m]=q
+end
+local cw=_d(m:GetAttribute("IdleAnim")).._d(m:GetAttribute(_3))
+if q.cw~=cw or(_s(m:GetAttribute("GestureUntil"))or 0)>(_v.DistributedGameTime or 0)then
+q.cw,q.n,q.t,q.lo,q.hi,q.hs,q.js,q.away,q.free=cw,0,{},nil,nil,nil,nil,nil,ad
+end
+if ad-(q.free or 0)<1.2 then
+return
+end
+if off<40 then
+-- watched: remember every position it takes. Sitting still meanwhile says nothing
+q.n=q.n+1
+q.away,q.hs,q.js=nil,nil,nil
+if s.y then
+q.lo,q.hi=_l(q.lo or s.y,s.y),_e(q.hi or s.y,s.y)
+end
+for i,j in U(J)do
+local a,b=m:FindFirstChild(j[2]),m:FindFirstChild(j[1])
+if a and b then
+local r,l=a.CFrame:ToObjectSpace(b.CFrame),q.t[i]
+if not l then
+q.t[i]={r}
+else
+local new=#l<12
+for _,o in U(l)do
+new=new and turn(o,r)>2
+end
+if new then
+l[#l+1]=r
+end
+end
+end
+end
+return
+elseif off<=50 then
+return
+end
+q.away=q.away or ad
+q.total=(q.total or 0)+.1
+if q.n<15 then
+return
+end
+if s.y and q.lo and m:GetAttribute(_3)~="Watch"then
+local d=_e(q.lo-s.y,s.y-q.hi)
+local f=d>=25 and aa.Neck.Facing(s)or 180
+if d>=38 and f<=40 or d>=25 and f<=12 then
+q.hs=q.hs or ad
+if ad-q.hs>=.3 and not q.head then
+q.head={t=q.hs,d=d}
+bh:Add("tell",_c("%s: its head turned %.0f° to you while you looked away (The Watcher)",bh:Name(m),d))
+end
+else
+q.hs=nil
+end
+end
+local big=nil
+for i,j in U(J)do
+local a,b,l=m:FindFirstChild(j[2]),m:FindFirstChild(j[1]),q.t[i]
+if a and b and l then
+local r,d=a.CFrame:ToObjectSpace(b.CFrame),999
+for _,o in U(l)do
+d=_l(d,turn(o,r))
+end
+if d>=j[3]and d<999 then
+big=big or j[4]
+end
+end
+end
+if big then
+q.js=q.js or ad
+if ad-q.js>=.3 and not q.joint then
+q.joint={t=q.js,part=big}
+bh:Add("tell",_c("%s: its %s moved while you looked away (The Watcher)",bh:Name(m),big))
+end
+else
+q.js=nil
+end
+end
+-- text of the sign, or nil. When others in the wagon did it at the same moment it was the wagon
+function W.Of(m,fine)
+local q=W.st[m]
+if not q then
+return nil
+end
+for _,k in U({"head","joint"})do
+local h=q[k]
+if h and fine(h.t)then
+local all=false
+for o,z in _g(W.st)do
+all=all or o~=m and o.Parent==m.Parent and z[k]~=nil and _j(z[k].t-h.t)<.5
+end
+if not all then
+return k=="head"and"Its head turned to you while you looked away (The Watcher)"or"Its ".._d(h.part).." moved while you looked away (The Watcher)"
+end
+end
+end
+return nil
+end
+-- seconds nobody of yours looked at this passenger, and how long the look before was
+function W.Away(m)
+local q=W.st[m]
+return q and q.total or 0,q and q.n*.1 or 0
+end
+function W.Clear(m)
+W.st[m]=nil
+end
+return W
+end)()
 aa.Neck=(function()
 local K={st=_q({},{__mode="k"}),src={},k=0,acc=0,silentAt=-99}
 local FAST,WIN,FAR=17,.135,62
@@ -39374,6 +39502,9 @@ read(m,s,ad)
 if tk then
 s.v[K.k],s.v[K.k-140]=s.y,nil
 s.vn=s.y and s.vn+1 or 0
+if K.k%2==0 then
+aa.Unseen.Look(m,s,ad,away(s))
+end
 end
 else
 s.v,s.vn={},0
@@ -39415,6 +39546,10 @@ local cp=s.copy and s.copy.lv>0 and fine(s.copy.t)and s.copy
 if cp and cp.lv>=2 then
 return 2,cp.late and"Its neck copies your turns a moment later (Copycat)"or"Its neck copies every turn you make (Copycat)","Mirror","Copycat"
 end
+local un=aa.Unseen.Of(m,fine)
+if un then
+return 2,un,"Watcher","The Watcher"
+end
 if cyc and ad-cyc[2].t>=.5 then
 if cyc[1].off0>45 and cyc[2].off0<=60 then
 return 2,"Its neck turned while you looked away and jumped back (The Watcher)","Watcher","The Watcher"
@@ -39451,6 +39586,10 @@ end
 function K.Text(m)
 local n,ax=K.Of(m)
 return n>0 and ax or nil
+end
+K.Facing,K.Off=facing,function(m)
+local s=K.st[m]
+return s and away(s)or 180
 end
 -- does this neck, measured on its own, move with somebody's view right now?
 function K.Agrees(m)
@@ -40336,6 +40475,9 @@ _k(aa.Closer.Judge,r,x,true)
 _k(aa.EvEngine.Met,r.event,L.At(p,"f",t)>=1)
 _k(aa.EvBook.After,r,x)
 _k(aa.Rush.Met,r,x)
+if aa.View.car==r then
+_k(aa.View.Close,r,x)
+end
 if ab.Score then
 _k(ab.Score.Judge,ab.Score,r,x,t)
 end
@@ -42965,6 +43107,7 @@ S.at=ad
 if aa.fire("Fire",o,d)then
 S.last={m=aM.m,t=ad,tier=aM.t}
 S.fired=(S.fired or 0)+1
+_k(aa.View.Shot,aM.m)
 local ir=aM.red and"certain"or(aM.t>0 and"best suspect"or"nobody was flagged, most suspicious one")
 bh:Add("game",_c("Auto shot%s: %s (%s%s)",d6 and _c(" with %.0f s left",d6)or"",bh:Name(aM.m),ir,aM.why and aM.t>0 and", ".._d(aM.why)or""))
 if ab.Film and ab.Film.Note then
@@ -45174,13 +45317,113 @@ if yaw and r then
 r.CFrame=CFrame.new(r.Position)*CFrame.Angles(0,yaw,0)
 end
 end
-function W.Set(c)
-rot,upd=c,_f()
+function W.Set(c,k)
+rot,upd,W.by=c,_f(),k or"turn"
 put()
 end
-function W.Body(a)
-yaw,upd=a,_f()
+function W.Body(a,k)
+yaw,upd,W.by=a,_f(),k or W.by or"turn"
 put()
+end
+-- lets an auto walk, and remembers how fast it asked to go
+function W.Move(im,v)
+W.go,W.goAt=v.Magnitude,_f()
+im:Move(v,false)
+end
+W.won=_z(X.saved.autoProof)==_V and X.saved.autoProof or{}
+X.saved.autoProof=W.won
+local function row(k)
+W.p=W.p or{}
+local q=W.p[k]
+if not q then
+q={view=0,body=0,far=0,ask=0,walk=0,n=0,f=0,held=0}
+W.p[k]=q
+end
+return q
+end
+W.Row=row
+local pl,pb,px,l0=nil,nil,nil,nil
+-- what really moved since the last frame, read back from the game and not from what was asked
+local function measure(dt)
+local bi,r=_v.CurrentCamera,aa.root()
+if not(bi and r)then
+pl,pb,px=nil,nil,nil
+return
+end
+local l,b=bi.CFrame.LookVector,r.CFrame.LookVector
+local k=(rot or yaw)and W.by or nil
+if k and pl then
+local q=row(k)
+local a=_B(math.acos(_C(pl:Dot(l),-1,1)))
+if rot then
+q.view=q.view+(a==a and a or 0)
+q.f=q.f+1
+q.held=q.held+(l:Dot(rot.LookVector)>.9995 and 1 or 0)
+if W.was~=k or not l0 then
+l0,q.n=pl,q.n+1
+end
+q.far=_e(q.far,_B(math.acos(_C(l0:Dot(l),-1,1))))
+end
+if yaw then
+a=_B(math.acos(_C(pb:Dot(b),-1,1)))
+q.body=q.body+(a==a and a or 0)
+end
+end
+if not rot then
+l0=nil
+end
+W.was=k
+if W.go and _f()-W.goAt<.2 and px then
+local q=row("explore")
+local im=r.Parent and r.Parent:FindFirstChildOfClass("Humanoid")
+q.ask=q.ask+W.go*(im and im.WalkSpeed or 16)*dt
+q.walk=q.walk+_x(r.Position.X-px.X,0,r.Position.Z-px.Z).Magnitude
+end
+pl,pb,px=l,b,r.Position
+end
+function W.Shot(m,was)
+local q=row("shot")
+q.n=q.n+1
+q.m=m
+end
+-- one line on a wagon that is over; x: who the real one was, if the game said so
+function W.Close(r,x)
+local p=W.p
+W.p,W.was=nil,nil
+if not p then
+return
+end
+local o={}
+for _,z in U(W.NAMES)do
+local k,q=z[1],p[z[1]]
+if q and k=="shot"then
+o[#o+1]=_c("Auto shot fired %s, %s",q.n==1 and"once"or q.n.." times",x and(q.m==x and"at the real one"or"not at the real one")or"the game didn't say who was real")
+elseif q then
+local s={}
+if q.ask>1 then
+s[#s+1]=_c("walked %.0f of %.0f studs",q.walk,q.ask)..(q.walk<q.ask*.6 and" (something held you)"or"")
+end
+if q.f>0 and q.view>=2 then
+s[#s+1]=_c("turned the view %.0f°, up to %.0f° away",q.view,q.far)..(q.held<q.f*.9 and _c(" (the game pushed it back %.0f%% of the time)",100-100*q.held/q.f)or"")
+end
+if k=="trick"and q.body>0 then
+s[#s+1]=_c("turned the body %.0f°",q.body)
+end
+if#s>0 then
+o[#o+1]=z[2].." ".._h(s,", ")
+end
+end
+end
+if#o==0 then
+return
+end
+local s=_c("wagon %s %s: %s",_d(r and r.no or"?"),_d(c9.mode or aa.attr("Difficulty")or"?"),_h(o,"; "))
+W.last=s
+W.won[#W.won+1]=s
+while#W.won>10 do
+_u(W.won,1)
+end
+bh:Add("game","Autos, "..s)
 end
 function W.Drop()
 rot,yaw=nil,nil
@@ -45243,12 +45486,12 @@ o[i]=_c("%s %.0f s",t[i][1],t[i][2])
 end
 return#o>0 and _h(o,", ")or"nothing yet"
 end
-W.NAMES={{"shot","Auto shot"},{"explore","Explore"},{"trick","Copycat trick"},{"probe","Copycat check"},{"turn","Auto turn"}}
+W.NAMES={{"shot","Auto shot"},{"explore","Explore"},{"trick","Copycat trick"},{"lure","Watcher trick"},{"probe","Copycat check"},{"turn","Auto turn"}}
 function W.IsOn(k)
 if k=="shot"then
 return aa.Shooter.On or aa.ShotEv.On or aa.ShotEarly.On or aa.RushShot.On
 end
-local e=k=="explore"and aa.Explore or k=="trick"and aa.Silent or k=="probe"and aa.Probe or k=="turn"and aa.Turn or nil
+local e=k=="explore"and aa.Explore or k=="lure"and aa.Lure or k=="trick"and aa.Silent or k=="probe"and aa.Probe or k=="turn"and aa.Turn or nil
 return e~=nil and e.On==true
 end
 -- for the Auto tab: one line per switch that is on
@@ -45259,17 +45502,17 @@ if W.IsOn(q[1])then
 o[#o+1]=q[2]..": "..(aa.inRun()and W.now and W.now[q[1]]or"waits for a run")
 end
 end
-return#o>0 and _h(o,"\n")or"All of them are switched off."
+return(#o>0 and _h(o,"\n")or"All of them are switched off.")..(W.last and"\nMeasured in the last one, "..W.last or"")
 end
 -- for the reports: how long each did or waited for what since the hub started
 function W.Report()
 local o={}
 for _,q in U(W.NAMES)do
 if W.IsOn(q[1])or W.why[q[1]]then
-o[#o+1]=q[2]..(W.IsOn(q[1])and" (on"or" (off")..(q[1]=="shot"and _c(", fired %d times",aa.Shooter.fired or 0)or q[1]=="trick"and _c(", %d turns",aa.Silent.all or 0)or q[1]=="turn"and _c(", %d looks away",aa.Turn.all or 0)or"").."): "..W.Line(q[1])
+o[#o+1]=q[2]..(W.IsOn(q[1])and" (on"or" (off")..(q[1]=="shot"and _c(", fired %d times",aa.Shooter.fired or 0)or q[1]=="trick"and _c(", %d turns",aa.Silent.all or 0)or q[1]=="turn"and _c(", %d looks away",aa.Turn.all or 0)or q[1]=="lure"and _c(", %d looks away",aa.Lure.all or 0)or"").."): "..W.Line(q[1])
 end
 end
-return(#o>0 and _h(o,"\n")or"all off").."\n"..W.Cam()
+return(#o>0 and _h(o,"\n")or"all off").."\n"..W.Cam()..(#W.won>0 and"\nwhat they really did, measured in the game:\n".._h(W.won,"\n")or"\nwhat they really did: no wagon with an auto yet")
 end
 function W.Cam()
 local bi=_v.CurrentCamera
@@ -45292,7 +45535,20 @@ if rot or yaw then
 _k(put)
 end
 end))
-_a(am,aC.Heartbeat:Connect(function()
+_a(am,aC.Heartbeat:Connect(function(dt)
+local r=ab.Ledger.cur
+if W.car~=r then
+-- a wagon that ended without word on who was real
+if W.car and W.p then
+_k(W.Close,W.car,W.car.x)
+end
+W.car,W.p=r,nil
+end
+if aa.watching()then
+_k(measure,dt)
+elseif pl then
+pl,pb,px,l0=nil,nil,nil,nil
+end
 if not(rot or yaw)then
 return
 end
@@ -45379,7 +45635,7 @@ return
 end
 local t=_f()-t0
 local kO=t>=hj
-aa.View.Set(kO and cF or bF(dM,t))
+aa.View.Set(kO and cF or bF(dM,t),V.mode)
 dJ=bi.CFrame.LookVector
 _k(Body,dJ)
 if kO then
@@ -45394,7 +45650,7 @@ function V.Away()
 local bi=_v.CurrentCamera
 local rnd=aa.Swing.rnd
 local far=(math.random()<.5 and-1 or 1)*rnd(140,180)
-local go,stay=rnd(.22,.4),rnd(.9,1.9)
+local go,stay=rnd(.22,.4),rnd(2.2,3.4)
 local p={{0,0},{go,far},{go+stay,far},{2*go+stay,0}}
 local t0=2*go+stay
 for _,q in U(aa.Swing.Short())do
@@ -45424,6 +45680,94 @@ aa.Probe=aa.Probe or{On=X.saved.copyProbe==true}
 local Pq,PN,Pat=_q({},{__mode="k"}),0,-99
 local function Pok(any)
 return(any or aa.Probe.On)and aa.View.Wait(true)==nil
+end
+aa.Lure={On=X.saved.watchTrick==true,n=0,all=0,at=-99}
+local function heads()
+local l={}
+for m,e in _g(ab.Entries)do
+local h=_I(m)==_X and e.kind=="npc"and m.Parent and not aa.dead(m)and(ab.Ledger.of[m]==nil or ab.Ledger.of[m]==ab.Ledger.cur)and m:FindFirstChild(_Y)
+if h then
+l[#l+1]={m=m,p=h.Position}
+end
+end
+return l
+end
+local function rotOf(y,p)
+return CFrame.Angles(0,math.rad(y),0)*CFrame.Angles(math.rad(p),0,0)
+end
+-- the direction that leaves the most people outside your view, or has the most of those not yet watched long enough inside it
+function aa.Lure.Aim(away,skip)
+local p,l=_v.CurrentCamera.CFrame.Position,heads()
+local bd,bs,n,got=nil,-1,0,nil
+for _,pt in U(away and{0,40,62}or{-4})do
+for y=0,345,15 do
+local r=rotOf(y,pt)
+local c,lo,g=0,180,{}
+for _,q in U(l)do
+local d=q.p-p
+if d.Magnitude>1 then
+local o=_B(math.acos(_C(r.LookVector:Dot(d.Unit),-1,1)))
+lo=_l(lo,o)
+if away then
+c=c+(o>=57 and 1 or 0)
+elseif o<=34 then
+local _,w=aa.Unseen.Away(q.m)
+local new=w<1.6 and not(skip and skip[q.m])
+c=c+(new and 3 or skip and 0 or 1)
+g[#g+1]=q.m
+end
+end
+end
+local s=away and c*200+lo-pt*.2 or c
+if s>bs then
+bd,bs,n,got=r,s,c,g
+end
+end
+end
+return bd,n,#l,got
+end
+function aa.Lure.Go(late)
+local off,n,all=aa.Lure.Aim(true)
+if all==0 or n==0 then
+return false
+end
+-- first a good look at everybody it has no picture of yet, one side after the other
+local seen,path={},{}
+for i=1,3 do
+local r,c,_,g=aa.Lure.Aim(false,i>1 and seen or nil)
+local new=false
+for _,m in U(g or{})do
+local _,w=aa.Unseen.Away(m)
+new=new or w<1.6 and not seen[m]
+seen[m]=true
+end
+if i==1 or new then
+path[#path+1]={r=r,d=new and 1.9 or .5}
+end
+if not new then
+break
+end
+end
+local a,stay=.25,late and 4 or 3.4
+path[#path+1]={r=off,d=stay}
+path[#path+1]={r=path[#path-1].r,d=.7}
+local sum=0
+for _,q in U(path)do
+q.t=sum
+sum=sum+a+q.d
+end
+rH(function(dM,t)
+local was=dM
+for i,q in U(path)do
+if t<q.t+a+q.d or i==#path then
+return was:Lerp(q.r,_C((t-q.t)/a,0,1))
+end
+was=q.r
+end
+end,sum,path[#path].r)
+V.mode="lure"
+aa.Lure.t0=_f()
+return true,n,all,sum
 end
 aa.Silent={On=X.saved.copySilent==true,n=0,at=-99}
 local SB,SU="FTAHubBody",nil
@@ -45456,7 +45800,7 @@ local t=_f()-t0
 local l=_v.CurrentCamera.CFrame.LookVector
 local a,over=aa.Swing.At(way,t)
 if _j(l.Y)<.97 then
-aa.View.Body(_K(-l.X,-l.Z)+math.rad(a))
+aa.View.Body(_K(-l.X,-l.Z)+math.rad(a),"trick")
 end
 aa.Neck.silentAt=_f()
 if over then
@@ -45510,8 +45854,12 @@ cK=0
 local ok,e=_k(function()
 local ad,bi=_f(),_v.CurrentCamera
 if FU then
-if not(V.mode=="probe"and Pok()or V.mode~="probe"and Al())or yj()then
+local go=V.mode=="probe"and Pok()or V.mode=="lure"and aa.Lure.On and aa.View.Wait(true)==nil and aa.Explore.touch<aa.Lure.t0+.1 or V.mode~="probe"and V.mode~="lure"and Al()
+if not go or yj()then
 V.Stop()
+end
+if aa.Lure.On then
+aa.View.Tell("lure",V.mode=="lure"and"looking away from everybody, then back"or"another trick turns you",.1)
 end
 return
 end
@@ -45548,6 +45896,42 @@ if S.car~=ab.Ledger.cur then
 S.car,S.n=ab.Ledger.cur,0
 end
 local mv=not ex and yj()
+local U0=aa.Lure
+if U0.car~=ab.Ledger.cur then
+U0.car,U0.n,U0.seen=ab.Ledger.cur,0,nil
+end
+if U0.On then
+local z=aa.When.Zone()
+local late=z~="dead"and z~="start"
+local d6=aa.timeLeft()
+local hit=nil
+for m,e in _g(ab.Entries)do
+if _I(m)==_X and m.Parent and e.coreView and(e.coreView.final or 0)>=2 and aa.Closer.pick~=m and not aa.dead(m)and ab.Ledger.of[m]==ab.Ledger.cur then
+hit=m
+end
+end
+local lu=w or ex and"Explore looks away by itself while it walks"or hit and"someone is marked already"or mv and"you are walking"or ad-_e(V.touch,aa.Explore.touch)<1 and"you just moved or looked around"or SU and"the Copycat trick turns you"or ad-(aa.watchAt or ad)<2.5 and"the wagon just started"or d6 and d6<2 and"the time is nearly over"or ad-U0.at<(late and .4 or 6)and"between two looks away"or nil
+if hit and lu=="someone is marked already"and U0.seen~=hit and ad-V.touch>.8 and not mv then
+-- a Watcher goes back when you look: that is the second proof
+U0.seen=hit
+V.Face(hit)
+V.mode="lure"
+U0.t0=ad
+elseif not lu then
+local ok,n,all,d=U0.Go(late)
+if ok then
+U0.n,U0.all=U0.n+1,(U0.all or 0)+1
+U0.at=ad+d
+lu=_c("looking away from %d of %d, then back",n,all)
+else
+lu="nobody is in the wagon yet"
+end
+end
+aa.View.Tell("lure",lu,.1)
+if FU then
+return
+end
+end
 if S.On and not tr then
 tr=S.n>=8 and"did its 8 turns in this wagon"or ad-V.touch<.8 and"you just moved or looked around"or mv and"you are walking"or nil
 end
@@ -45598,7 +45982,9 @@ end
 return
 end
 local d6=aa.timeLeft()
-if not d6 or d6<8 or ad-ec<1.5 or ad-V.at<(V.gap or 9)or V.n>=4 or ad-(aa.watchAt or ad)<4 then
+local lt=aa.When.Zone()
+lt=lt=="window"or lt=="after"
+if aa.Lure.On or not d6 or d6<5 or ad-ec<1.5 or ad-V.at<(lt and 4.5 or V.gap or 9)or V.n>=6 or ad-(aa.watchAt or ad)<4 then
 return
 end
 V.at,V.n,V.all=ad,V.n+1,(V.all or 0)+1
@@ -45724,13 +46110,13 @@ local l=bi.CFrame.LookVector
 E.yaw=spin(E.yaw or _K(-l.X,-l.Z),_K(-d.X,-d.Z),4*dt)
 local p0=E.pit or math.asin(_C(l.Y,-1,1))
 E.pit=p0+_C(_K(d.Y,_e(flat,.1))-p0,-2.5*dt,2.5*dt)
-aa.View.Set(CFrame.Angles(0,E.yaw,0)*CFrame.Angles(E.pit,0,0))
-aa.View.Body(E.yaw)
+aa.View.Set(CFrame.Angles(0,E.yaw,0)*CFrame.Angles(E.pit,0,0),"explore")
+aa.View.Body(E.yaw,"explore")
 if E.see.ok or _j(d.X)<2.5 then
 im:Move(_x(),false)
 return E.see.ok and"looking at the red one"or"beside the red one, something is in the way"
 end
-im:Move(_x(d.X>0 and 1 or-1,0,_C((lane(r)-r.Position.Z)*.4,-.6,.6)).Unit*.8,false)
+aa.View.Move(im,_x(d.X>0 and 1 or-1,0,_C((lane(r)-r.Position.Z)*.4,-.6,.6)).Unit*.8)
 return"walking to the red one"
 end
 _k(aC.UnbindFromRenderStep,aC,"FTAHubExplore")
@@ -45807,13 +46193,13 @@ end
 E.pace=E.pace or aa.Swing.Drift(.26,.52,1,3)
 E.lane=E.lane or aa.Swing.Drift(-1.5,1.5,1.5,4)
 E.tilt=E.tilt or aa.Swing.Drift(-.2,.02,.8,2.5)
-im:Move(_x(E.dir,0,_C((lane(r)+E.lane(dt)-r.Position.Z)*.4,-.6,.6)).Unit*E.pace(dt),false)
+aa.View.Move(im,_x(E.dir,0,_C((lane(r)+E.lane(dt)-r.Position.Z)*.4,-.6,.6)).Unit*E.pace(dt))
 local base=E.dir==1 and-math.pi/2 or math.pi/2
 E.yaw=spin(E.yaw or base,base,3.6*dt)
 E.swing=E.swing or aa.Swing.Long()
 local yw=E.yaw+math.rad(E.swing(dt))
-aa.View.Set(CFrame.Angles(0,yw,0)*CFrame.Angles(E.tilt(dt),0,0))
-aa.View.Body(yw)
+aa.View.Set(CFrame.Angles(0,yw,0)*CFrame.Angles(E.tilt(dt),0,0),"explore")
+aa.View.Body(yw,"explore")
 return"walking and looking around"
 end)
 if not ok then
