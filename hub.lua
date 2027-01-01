@@ -57,6 +57,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.88",{"I let Auto turn and the Watcher trick rest while nothing comes yet, and when somebody is marked already. So they turn my view less, and only when it can show something."},{"I made films note what every passenger did while I looked at them and while I didn't. That tells me more about Copycat, The Watcher and Sudden Stare.","When nobody is suspicious in the last second, the guess now knows which poses were the real one more often. That never colours anybody."}},
 {"v5.87",{"I brought the sure reds of v5.51 back: in a normal wagon, whoever all my engines together call red is red again. I only keep it at orange when somebody else is suspicious too, or when that clue was wrong before. In my reports the reds of that time were right 207 times and wrong 3 times.","I rebuilt Explore. It walks at full speed from one end of the wagon to the other, so the start, the middle and the end are all seen in a few seconds. It steps around poles and people instead of turning back.","I made every turn glide: Explore, Auto turn and the Watcher trick speed up and slow down softly, never jump after a lag, and never spin round and round.","I stopped the hub from pushing my body around while it turns. That made my arms swing into the picture like someone checking a watch.","I let real ones turn red in Upside Down and Flashlight too, and The Ambush when the game itself marks him."},{"I made new players start with what I learned in 493 wagons.","If a game update renames its labels, the hub finds them again by what they hold.","After a game update, a clue that starts being wrong loses its old record.","Four engines at orange, three of them with the same name, make a red."}},
 {"v5.86",{"I made Auto shot stop shooting somebody else when the suspicious one is hidden. It walks until it can see them, and a hidden red gets walked to right away. It never walks while you steer.","I stopped the hub from remembering every passenger it ever saw, so long runs don't fill up the memory any more.","I keep a second copy of everything I learned. If the game closes while saving, the copy comes back and the hub tells you.","I made a small loader, load.lua: if a new version doesn't start, it runs the last one that worked.","I show an error once on the screen and in the short report, and teammates' names never end up in it."}},
 {"v5.85",{"I let many more oranges turn red. Two kinds of engine at red are enough now, or three engines of two kinds with one at red, also for rare anomalies with no record yet.","I kept it strict: only clues that were never wrong, nobody else in the wagon with two engines against them, no events, and no Copycat, Watcher or Sudden Stare clues.","What several engines see of the same thing counts once: a head that moves, or something that hasn't loaded yet.","On my 174 recorded real ones that makes 126 reds, it was 72, and none on 633 normal passengers."},{"I made Explore work with the Watcher trick: it first takes a good look at everyone, then stops at each end of the wagon, looks away for about 4 seconds and walks on.","I put the +5% coins of the group chest into the end-of-run estimate. The hub reads it in the lobby, and there is a switch in the Extras tab in case it can't.","I count my friends in a run. What they add isn't known yet, so the hub learns it from my finished runs.","I fixed the newest switches being forgotten after a rejoin.","I fixed going back to v5.67 and later: those started with my newest saves instead of a copy, and had no button to return."}},
@@ -19309,7 +19310,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -43070,6 +43071,11 @@ end
 function W.Dead()
 return W.Zone()=="dead"
 end
+-- nothing comes for a while: no reason to turn my view. lead: seconds a look away needs before the late signs begin
+function W.Rest(lead)
+local z,el,_,lo=W.Zone()
+return z=="dead"and lo-el>(lead or 0)
+end
 -- the real one of this wagon is known: remember when its first engine said orange
 function W.Learn(r,p,t)
 local at,no,mode=aa.watchAt,_s(r.no),c9.mode
@@ -43187,6 +43193,150 @@ return"How often a pose is the real one (1 = average): ".._h(o,", ")
 end
 return P
 end)()
+aa.Views=(function()
+local W={of=_q({},{__mode="k"}),cam=_q({},{__mode="k"}),acc=0}
+local PARTS={{_Y,_W,1},{_W,_U,2},{"RightUpperArm",_W,3},{"LeftUpperArm",_W,3},{"RightUpperLeg","LowerTorso",4},{"LeftUpperLeg","LowerTorso",4}}
+local function angle(a,b)
+local r=a:ToObjectSpace(b)
+local x,y,z=r.RightVector,r.UpVector,r.LookVector
+return _B(math.acos(_C((x.X+y.Y-z.Z-1)/2,-1,1)))
+end
+local function one(m,bi,ad,dt)
+local hd=m:FindFirstChild(_Y)
+if not hd then
+return
+end
+local q=W.of[m]
+if not q then
+q={t0=ad,on={0,0},turns={0,0},deg={{0,0,0,0},{0,0,0,0}},sw={},last={}}
+W.of[m]=q
+end
+local p=bi.CFrame:PointToObjectSpace(hd.Position)
+local see=_B(_K(_j(p.X),-p.Z))<=50 and _B(_K(_j(p.Y),_Q(p.X*p.X+p.Z*p.Z)))<=36
+local k=see and 1 or 2
+if q.see~=see then
+q.see=see
+if#q.sw<40 then
+q.sw[#q.sw+1]={ad,see}
+end
+end
+q.on[k]=q.on[k]+dt
+for i,j in U(PARTS)do
+local b,a=m:FindFirstChild(j[1]),m:FindFirstChild(j[2])
+if a and b then
+local r=a.CFrame:ToObjectSpace(b.CFrame)
+local d=q.last[i]and angle(q.last[i],r)or 0
+if d==d and d>.15 then
+q.deg[k][j[3]]=q.deg[k][j[3]]+d
+end
+q.last[i]=r
+end
+end
+local nk=hd:FindFirstChild("Neck")
+local it=m:GetAttribute(_3)
+if nk and nk:IsA("Motor6D")and it~="Watch"and it~="PhoneCall"then
+local d=q.c0 and angle(q.c0,nk.C0)or 0
+local mv=d>=3
+if mv and not q.mv then
+q.turns[k]=q.turns[k]+1
+end
+q.mv,q.c0=mv,nk.C0
+end
+end
+function W.Step(dt)
+W.acc=W.acc+(dt or 0)
+if W.acc<.1 then
+return
+end
+local d=_l(W.acc,.3)
+W.acc=0
+local r=ab.Ledger.cur
+if not(r and ab.Film and ab.Film.On and aa.watching()and aa.event=="Off")then
+W.look=nil
+return
+end
+local bi,ad=_v.CurrentCamera,_f()
+local c=W.cam[r]
+if not c then
+c={t0=ad}
+W.cam[r]=c
+end
+local l=bi.CFrame.LookVector
+if W.look then
+local i=_l(_p((ad-c.t0)/5)+1,24)
+local a=_B(math.acos(_C(W.look:Dot(l),-1,1)))
+c[i]=(c[i]or 0)+(a==a and a or 0)
+end
+W.look=l
+for _,m in U(ab.Core.passengers())do
+if m.Parent and not aa.dead(m)then
+_k(one,m,bi,ad,d)
+end
+end
+end
+-- was it in view at that moment, and for how long already
+local function at(q,t)
+local s=nil
+for _,o in U(q.sw)do
+if o[1]<=t then
+s=o
+end
+end
+return s and s[2]and 1 or 0,s and t-s[1]or 0
+end
+function W.Film(m,p,s)
+local q=W.of[m]
+if not q then
+return nil
+end
+local mk={{},{}}
+for _,e in U(s.ev)do
+local n=e[1]>q.t0+.3 and _i(e[2],"^@[^~]*~([^~]+)")
+if n then
+local l=mk[at(q,e[1])==1 and 1 or 2]
+if#l<4 and not _b("~".._h(l,"~").."~","~"..n.."~",1,true)then
+l[#l+1]=n
+end
+end
+end
+local f
+for _,z in U(p.h)do
+if not f and _e(z[2],z[3],z[4],z[5],z[6],z[7])>=1 then
+f=z[1]
+end
+end
+local sn,ln=0,0
+if f then
+sn,ln=at(q,f)
+end
+local function dg(l)
+return _c("%.0f/%.0f/%.0f/%.0f",l[1],l[2],l[3],l[4])
+end
+return _c("V|%.1f|%.1f|%d/%d|%s %s|%s;%s|%s|%d|%.1f",q.on[1],q.on[2],q.turns[1],q.turns[2],dg(q.deg[1]),dg(q.deg[2]),_h(mk[1],","),_h(mk[2],","),f and _c("%.1f",f-q.t0)or"-",sn,ln)
+end
+function W.Cam(r)
+local c=r and W.cam[r]
+if not c then
+return nil
+end
+local o={}
+for i=1,24 do
+if not c[i]then
+break
+end
+o[i]=_c("%.0f",c[i])
+end
+return _h(o,",")
+end
+_a(am,aC.Heartbeat:Connect(function(dt)
+local ok,e=_k(W.Step,dt)
+if not ok and not W.err then
+W.err=_d(e)
+bh:Add("error","View record: "..W.err)
+end
+end))
+return W
+end)()
 aa.Rush=(function()
 local R={On=X.saved.rush~=false,LONG=30,FROM=15,acc=0,held=_q({},{__mode="k"})}
 local seed={}
@@ -43269,6 +43419,11 @@ R.pings=_q({},{__mode="k"})
 function R.Ping(m)
 local t=R.pings[m]
 return t and _f()-t<40 and .8 or 0
+end
+-- how often each pose was the real one, in two separate piles of films. Only poses both agree on, only for a guess when nobody is suspicious, never for a colour
+local POSE={Newspaper=.5,Sleep=.4,Headphones=.3,Pole=.25,Bag=.2,Still=-.2,Rummage=-.3,Talk=-.35,ElbowsKnees=-.35,Snowman=-.5}
+function R.Pose(m)
+return POSE[m:GetAttribute(_3)or""]or 0
 end
 -- a clue that has been wrong more often than a blind guess says nothing, not even in the last second
 function R.Good(ao,k,w)
@@ -43454,7 +43609,7 @@ local pk=aa.Closer.pick==m
 local jN=t==3 and not pk
 local st=not pk and(jN or ao.v.was==3)
 local i=aa.Index.View(m)
-ac[#ac+1]={m=m,t=t,red=jN,sharp=aa.RushShot.On and(aa.Rush.Strong(ao)or aa.Rush.Ready(ao)),strong=st,why=ao.v.why,v=((st or pk)and 3 or t)*10+(st and 20 or 0)+(pk and 3 or 0)+_C(aa.Closer.Score(ao),-6,6)+(i and i.tier*.5 or 0)+(t==0 and 1.2*math.log(aa.Prior.Of(m))+aa.Rush.Ping(m)or 0)}
+ac[#ac+1]={m=m,t=t,red=jN,sharp=aa.RushShot.On and(aa.Rush.Strong(ao)or aa.Rush.Ready(ao)),strong=st,why=ao.v.why,v=((st or pk)and 3 or t)*10+(st and 20 or 0)+(pk and 3 or 0)+_C(aa.Closer.Score(ao),-6,6)+(t==0 and aa.Rush.Pose(m)or 0)+(i and i.tier*.5 or 0)+(t==0 and 1.2*math.log(aa.Prior.Of(m))+aa.Rush.Ping(m)or 0)}
 hb=hb or jN
 end
 end
@@ -45189,6 +45344,10 @@ aw[1]=aw[1].."|car="..aA(at,200)
 break
 end
 end
+local ck,cl=_k(aa.Views.Cam,r)
+if ck and cl and cl~=""then
+aw[1]=aw[1].."|turn="..cl
+end
 local qc,kS={},{}
 for _,o in U(cZ)do
 local ok,l=_k(B.PartsOf,o[1])
@@ -45247,6 +45406,10 @@ for _,h in U(p.h)do
 hs[#hs+1]=_c("%.2f:%d%d%d%d%d%d",h[1]-T0,h[2],h[3],h[4],h[5],h[6],h[7])
 end
 hJ(aw,"H|",hs," ")
+local vk,vl=_k(aa.Views.Film,m,p,s)
+if vk and vl then
+aw[#aw+1]=vl
+end
 for _,k in U(L.ENG)do
 if p.why and p.why[k]then
 aw[#aw+1]="Y|"..k.."|"..aA(p.why[k],140)
@@ -45519,7 +45682,7 @@ end
 Ej()
 return _h(aw,"\n").."\n"
 end
-local KQ={["#W"]=true,["P|"]=true,["B|"]=true,["H|"]=true,["Y|"]=true,["R|"]=true,["#E"]=true}
+local KQ={["#W"]=true,["P|"]=true,["B|"]=true,["H|"]=true,["V|"]=true,["Y|"]=true,["R|"]=true,["#E"]=true}
 function K.Brief(ax)
 local aw={}
 for l in _F(ax,"[^\n]+")do
@@ -46956,7 +47119,7 @@ if _I(m)==_X and m.Parent and e.coreView and(e.coreView.final or 0)>=2 and aa.Cl
 hit=m
 end
 end
-local lu=w or ex and"Explore does it: it stops at each end of the wagon and looks away"or hit and"someone is marked already"or mv and"you are walking"or ad-_e(V.touch,aa.Explore.touch)<1 and"you just moved or looked around"or SU and"the Copycat trick turns you"or ad-(aa.watchAt or ad)<2.5 and"the wagon just started"or d6 and d6<2 and"the time is nearly over"or ad-U0.at<(late and .4 or 6)and"between two looks away"or nil
+local lu=w or ex and"Explore does it: it stops at each end of the wagon and looks away"or hit and"someone is marked already"or mv and"you are walking"or aa.When.Rest(6)and"nothing comes yet, it waits for the time of the late signs"or ad-_e(V.touch,aa.Explore.touch)<1 and"you just moved or looked around"or SU and"the Copycat trick turns you"or ad-(aa.watchAt or ad)<2.5 and"the wagon just started"or d6 and d6<2 and"the time is nearly over"or ad-U0.at<(late and .4 or 6)and"between two looks away"or nil
 if hit and lu=="someone is marked already"and U0.seen~=hit and ad-V.touch>.8 and not mv then
 -- a Watcher goes back when you look: that is the second proof
 U0.seen=hit
@@ -47030,7 +47193,12 @@ end
 local d6=aa.timeLeft()
 local lt=aa.When.Zone()
 lt=lt=="window"or lt=="after"
-if aa.Lure.On or not d6 or d6<5 or ad-ec<1.5 or ad-V.at<(lt and 4.5 or V.gap or 9)or V.n>=6 or ad-(aa.watchAt or ad)<4 then
+for _,ao in U(aa.Closer.rows or{})do
+if(ao.v.final or 0)>=2 and not ao.clean then
+return
+end
+end
+if aa.Lure.On or aa.When.Rest(2)or not d6 or d6<5 or ad-ec<1.5 or ad-V.at<(lt and 4.5 or V.gap or 9)or V.n>=6 or ad-(aa.watchAt or ad)<4 then
 return
 end
 V.at,V.n,V.all=ad,V.n+1,(V.all or 0)+1
@@ -47300,7 +47468,7 @@ local left=E.dir==1 and hi-x or x-lo
 local stuck=Walk(r,im,E.dir,dt,ad)
 if left<=1 or stuck>=(left<7 and 2 or 6)then
 E.ends=E.ends+1
-if aa.Lure.On and E.REST~="none"and left<7 then
+if aa.Lure.On and E.REST~="none"and left<7 and not aa.When.Rest(2)then
 local w=aa.When.Zone()
 E.rest=ad+((w=="window"or w=="after")and 4 or 3.4)
 else
