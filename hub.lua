@@ -71,6 +71,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.92",{"I made events turn red. Night Shift, Parasite, Ticket Check, 67, Birthday, Clones, Frozen, Mannequins, Doppelganger, Cold Snap and Candlelight now show me the real one in red once the event itself proves it, so auto shot on events can fire. Krampus Night stays out of it.","I made the hub ready for clocks under 5 seconds. Checks need less time there, and the last guess waits longer.","My original engine now helps with Copycats: when it saw a passenger look at me twice, a yellow Copycat turns orange."},{"I fixed Ticket Check. The game calls a part of it TicketScream, and the hub took that for an unknown event and checked nothing.","I fixed Brake wagons. Three seconds after the brake, passengers are checked like on any other wagon, so they can turn red too.","I fixed Copycats that stayed yellow although two checks had seen them copy me."}},
 {"v5.91",{"I made Explore fit very short clocks. When a wagon has only 10 to 15 seconds left, it runs past everybody and back at full speed and swings my head left and right. In the last seconds it stops and faces the orange one."},{"I fixed a memory leak. The hub kept every passenger of every old wagon, so it got heavier with each wagon. Now it lets them go after 2 minutes, for very long runs.","I made Rush and the last seconds follow the clock. On a 10 to 15 second clock they no longer start right at the beginning, so a lone yellow turns orange later."}},
 {"v5.90",{"I rebuilt Explore. It goes from group to group: it looks at them, swings my head left and right, looks away from them, then walks on to the next group.","I fixed the arm. My body now turns in the very same frame as my view, so the arm stays where it is: it no longer swings over the screen like somebody checking a watch, and it is never hidden.","I made the Copycat trick swing my view softly instead of turning only my body.","A finger that only rests on the screen no longer stops Explore."},{"I fixed wrong oranges: a normal head that wanders a little is no longer The Watcher, a newspaper is no longer something extra, and the guess in the last seconds stays yellow when its only reason says nothing. In Upside Down, a sign I met only once there is yellow.","I let more sure ones turn red: Seat Thief, and any clue of Signals at full strength that was right 3 times and never wrong.","When the game says the anomaly is gone, whoever died in that wagon is now always booked as the real one.","Whoever gets a Lucky Shot bubble is human and is never marked again, no matter who fired."}},
 {"v5.89",{"I trust a check that was right at least 8 times in my wagons and never wrong: on one passenger in a quiet wagon it can now say red on its own. Films show it makes real ones red sooner, and it was never on a normal one.","I no longer call a reader The Twitcher only because its arms move during a gesture."},{"I spread heavy work over more frames, so the game stutters less."}},
@@ -14031,7 +14032,16 @@ return aa.inRun()and aa.attr("Phase")=="Watching"and not aa.attr("Down")
 end
 function aa.timeLeft()
 local t=aa.attr("TimeLeft")
-return _z(t)=="number"and t or nil
+if _z(t)~="number"then
+return nil
+end
+-- the game counts whole seconds: the part in between is counted here
+local c=aa.tick
+if not c or c[1]~=t then
+c={t,_f()}
+aa.tick=c
+end
+return t>0 and t%1==0 and t-_l(.95,_f()-c[2])or t
 end
 -- when a game update renames one of its labels, the label is found again by what it says and kept under its old name too, only on this device
 aa.START={c="t Bones crack=103=0|b Its bones crack=60=0|x Bones crack=46=0|b A face appeared on it=41=0|t Proven in your games · Phone held the wrong way round (Wron=38=0|b Holds its phone a different way round from everyone (Wrong S=37=0|s A strange sound comes from its head=33=0|x Face flashes=31=0|t Suspect + Learned · Hand inside the body (Through and Throu=2=42|x Neck bends further than normal=7=33|b Faces the other way from every seat (Wrong Way Round)=1=16|t Learned · the game sent 'Ping' about it only=14=26|b Its reflection looks at you (Watching Glass)=2=11|t Proven in your games · Missing or extra object=0=8|t Suspect + Learned · Hip changes pose=2=9|x Missing or extra object=1=8|t Learned · Hand inside the body (Through and Through)=0=6|x Head points the wrong way (Look Up)=0=5|t Coffee held at the face too long (Bottomless Cup)=0=4|t Suspect + Learned · Elbow shivers=0=4|t Suspect + Learned · Legs change pose=0=4|photo Its head follows yours (Copycat)=0=3|s Back of the head in the reflection (Back of the Head)=1=4|t Proven in your games · Arm reaches too far (Long Reach)=4=7|t Suspect + Learned · Knee shivers=0=3|b Holds its coffee a different way round from everyone (Upside=0=2|b Its book or paper floats away from its hands (Weightless Rea=0=2|s Its book or paper floats away from its hands (Weightless Rea=0=2|t Doesn't move at all=0=2|t Learned · Doesn't move at all=1=3|t Suspect + Learned · Head bent back too far=0=2|t Suspect + Learned · Head snaps round=0=2",
@@ -14200,8 +14210,39 @@ x=x.Parent
 end
 return nil
 end
-function aa:SetEvent(ah)
-ah=_d(ah or"Off")
+-- the game gives a stage of an event its own name (TicketScream): it is still that event
+function aa.EvName(e)
+e=_d(e or"Off")
+if e=="Off"or aa.EVENT_MAP[e]then
+return e
+end
+local ag
+for k in _g(aa.EVENT_MAP)do
+if#k>=5 and _r(e,1,#k)==k and(not ag or#k>#ag)then
+ag=k
+end
+end
+return ag or e
+end
+function aa:SetEvent(ah,...)
+local raw=_d(ah or"Off")
+ah=aa.EvName(raw)
+if raw==ah then
+self.stage=nil
+else
+local who,n=nil,0
+for _,v in U({...})do
+local m=_I(v)==_X and aa.passengerOf(v)
+if m then
+who,n=m,n+1
+end
+end
+self.stage={name=raw,at=_f(),who=n==1 and who or nil}
+if self.event==ah then
+bh:Add("game","The event goes on: "..raw)
+return
+end
+end
 self.event,self.eventAt=ah,_f()
 table.clear(self.ctxEv)
 if aa.EvBook then
@@ -14317,7 +14358,9 @@ return c.v
 end
 -- events in which the passengers behave like on any other day
 function aa.Plain()
-return aa.darkEvent()or aa.event=="UpsideDown"and _f()-(aa.eventAt or-99)>2
+local ad=_f()
+return aa.darkEvent()or aa.event=="UpsideDown"and ad-(aa.eventAt or-99)>2
+or aa.event=="Brake"and ad-_e(aa.eventAt or-99,aa.brakeAt or-99)>3 and not aa.Splitting()
 end
 aa.hatOff=_q({},{__mode="k"})
 function aa.HatName(cK)
@@ -15037,11 +15080,11 @@ end
 end))
 end
 end
-on("EventFX",function(e)
+on("EventFX",function(e,...)
 if(e=="Red"or e=="Run")and self.brakeAt and _f()-self.brakeAt<20 then
 return
 end
-self:SetEvent(e)
+self:SetEvent(e,...)
 end)
 on("LuckyShot",function(ak,m)
 if _z(m)==_0 then
@@ -15086,8 +15129,8 @@ end
 end))
 end)
 end
-on("RunEvent",function(e)
-self:SetEvent(e)
+on("RunEvent",function(e,...)
+self:SetEvent(e,...)
 end)
 on("Hint",function(t,...)
 self.hintSeen=true
@@ -19368,7 +19411,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.91","77623c7a67559670417305b3e8bb8a80f908e9b5"},{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -20736,7 +20779,9 @@ elseif d:IsA(_2)or d:IsA("Beam")or d:IsA("Trail")then
 local Ad=d:FindFirstAncestorWhichIsA(_T)
 s.tok["fx:"..d.ClassName..":"..d.Name]=true
 if Ad and eJ[Ad.Name]and Ad.Parent==m then
+if aa.event~="ColdSnap"then
 aL(m,"fx",2,"Something comes off its ".._m(Ad.Name))
+end
 end
 elseif d:IsA(_T)and d.Parent==m and(eJ[d.Name]or _b(d.Name,"Arm")or _b(d.Name,"Hand")or _b(d.Name,"Leg")or _b(d.Name,_Y))then
 _H(.4,function()
@@ -30075,6 +30120,7 @@ return c.G/c.R<.42
 end
 end
 local function fx(m,x)
+local red=false
 for _,d in U(m:GetDescendants())do
 if d:IsA(_2)and d.Enabled then
 local fy=_m(d.Name.." "..(d.Parent and d.Parent.Name or""))
@@ -30082,10 +30128,17 @@ if _b(fy,"breath",1,true)or _b(fy,"cold",1,true)or _b(fy,"mist",1,true)or _b(fy,
 x.breath=true
 end
 end
-if(d:IsA(_2)or d:IsA("Fire")or d:IsA("PointLight"))and d.Enabled and Jf(d)then
+if(d:IsA(_2)or d:IsA("Fire")or d:IsA("PointLight"))and d.Enabled then
+local hot=Jf(d)
+if hot then
 x.redAt=x.redAt or _f()
+red=true
+elseif hot==false then
+x.gold=true
 end
 end
+end
+x.redN=red and(x.redN or 0)+1 or 0
 end
 -- movement second by second; Steady is the middle one, so one stir or a change of pose doesn't count
 function E.Beat(x,e,t)
@@ -30150,6 +30203,9 @@ end
 x.energy,x.t,x.dt=x.energy+e,x.t+dt,dt
 E.Beat(x,e,x.t)
 x.n=(x.n or 0)+1
+if aa.event=="Candlelight"and x.n%2==0 and x.n%4~=0 then
+_k(fx,m,x)
+end
 if x.n%4==0 then
 x.face,x.look0,x.glow,x.ticket=kI(m),dJ(m),je(m),m:FindFirstChild("Ticket",true)~=nil
 if aa.event=="ColdSnap"or aa.event=="Candlelight"or aa.EvBook.Wants("Candlelight")then
@@ -30310,7 +30366,11 @@ Em[#Em+1]=x
 end
 end
 if#Em==1 and#ac>=3 then
-b4(Em[1],new and 2.9 or 3.3,"Its flame burns red",not new and"Red Flame"or nil)
+local gold=0
+for _,x in U(ac)do
+gold=gold+((x.redN or 0)==0 and x.gold and 1 or 0)
+end
+b4(Em[1],new and 2.9 or 3.3,"Its flame burns red",not new and"Red Flame"or nil,not new and(Em[1].redN or 0)>=2 and gold>=#ac-1)
 end
 elseif ev=="Doppelganger"then
 b4(l5(ac,function(x)return x.face end),3.1,"Its face isn't the one everyone else has","Doppelganger")
@@ -30334,19 +30394,19 @@ elseif ev=="SixSeven"then
 b4(l5(ac,function(x)return dc(x.anim)end),2.9,"Different 67 animation","Off Beat")
 if bK>2.5 then
 b4(l5(ac,function(x)
-if(x.hn or 0)<8 then
+if(x.hn or 0)<10 then
 return nil
 end
 local c=x.hs/x.hn
-return c>.5 and"together"or(c<-.5 and"alternate"or"mixed")
+return c>.5 and"together"or(c<-.5 and"alternate"or nil)
 end),3.1,"Its hands don't do the 67 like everyone else's","Off Beat")
 b4(tH(ac,function(x)return(x.reach or 0)/_e(x.t,.5)end,.12),2.9,"Barely does the 67 gesture","Off Beat")
 end
 elseif ev=="Clones"then
-b4(l5(ac,function(x)return x.look0 end),3.1,"A detail differs from the other clones","Misprint")
+b4(l5(ac,function(x)return x.face~=""and x.look0 or nil end),3.1,"A detail differs from the other clones","Misprint")
 b4(nu(ac,function(x)return x.look end,4,1.2),2.8,"Keeps looking around","Misprint")
 if bK>3 then
-b4(nu(ac,function(x)return(x.yawHi or 0)-(x.yawLo or 0)end,2.5,25),3.0,"Looks around while the other clones don't","Misprint")
+b4(nu(ac,function(x)return(x.yawHi or 0)-(x.yawLo or 0)end,2.5,45),3.0,"Looks around while the other clones don't","Misprint")
 end
 elseif ev=="Ticket"or ev=="TicketCheck"then
 b4(l5(ac,function(x)return x.ticket end),3.0,"No ticket when everyone has one","Fare Dodger")
@@ -30448,9 +30508,9 @@ bh:Add("error","Event memory: ".._d(hz))
 end
 end
 for m,t in _g(ok and bM or{})do
-local dg=t.fact and t.str or _l(E.CAP,t.str+.15*(t.n-1))
+local dg=t.fact and _e(t.str,3.5)or _l(E.CAP,t.str+.15*(t.n-1))
 local aE="Event: "..t.label..(t.n>=2 and(" + "..(t.n-1).." more")or"")
-E.live[m]={label=aE,case=t.case,str=dg,t=ad,hold=6,src="event"}
+E.live[m]={label=aE,case=t.case,str=dg,t=ad,hold=6,src="event",fact=t.fact and(not t.known or t.case~=nil)}
 local d8=aa.marks[m]
 if not(d8 and d8.src~="event"and ad-d8.t<(d8.hold or 20))then
 _k(aa.Mark,aa,m,aE,t.case,dg,6,true)
@@ -30721,8 +30781,10 @@ if t.label and not t.fact then
 local k=rule(t.label)
 rec(m,ev,k,ad)
 local lv,r,w=L.Level(ev,k)
-if lv>=2 then
+if lv>=3 then
 t.fact,t.str,t.known=true,3.5,true
+elseif lv==2 then
+t.str=_e(t.str,3.3)
 elseif lv<0 and w>=2 and aa.EvBook.New(ev)then
 bM[m]=nil
 elseif lv<0 and(w>=2 or aa.EvBook.New(ev))then
@@ -31433,6 +31495,17 @@ aa.EvWatch=(function()
 local V={st=_q({},{__mode="k"}),acc=0,sleep=34}
 local xY={Off=true,NoShoot=true,Krampus=true,Brake=true}
 V.NAME={NightShift="Night Shift",SixSeven="67",Ticket="Ticket Check",TicketCheck="Ticket Check",ColdSnap="Cold Snap",Follower="The Ambush",Decouple="Decoupling",Empty="Empty or not?",Lights="Lights Out",LightsOut="Lights Out",Flashlight="Lights Out",UpsideDown="Upside Down",Frozen="Frozen",Birthday="Birthday",Red="Run"}
+-- the event itself showed who it is: a direct proof, held long enough
+function V.Fact(m)
+local g=aa.EvEngine
+local q=aa.event~="Off"and g and g.On and g.live and g.live[m]
+return q and q.fact==true and q.str>=3.5 and _f()-q.t<1.5 and q.t>=(aa.eventAt or 0)or false
+end
+-- a short clock leaves less time to be sure
+function V.Q()
+local _,fu=aa.When.Clock()
+return fu and _C(fu/10,.5,1)or 1
+end
 function V.Active()
 local C=ab.Core
 return aa.EvEngine.On and not xY[aa.event]and not(C and C.pure)and not cL.lobbyNow()
@@ -31485,11 +31558,15 @@ local fY=yd(lk)
 local by=_b(_d(r.m:GetAttribute("IdleAnim")or r.m:GetAttribute(_3)),"Sleep",1,true)and _j(fY)-V.sleep or 0
 if by>5 and _j(fY)<100 then
 r.over=r.over+dt
-if r.over>=.2 then
-r.most=_e(r.most,by)
+if r.over>=V.Q()then
+r.most,r.mostAt=_e(r.most,by),_f()
 end
 else
 r.over=_e(0,r.over-dt)
+-- it went back to sleep: a stir, no lookout
+if r.most>0 and _f()-r.mostAt>4 then
+r.most=0
+end
 end
 if r.p.neck then
 local c=r.p.neck.C0
@@ -31537,8 +31614,13 @@ local d=0
 for i,v in _g(q)do
 d=d+((r.q and r.q[i])and(v-r.q[i]).Magnitude or 0)
 end
-if r.q and bK>2.5 then
-local k=_p(ad)
+if r.q and r.q0 and bK>1 and q[5]and r.q[5]and r.q0[5]then
+r.sh=(r.sh or 0)*.97+(q[2]-r.q[2]-(r.q[2]-r.q0[2])).Magnitude+(q[5]-r.q[5]-(r.q[5]-r.q0[5])).Magnitude
+r.shT=(r.shT or 0)*.97+.09
+end
+r.q0=r.q
+if r.q and bK>1 then
+local k=_p(ad*2)
 r.sec[k]=(r.sec[k]or 0)+d
 end
 r.q=q
@@ -31549,8 +31631,9 @@ if not(ut and a and b)then
 return
 end
 local l,q=ut.CFrame:PointToObjectSpace(a.Position),ut.CFrame:PointToObjectSpace(b.Position)
-if r.l and bK>2 then
+if r.l and bK>1 then
 local dl,dr=l-r.l,q-r.r
+r.hand,r.handT=r.hand*.97,r.handT*.97
 r.hand,r.handT=r.hand+dl.Magnitude+dr.Magnitude,r.handT+dt
 for i,n in U({"LeftLowerArm","RightLowerArm","LeftUpperArm","RightUpperArm"})do
 local v=r.p[n]and ut.CFrame:VectorToObjectSpace(r.p[n].CFrame.UpVector+r.p[n].CFrame.LookVector)
@@ -31683,6 +31766,11 @@ end
 k[2]=ad
 return ad-k[1]>=wW
 end
+-- the same one for long enough, with others to compare it with: long enough for red
+local function firm(r,au,ad,n,wW)
+local ok=eB(r,au.."*",ad,_e(n>=4 and .8 or 1.2,(n>=4 and wW or 2*wW)*V.Q()))
+return n>=3 and ok
+end
 local lS={}
 function lS.NightShift(ac,bW,ad,bK)
 local iP,aM,aO,jB={},0,0,0
@@ -31708,97 +31796,116 @@ end
 end
 for _,r in U(ac)do
 if iP[r]==aM and aM>=1 and aO<=aM-2 or(iP[r]==aM and aM>=1 and aO==0)then
-bW(r,aM>=4 and 3.5 or(aM>=2 and 3.18 or 2.9),r.follow and"Its head follows you while it pretends to sleep"or(r.most>=5 and"Its head is turned too far for someone asleep")or(r.up and"Its head was already turning while the wagon loaded, and the others slept")or"Its head is being moved while it sleeps","Light Sleeper",aM>=4)
+local ok=aM>=4 or aO==0 and#ac>=3 and((r.follow or 0)>=1*V.Q()or r.most>=10 and r.over>=1.5)
+bW(r,ok and 3.5 or(aM>=2 and 3.18 or 2.9),r.follow and"Its head follows you while it pretends to sleep"or(r.most>=5 and"Its head is turned too far for someone asleep")or(r.up and"Its head was already turning while the wagon loaded, and the others slept")or"Its head is being moved while it sleeps","Light Sleeper",ok)
 end
 end
-local s=bK>1.5 and dF(ac,function(r)
+local s=bK>1 and dF(ac,function(r)
 local d=r.p.Head and(r.p.Head:FindFirstChild("FaceLines")or r.p.Head:FindFirstChildWhichIsA("Decal"))
 return d and _d(d.Texture)or"none"
 end)
-if s and eB(s,"eyes",ad,.6)then
-bW(s,3.18,"Its eyes are open while everyone sleeps","Light Sleeper")
+if s and eB(s,"eyes",ad,.6*V.Q())then
+local z=0
+for _,r in U(ac)do
+z=z+(_b(_d(r.m:GetAttribute("IdleAnim")or r.m:GetAttribute(_3)),"Sleep",1,true)and 1 or 0)
+end
+local ok=firm(s,"eyes",ad,#ac,1)and z>=#ac-1
+bW(s,ok and 3.5 or 3.18,"Its eyes are open while everyone sleeps","Light Sleeper",ok)
 end
 end
 function lS.Frozen(ac,bW,ad,bK)
-if bK<5 or#ac<2 then
+if bK<2 or#ac<2 then
 return
 end
 local eL,ag,bn,ay={},nil,0,0
-local k=_p(ad)
+local k=_p(ad*2)
 for _,r in U(ac)do
-local n,cX=0,0
+local n,cX,n2=0,0,0
 for i=1,5 do
 local v=r.sec[k-i]or 0
-n,cX=n+(v>.012 and 1 or 0),cX+v
+n,cX=n+(v>.006 and 1 or 0),cX+v
+n2=n2+(i<=2 and v>.006 and 1 or 0)
 end
-eL[r]={n,cX}
+eL[r]={n,cX,n2}
 end
 for r,h in _g(eL)do
-if h[1]>bn then
+if h[1]>bn or ag and h[1]==bn and h[2]>eL[ag][2]then
 ag,bn=r,h[1]
 end
 end
+local rest=0
 for r,h in _g(eL)do
 if r~=ag then
 ay=_e(ay,h[1])
+rest=_e(rest,h[2])
 if ag and h[2]>.3*eL[ag][2]then
 ay=9
 end
 end
 end
-if ag and bn>=3 and ay<=1 then
-local ok=bn>=4 and ay==0 and bK>7
+if not ag or ay>1 then
+return
+end
+-- your own engine saw it breathe too: then a second is enough
+local mk=aa.marks[ag.m]
+local two=mk~=nil and aa.EvEngine.RULE[mk.label]==true or _b(_d((ab.Core.sus[ag.m]or{}).why),"frozen",1,true)~=nil
+if bn>=3 or two and eL[ag][3]>=2 then
+local ok=ay==0 and rest<=.1*eL[ag][2]and#ac>=3 and(bn>=(#ac>=4 and 4 or 5)or two and bn>=(#ac>=4 and 2 or 3))
 bW(ag,ok and 3.5 or 3.18,aa.event=="Mannequins"and"It breathes, plastic doesn't"or"Its chest still moves while time is stopped",aa.event=="Mannequins"and"Display Model"or"Still Breathing",ok)
 end
 end
 lS.Mannequins=lS.Frozen
 function lS.Birthday(ac,bW,ad,bK)
-if bK<4 or#ac<3 then
+if bK<2 or#ac<3 then
 return
 end
 local r=qb(ac,function(r)
-return r.handT>1.2 and r.hand/r.handT or nil
-end,.4,.12)
-if r and eB(r,"clap",ad,.8)then
-bW(r,3.18,"It isn't clapping","Uninvited")
+return r.handT>.9 and r.hand/r.handT or nil
+end,.8,.3)
+if r and eB(r,"clap",ad,.5*V.Q())then
+local ok=firm(r,"clap",ad,#ac,1.5)
+bW(r,ok and 3.5 or 3.18,"It isn't clapping","Uninvited",ok)
 end
 end
 function lS.SixSeven(ac,bW,ad,bK)
-if bK<3.5 or#ac<3 then
+if bK<2 or#ac<3 then
 return
 end
 local r=dF(ac,function(r)
-if r.hn<14 then
+if r.hn<10 then
 return nil
 end
 local c=r.hs/r.hn
 return c>.45 and"together"or(c<-.45 and"turns"or nil)
 end)
-if r and eB(r,"hands",ad,.8)then
-bW(r,3.18,"Its hands don't do the 67 like everyone else's","Off Beat")
+if r and eB(r,"hands",ad,.5*V.Q())then
+local ok=firm(r,"hands",ad,#ac,1)
+bW(r,ok and 3.5 or 3.18,"Its hands don't do the 67 like everyone else's","Off Beat",ok)
 return
 end
 r=qb(ac,function(o)
-return o.handT>1.2 and o.hand/o.handT or nil
-end,.4,.12)
-if r and eB(r,"still",ad,1.5)then
-bW(r,3.0,"It doesn't do the 67","Off Beat")
+return o.handT>.9 and o.hand/o.handT or nil
+end,.8,.3)
+if r and eB(r,"still",ad,V.Q())then
+local ok=firm(r,"still",ad,#ac,2)
+bW(r,ok and 3.5 or 3.0,"It doesn't do the 67","Off Beat",ok)
 end
 end
 function lS.Clones(ac,bW,ad,bK)
 if bK<1 or#ac<3 then
 return
 end
-if ad-(V.cloneAt or-99)>.9 then
+if ad-(V.cloneAt or-99)>.6 then
 V.cloneAt=ad
 V.clone,V.cloneWhat,V.cloneHas=Hd(ac)
 end
-if V.clone and(aa.event=="Clones"or not _b(_d(V.cloneWhat),"^how solid"))and eB(V.clone,"clone",ad,1.2)then
+if V.clone and(aa.event=="Clones"or not _b(_d(V.cloneWhat),"^how solid"))and eB(V.clone,"clone",ad,.8*V.Q())then
+local ok=aa.event=="Clones"and not _b(_d(V.cloneWhat),"^how solid")and firm(V.clone,"clone",ad,#ac,1.5)
 local w=_d(V.cloneWhat)
 w=_o(_o(w,"HandMesh","hand"),"[%w_]+/","")
 w=_o(w,"(%l)(%u)","%1 %2")
 local one=aa.event=="Clones"and"clone"or"one"
-bW(V.clone,3.18,_b(w,"^wears ")and(V.cloneHas and"It is the only "..one.." that "..w or"Every other "..one.." "..w)or _b(w,"^it has ")and(V.cloneHas and"Only this "..one.." has ".._r(w,8)or"Every other "..one.." has ".._r(w,8))or"This "..one.." is different: "..w,"Misprint")
+bW(V.clone,ok and 3.5 or 3.18,_b(w,"^wears ")and(V.cloneHas and"It is the only "..one.." that "..w or"Every other "..one.." "..w)or _b(w,"^it has ")and(V.cloneHas and"Only this "..one.." has ".._r(w,8)or"Every other "..one.." has ".._r(w,8))or"This "..one.." is different: "..w,"Misprint",ok)
 end
 end
 function lS.Doppelganger(ac,bW,ad,bK)
@@ -31809,8 +31916,16 @@ local r=dF(ac,function(o)
 local d=o.p.Head and(o.p.Head:FindFirstChild("face")or o.p.Head:FindFirstChildWhichIsA("Decal"))
 return d and _d(d.Texture)or"none"
 end)
-if r and eB(r,"face",ad,.6)then
-bW(r,3.18,"Its face isn't the one everyone else has","Doppelganger")
+if r and eB(r,"face",ad,.6*V.Q())then
+local d,mine=r.p.Head and(r.p.Head:FindFirstChild("face")or r.p.Head:FindFirstChildWhichIsA("Decal")),false
+local w=d and _i(_d(d.Texture),"%d%d%d+")
+for _,pl in U(cm:GetPlayers())do
+local h=pl.Character and pl.Character:FindFirstChild(_Y)
+local q=h and(h:FindFirstChild("face")or h:FindFirstChildWhichIsA("Decal"))
+mine=mine or w~=nil and q~=nil and _i(_d(q.Texture),"%d%d%d+")==w
+end
+local ok=mine or firm(r,"face",ad,#ac,1)
+bW(r,ok and 3.5 or 3.18,mine and"It wears a player's face"or"Its face isn't the one everyone else has","Doppelganger",ok)
 end
 end
 local function Ay(ac)
@@ -31823,14 +31938,57 @@ end
 end
 end
 function lS.Ticket(ac,bW,ad,bK)
-if#ac<3 then
+-- it screams when the conductor asks: nobody else makes that sound
+local cry,cn=nil,0
+for _,o in U(ac)do
+for _,d in U(aa.Desc(o.m))do
+if d:IsA("Sound")and(d.Name=="Scream"or d.Name=="GlitchStinger")and(d.IsPlaying or d.TimePosition>0)then
+o.cry=ad
+end
+end
+if o.cry then
+cry,cn=o,cn+1
+end
+end
+local st=aa.stage
+if st and st.who and cn==0 and _b(st.name,"Scream",1,true)then
+for _,o in U(ac)do
+if o.m==st.who then
+cry,cn=o,1
+end
+end
+end
+if cn==1 then
+bW(cry,3.5,"It screamed when it was asked for its ticket","Fare Dodger",true)
 return
 end
-local r,fR=dF(ac,function(o)
-return o.m:FindFirstChild("Ticket",true)~=nil and"yes"or"no"
+local function has(o)
+if ad-(o.hasAt or-9)<.4 then
+return o.has
+end
+local y="no"
+for _,d in U(aa.Desc(o.m))do
+if _b(_m(d.Name),"ticket",1,true)and(d:IsA(_Z)or d:IsA("Decal")and d.Transparency<.9 or d:IsA(_T)and d.Transparency<.9)then
+y="yes"
+break
+end
+end
+o.has,o.hasAt=y,ad
+return y
+end
+local r,fR=dF(ac,has)
+if r and fR=="no"and bK>1 and eB(r,"ticket",ad,.8*V.Q())then
+local ok=firm(r,"ticket",ad,#ac,1.5)
+bW(r,ok and 3.5 or 3.18,"Everyone has a ticket except this one","Fare Dodger",ok)
+end
+if bK>1 then
+local p=dF(ac,function(o)
+return _b(_d(o.m:GetAttribute("IdleAnim")or o.m:GetAttribute(_3)),"Ticket",1,true)and"yes"or"no"
 end)
-if r and fR=="no"and bK>1.5 and eB(r,"ticket",ad,1)then
-bW(r,3.18,"Everyone has a ticket except this one","Fare Dodger")
+if p and not _b(_d(p.m:GetAttribute("IdleAnim")or p.m:GetAttribute(_3)),"Ticket",1,true)and eB(p,"pose",ad,.8*V.Q())then
+local ok=#ac>=4 and firm(p,"pose",ad,#ac,2)
+bW(p,ok and 3.5 or 3.18,"Everyone holds up a ticket except this one","Fare Dodger",ok)
+end
 end
 local c=Ay(ac)
 if not c then
@@ -31911,8 +32069,9 @@ end
 local w,fw=dF(ac,function(o)
 return V.Breath(o.m)and"yes"or"no"
 end)
-if w and fw=="no"and eB(w,"cold",ad,1)then
-bW(w,#ac>=4 and 3.5 or 3.18,"No breath in the cold","Warm Blooded",#ac>=4)
+if w and fw=="no"and eB(w,"cold",ad,V.Q())then
+local ok=firm(w,"cold",ad,#ac,1.5)
+bW(w,ok and 3.5 or 3.18,"No breath in the cold","Warm Blooded",ok)
 return
 end
 if bK<2 then
@@ -31929,16 +32088,47 @@ end
 end
 return"no"
 end)
-if r and fR=="no"and eB(r,"breath",ad,1.5)then
-bW(r,3.18,"No breath in the cold","Warm Blooded")
+local sh=qb(ac,function(o)
+return(o.shT or 0)>1.2 and o.sh/o.shT or nil
+end,.1,.3)
+if r and fR=="no"and eB(r,"breath",ad,1.2*V.Q())then
+local ok=sh==r or firm(r,"breath",ad,#ac,2)
+bW(r,ok and 3.5 or 3.18,"No breath in the cold","Warm Blooded",ok)
+elseif sh and eB(sh,"shiver",ad,1)and not r then
+bW(sh,3.1,"It doesn't shiver like the others","Warm Blooded")
 end
 end
 function lS.Parasite(ac,bW,ad)
 local p=aa.parasite
 if not(p and p.to)then
 V.host=nil
+local ag,n=nil,0
+for _,r in U(ac)do
+local h=r.p.Head
+local z={}
+for _,d in U(h and h:GetChildren()or{})do
+if d:IsA("Decal")then
+z[#z+1]=d.Name.._d(d.Texture)..(d.Transparency>.5 and"-"or"+")
+end
+end
+_t(z)
+z=_h(z,"|")
+if r.face0==nil and aa.Ready.Old(r.m,r.t0,1)then
+r.face0=z
+elseif r.face0 and z~=r.face0 then
+r.faceAt,r.faceT0=ad,r.faceT0 or ad
+end
+if r.faceAt and ad-r.faceAt<2.5 and not aa.left[r.m]then
+ag,n=r,n+1
+end
+end
+if n==1 and not V.hopped then
+local ok=#ac>=3 and ad-ag.faceT0>=(#ac>=4 and .7 or 1.2)*V.Q()
+bW(ag,ok and 3.5 or 3.18,"Its face changed: the parasite starts in this body","Hitchhiker",ok)
+end
 return
 end
+V.hopped=true
 V.host=p
 for _,r in U(ac)do
 if r.m==p.to and ad>=p.land then
@@ -32056,13 +32246,13 @@ end
 return
 end
 if V.at~=aa.eventAt then
-V.sleep=34
+V.sleep,V.hopped=34,nil
 V.at,V.st,V.clone,V.cloneAt,V.cond,V.condT,V.walked=aa.eventAt,_q({},{__mode="k"}),nil,nil,nil,nil,0
 end
 local ev,ad=aa.event,_f()
 local bK=ad-(aa.eventAt or ad)
 local new=aa.EvBook.New(ev)
-local Bp,ec,Kd=ev=="NightShift"or new,ev=="Frozen"or ev=="Mannequins"or new,ev=="Birthday"or ev=="SixSeven"or new
+local Bp,ec,Kd=ev=="NightShift"or new,ev=="Frozen"or ev=="Mannequins"or ev=="ColdSnap"or new,ev=="Birthday"or ev=="SixSeven"or new
 if not(Bp or ec or Kd)or d>.6 then
 return
 end
@@ -36362,7 +36552,7 @@ _t(t)
 return _h(t,"|")
 end),ev=="Clones"and"Ev_Clones"or"Ev_Doppelganger",.95,ev=="Clones"and"One detail differs from the others"or"Looks different from everyone")
 if ev=="Clones"and not new then
-b6(nu(ac,function(o)return o.yr and o.yr[2]-o.yr[1]or 0 end,true,3,20),"Ev_Clones",.9,"Looks around while the other clones don't")
+b6(nu(ac,function(o)return o.yr and o.yr[2]-o.yr[1]or 0 end,true,3,45),"Ev_Clones",.9,"Looks around while the other clones don't")
 b6(nu(ac,i3,true,3,.3),"Ev_Clones",.85,"Moves while the other clones don't")
 end
 elseif ev=="Ticket"or ev=="TicketCheck"then
@@ -37621,7 +37811,7 @@ s.pose,s.set,s.on,s.last,s.far,s.owl=cw,ad,nil,nil,nil,nil
 s.top,s.turn,s.up,s.down,s.deg=0,0,0,0,nil
 end
 local gR=(_s(m:GetAttribute("GestureUntil"))or 0)>(_v.DistributedGameTime or 0)
-if gR or aa.event=="Brake"or aa.Splitting()or ad-(aa.eventAt or-99)<2 then
+if gR or aa.event=="Brake"and not aa.Plain()or aa.Splitting()or ad-(aa.eventAt or-99)<2 then
 s.set,s.on,s.last,s.far=_e(s.set,ad-.8),nil,nil,nil
 return
 end
@@ -37802,7 +37992,7 @@ end
 local ok,Ff=_k(uS,m)
 if ok and Ff then
 return 2,"Its head turns with the game's own move (Owl Neck)"
-elseif aa.event=="Brake"or aa.Splitting()then
+elseif aa.event=="Brake"and not aa.Plain()or aa.Splitting()then
 return 0
 elseif s.n<8 then
 return 0
@@ -40603,7 +40793,10 @@ end
 local MI=_I(m)==_X and ao.x<2 and(aa.Neck.Text(m)or aa.Head.Owl(m)or aa.Head.Stare(m)or aa.Glance.Text(m))
 if MI then
 -- one matching turn happens by chance; a Copycat follows both ways
-ao.x,ao.xwhy=aa.Neck.Once(m,MI)and 1 or 2,MI
+local q=aa.Exp and aa.Exp.sus and aa.Exp.sus[m]
+q=q and q.f and q.f.stares
+local f=aa.Copy.on[m]
+ao.x,ao.xwhy=aa.Neck.Once(m,MI)and not(q and q[1]>=2)and not(f and(f.key=="long"or f.key=="flow"))and 1 or 2,MI
 end
 local iv=aa.Index.View(m)
 local i=iv and iv.tier or 0
@@ -40647,7 +40840,7 @@ end
 -- how much must speak against the best suspect with d6 seconds left: a lot at 15, next to nothing in the last ones. Nothing before that
 function K.Sec()
 local _,full=aa.When.Clock()
-return full and K.sec>0 and _l(K.sec,_e(2.5,.3*full))or K.sec
+return full and K.sec>0 and _l(K.sec,_e(_l(2.5,.5*full),.3*full))or K.sec
 end
 function K.Need(d6)
 if not d6 or d6<0 then
@@ -42149,6 +42342,9 @@ if lp then
 lp.mute=(v.clean and"core")or(ao.xclean and"exp")or(f9 and f9[e.key]and"dismissed")or lp.mute
 end
 ao.clean=v.clean or ao.xclean or(f9 and f9[e.key])or aa.dead(e.key)or(lr and lr.wrong[e.key])or false
+if ao.clean and not aa.dead(e.key)and aa.event=="Parasite"and aa.EvWatch.Fact(e.key)then
+ao.clean=false
+end
 aQ[#aQ+1]=ao
 end
 end
@@ -42445,6 +42641,12 @@ end
 ao.p=ao.p or 0
 ao.key=ao.p+(ao.s0.tier==2 and .05 or 0)+(ao.s0.tier==3 and .08 or 0)
 end
+local fact=false
+for _,ao in U(aQ)do
+if not ao.clean and aa.EvWatch.Fact(ao.e.key)then
+ao.key,fact=ao.key+5,true
+end
+end
 _t(aQ,function(a,b)
 return a.key>b.key
 end)
@@ -42584,9 +42786,15 @@ end
 if ao.keen and ao.keen~=0 and not X.saved.who then
 t=aa.Keen.Weigh(ao,t,mF+vA)
 end
+local told=jN==0 and not ao.clean and not X.saved.who and not(C and C.pure)and aa.EvWatch.Fact(ao.e.key)
+if told then
+t=3
+elseif t>=2 and not ao.sure and fact then
+t=1
+end
 local posed=t>=1 and jN==0 and not ao.sure and not ao.clean and F.Posed(ao,ad,aQ)or 0
 t=_e(t,posed)
-if t==2 and lB>=((Ct or posed==2)and 2 or 1)then
+if t==2 and lB>=((Ct or posed==2)and 2 or 1)and not told then
 t=1
 end
 if t==1 and kZ>=2 then
@@ -42607,7 +42815,7 @@ was=v.final or 0
 end
 t=was
 local gok,gy=true,true
-if t==3 and not ao.sure and not pr and posed<3 then
+if t==3 and not ao.sure and not pr and not told and posed<3 then
 gok,gy=_k(F.Sure,ao,ad)
 if not gok then
 aa.gateErr=gy
@@ -43243,7 +43451,7 @@ end
 local el=_f()-at
 local t=aa.timeLeft()
 -- fixed once, and only moved when a card or the game gives or takes time
-if t and el>=1 and(W.at~=at or _j(el+t-W.full)>2.5)then
+if t and el>=.4 and(W.at~=at or _j(el+t-W.full)>2.5)then
 W.at,W.full=at,el+t
 end
 return el,W.at==at and W.full or nil
@@ -43569,7 +43777,7 @@ X.saved.clk=D
 -- on a clock of 10 to 15 seconds everything would be a rush from the first second, so it begins at half of a short clock
 function R.From()
 local _,full=aa.When.Clock()
-return full and _l(R.FROM,_e(4,.5*full))or R.FROM
+return full and _l(R.FROM,_e(_l(4,.7*full),.5*full))or R.FROM
 end
 local function mode()
 return _d(c9.mode or aa.attr("Difficulty")or"normal")
@@ -43639,6 +43847,10 @@ return true
 end
 -- lead: how far ahead of the second one; weak: seconds left from which one engine or a Rush mark is enough; blind: seconds left for a guess on nobody
 R.P={lead=.12,weak=5,one=_s(X.saved.rushOne)or 6,bad=true,blind=1,copy=true}
+function R.Blind()
+local _,full=aa.When.Clock()
+return full and full<8 and _l(R.P.blind,.7)or R.P.blind
+end
 aa.RushGuess={On=X.saved.rushGuess~=false}
 -- who a player pinged lately: only a tie-break for the last guess
 R.pings=_q({},{__mode="k"})
@@ -43829,7 +44041,7 @@ local ac,hb={},nil
 for _,ao in U(aa.Closer.rows or{})do
 local m=ao.e.key
 local r=_I(m)==_X and ab.Ledger.of[m]
-if _I(m)==_X and m.Parent and not ao.clean and not aa.dead(m)and not(r and r.wrong and r.wrong[m])then
+if _I(m)==_X and m.Parent and not ao.clean and not aa.dead(m)and(not(r and r.wrong and r.wrong[m])or aa.event=="Parasite"and aa.EvWatch.Fact(m))then
 local t=ao.v.final or 0
 local pk=aa.Closer.pick==m
 local jN=t==3 and not pk
@@ -43946,7 +44158,7 @@ aa.walk(_x(h.Position.X,r.Position.Y,_s(aa.attr("LaneZ"))or r.Position.Z))
 end
 return
 end
-if not cz and(d6>S.sec or aM.t==0 and(d6>aa.Rush.P.blind or aa.RushShot.On and not aa.Shooter.On and not aa.RushGuess.On))then
+if not cz and(d6>S.sec or aM.t==0 and(d6>aa.Rush.Blind()or aa.RushShot.On and not aa.Shooter.On and not aa.RushGuess.On))then
 return
 end
 if S.triedM~=aM.m then
@@ -47737,7 +47949,7 @@ local d6=aa.timeLeft()
 if not E.fast and not E.ph and d6 and E.Need()>d6-1 then
 E.fast=true
 end
-if E.fast and E.hot and d6 and d6<4.5 then
+if E.fast and E.hot and d6 and d6<_l(4.5,.5*(select(2,aa.When.Clock())or 9))then
 return ToRed(E.hot,r,im,bi,dt,ad)
 end
 if E.fast then
