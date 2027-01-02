@@ -71,7 +71,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
-{"v5.94",{"I found a new sign for heads. A normal passenger looks to one side for about 2 seconds and then to the other. A neck that stays turned for more than 3 seconds, or that also turns with my view, is orange: Copycat, The Watcher or Sudden Stare.","Copycats get found more often and sooner, even without the trick, because I only need my own view to turn a little."},{"My first try marked every neck that turned past 17 degrees. My older films show normal passengers look up to 31 degrees to the side, so I fixed that the same day.","A head that jumps back to rest in a blink counts too. In one of my newest films that was a sign of the real one.","Checking a watch, a phone call, a Lucky Shot bubble and the fright after a shot don't count as a turned neck, and neither do two people who turn at the same moment."}},
+{"v5.94",{"I found a new sign for heads. A normal passenger looks to one side for about 2 seconds and then to the other. A neck that stays turned for more than 3 seconds, or that also turns with my view, is orange: Copycat, The Watcher or Sudden Stare.","Copycats get found more often and sooner, even without the trick, because I only need my own view to turn a little.","I measured every normal look in my films and it is always the same move: 31 degrees to one side, 17 to the other, then back. A neck that goes further, or stops anywhere else, is orange at once instead of after 3 seconds."},{"My first try marked every neck that turned past 17 degrees. My older films show normal passengers look up to 31 degrees to the side, so I fixed that the same day.","A head that jumps back to rest in a blink counts too. In one of my newest films that was a sign of the real one.","Checking a watch, a phone call, a Lucky Shot bubble and the fright after a shot don't count as a turned neck, and neither do two people who turn at the same moment.","A cookie eater whose head bobs in step with my view is no Copycat. The neck itself has to move with me."}},
 {"v5.93",{"I made Auto shot always fire before the clock runs out, even on 3 seconds: red first, then the strongest orange, then my best guess. A wrong shot beats no shot.","I made short clocks fair. Explore goes to the middle of the wagon, stands still and looks out of a window where nobody sits, so The Watcher moves, a Copycat follows, and everybody is close enough for a shot.","I catch heads in a blink. One head turn that no normal passenger is fast enough for is orange at once, I no longer wait until the head turns back.","The Watcher trick, the Copycat trick and Auto turn share one long, smooth look away when the clock is short, and they stop as soon as somebody is marked."},{"With 9 seconds or less, an orange turns red when two different kinds of engines name the same thing and that clue was never wrong.","I fixed two wrong reds: somebody checking a watch while my view swings is no Copycat, and a normal pen twirl is no turned item. Clues about heads alone need more now before they may turn red, and a Copycat stays orange.","A newspaper sits a bit differently after every page. I no longer call that floating.","I read the real end of the clock. The seconds on the screen run a little slow, so a late shot could come too late.","Auto walk ends when the next wagon begins, and the walk to a clear line ends as soon as the line is clear.","Two signs are still open: does it move more when I look at it, and do its neck turns stop when I look away? My films now write down what the next ones need to settle that."}},
 {"v5.92",{"I made events turn red. Night Shift, Parasite, Ticket Check, 67, Birthday, Clones, Frozen, Mannequins, Doppelganger, Cold Snap and Candlelight now show me the real one in red once the event itself proves it, so auto shot on events can fire. Krampus Night stays out of it.","I made the hub ready for clocks under 5 seconds. Checks need less time there, and the last guess waits longer.","My original engine now helps with Copycats: when it saw a passenger look at me twice, a yellow Copycat turns orange."},{"I fixed Ticket Check. The game calls a part of it TicketScream, and the hub took that for an unknown event and checked nothing.","I fixed Brake wagons. Three seconds after the brake, passengers are checked like on any other wagon, so they can turn red too.","I fixed Copycats that stayed yellow although two checks had seen them copy me."}},
 {"v5.91",{"I made Explore fit very short clocks. When a wagon has only 10 to 15 seconds left, it runs past everybody and back at full speed and swings my head left and right. In the last seconds it stops and faces the orange one."},{"I fixed a memory leak. The hub kept every passenger of every old wagon, so it got heavier with each wagon. Now it lets them go after 2 minutes, for very long runs.","I made Rush and the last seconds follow the clock. On a 10 to 15 second clock they no longer start right at the beginning, so a lone yellow turns orange later."}},
@@ -39885,7 +39885,7 @@ end
 return W
 end)()
 aa.Neck=(function()
-local K={st=_q({},{__mode="k"}),src={},k=0,acc=0,QN=24,QQ=.95,QR=18,QH=2,LIM=17,STAY=3.2}
+local K={st=_q({},{__mode="k"}),src={},k=0,acc=0,QN=24,QQ=.95,QR=18,QH=2,LIM=17,STAY=2.9,TOP=35,HELD=.12,REST=.5,LOW=20.5,HIGH=27}
 local FAST,WIN,FAR=17,.135,62
 local function hJ(a)
 return(a+180)%360-180
@@ -39956,7 +39956,35 @@ end
 function K.Wide(m,s,y,ad)
 local a=_j(hJ(y))
 local u=aa.Unseen.st and aa.Unseen.st[m]
-if ad-(s.ges or-99)<.8 or u and u.lucky then
+local no=ad-(s.ges or-99)<.8 or u and u.lucky
+-- the game's own look to the side is always the same: 31 degrees one way, 17 the other, then back. Only a check of the watch goes further
+local th=s.nk and _B(math.asin(_C(_j(s.nk.C0.LookVector.X),0,1)))or 0
+if a>90 then
+th=180-th
+end
+local rs=s.rs
+if not rs or _j(hJ(y-rs.y))>1.2 then
+rs={t=ad,y=y}
+s.rs=rs
+end
+local top=th>=K.TOP
+if no or m:GetAttribute(_3)=="Watch"or not(top or th>=K.LOW and a<=K.HIGH and ad-rs.t>=K.REST)then
+s.hi=nil
+elseif not s.hi then
+s.hi={t=ad,off=s.lo and s.lo.off or away(s),face=facing(s),low=not top}
+elseif not s.hi.on and ad-s.hi.t>=(top and K.HELD or .05)then
+s.hi.on=true
+for o,q in _g(K.st)do
+local z=q~=s and o.Parent and(q.hi or q.top)
+if z and _j(z.t-s.hi.t)<.5 then
+z.all,s.hi.all=true,true
+end
+end
+s.hi.face=_l(s.hi.face,facing(s))
+s.top=s.top or s.hi
+aa.Wake(.05)
+end
+if no then
 s.lo,s.wd=nil,nil
 elseif a<=13.5 then
 s.wd=nil
@@ -40054,6 +40082,9 @@ if(_s(m:GetAttribute("GestureUntil"))or 0)>(_v.DistributedGameTime or 0)then
 s.ges=ad
 end
 K.Wide(m,s,s.c0,ad)
+if ad-(s.ges or-99)>1 then
+s.cn,s.c7,s.c8=(s.cn or 0)+1,_l(s.c7 or _A,s.c0),_e(s.c8 or-_A,s.c0)
+end
 if m:GetAttribute(_3)=="Watch"then
 quick=36
 end
@@ -40426,6 +40457,8 @@ return 2,"Its neck snapped round and back, no normal neck is that fast (Sudden S
 end
 local wd=s.wide
 wd=wd and not wd.all and fine(wd.t)and ad-wd.t>=.22 and wd or nil
+local hi=s.top
+hi=hi and not hi.all and fine(hi.t)and hi or nil
 if cp and wd and not wd.over then
 return 2,"Its neck turns with you, further than the game turns a normal neck (Copycat)","Mirror","Copycat"
 elseif cp then
@@ -40443,6 +40476,14 @@ if g.off0>45 then
 return 2,"Its head jumped round while you looked away (The Watcher)","Watcher","The Watcher"
 end
 return 2,"Its head snapped round, no normal head is that fast (Sudden Stare)","HeadFollow","Sudden Stare"
+end
+if hi then
+if hi.off>50 then
+return 2,"Its neck turned while you looked away, to where no normal neck stops (The Watcher)","Watcher","The Watcher"
+elseif hi.face>35 then
+return 2,"Its neck stopped where no normal neck stops (Copycat)","Mirror","Copycat"
+end
+return 2,"Its neck stopped where no normal neck stops (Sudden Stare)","HeadFollow","Sudden Stare"
 end
 if wd and wd.long then
 if wd.off>50 then
@@ -40498,6 +40539,16 @@ end
 function K.Agrees(m)
 local s=K.st[m]
 return s~=nil and s.copy~=nil and s.copy.lv>=2 and not s.copy.quick
+end
+-- its neck joint has not moved all wagon: whatever its head does is its pose
+function K.Stiff(m)
+local s=K.st[m]
+return s~=nil and(s.cn or 0)>=30 and s.c8-s.c7<14
+end
+-- a neck past the game's own limit needs no second look
+function K.Top(m)
+local s=K.st[m]
+return s~=nil and s.top~=nil and not s.top.all
 end
 function K.Once(m,ax)
 return ax=="Its neck moves with your camera (Copycat)"and K.Of(m)<2
@@ -42552,10 +42603,11 @@ local JX=aa.Copy.on[e.key]
 if ao.photo and _b(ao.swhy or"","(Click Click Click)",1,true)and aa.Pen.Of(e.key)==2 then
 ao.s=_e(ao.s,4.1)
 end
-if JX and JX.sure and ao.photo and _b(ao.swhy or"","(Copycat)",1,true)then
+local JS=JX and JX.sure and not aa.Neck.Stiff(e.key)
+if JS and ao.photo and _b(ao.swhy or"","(Copycat)",1,true)then
 ao.s=_e(ao.s,4.1)
 end
-if not(JX and JX.sure)and ao.photo and _b(ao.swhy or"","(Copycat)",1,true)then
+if not JS and ao.photo and _b(ao.swhy or"","(Copycat)",1,true)then
 local sl=sv and sv.L or 0
 ao.s=_e(_l(ao.s,.9),sl)
 if sl>.9 then
@@ -42711,8 +42763,11 @@ if ao.i==2 and iv.semi and(two or ao.s>=1.8 and not _b(ao.iwhy or"","(Copycat)",
 ao.i=3
 end
 local JX=aa.Copy.on[ao.e.key]
-if ao.i==2 and not two and not(JX and JX.sure)and not eQ and _b(ao.iwhy or"","(Copycat)",1,true)and not aa.Neck.Agrees(ao.e.key)then
+if ao.i==2 and not two and not(JX and JX.sure)and not eQ and _b(ao.iwhy or"","(Copycat)",1,true)and not aa.Neck.Agrees(ao.e.key)and not aa.Neck.Top(ao.e.key)then
 ao.i=1
+end
+if ao.i>0 and JX and JX.me and aa.Neck.Stiff(ao.e.key)and _b(ao.iwhy or"","(Copycat)",1,true)then
+ao.i=0
 end
 local li=(ao.i>0 and((not eQ and aa.Index.Votes())or eQ=="i"))and aa.Index.L(ao.i)or 0
 ao.L0=rj
