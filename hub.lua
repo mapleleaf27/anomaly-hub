@@ -71,7 +71,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
-{"v5.98",{"Auto shot fires while I walk. A red one, or one I know from the pose clue, gets the shot as soon as the clock starts and nobody stands in the way, and I walk on to the next wagon without a stop.","My view no longer jerks to the red one and back. It swings there softly, the shot goes, and it swings on to where the game looks. With nobody red and the time running out there is no swing, the shot goes at once."},{"If somebody stands in front of the red one, I keep walking until the way is clear. Only when it is already behind me and still hidden do I go back.","A finger on the screen always wins over the swing, and the soft swing has its own switch under Auto shot."}},{"v5.97",{"I gave the anomalies that react to me their own engine: Sudden Stare, The Watcher, Copycat, Bad Playlist, Breathing Luggage. A new line, You, says who reacts to me, or what I still have to try in this wagon: look away, turn, walk past.","Bad Playlist and Breathing Luggage are orange as soon as the wagon loads. Their sound already hangs in the headphones or the bag, long before I can hear it. In my films every one had it, and no normal passenger."},{"The You engine never votes a second time for what another engine saw. A hanging sound stays orange until it was right 5 times in my own games.","Explore already tries all of it: on clocks of 20 seconds and more it looks away from everybody, turns both ways and walks past everybody."}},{"v5.96",{"I added a checker that looks over the colours once more. Only one passenger can be the real one, so next to a red one, or to one that three engines name, the others go down a step: orange to yellow, yellow to white.","I tried to let the checker move oranges up to red too, and left it out: on new wagons it would have made a wrong red, and my real ones turn red without it."},{"The checker counts itself. A rule that takes down the real one more than once in 20 times switches itself off, and the short report shows the numbers.","The checker never touches the pose clue, and in an event it does one thing only: an orange that one engine alone sees goes down to yellow. In my games those were wrong 11 of 11 times. At a birthday, clapping is no longer a strange sound.","I threw out the clue that a head goes with a view turn after turn. In my films it was wrong all 7 times, and my last guess believed it once, in wagon 141. The neck clue finds a Copycat better.","The film button now starts with wagons I never copied before: first mistakes and unclear ones, then a Copycat, The Watcher or a Sudden Stare, then events, then the rest."}},{"v5.95",{"I made Hunt use the same ranking as Auto shot, so its best guess is right a lot more often. It also names people by what they hold and where they sit, like newspaper, ahead on the left.","Hunt tells me about an orange one right away. Before, it waited 4 seconds, and then the wagon was often over.","While nobody is marked, Hunt already says who it most likely is, so I know where to look."},{"On a short clock Hunt gives its last guess in time, not 3 seconds before the end no matter what.","Rush no longer takes a passenger who just looks around for the real one. Two clues that fooled it need the neck itself now."}},
+{"v5.99",{"Explore is new: one straight walk from end to end, as fast as I can walk, and my head swings far to both sides. It has passed everybody in about 3 seconds, before it needed 14.","It looks away only at the two ends, with my back to the whole wagon. The Watcher gives itself away sooner that way: on long clocks I see it about 1 second after it can move, before it took almost 3."},{"I also tried a look away half way through the wagon. It was no better, so the walk stays in one piece.","For the last 6 seconds it goes to the middle and looks out of a window, at nobody. That is when The Watcher moves, and everybody is close enough for the shot.","When somebody is marked, my view turns to them softer than before."}},{"v5.98",{"Auto shot fires while I walk. A red one, or one I know from the pose clue, gets the shot as soon as the clock starts and nobody stands in the way, and I walk on to the next wagon without a stop.","My view no longer jerks to the red one and back. It swings there softly, the shot goes, and it swings on to where the game looks. With nobody red and the time running out there is no swing, the shot goes at once."},{"If somebody stands in front of the red one, I keep walking until the way is clear. Only when it is already behind me and still hidden do I go back.","A finger on the screen always wins over the swing, and the soft swing has its own switch under Auto shot."}},{"v5.97",{"I gave the anomalies that react to me their own engine: Sudden Stare, The Watcher, Copycat, Bad Playlist, Breathing Luggage. A new line, You, says who reacts to me, or what I still have to try in this wagon: look away, turn, walk past.","Bad Playlist and Breathing Luggage are orange as soon as the wagon loads. Their sound already hangs in the headphones or the bag, long before I can hear it. In my films every one had it, and no normal passenger."},{"The You engine never votes a second time for what another engine saw. A hanging sound stays orange until it was right 5 times in my own games.","Explore already tries all of it: on clocks of 20 seconds and more it looks away from everybody, turns both ways and walks past everybody."}},{"v5.96",{"I added a checker that looks over the colours once more. Only one passenger can be the real one, so next to a red one, or to one that three engines name, the others go down a step: orange to yellow, yellow to white.","I tried to let the checker move oranges up to red too, and left it out: on new wagons it would have made a wrong red, and my real ones turn red without it."},{"The checker counts itself. A rule that takes down the real one more than once in 20 times switches itself off, and the short report shows the numbers.","The checker never touches the pose clue, and in an event it does one thing only: an orange that one engine alone sees goes down to yellow. In my games those were wrong 11 of 11 times. At a birthday, clapping is no longer a strange sound.","I threw out the clue that a head goes with a view turn after turn. In my films it was wrong all 7 times, and my last guess believed it once, in wagon 141. The neck clue finds a Copycat better.","The film button now starts with wagons I never copied before: first mistakes and unclear ones, then a Copycat, The Watcher or a Sudden Stare, then events, then the rest."}},{"v5.95",{"I made Hunt use the same ranking as Auto shot, so its best guess is right a lot more often. It also names people by what they hold and where they sit, like newspaper, ahead on the left.","Hunt tells me about an orange one right away. Before, it waited 4 seconds, and then the wagon was often over.","While nobody is marked, Hunt already says who it most likely is, so I know where to look."},{"On a short clock Hunt gives its last guess in time, not 3 seconds before the end no matter what.","Rush no longer takes a passenger who just looks around for the real one. Two clues that fooled it need the neck itself now."}},
 {"v5.94",{"I found a new sign for heads. A normal passenger looks to one side for about 2 seconds and then to the other. A neck that stays turned for more than 3 seconds, or that also turns with my view, is orange: Copycat, The Watcher or Sudden Stare.","Copycats get found more often and sooner, even without the trick, because I only need my own view to turn a little.","I measured every normal look in my films and it is always the same move: 31 degrees to one side, 17 to the other, then back. A neck that goes further, or stops anywhere else, is orange at once instead of after 3 seconds."},{"My first try marked every neck that turned past 17 degrees. My older films show normal passengers look up to 31 degrees to the side, so I fixed that the same day.","A head that jumps back to rest in a blink counts too. In one of my newest films that was a sign of the real one.","Checking a watch, a phone call, a Lucky Shot bubble and the fright after a shot don't count as a turned neck, and neither do two people who turn at the same moment.","A cookie eater whose head bobs in step with my view is no Copycat. The neck itself has to move with me."}},
 {"v5.93",{"I made Auto shot always fire before the clock runs out, even on 3 seconds: red first, then the strongest orange, then my best guess. A wrong shot beats no shot.","I made short clocks fair. Explore goes to the middle of the wagon, stands still and looks out of a window where nobody sits, so The Watcher moves, a Copycat follows, and everybody is close enough for a shot.","I catch heads in a blink. One head turn that no normal passenger is fast enough for is orange at once, I no longer wait until the head turns back.","The Watcher trick, the Copycat trick and Auto turn share one long, smooth look away when the clock is short, and they stop as soon as somebody is marked."},{"With 9 seconds or less, an orange turns red when two different kinds of engines name the same thing and that clue was never wrong.","I fixed two wrong reds: somebody checking a watch while my view swings is no Copycat, and a normal pen twirl is no turned item. Clues about heads alone need more now before they may turn red, and a Copycat stays orange.","A newspaper sits a bit differently after every page. I no longer call that floating.","I read the real end of the clock. The seconds on the screen run a little slow, so a late shot could come too late.","Auto walk ends when the next wagon begins, and the walk to a clear line ends as soon as the line is clear.","Two signs are still open: does it move more when I look at it, and do its neck turns stop when I look away? My films now write down what the next ones need to settle that."}},
 {"v5.92",{"I made events turn red. Night Shift, Parasite, Ticket Check, 67, Birthday, Clones, Frozen, Mannequins, Doppelganger, Cold Snap and Candlelight now show me the real one in red once the event itself proves it, so auto shot on events can fire. Krampus Night stays out of it.","I made the hub ready for clocks under 5 seconds. Checks need less time there, and the last guess waits longer.","My original engine now helps with Copycats: when it saw a passenger look at me twice, a yellow Copycat turns orange."},{"I fixed Ticket Check. The game calls a part of it TicketScream, and the hub took that for an unknown event and checked nothing.","I fixed Brake wagons. Three seconds after the brake, passengers are checked like on any other wagon, so they can turn red too.","I fixed Copycats that stayed yellow although two checks had seen them copy me."}},
@@ -18028,7 +18028,7 @@ return aa.Turn
 end,function(e)
 e.Stop()
 end)
-AD("Explore: group after group, look, swing, look away","explore",false,function()
+AD("Explore: one fast walk from end to end, big swings, look away at the ends","explore",false,function()
 return aa.Explore
 end,function(e)
 _k(function()e.On=false end)
@@ -19521,7 +19521,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.97","1c5d8685a727b26e723c0447103530cb68c192d7"},{"v5.96","8864e9d51e898ae709926d38055fbaa3bbfbe527"},{"v5.95","b6a72c64dcaec038e81632d32225b1575b64962f"},{"v5.94","e14a9ef44710be8779ea25a1eac868fface7f9a3"},{"v5.93","9908fbbd3b3e8c4ba1aeea733d834b840edd1921"},{"v5.92","52994af245e259c3f41e6e63e76538819351af9d"},{"v5.91","77623c7a67559670417305b3e8bb8a80f908e9b5"},{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.98","cddc8ed0a7c86e660cc74d397178381a4b670a25"},{"v5.97","1c5d8685a727b26e723c0447103530cb68c192d7"},{"v5.96","8864e9d51e898ae709926d38055fbaa3bbfbe527"},{"v5.95","b6a72c64dcaec038e81632d32225b1575b64962f"},{"v5.94","e14a9ef44710be8779ea25a1eac868fface7f9a3"},{"v5.93","9908fbbd3b3e8c4ba1aeea733d834b840edd1921"},{"v5.92","52994af245e259c3f41e6e63e76538819351af9d"},{"v5.91","77623c7a67559670417305b3e8bb8a80f908e9b5"},{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -48106,7 +48106,7 @@ return W
 end)()
 -- a red one is a clear target: my view swings to it softly, Auto shot fires, and the view swings back, all while I walk on. Without a red one there is no swing, the shot goes at once
 aa.Aim=(function()
-local A={On=X.saved.aimOn~=false,MAX=1.1,NEAR=math.rad(18),TOP=math.rad(190),PULL=6.5,FAR=48,dir=-1}
+local A={On=X.saved.aimOn~=false,MAX=.9,NEAR=math.rad(32),TOP=math.rad(190),PULL=6.5,FAR=48,dir=-1}
 local function free()
 if not A.On or aa.paused or not aa.inRun()or aa.event~="Off"or aa.attr("Down")or not aa.View.Ok()then
 return false
@@ -48196,6 +48196,10 @@ local g=aa.View.home and aa.View.home.g or aa.Explore.active and aa.Explore.look
 A.look=g or aa.Swing.Glide(aa.View.Now())
 end
 A.m,A.t,A.t0,A.there=m,0,_f(),false
+-- Explore has turned the view in this frame already
+if aa.View.glAt==_f()and aa.View.gl==A.look then
+return
+end
 end
 A.t=A.t+dt
 local h=m:FindFirstChild(_Y)
@@ -48637,7 +48641,7 @@ end
 aa.View.Tell("lure",lu,.1)
 return
 end
-local lu=w or ex and"Explore does it: it looks away from every group"or hit and"someone is marked already"or mv and"you are walking"or aa.When.Rest(6)and"nothing comes yet, it waits for the time of the late signs"or ad-_e(V.touch,aa.Explore.touch)<1 and"you just moved or looked around"or ad-(aa.watchAt or ad)<2.5 and"the wagon just started"or d6 and d6<2 and"the time is nearly over"or ad-U0.at<(late and .4 or 6)and"between two looks away"or nil
+local lu=w or ex and"Explore does it: it looks away from everybody at each end"or hit and"someone is marked already"or mv and"you are walking"or aa.When.Rest(6)and"nothing comes yet, it waits for the time of the late signs"or ad-_e(V.touch,aa.Explore.touch)<1 and"you just moved or looked around"or ad-(aa.watchAt or ad)<2.5 and"the wagon just started"or d6 and d6<2 and"the time is nearly over"or ad-U0.at<(late and .4 or 6)and"between two looks away"or nil
 if hit and lu=="someone is marked already"and U0.seen~=hit and ad-V.touch>.8 and not mv then
 -- a Watcher goes back when you look: that is the second proof
 U0.seen=hit
@@ -48755,10 +48759,9 @@ end))
 return V
 end)()
 aa.Explore=(function()
-local rnd=aa.Swing.rnd
 local E={On=X.saved.explore==true,active=false,dir=1,yaw=nil,t0=0,touch=-99,state="off"}
 -- turning: degrees a second on the way, and when somebody is red. Speed of the walk: 1 is as fast as I can walk
-E.TURN,E.FAST,E.PACE,E.know=math.rad(150),math.rad(250),1,{}
+E.TURN,E.FAST,E.PACE,E.know=math.rad(170),math.rad(190),1,{}
 local function Free(im)
 if im then
 _k(function()im:Move(_x(),false)end)
@@ -48766,7 +48769,7 @@ end
 if E.active then
 aa.View.Drop()
 end
-E.active,E.look,E.go,E.at,E.side,E.ph=false,nil,nil,nil,nil,nil
+E.active,E.look,E.go,E.at,E.side=false,nil,nil,nil,nil
 end
 function E.Free()
 local r=aa.root()
@@ -48969,7 +48972,7 @@ if not E.see or E.see.m~=m or ad-E.see.t>.15 then
 E.see={m=m,t=ad,ok=aa.Shooter.Clear(m)~=nil}
 end
 local d=h.Position-bi.CFrame.Position
-Look(_K(-d.X,-d.Z),_K(d.Y,_e(_x(d.X,0,d.Z).Magnitude,.1)),dt,E.FAST,10)
+Look(_K(-d.X,-d.Z),_K(d.Y,_e(_x(d.X,0,d.Z).Magnitude,.1)),dt,E.FAST,7)
 if E.see.ok or _j(d.X)<2.5 then
 im:Move(_x(),false)
 E.go,E.at=nil,nil
@@ -48979,93 +48982,59 @@ end
 Walk(r,im,d.X>0 and 1 or-1,dt,ad)
 return"walking to the "..(E.hot==m and"orange"or"red").." one"
 end
--- the next group: up to 17 studs of wagon with people I have not looked at in this round, the nearest end first. I stop just before them, so all of them are ahead
-E.GROUP,E.BEFORE,E.AWAY=17,3.5,2.3
-function E.Next(x,lo,hi)
-for _=1,2 do
-local l={}
-for _,q in U(E.who)do
-if not E.done[q[1]]then
-l[#l+1]=q
+-- one walk from end to end, as fast as I can walk, the head swinging far to both sides. At each end my back is to everybody: that is the look away. Then the same way back
+E.BIG,E.SWING,E.REST,E.SHORT=1.15,2.4,1.9,6
+E.SWAY,E.BEAT,E.LAST=.6,4,6
+local function Sweep(r,im,x,lo,hi,dt,ad,d6)
+local d,w=E.dir,E.sw
+if not w then
+w={un={}}
+E.sw,E.pt=w,0
 end
-end
-if#l>0 then
-local d=E.dir
-_t(l,function(a,b)
-return a[2]*d<b[2]*d
-end)
-local g={d=d,ms={}}
-for _,q in U(l)do
-if(q[2]-l[1][2])*d<=E.GROUP then
-g.ms[#g.ms+1]=q[1]
-end
-end
-g.x=_C(l[1][2]-d*E.BEFORE,lo,hi)
-return g
-end
-E.round=(E.round or 0)+1
-if not E.said then
-E.said,E.full=true,_f()-E.carAt
-bh:Add("game",_c("Explore: looked at every group in the wagon in %.0f s",E.full))
-end
-E.done,E.dir={},-E.dir
-end
-end
--- seconds the groups I have not seen yet still need
-E.EACH=5.5
-E.BRIEF,E.SWAY,E.BEAT=16,.6,4
-function E.Need()
-local l,n,at={},0,nil
-for _,q in U(E.who)do
-if not E.done[q[1]]then
-l[#l+1]=q[2]
-end
-end
-_t(l)
-for _,x in U(l)do
-if not at or x-at>E.GROUP then
-n,at=n+1,x
-end
-end
-return n*E.EACH
-end
--- a short clock leaves no time to stop: at full speed past everybody and back, the head swinging. Whoever I have passed is behind me, so that is the look away
-local function Pass(r,im,x,lo,hi,dt,ad)
-local a,b=nil,nil
-for _,q in U(E.who)do
-a,b=_l(a or q[2],q[2]),_e(b or q[2],q[2])
-end
-lo,hi=_e(lo,a-3),_l(hi,b+3)
-if hi-lo<6 then
-lo,hi=lo-3,hi+3
-end
-local d=E.dir
 local left=((d>0 and hi or lo)-x)*d
+local base=d>0 and-math.pi/2 or math.pi/2
+E.pt=E.pt+dt
+-- how long each of them has not been in my view
+local l=E.look and E.look.y or base
+local away,all=99,true
+for _,q in U(E.who)do
+local h=q[1]:FindFirstChild(_Y)
+local o=h and h.Position-r.Position
+if o then
+local a=_j((_K(-o.X,-o.Z)-l+math.pi)%(2*math.pi)-math.pi)
+w.un[q[1]]=a>1.05 and(w.un[q[1]]or 0)+dt or 0
+away=_l(away,w.un[q[1]])
+-- I walked past, or had them in view for half a second
+if not E.done[q[1]]and(o.X*d<1 or _j(o.X)<20 and a<.9)then
+E.near[q[1]]=(E.near[q[1]]or 0)+dt
+E.done[q[1]]=(o.X*d<1 or E.near[q[1]]>=.5)or nil
+end
+end
+all=all and E.done[q[1]]==true
+end
+if all and not E.said and#E.who>0 then
+E.said,E.full=true,ad-E.carAt
+bh:Add("game",_c("Explore: past everybody in the wagon in %.1f s",E.full))
+end
+if not w.rest then
 local n=left>.8 and Walk(r,im,d,dt,ad)or 99
 if n>=99 or n>=(left<7 and 2 or 6)then
-E.dir,E.at,E.side=-d,nil,nil
+w.rest=ad
+E.at,E.side=nil,nil
+end
+-- the last steps look straight at the end
+Look(base+E.BIG*_C((left-2)/6,0,1)*math.sin(E.pt*E.SWING),-.05,dt,E.TURN,6)
+return"walking through the wagon, head far left and right"
+end
+im:Move(_x(),false)
+E.go=nil
+Look(base+.3*math.sin(E.pt*E.SWING),-.05,dt,E.TURN,6)
+-- with somebody marked, or hardly any time, nothing to wait for
+if E.odd or away>=E.REST or ad-w.rest>3.5 or d6 and d6<E.REST+2 then
 aa.Lure.n,aa.Lure.all,E.aways=aa.Lure.n+1,(aa.Lure.all or 0)+1,(E.aways or 0)+1
+E.dir,w.rest=-d,nil
 end
--- the turn begins half a second before the end
-local view=left<(im.WalkSpeed or 16)*.5 and-d or d
-E.pt=(E.pt or 0)+dt
-Look((view>0 and-1 or 1)*math.pi/2+.5*math.sin(E.pt*2.9),-.05,dt,E.TURN,6)
-local all=true
-for _,q in U(E.who)do
-local o=(q[2]-x)*d
-if view==d and o>1 and o<20 then
-E.near[q[1]]=(E.near[q[1]]or 0)+dt
-if E.near[q[1]]>=.5 then
-E.done[q[1]]=true
-end
-end
-all=all and E.done[q[1]]
-end
-if all and not E.said then
-E.said,E.full=true,ad-E.carAt
-bh:Add("game",_c("Explore: short clock, past everybody in %.0f s",E.full))
-end
-return"short clock: past everybody and back, head left and right"
+return"at the end of the wagon, my back to everybody"
 end
 -- a short clock: to the middle of the wagon, sideways, with my eyes out of a window where nobody sits. So nobody is looked at from the first second on, everybody is close enough
 -- for a shot, and I stand still long before the end. The Watcher turns as soon as nobody looks, a Copycat follows the small swing. The hub reads every head without my eyes on it
@@ -49159,81 +49128,24 @@ E.dir=_l(x-lo,hi-x)<12 and-near or near
 _k(function()aa.Turn.Stop()end)
 end
 if E.car~=ab.Ledger.cur or not E.done then
-E.car,E.done,E.know,E.said,E.carAt,E.ph,E.fast,E.near=ab.Ledger.cur,{},{},nil,ad,nil,nil,{}
+E.car,E.done,E.know,E.said,E.carAt,E.near,E.sw,E.brief=ab.Ledger.cur,{},{},nil,ad,{},nil,nil
 E.dir=x-lo<hi-x and 1 or-1
 end
 if red then
-E.ph=nil
 return ToRed(red,r,im,bi,dt,ad)
 end
 local d6=aa.timeLeft()
-if not E.fast and not E.ph and d6 and E.Need()>d6-1 then
-E.fast=true
-end
-if E.fast and E.hot and d6 and d6<_l(4.5,.5*(select(2,aa.When.Clock())or 9))then
+if d6 and E.hot and d6<_l(4.5,.5*(select(2,aa.When.Clock())or 9))then
 return ToRed(E.hot,r,im,bi,dt,ad)
 end
-if E.fast then
-return(d6 or 99)<=E.BRIEF and Window(r,im,x,lo,hi,dt,ad)or Pass(r,im,x,lo,hi,dt,ad)
+if E.brief==nil and d6 then
+E.brief=d6<=E.SHORT
 end
-if not E.ph then
-E.g=E.Next(x,lo,hi)
-if not E.g then
-return"nobody is in the wagon yet"
+-- the wagon is walked through, and the last seconds begin: to the middle, and no eyes on anybody
+if not E.brief and E.said and not E.odd and d6 and d6<=E.LAST then
+E.brief=true
 end
-E.ph,E.phT="go",0
-end
-local g=E.g
-local base=g.d==1 and-math.pi/2 or math.pi/2
-E.phT=E.phT+dt
-if E.ph=="go"then
-local left=g.x-x
-local dir=left>0 and 1 or-1
-local n=_j(left)>.8 and Walk(r,im,dir,dt,ad)or 99
--- a few steps before the place the view already turns to them
-local view=dir~=g.d and _j(left)>(im.WalkSpeed or 16)*.35 and-base or base
-if n>=99 or n>=(_j(left)<7 and 2 or 6)then
-im:Move(_x(),false)
-E.go,E.at,E.side=nil,nil,nil
-local a=rnd(.48,.62)*(math.random()<.5 and-1 or 1)
-g.way={{0,0},{.6,-a},{.75,-a},{1.7,a},{1.85,a},{2.4,0}}
-E.ph,E.phT="look",0
-end
-Look(view,-.05,dt,E.TURN,6)
-return"walking to the next passengers"
-elseif E.ph=="look"then
-im:Move(_x(),false)
-if not g.on then
--- first the turn ends, then the swing begins
-E.phT=0
-g.on=Look(base,-.05,dt,E.TURN,6)<.35
-return"turning to the next passengers"
-end
-local a,over=aa.Swing.At(g.way,E.phT)
-Look(base+a,-.05,dt,E.TURN,6)
-if over then
-for _,m in U(g.ms)do
-E.done[m]=true
-end
--- with somebody marked already, or in the last seconds, my eyes stay on the passengers
-if E.odd or d6 and d6<5 then
-E.ph=nil
-else
-E.ph,E.phT,E.back="away",0,nil
-end
-end
-return _c("looking at %d passenger%s, head left and right",#g.ms,#g.ms==1 and""or"s")
-end
-im:Move(_x(),false)
-local off=Look(-base,-.05,dt,E.TURN,6)
-if not E.back and off<.5 then
-E.back=E.phT
-aa.Lure.n,aa.Lure.all,E.aways=aa.Lure.n+1,(aa.Lure.all or 0)+1,(E.aways or 0)+1
-end
-if E.odd or d6 and d6<3.5 or E.back and E.phT-E.back>=(aa.When.Zone()=="dead"and E.AWAY-.8 or E.AWAY)or E.phT>6 then
-E.ph=nil
-end
-return"looking away from them"
+return E.brief and Window(r,im,x,lo,hi,dt,ad)or Sweep(r,im,x,lo,hi,dt,ad,d6)
 end)
 if not ok then
 _k(Free)
