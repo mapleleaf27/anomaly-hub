@@ -71,6 +71,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v5.94",{"I found a start sign for heads. In every film I have, the game never turned a normal passenger's neck more than 12 degrees. The moment one goes further, I mark it orange: Copycat, The Watcher or Sudden Stare. Slow turns count too, I no longer need a fast one.","Copycats get found more often and sooner, even without the trick, because I only need my own view to turn a little."},{"Checking a watch, a phone call, a Lucky Shot bubble and the fright after a shot don't count as a turned neck, and neither do two people who turn at the same moment."}},
 {"v5.93",{"I made Auto shot always fire before the clock runs out, even on 3 seconds: red first, then the strongest orange, then my best guess. A wrong shot beats no shot.","I made short clocks fair. Explore goes to the middle of the wagon, stands still and looks out of a window where nobody sits, so The Watcher moves, a Copycat follows, and everybody is close enough for a shot.","I catch heads in a blink. One head turn that no normal passenger is fast enough for is orange at once, I no longer wait until the head turns back.","The Watcher trick, the Copycat trick and Auto turn share one long, smooth look away when the clock is short, and they stop as soon as somebody is marked."},{"With 9 seconds or less, an orange turns red when two different kinds of engines name the same thing and that clue was never wrong.","I fixed two wrong reds: somebody checking a watch while my view swings is no Copycat, and a normal pen twirl is no turned item. Clues about heads alone need more now before they may turn red, and a Copycat stays orange.","A newspaper sits a bit differently after every page. I no longer call that floating.","I read the real end of the clock. The seconds on the screen run a little slow, so a late shot could come too late.","Auto walk ends when the next wagon begins, and the walk to a clear line ends as soon as the line is clear.","Two signs are still open: does it move more when I look at it, and do its neck turns stop when I look away? My films now write down what the next ones need to settle that."}},
 {"v5.92",{"I made events turn red. Night Shift, Parasite, Ticket Check, 67, Birthday, Clones, Frozen, Mannequins, Doppelganger, Cold Snap and Candlelight now show me the real one in red once the event itself proves it, so auto shot on events can fire. Krampus Night stays out of it.","I made the hub ready for clocks under 5 seconds. Checks need less time there, and the last guess waits longer.","My original engine now helps with Copycats: when it saw a passenger look at me twice, a yellow Copycat turns orange."},{"I fixed Ticket Check. The game calls a part of it TicketScream, and the hub took that for an unknown event and checked nothing.","I fixed Brake wagons. Three seconds after the brake, passengers are checked like on any other wagon, so they can turn red too.","I fixed Copycats that stayed yellow although two checks had seen them copy me."}},
 {"v5.91",{"I made Explore fit very short clocks. When a wagon has only 10 to 15 seconds left, it runs past everybody and back at full speed and swings my head left and right. In the last seconds it stops and faces the orange one."},{"I fixed a memory leak. The hub kept every passenger of every old wagon, so it got heavier with each wagon. Now it lets them go after 2 minutes, for very long runs.","I made Rush and the last seconds follow the clock. On a 10 to 15 second clock they no longer start right at the beginning, so a lone yellow turns orange later."}},
@@ -19438,7 +19439,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.92","52994af245e259c3f41e6e63e76538819351af9d"},{"v5.91","77623c7a67559670417305b3e8bb8a80f908e9b5"},{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.93","9908fbbd3b3e8c4ba1aeea733d834b840edd1921"},{"v5.92","52994af245e259c3f41e6e63e76538819351af9d"},{"v5.91","77623c7a67559670417305b3e8bb8a80f908e9b5"},{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -39884,7 +39885,7 @@ end
 return W
 end)()
 aa.Neck=(function()
-local K={st=_q({},{__mode="k"}),src={},k=0,acc=0,QN=24,QQ=.95,QR=18,QH=2}
+local K={st=_q({},{__mode="k"}),src={},k=0,acc=0,QN=24,QQ=.95,QR=18,QH=2,LIM=17}
 local FAST,WIN,FAR=17,.135,62
 local function hJ(a)
 return(a+180)%360-180
@@ -39952,6 +39953,39 @@ return false
 end
 return _e(g.top or 0,_j(g.to-g.from))>=(g.ges and 32 or 20)
 end
+function K.Wide(m,s,y,ad)
+local a=_j(hJ(y))
+local u=aa.Unseen.st and aa.Unseen.st[m]
+if ad-(s.ges or-99)<.8 or u and u.lucky then
+s.lo,s.wd=nil,nil
+elseif a<=13.5 then
+s.wd=nil
+local lo=s.lo
+if not lo then
+lo={t=-99}
+s.lo=lo
+end
+if ad-lo.t>=.1 then
+lo.t,lo.off,lo.cam=ad,away(s),K.src.cam and K.src.cam.w or 0
+end
+elseif a>=K.LIM and s.lo and not s.wide then
+local w=s.wd
+if not w then
+w={t=ad,off=s.lo.off,cam=s.lo.cam}
+s.wd=w
+elseif ad-w.t>=.12 then
+w.turn=_j((K.src.cam and K.src.cam.w or 0)-w.cam)
+for o,q in _g(K.st)do
+local z=q~=s and o.Parent and(q.wide or q.wd)
+if z and _j(z.t-w.t)<.5 then
+z.all,w.all=true,true
+end
+end
+s.wide=w
+aa.Wake(.12)
+end
+end
+end
 local function shut(s,ad)
 local g=s.leg
 s.leg=nil
@@ -40009,6 +40043,7 @@ end
 if(_s(m:GetAttribute("GestureUntil"))or 0)>(_v.DistributedGameTime or 0)then
 s.ges=ad
 end
+K.Wide(m,s,s.c0,ad)
 if m:GetAttribute(_3)=="Watch"then
 quick=36
 end
@@ -40327,7 +40362,7 @@ aa.Unseen.Look(m,s,ad,away(s))
 end
 end
 else
-s.v,s.vn={},0
+s.v,s.vn,s.lo,s.wd={},0,nil,nil
 end
 else
 K.st[m]=nil
@@ -40379,7 +40414,11 @@ return 2,"Its neck copies your turns (Copycat)","Mirror","Copycat"
 end
 return 2,"Its neck snapped round and back, no normal neck is that fast (Sudden Stare)","HeadFollow","Sudden Stare"
 end
-if cp then
+local wd=s.wide
+wd=wd and not wd.all and fine(wd.t)and ad-wd.t>=.22 and wd or nil
+if cp and wd then
+return 2,"Its neck turns with you, further than the game turns a normal neck (Copycat)","Mirror","Copycat"
+elseif cp then
 return 1,"Its neck moves with your camera (Copycat)","Mirror","Copycat"
 end
 local g=s.jump or s.now
@@ -40394,6 +40433,14 @@ if g.off0>45 then
 return 2,"Its head jumped round while you looked away (The Watcher)","Watcher","The Watcher"
 end
 return 2,"Its head snapped round, no normal head is that fast (Sudden Stare)","HeadFollow","Sudden Stare"
+end
+if wd then
+if wd.off>50 then
+return 2,"Its neck turned further than the game turns a normal neck while you looked away (The Watcher)","Watcher","The Watcher"
+elseif wd.turn>=6 then
+return 2,"Its neck turns with you, further than the game turns a normal neck (Copycat)","Mirror","Copycat"
+end
+return 2,"Its neck turned further than the game turns a normal neck (Sudden Stare)","HeadFollow","Sudden Stare"
 end
 if aw and ad-aw.t>=.35 then
 if aw.face and not aw.all then
