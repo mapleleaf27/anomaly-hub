@@ -71,7 +71,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
-{"v5.93",{"I made Auto shot always fire before the clock runs out, even on 3 seconds: red first, then the strongest orange, then my best guess. A wrong shot beats no shot.","I made short clocks fair. Explore goes to the middle of the wagon, stands still and looks out of a window where nobody sits, so The Watcher moves, a Copycat follows, and everybody is close enough for a shot.","I catch heads in a blink. One head turn that no normal passenger is fast enough for is orange at once, I no longer wait until the head turns back.","The Watcher trick, the Copycat trick and Auto turn share one long, smooth look away when the clock is short, and they stop as soon as somebody is marked."},{"With 9 seconds or less, an orange turns red when two different kinds of engines name the same thing and that clue was never wrong.","I fixed two wrong reds: somebody checking a watch while my view swings is no Copycat, and a normal pen twirl is no turned item. Clues about heads alone need more now before they may turn red, and a Copycat stays orange.","A newspaper sits a bit differently after every page. I no longer call that floating.","I read the real end of the clock. The seconds on the screen run a little slow, so a late shot could come too late.","Auto walk ends when the next wagon begins, and the walk to a clear line ends as soon as the line is clear."}},
+{"v5.93",{"I made Auto shot always fire before the clock runs out, even on 3 seconds: red first, then the strongest orange, then my best guess. A wrong shot beats no shot.","I made short clocks fair. Explore goes to the middle of the wagon, stands still and looks out of a window where nobody sits, so The Watcher moves, a Copycat follows, and everybody is close enough for a shot.","I catch heads in a blink. One head turn that no normal passenger is fast enough for is orange at once, I no longer wait until the head turns back.","The Watcher trick, the Copycat trick and Auto turn share one long, smooth look away when the clock is short, and they stop as soon as somebody is marked."},{"With 9 seconds or less, an orange turns red when two different kinds of engines name the same thing and that clue was never wrong.","I fixed two wrong reds: somebody checking a watch while my view swings is no Copycat, and a normal pen twirl is no turned item. Clues about heads alone need more now before they may turn red, and a Copycat stays orange.","A newspaper sits a bit differently after every page. I no longer call that floating.","I read the real end of the clock. The seconds on the screen run a little slow, so a late shot could come too late.","Auto walk ends when the next wagon begins, and the walk to a clear line ends as soon as the line is clear.","Two signs are still open: does it move more when I look at it, and do its neck turns stop when I look away? My films now write down what the next ones need to settle that."}},
 {"v5.92",{"I made events turn red. Night Shift, Parasite, Ticket Check, 67, Birthday, Clones, Frozen, Mannequins, Doppelganger, Cold Snap and Candlelight now show me the real one in red once the event itself proves it, so auto shot on events can fire. Krampus Night stays out of it.","I made the hub ready for clocks under 5 seconds. Checks need less time there, and the last guess waits longer.","My original engine now helps with Copycats: when it saw a passenger look at me twice, a yellow Copycat turns orange."},{"I fixed Ticket Check. The game calls a part of it TicketScream, and the hub took that for an unknown event and checked nothing.","I fixed Brake wagons. Three seconds after the brake, passengers are checked like on any other wagon, so they can turn red too.","I fixed Copycats that stayed yellow although two checks had seen them copy me."}},
 {"v5.91",{"I made Explore fit very short clocks. When a wagon has only 10 to 15 seconds left, it runs past everybody and back at full speed and swings my head left and right. In the last seconds it stops and faces the orange one."},{"I fixed a memory leak. The hub kept every passenger of every old wagon, so it got heavier with each wagon. Now it lets them go after 2 minutes, for very long runs.","I made Rush and the last seconds follow the clock. On a 10 to 15 second clock they no longer start right at the beginning, so a lone yellow turns orange later."}},
 {"v5.90",{"I rebuilt Explore. It goes from group to group: it looks at them, swings my head left and right, looks away from them, then walks on to the next group.","I fixed the arm. My body now turns in the very same frame as my view, so the arm stays where it is: it no longer swings over the screen like somebody checking a watch, and it is never hidden.","I made the Copycat trick swing my view softly instead of turning only my body.","A finger that only rests on the screen no longer stops Explore."},{"I fixed wrong oranges: a normal head that wanders a little is no longer The Watcher, a newspaper is no longer something extra, and the guess in the last seconds stays yellow when its only reason says nothing. In Upside Down, a sign I met only once there is yellow.","I let more sure ones turn red: Seat Thief, and any clue of Signals at full strength that was right 3 times and never wrong.","When the game says the anomaly is gone, whoever died in that wagon is now always booked as the real one.","Whoever gets a Lucky Shot bubble is human and is never marked again, no matter who fired."}},
@@ -43819,19 +43819,32 @@ return
 end
 local q=W.of[m]
 if not q then
-q={t0=ad,on={0,0},turns={0,0},deg={{0,0,0,0},{0,0,0,0}},sw={},last={}}
+q={t0=ad,on={0,0},turns={0,0},deg={{0,0,0,0},{0,0,0,0}},sw={},last={},fast={0,0},mvs={},lk={0,0,0}}
 W.of[m]=q
 end
 local p=bi.CFrame:PointToObjectSpace(hd.Position)
 local see=_B(_K(_j(p.X),-p.Z))<=50 and _B(_K(_j(p.Y),_Q(p.X*p.X+p.Z*p.Z)))<=36
 local k=see and 1 or 2
 if q.see~=see then
-q.see=see
+-- it comes into view after .7 s out of it: how much it moved just before, to hold against the next 1.5 s
+if see and q.see==false and ad-(q.swAt or ad)>=.7 then
+local s,t=0,0
+for _,o in U(q.mvs)do
+if ad-o[1]<=1 then
+s,t=s+o[2],t+o[3]
+end
+end
+q.en=t>.3 and{ad,s/t,0,0}or nil
+elseif not see then
+q.en=nil
+end
+q.see,q.swAt=see,ad
 if#q.sw<40 then
 q.sw[#q.sw+1]={ad,see}
 end
 end
 q.on[k]=q.on[k]+dt
+local sum=0
 for i,j in U(PARTS)do
 local b,a=m:FindFirstChild(j[1]),m:FindFirstChild(j[2])
 if a and b then
@@ -43839,8 +43852,20 @@ local r=a.CFrame:ToObjectSpace(b.CFrame)
 local d=q.last[i]and angle(q.last[i],r)or 0
 if d==d and d>.15 then
 q.deg[k][j[3]]=q.deg[k][j[3]]+d
+sum=sum+d
 end
 q.last[i]=r
+end
+end
+q.mvs[#q.mvs+1]={ad,sum,dt}
+if#q.mvs>12 then
+_u(q.mvs,1)
+end
+local en=q.en
+if en and ad>en[1]then
+en[3],en[4]=en[3]+sum,en[4]+dt
+if en[4]>=1.5 then
+q.lk[1],q.lk[2],q.lk[3],q.en=q.lk[1]+1,q.lk[2]+en[2],q.lk[3]+en[3]/en[4],nil
 end
 end
 local nk=hd:FindFirstChild("Neck")
@@ -43851,6 +43876,11 @@ local mv=d>=3
 if mv and not q.mv then
 q.turns[k]=q.turns[k]+1
 end
+local gap=ad-(q.cAt or ad)
+if d==d and gap>=.05 and gap<.4 and ad-q.t0>1 then
+q.fast[k]=_e(q.fast[k],d/gap)
+end
+q.cAt=ad
 q.mv,q.c0=mv,nk.C0
 end
 end
@@ -43923,7 +43953,8 @@ end
 local function dg(l)
 return _c("%.0f/%.0f/%.0f/%.0f",l[1],l[2],l[3],l[4])
 end
-return _c("V|%.1f|%.1f|%d/%d|%s %s|%s;%s|%s|%d|%.1f",q.on[1],q.on[2],q.turns[1],q.turns[2],dg(q.deg[1]),dg(q.deg[2]),_h(mk[1],","),_h(mk[2],","),f and _c("%.1f",f-q.t0)or"-",sn,ln)
+local lk=q.lk
+return _c("V|%.1f|%.1f|%d/%d|%s %s|%s;%s|%s|%d|%.1f|%.0f/%.0f|%d:%.0f>%.0f",q.on[1],q.on[2],q.turns[1],q.turns[2],dg(q.deg[1]),dg(q.deg[2]),_h(mk[1],","),_h(mk[2],","),f and _c("%.1f",f-q.t0)or"-",sn,ln,q.fast[1],q.fast[2],lk[1],lk[2]/_e(1,lk[1]),lk[3]/_e(1,lk[1]))
 end
 function W.Cam(r)
 local c=r and W.cam[r]
