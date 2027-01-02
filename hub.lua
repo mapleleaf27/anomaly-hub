@@ -71,7 +71,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
-{"v5.96",{"I added a checker that looks over the colours once more. Only one passenger can be the real one, so next to a red one, or to one that three engines name, the others go down a step: orange to yellow, yellow to white.","I tried to let the checker move oranges up to red too, and left it out: on new wagons it would have made a wrong red, and my real ones turn red without it."},{"The checker counts itself. A rule that takes down the real one more than once in 20 times switches itself off, and the short report shows the numbers.","The checker never touches the pose clue, and in an event it does one thing only: an orange that one engine alone sees goes down to yellow. In my games those were wrong 11 of 11 times. At a birthday, clapping is no longer a strange sound.","I threw out the clue that a head goes with a view turn after turn. In my films it was wrong all 7 times, and my last guess believed it once, in wagon 141. The neck clue finds a Copycat better.","The film button now starts with wagons I never copied before: first mistakes and unclear ones, then a Copycat, The Watcher or a Sudden Stare, then events, then the rest."}},{"v5.95",{"I made Hunt use the same ranking as Auto shot, so its best guess is right a lot more often. It also names people by what they hold and where they sit, like newspaper, ahead on the left.","Hunt tells me about an orange one right away. Before, it waited 4 seconds, and then the wagon was often over.","While nobody is marked, Hunt already says who it most likely is, so I know where to look."},{"On a short clock Hunt gives its last guess in time, not 3 seconds before the end no matter what.","Rush no longer takes a passenger who just looks around for the real one. Two clues that fooled it need the neck itself now."}},
+{"v5.97",{"I gave the anomalies that react to me their own engine: Sudden Stare, The Watcher, Copycat, Bad Playlist, Breathing Luggage. A new line, You, says who reacts to me, or what I still have to try in this wagon: look away, turn, walk past.","Bad Playlist and Breathing Luggage are orange as soon as the wagon loads. Their sound already hangs in the headphones or the bag, long before I can hear it. In my films every one had it, and no normal passenger."},{"The You engine never votes a second time for what another engine saw. A hanging sound stays orange until it was right 5 times in my own games.","Explore already tries all of it: on clocks of 20 seconds and more it looks away from everybody, turns both ways and walks past everybody."}},{"v5.96",{"I added a checker that looks over the colours once more. Only one passenger can be the real one, so next to a red one, or to one that three engines name, the others go down a step: orange to yellow, yellow to white.","I tried to let the checker move oranges up to red too, and left it out: on new wagons it would have made a wrong red, and my real ones turn red without it."},{"The checker counts itself. A rule that takes down the real one more than once in 20 times switches itself off, and the short report shows the numbers.","The checker never touches the pose clue, and in an event it does one thing only: an orange that one engine alone sees goes down to yellow. In my games those were wrong 11 of 11 times. At a birthday, clapping is no longer a strange sound.","I threw out the clue that a head goes with a view turn after turn. In my films it was wrong all 7 times, and my last guess believed it once, in wagon 141. The neck clue finds a Copycat better.","The film button now starts with wagons I never copied before: first mistakes and unclear ones, then a Copycat, The Watcher or a Sudden Stare, then events, then the rest."}},{"v5.95",{"I made Hunt use the same ranking as Auto shot, so its best guess is right a lot more often. It also names people by what they hold and where they sit, like newspaper, ahead on the left.","Hunt tells me about an orange one right away. Before, it waited 4 seconds, and then the wagon was often over.","While nobody is marked, Hunt already says who it most likely is, so I know where to look."},{"On a short clock Hunt gives its last guess in time, not 3 seconds before the end no matter what.","Rush no longer takes a passenger who just looks around for the real one. Two clues that fooled it need the neck itself now."}},
 {"v5.94",{"I found a new sign for heads. A normal passenger looks to one side for about 2 seconds and then to the other. A neck that stays turned for more than 3 seconds, or that also turns with my view, is orange: Copycat, The Watcher or Sudden Stare.","Copycats get found more often and sooner, even without the trick, because I only need my own view to turn a little.","I measured every normal look in my films and it is always the same move: 31 degrees to one side, 17 to the other, then back. A neck that goes further, or stops anywhere else, is orange at once instead of after 3 seconds."},{"My first try marked every neck that turned past 17 degrees. My older films show normal passengers look up to 31 degrees to the side, so I fixed that the same day.","A head that jumps back to rest in a blink counts too. In one of my newest films that was a sign of the real one.","Checking a watch, a phone call, a Lucky Shot bubble and the fright after a shot don't count as a turned neck, and neither do two people who turn at the same moment.","A cookie eater whose head bobs in step with my view is no Copycat. The neck itself has to move with me."}},
 {"v5.93",{"I made Auto shot always fire before the clock runs out, even on 3 seconds: red first, then the strongest orange, then my best guess. A wrong shot beats no shot.","I made short clocks fair. Explore goes to the middle of the wagon, stands still and looks out of a window where nobody sits, so The Watcher moves, a Copycat follows, and everybody is close enough for a shot.","I catch heads in a blink. One head turn that no normal passenger is fast enough for is orange at once, I no longer wait until the head turns back.","The Watcher trick, the Copycat trick and Auto turn share one long, smooth look away when the clock is short, and they stop as soon as somebody is marked."},{"With 9 seconds or less, an orange turns red when two different kinds of engines name the same thing and that clue was never wrong.","I fixed two wrong reds: somebody checking a watch while my view swings is no Copycat, and a normal pen twirl is no turned item. Clues about heads alone need more now before they may turn red, and a Copycat stays orange.","A newspaper sits a bit differently after every page. I no longer call that floating.","I read the real end of the clock. The seconds on the screen run a little slow, so a late shot could come too late.","Auto walk ends when the next wagon begins, and the walk to a clear line ends as soon as the line is clear.","Two signs are still open: does it move more when I look at it, and do its neck turns stop when I look away? My films now write down what the next ones need to settle that."}},
 {"v5.92",{"I made events turn red. Night Shift, Parasite, Ticket Check, 67, Birthday, Clones, Frozen, Mannequins, Doppelganger, Cold Snap and Candlelight now show me the real one in red once the event itself proves it, so auto shot on events can fire. Krampus Night stays out of it.","I made the hub ready for clocks under 5 seconds. Checks need less time there, and the last guess waits longer.","My original engine now helps with Copycats: when it saw a passenger look at me twice, a yellow Copycat turns orange."},{"I fixed Ticket Check. The game calls a part of it TicketScream, and the hub took that for an unknown event and checked nothing.","I fixed Brake wagons. Three seconds after the brake, passengers are checked like on any other wagon, so they can turn red too.","I fixed Copycats that stayed yellow although two checks had seen them copy me."}},
@@ -10802,6 +10802,16 @@ _k(aa.SaveSettings)
 end,
 })
 ar:CreateToggle({
+Name="You engine: the ones that react to me, and what I still have to try",CurrentValue=X.saved.youEngine~=false,
+Callback=function(on)
+X.saved.youEngine=on
+if aa.You then
+aa.You.On=on
+end
+_k(aa.SaveSettings)
+end,
+})
+ar:CreateToggle({
 Name="Show tag above the lead suspect",CurrentValue=true,
 Callback=function(on)
 ab.ShowTag=on
@@ -13878,6 +13888,10 @@ end
 end
 if bT.status then
 _a(aG,c9.line("Hunt:",bT.status))
+end
+local yl=aa.You and aa.You.Line()
+if yl then
+_a(aG,c9.line("You:",yl))
 end
 end
 _a(aG,c9.line("Tip:",self:Tip(m)or"-"))
@@ -19371,7 +19385,7 @@ tips=jE.On,autoLook=jE.AutoLook,tipsNotify=jE.Notify,
 codes=aa.Codes and aa.Codes.done or nil,
 lobby={Claim=cJ.Claim,Spin=cJ.Spin,Chest=cJ.Chest,Gifts=cJ.Gifts,Group=cJ.Group,Keep=cJ.Keep},
 ui={win=aj.GetLayout and aj:GetLayout()or nil,hud=aj.udim and aj.udim(c9.Frame.Position)or nil},
-gameSignalsOnly=ab.GameSignalsOnly,checker=X.saved.checker,chk=X.saved.chk,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,rushOne=X.saved.rushOne,rushGuess=X.saved.rushGuess,scoutOn=X.saved.scoutOn,autoProof=X.saved.autoProof,coinBonus=X.saved.coinBonus,groupChest=X.saved.groupChest,watchTrick=X.saved.watchTrick,pay=X.saved.pay,when=X.saved.when,evMet=X.saved.evMet,rush=X.saved.rush,rushShot=X.saved.rushShot,clk=X.saved.clk,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
+gameSignalsOnly=ab.GameSignalsOnly,youEngine=X.saved.youEngine,checker=X.saved.checker,chk=X.saved.chk,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,rushOne=X.saved.rushOne,rushGuess=X.saved.rushGuess,scoutOn=X.saved.scoutOn,autoProof=X.saved.autoProof,coinBonus=X.saved.coinBonus,groupChest=X.saved.groupChest,watchTrick=X.saved.watchTrick,pay=X.saved.pay,when=X.saved.when,evMet=X.saved.evMet,rush=X.saved.rush,rushShot=X.saved.rushShot,clk=X.saved.clk,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
 tokOn=aa.Tok.On,tokResearch=aa.Tok.Research,recOn=ai.Rec.On,
 autoload=AL.on,alV=2,loaderUrl=(AL.url~=""and AL.url~=q9)and AL.url or nil,afk=X.afkOn==true,reconnect=aa.Reconnect and aa.Reconnect.on==true,
 }
@@ -19497,7 +19511,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.95","b6a72c64dcaec038e81632d32225b1575b64962f"},{"v5.94","e14a9ef44710be8779ea25a1eac868fface7f9a3"},{"v5.93","9908fbbd3b3e8c4ba1aeea733d834b840edd1921"},{"v5.92","52994af245e259c3f41e6e63e76538819351af9d"},{"v5.91","77623c7a67559670417305b3e8bb8a80f908e9b5"},{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.96","8864e9d51e898ae709926d38055fbaa3bbfbe527"},{"v5.95","b6a72c64dcaec038e81632d32225b1575b64962f"},{"v5.94","e14a9ef44710be8779ea25a1eac868fface7f9a3"},{"v5.93","9908fbbd3b3e8c4ba1aeea733d834b840edd1921"},{"v5.92","52994af245e259c3f41e6e63e76538819351af9d"},{"v5.91","77623c7a67559670417305b3e8bb8a80f908e9b5"},{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -40751,6 +40765,186 @@ end
 end))
 return K
 end)()
+-- the ones that react to me. They show only when I do something: look away, turn my view, come close. It keeps track of what I already did in this wagon and with whom,
+-- and brings every clue about them together: Sudden Stare, The Watcher, Copycat, Bad Playlist, Breathing Luggage and sleepers that follow me
+aa.You=(function()
+local Y={On=X.saved.youEngine~=false,acc=0,r=nil,p={},AWAY=1.5,NEAR=9}
+-- a sound that hangs on a passenger from loading on, long before it plays. In my films 4 of 4 Bad Playlists and 2 of 2 Breathing Luggages had one, and no normal passenger
+local BORN={HeadphoneHorror={"HeadphoneScream","A horrible song waits in its headphones","Bad Playlist"},BagBreath={"BreathingBag","A breathing sound waits in its bag","Breathing Luggage"}}
+local born=_q({},{__mode="k"})
+local function sounds(m)
+for _,d in U(m:GetDescendants())do
+if d:IsA("Sound")and BORN[d.Name]then
+return d.Name
+end
+end
+end
+function Y.Born(m)
+local k=Y.On and aa.event=="Off"and born[m]
+if not k then
+return nil
+end
+for o,n in _g(born)do
+if o~=m and n==k and o.Parent==m.Parent then
+return nil
+end
+end
+return BORN[k]
+end
+local function fresh(r)
+Y.r,Y.p,Y.turned,Y.told=r,{},false,false
+end
+function Y.Step(dt)
+Y.acc=Y.acc+(dt or 0)
+if Y.acc<.2 then
+return
+end
+local d=_l(Y.acc,.5)
+Y.acc=0
+if not Y.On then
+return
+end
+local L=ab.Core.passengers()
+local ad=_f()
+for _,m in U(L)do
+-- what hangs on them: twice while loading, then now and then
+local q=m.Parent and not aa.dead(m)and(m:FindFirstChild("Headphones")or m:FindFirstChild("Bag"))
+if q and ad-(Y.at and Y.at[m]or-9)>2 then
+Y.at=Y.at or _q({},{__mode="k"})
+Y.at[m]=ad
+born[m]=sounds(q)
+end
+end
+local r=ab.Ledger.cur
+if not(r and aa.watching()and aa.event=="Off")then
+return
+end
+if Y.r~=r then
+fresh(r)
+end
+Y.turned=Y.turned or aa.Neck.swung==r
+local bi=_v.CurrentCamera
+for _,m in U(L)do
+local h=m:FindFirstChild(_Y)
+if h and bi and not aa.dead(m)then
+local q=Y.p[m]or{away=0,best=0}
+Y.p[m]=q
+local to=h.Position-bi.CFrame.Position
+local off=to.Magnitude>1 and _B(math.acos(_C(bi.CFrame.LookVector:Dot(to.Unit),-1,1)))or 0
+q.away=off>60 and q.away+d or 0
+q.best=_e(q.best,q.away)
+q.near=q.near or to.Magnitude<=Y.NEAR
+end
+end
+end
+-- how far I am with this wagon: looked away from, been close to, of how many
+function Y.Done()
+local a,c,n=0,0,0
+for m,q in _g(Y.p)do
+if m.Parent and not aa.dead(m)then
+n=n+1
+a=a+(q.best>=Y.AWAY and 1 or 0)
+c=c+(q.near and 1 or 0)
+end
+end
+return a,c,n
+end
+-- who reacts to me, and how sure: 2 orange, 1 yellow
+function Y.Of(m)
+local b=Y.Born(m)
+if b then
+return 2,b[2].." ("..b[3]..")",b[1],b[3]
+end
+local n,ax,id,nm=aa.Neck.Of(m)
+if n>0 then
+return n,ax,id,nm
+end
+n,ax,id,nm=aa.Glance.Of(m)
+if n>0 then
+return n,ax,id,nm
+end
+n,ax=aa.Blink.Of(m)
+ax=n>0 and ax or aa.Head.Stare(m)
+if ax then
+return _e(n,1),ax,"QuickStare",_i(ax,"%(([^()]+)%)%s*$")
+end
+local f=aa.Copy.on[m]
+if f and f.key~="sum"and not aa.Neck.Stiff(m)then
+return 1,"Its head follows your view (Copycat)","Mirror","Copycat"
+end
+return 0
+end
+-- a sound that only hangs there is new: with nothing else behind it stays orange until it was right 5 times in my own games and never wrong
+function Y.Hold(ao)
+local b=_I(ao.e.key)==_X and Y.Born(ao.e.key)
+if not b then
+return false
+end
+local tx=b[2].." ("..b[3]..")"
+for _,w in U({{ao.t,ao.ownWhy},{ao.x,ao.xwhy},{ao.bt,ao.bwhy},{(ao.s or 0)>=1.8 and 2 or 0,ao.swhy},{ao.i,ao.iwhy}})do
+if(w[1]or 0)>=2 and w[2]and not _b(w[2],tx,1,true)then
+return false
+end
+end
+local r,w=ab.Score:Rec("s",tx)
+return w>0 or r<5
+end
+function Y.Best()
+local at,who,ax,nm=0,nil,nil,nil
+for _,m in U(ab.Core.passengers())do
+if m.Parent and not aa.dead(m)then
+local ok,n,t,_,h=_k(Y.Of,m)
+if ok and n>at then
+at,who,ax,nm=n,m,t,h
+end
+end
+end
+return who,at,ax,nm
+end
+-- what is left to try, the quickest first
+function Y.Next()
+local a,c,n=Y.Done()
+if n<1 then
+return nil
+end
+if a<n then
+return"look away for 2 s (The Watcher)"
+elseif not Y.turned then
+return"turn left and right once (Copycat)"
+elseif c<n then
+return"walk past everybody (Sudden Stare)"
+end
+end
+function Y.Line()
+if not Y.On or aa.event~="Off"or not aa.watching()then
+return nil
+end
+local who,at,ax,nm=Y.Best()
+if who then
+return(at==2 and"🟠 "or"🟡 ")..bT:Who(who).." reacts to you"..(nm and" · looks like "..nm or"")
+end
+-- somebody else is the one already: nothing left to try
+for m,e in _g(ab.Entries)do
+if _I(m)==_X and m.Parent and e.coreView and(e.coreView.final or 0)>=2 and aa.Closer.pick~=m and not aa.dead(m)then
+return nil
+end
+end
+local a,c,n=Y.Done()
+if n<1 then
+return nil
+end
+local nx=Y.Next()
+return _c("nobody reacts yet · looked away %d/%d · turned %s · close %d/%d%s",a,n,Y.turned and"yes"or"no",c,n,nx and" · next: "..nx or"")
+end
+_a(am,aC.Heartbeat:Connect(function(dt)
+local ok,e=_k(Y.Step,dt)
+if not ok and not Y.err then
+Y.err=_d(e)
+bh:Add("error","You engine: "..Y.err)
+end
+end))
+return Y
+end)()
 aa.Labels=(function()
 local K={}
 local ID={SipForever="EndlessSip",CupFlip="UpsideCoffee",NoReflection="NoReflection",ReflectAnim="UprightReflection",ReflectLook="ReflectionLook",ReflectFace="ReflectionFace",NoFaceMirror="BackFace"}
@@ -40786,6 +40980,10 @@ ax="It sleeps, but its reflection is awake"
 end
 aw[#aw+1]={k=k,id=id,text=ax,name=ah}
 end
+end
+local bo=aa.You.Born(m)
+if bo then
+aw[#aw+1]={k="Born",id=bo[1],text=bo[2],name=bo[3]}
 end
 local gl,gt,gi,gn=aa.Glance.Of(m)
 if gl>=2 then
@@ -43310,6 +43508,9 @@ aa.held[e.key]=true
 _k(ab.Film.Note,_c("held at orange: %s",e.key.Name))
 end
 end
+end
+if t==3 and not ao.sure and not told and posed<3 and aa.You.Hold(ao)then
+t=2
 end
 v.was,v.gate=was,t==3
 if not Jj then
