@@ -71,6 +71,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v6.0",{"I made the hub lighter on my phone. Three things made it stutter: one heavy frame four times a second, a search through the whole game world every 5 seconds, and 13 save files written at once right after a shot. Now the heavy work is spread over several frames, the search is gone and the files go out one by one.","Lag saver switches itself on when the game stays below 25 frames a second for 10 seconds. It turns off shadows, lens effects and train particles, and the colours on passengers stay. I can switch that off, and my choice is remembered."},{"Nothing about the colours changed: in all my films every passenger gets the same colour as before, and what the hub learned stays the same.","The \"fps=9\" in my films is only how often the film writes a line, not how fast my phone runs."}},
 {"v5.99",{"Explore is new: one straight walk from end to end, as fast as I can walk, and my head swings far to both sides. It has passed everybody in about 3 seconds, before it needed 14.","It looks away only at the two ends, with my back to the whole wagon. The Watcher gives itself away sooner that way: on long clocks I see it about 1 second after it can move, before it took almost 3."},{"I also tried a look away half way through the wagon. It was no better, so the walk stays in one piece.","For the last 6 seconds it goes to the middle and looks out of a window, at nobody. That is when The Watcher moves, and everybody is close enough for the shot.","When somebody is marked, my view turns to them softer than before."}},{"v5.98",{"Auto shot fires while I walk. A red one, or one I know from the pose clue, gets the shot as soon as the clock starts and nobody stands in the way, and I walk on to the next wagon without a stop.","My view no longer jerks to the red one and back. It swings there softly, the shot goes, and it swings on to where the game looks. With nobody red and the time running out there is no swing, the shot goes at once."},{"If somebody stands in front of the red one, I keep walking until the way is clear. Only when it is already behind me and still hidden do I go back.","A finger on the screen always wins over the swing, and the soft swing has its own switch under Auto shot."}},{"v5.97",{"I gave the anomalies that react to me their own engine: Sudden Stare, The Watcher, Copycat, Bad Playlist, Breathing Luggage. A new line, You, says who reacts to me, or what I still have to try in this wagon: look away, turn, walk past.","Bad Playlist and Breathing Luggage are orange as soon as the wagon loads. Their sound already hangs in the headphones or the bag, long before I can hear it. In my films every one had it, and no normal passenger."},{"The You engine never votes a second time for what another engine saw. A hanging sound stays orange until it was right 5 times in my own games.","Explore already tries all of it: on clocks of 20 seconds and more it looks away from everybody, turns both ways and walks past everybody."}},{"v5.96",{"I added a checker that looks over the colours once more. Only one passenger can be the real one, so next to a red one, or to one that three engines name, the others go down a step: orange to yellow, yellow to white.","I tried to let the checker move oranges up to red too, and left it out: on new wagons it would have made a wrong red, and my real ones turn red without it."},{"The checker counts itself. A rule that takes down the real one more than once in 20 times switches itself off, and the short report shows the numbers.","The checker never touches the pose clue, and in an event it does one thing only: an orange that one engine alone sees goes down to yellow. In my games those were wrong 11 of 11 times. At a birthday, clapping is no longer a strange sound.","I threw out the clue that a head goes with a view turn after turn. In my films it was wrong all 7 times, and my last guess believed it once, in wagon 141. The neck clue finds a Copycat better.","The film button now starts with wagons I never copied before: first mistakes and unclear ones, then a Copycat, The Watcher or a Sudden Stare, then events, then the rest."}},{"v5.95",{"I made Hunt use the same ranking as Auto shot, so its best guess is right a lot more often. It also names people by what they hold and where they sit, like newspaper, ahead on the left.","Hunt tells me about an orange one right away. Before, it waited 4 seconds, and then the wagon was often over.","While nobody is marked, Hunt already says who it most likely is, so I know where to look."},{"On a short clock Hunt gives its last guess in time, not 3 seconds before the end no matter what.","Rush no longer takes a passenger who just looks around for the real one. Two clues that fooled it need the neck itself now."}},
 {"v5.94",{"I found a new sign for heads. A normal passenger looks to one side for about 2 seconds and then to the other. A neck that stays turned for more than 3 seconds, or that also turns with my view, is orange: Copycat, The Watcher or Sudden Stare.","Copycats get found more often and sooner, even without the trick, because I only need my own view to turn a little.","I measured every normal look in my films and it is always the same move: 31 degrees to one side, 17 to the other, then back. A neck that goes further, or stops anywhere else, is orange at once instead of after 3 seconds."},{"My first try marked every neck that turned past 17 degrees. My older films show normal passengers look up to 31 degrees to the side, so I fixed that the same day.","A head that jumps back to rest in a blink counts too. In one of my newest films that was a sign of the real one.","Checking a watch, a phone call, a Lucky Shot bubble and the fright after a shot don't count as a turned neck, and neither do two people who turn at the same moment.","A cookie eater whose head bobs in step with my view is no Copycat. The neck itself has to move with me."}},
 {"v5.93",{"I made Auto shot always fire before the clock runs out, even on 3 seconds: red first, then the strongest orange, then my best guess. A wrong shot beats no shot.","I made short clocks fair. Explore goes to the middle of the wagon, stands still and looks out of a window where nobody sits, so The Watcher moves, a Copycat follows, and everybody is close enough for a shot.","I catch heads in a blink. One head turn that no normal passenger is fast enough for is orange at once, I no longer wait until the head turns back.","The Watcher trick, the Copycat trick and Auto turn share one long, smooth look away when the clock is short, and they stop as soon as somebody is marked."},{"With 9 seconds or less, an orange turns red when two different kinds of engines name the same thing and that clue was never wrong.","I fixed two wrong reds: somebody checking a watch while my view swings is no Copycat, and a normal pen twirl is no turned item. Clues about heads alone need more now before they may turn red, and a Copycat stays orange.","A newspaper sits a bit differently after every page. I no longer call that floating.","I read the real end of the clock. The seconds on the screen run a little slow, so a late shot could come too late.","Auto walk ends when the next wagon begins, and the walk to a clear line ends as soon as the line is clear.","Two signs are still open: does it move more when I look at it, and do its neck turns stop when I look away? My films now write down what the next ones need to settle that."}},
@@ -451,6 +452,70 @@ return wf(f,s)
 end
 end
 end
+-- after a shot every engine saves what it learned, 13 files in one frame. Now each waits for a frame of its own. Whoever reads a file gets the newest text, and when I leave, all are written at once
+;(function()
+local put,get,is=X.writefile,X.readfile,X.isfile
+local want,list={},{}
+function X.Flush(f)
+local fn=want[f]
+if fn then
+want[f]=nil
+for i,g in U(list)do
+if g==f then
+_u(list,i)
+break
+end
+end
+local ok,s=_k(fn)
+if ok and s then
+_k(put,f,s)
+end
+end
+end
+function X.Soon(f,fn)
+if not put then
+return
+end
+if not want[f]then
+list[#list+1]=f
+end
+want[f]=fn
+end
+function X.FlushAll()
+while list[1]do
+X.Flush(list[1])
+end
+end
+X.soonAt=0
+function X.Beat()
+if list[1]and _f()-X.soonAt>=.03 then
+X.soonAt=_f()
+X.Flush(list[1])
+end
+end
+if put and get and is then
+X.writefile=function(f,s)
+if want[f]then
+want[f]=nil
+for i,g in U(list)do
+if g==f then
+_u(list,i)
+break
+end
+end
+end
+return put(f,s)
+end
+X.readfile=function(f)
+X.Flush(f)
+return get(f)
+end
+X.isfile=function(f)
+X.Flush(f)
+return is(f)
+end
+end
+end)()
 X.saved={}
 _k(function()
 if X.readfile and X.isfile and X.isfile(X.SETTINGS_FILE)then
@@ -2527,10 +2592,12 @@ end
 local lQ={set={}}
 local n3={set={}}
 local function kV(aP)
+local c=aP.ClassName
+if c=="Humanoid"or c=="AnimationController"then
 v5(aP)
-if aP:IsA("Sound")then
+elseif c=="Sound"then
 lQ.set[aP]=true
-elseif aP:IsA("TextLabel")or aP:IsA("TextBox")or aP:IsA("TextButton")then
+elseif c=="TextLabel"or c=="TextBox"or c=="TextButton"then
 n3.set[aP]=true
 end
 end
@@ -3120,10 +3187,8 @@ end
 end
 end
 end
-if _f()-(self.viewportAt or-10)<5 then
-return
 end
-self.viewportAt=_f()
+function dD:Figures()
 local aS=0
 for _,bB in U({f1,_v})do
 for _,vp in U(bB:GetDescendants())do
@@ -3136,7 +3201,7 @@ end
 end
 end
 end
-self.viewport=aS
+return aS
 end
 function dD:Compare(e)
 local kN=self.twinOf[e.model]
@@ -9105,6 +9170,7 @@ end
 function N:OddPrints(bA)
 local by={}
 for _,e in U(bA)do
+aa.Ease.Rest()
 if e.model.Parent then
 for au,it in _g(zQ(e.model,self.volOf and self.volOf[e.model]))do
 by[au]=by[au]or{}
@@ -9748,6 +9814,7 @@ return
 end
 local si,n={},0
 for e,bz in _g(aQ)do
+aa.Ease.Rest()
 si[e]=N.Describe(e.model,bz)
 n=n+1
 end
@@ -9761,6 +9828,7 @@ y2[fk]=true
 end
 end
 for fk in _g(y2)do
+aa.Ease.Rest()
 local j0={}
 for e,c in _g(si)do
 local f=c.fams[fk]
@@ -9870,6 +9938,7 @@ function N:Props(bA)
 local ad=_f()
 local by,oS,aQ,nV={},{},{},{}
 for _,e in U(bA)do
+aa.Ease.Rest()
 local st=self.per[e.model]
 if e.model.Parent and st and ad-st.since>=self.SETTLE*self:Hold()then
 local bz={}
@@ -9911,6 +9980,7 @@ end
 end
 _k(self.Diff,self,nV,ad)
 for au,ac in _g(by)do
+aa.Ease.Rest()
 local yh,kW=0,0
 for _,r in U(ac)do
 if r.it.writing>0 then
@@ -10029,6 +10099,7 @@ end
 self.lastAt=ad
 local t4={}
 for _,e in U(bA)do
+aa.Ease.Rest()
 local m=e.model
 local st=self.per[m]
 local uP=e.head and e.head.Parent and jH.visible(e.head.Position)or false
@@ -10166,8 +10237,49 @@ self:Props(bA)
 end
 end
 end
+-- the big step of my engine, four times a second, needs as much time as ten other frames together, and that one frame is what a phone shows as a stutter. So it stops after its share and goes on in the next frame
+aa.Ease=(function()
+local Z={On=X.saved.easeOn~=false,MIN=.003,MAX=.02,OVER=4,SOON=10,n=4,last=.02,busy=false,cost=0,most=0}
+local co,t0,lim=nil,0,nil
+Z.ck=_f
+function Z.Rest()
+if co and lim and Z.ck()-t0>=lim and coroutine.running()==co then
+coroutine.yield()
+return true
+end
+end
+-- starts f or goes on with it. True once it is done, then whether it went well, and what it gave back
+function Z.Go(f,...)
+if not co then
+co=coroutine.create(f)
+Z.cost,Z.slices=0,0
+-- on a short clock every frame counts, and so it does when a sign just woke the engine up: then it stays in one piece
+local ok,l=_k(aa.Shooter.Left)
+l=ok and _z(l)=="number"and l or 99
+Z.n=(Z.now or l<6)and 1 or l<Z.SOON and 2 or Z.OVER
+end
+t0=Z.ck()
+lim=Z.On and(Z.force or Z.n>1 and _C(Z.last/Z.n,Z.MIN,Z.n==2 and .035 or Z.MAX))or nil
+local ok,a=coroutine.resume(co,...)
+local d=Z.ck()-t0
+Z.cost,Z.slices,Z.most=Z.cost+d,Z.slices+1,_e(Z.most*.995,d)
+if ok and coroutine.status(co)~="dead"then
+Z.busy=true
+return false
+end
+co,Z.busy=nil,false
+Z.last=Z.last*.6+Z.cost*.4
+return true,ok,a
+end
+function Z.Stop()
+co,Z.busy=nil,false
+end
+return Z
+end)()
 function ab:Tick(dt)
 local t0=_f()
+local Rest=aa.Ease.Rest
+self.seenAt=self.seenAt or _q({},{__mode="k"})
 gL.now=gL.now+dt
 aB:Refresh()
 local bi=_v.CurrentCamera
@@ -10185,7 +10297,14 @@ local I4,shared={},{}
 for _,n in U(B8)do
 if not dD.isReflection[n.model]then
 local e={model=n.model,rig=n.rig,head=n.rig.head}
-self:Measure(e,dt,jH)
+-- each passenger is measured with the time since its own last turn, and with my view as it is right now
+if Rest()then
+jH=xP()
+end
+local a=_f()
+local md=self.seenAt[n.model]and a-self.seenAt[n.model]or dt
+self.seenAt[n.model]=a
+self:Measure(e,md<.02 and dt or md>dt*2 and dt or md,jH)
 if pU>=2 then
 local bM=gK(n.model)
 I4[e]=bM
@@ -10252,6 +10371,7 @@ if not aY.current then
 aY:Begin(as.wagonNumber or self.Wagons)
 end
 local hT={}
+Rest()
 if self.ScanObjects then
 dU:Scan(jH.pos,_l(self.Radius,40))
 dU:Track(dt,jH,bA)
@@ -10293,8 +10413,11 @@ hT[g]=m6
 end
 end
 end
-_k(aa.Novel.Tick,aa.Novel,bA,jH,self.newWagonFlag)
+Rest()
+local nw=self.newWagonFlag
 self.newWagonFlag=nil
+_k(aa.Novel.Tick,aa.Novel,bA,jH,nw)
+Rest()
 local cj=self:BuildContext(bA)
 self.ctx,self.ctxKey=cj,cj.key
 local fV,bH=self:Evaluate(bA,hT,cj,{learnBaseline=true})
@@ -10387,7 +10510,7 @@ end
 bN:Update()
 ai:Observe(self)
 self.Count=#fV
-self.TickMs=(_f()-t0)*1000
+self.TickMs=aa.Ease.last*1000
 local gC=nil
 if self.Lead and self.Lead.tier==3 and self.NotifiedRed~=self.Lead.key then
 self.NotifiedRed=self.Lead.key
@@ -12098,7 +12221,7 @@ Content=_c(
 wH.level,wH.baseline or 0,wH.dark and"DARK"or"lit",_d(wH.tint or"none"),wH.upsideDown and"yes"or"no",
 cj.category and bf[cj.category]or"-",oA({ev={},dark=false,families=cj.families}),
 _d(as.wagonNumber or"-"),
-#dD.planes,pE,tB,dD.viewport,
+#dD.planes,pE,tB,dD:Figures(),
 #dU.list,#dU.windows,#dU.vanished,
 GS,tc(cj.freeze),tc(cj.crowd)),
 })
@@ -18546,9 +18669,9 @@ end})
 bZ:CreateSection("Performance")
 local DM={on=false,fx=_q({},{__mode="k"}),cons={}}
 aa.LowGfx=DM
+local LK={ParticleEmitter=true,Trail=true,Smoke=true,Sparkles=true,Fire=true,BloomEffect=true,BlurEffect=true,SunRaysEffect=true,DepthOfFieldEffect=true}
 local function LJ(d)
-return d:IsA(_2)or d:IsA("Trail")or d:IsA("Smoke")or d:IsA("Sparkles")or d:IsA("Fire")
-or d:IsA("BloomEffect")or d:IsA("BlurEffect")or d:IsA("SunRaysEffect")or d:IsA("DepthOfFieldEffect")
+return LK[d.ClassName]==true
 end
 local function vq(d)
 local bi=_v.CurrentCamera
@@ -18603,9 +18726,41 @@ DM.fx=_q({},{__mode="k"})
 end
 aa.Light:Set("lowGraphics",v and"noShadow"or nil)
 end
-bZ:CreateToggle({Name="Lag saver (shadows, post effects and train particles off)",CurrentValue=false,Callback=function(v)
+DM.tog=bZ:CreateToggle({Name="Lag saver (shadows, post effects and train particles off)",CurrentValue=X.saved.lagSave==true,Callback=function(v)
+-- switched off by hand: then it stays off this time
+DM.no=not v
+X.saved.lagSave=v and not DM.auto or nil
+DM.auto=nil
 DM.set(v)
+_k(aa.SaveSettings)
 end})
+bZ:CreateToggle({Name="Lag saver: on by itself below 25 frames a second for 10 seconds",CurrentValue=X.saved.lagAuto~=false,Callback=function(v)
+X.saved.lagAuto=v
+_k(aa.SaveSettings)
+end})
+if X.saved.lagSave==true then
+_H(3,function()
+if not DM.no then
+DM.set(true)
+end
+end)
+end
+-- fps: the average of the last seconds
+function DM.Watch(fps,dt)
+if DM.on or DM.no or X.saved.lagAuto==false or not aa.inRun()or fps>=25 then
+DM.low=0
+return
+end
+DM.low=(DM.low or 0)+_l(dt,1)
+if DM.low>=10 then
+DM.low,DM.auto=0,true
+bh:Add("game",_c("Lag saver switched itself on: %.0f frames a second",fps))
+aj:Notify({Title="Lag saver is on",Content=_c("Only %.0f frames a second for 10 seconds. Switch it off under Performance if you want the lights back.",fps),Duration=8})
+if not(DM.tog and _k(DM.tog.Set,DM.tog,true))then
+DM.set(true)
+end
+end
+end
 bZ:CreateLabel("Lag saver never touches passengers or their reflections, because breath, steam and flames on them are tells.")
 bZ:CreateSection("Ping")
 local vg=bZ:CreateParagraph({Title="Ping",Content="Measuring..."})
@@ -18642,6 +18797,7 @@ return _c("%d ms now · %d average · %d to %d · %d fps\n%s",_p(ms),_p(IG),_p(l
 end
 _a(am,aC.Heartbeat:Connect(function(dt)
 mU.fps=mU.fps*.97+_l(1/_e(dt,.001),240)*.03
+_k(DM.Watch,mU.fps,dt)
 mU.t=mU.t+dt
 if mU.t>=3 then
 mU.t=0
@@ -19379,6 +19535,7 @@ end
 _k(function()
 _a(am,af.OnTeleport:Connect(function(jy)
 if jy==Enum.TeleportState.Started or jy==Enum.TeleportState.InProgress then
+_k(X.FlushAll)
 AL.queue()
 elseif jy==Enum.TeleportState.Failed then
 AL.queued=false
@@ -19395,7 +19552,7 @@ tips=jE.On,autoLook=jE.AutoLook,tipsNotify=jE.Notify,
 codes=aa.Codes and aa.Codes.done or nil,
 lobby={Claim=cJ.Claim,Spin=cJ.Spin,Chest=cJ.Chest,Gifts=cJ.Gifts,Group=cJ.Group,Keep=cJ.Keep},
 ui={win=aj.GetLayout and aj:GetLayout()or nil,hud=aj.udim and aj.udim(c9.Frame.Position)or nil},
-gameSignalsOnly=ab.GameSignalsOnly,youEngine=X.saved.youEngine,aimOn=X.saved.aimOn,checker=X.saved.checker,chk=X.saved.chk,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,rushOne=X.saved.rushOne,rushGuess=X.saved.rushGuess,scoutOn=X.saved.scoutOn,autoProof=X.saved.autoProof,coinBonus=X.saved.coinBonus,groupChest=X.saved.groupChest,watchTrick=X.saved.watchTrick,pay=X.saved.pay,when=X.saved.when,evMet=X.saved.evMet,rush=X.saved.rush,rushShot=X.saved.rushShot,clk=X.saved.clk,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
+gameSignalsOnly=ab.GameSignalsOnly,lagSave=X.saved.lagSave,lagAuto=X.saved.lagAuto,youEngine=X.saved.youEngine,aimOn=X.saved.aimOn,checker=X.saved.checker,chk=X.saved.chk,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,rushOne=X.saved.rushOne,rushGuess=X.saved.rushGuess,scoutOn=X.saved.scoutOn,autoProof=X.saved.autoProof,coinBonus=X.saved.coinBonus,groupChest=X.saved.groupChest,watchTrick=X.saved.watchTrick,pay=X.saved.pay,when=X.saved.when,evMet=X.saved.evMet,rush=X.saved.rush,rushShot=X.saved.rushShot,clk=X.saved.clk,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
 tokOn=aa.Tok.On,tokResearch=aa.Tok.Research,recOn=ai.Rec.On,
 autoload=AL.on,alV=2,loaderUrl=(AL.url~=""and AL.url~=q9)and AL.url or nil,afk=X.afkOn==true,reconnect=aa.Reconnect and aa.Reconnect.on==true,
 }
@@ -19521,7 +19678,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.98","cddc8ed0a7c86e660cc74d397178381a4b670a25"},{"v5.97","1c5d8685a727b26e723c0447103530cb68c192d7"},{"v5.96","8864e9d51e898ae709926d38055fbaa3bbfbe527"},{"v5.95","b6a72c64dcaec038e81632d32225b1575b64962f"},{"v5.94","e14a9ef44710be8779ea25a1eac868fface7f9a3"},{"v5.93","9908fbbd3b3e8c4ba1aeea733d834b840edd1921"},{"v5.92","52994af245e259c3f41e6e63e76538819351af9d"},{"v5.91","77623c7a67559670417305b3e8bb8a80f908e9b5"},{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.99","bbae87408065e8c0222dc1d73cb9ac46227b946b"},{"v5.98","cddc8ed0a7c86e660cc74d397178381a4b670a25"},{"v5.97","1c5d8685a727b26e723c0447103530cb68c192d7"},{"v5.96","8864e9d51e898ae709926d38055fbaa3bbfbe527"},{"v5.95","b6a72c64dcaec038e81632d32225b1575b64962f"},{"v5.94","e14a9ef44710be8779ea25a1eac868fface7f9a3"},{"v5.93","9908fbbd3b3e8c4ba1aeea733d834b840edd1921"},{"v5.92","52994af245e259c3f41e6e63e76538819351af9d"},{"v5.91","77623c7a67559670417305b3e8bb8a80f908e9b5"},{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -19853,7 +20010,7 @@ _k(function()
 if X.makefolder and X.isfolder and not X.isfolder(C.dir)then
 X.makefolder(C.dir)
 end
-X.writefile(f,hG:JSONEncode(t))
+X.Soon(f,function()return hG:JSONEncode(t)end)
 end)
 end
 local AQ,fm={},{}
@@ -25260,7 +25417,7 @@ _k(function()
 if X.makefolder and X.isfolder and not X.isfolder(_1)then
 X.makefolder(_1)
 end
-X.writefile(B.file,hG:JSONEncode(D))
+X.Soon(B.file,function()return hG:JSONEncode(D) end)
 end)
 end
 local function RS()
@@ -27706,7 +27863,7 @@ _k(function()
 if X.makefolder and X.isfolder and not X.isfolder(_1)then
 X.makefolder(_1)
 end
-X.writefile(G.file,hG:JSONEncode(D))
+X.Soon(G.file,function()return hG:JSONEncode(D) end)
 end)
 end
 local function eb(v,n)
@@ -28945,7 +29102,7 @@ _k(function()
 if X.makefolder and X.isfolder and not X.isfolder(_1)then
 X.makefolder(_1)
 end
-X.writefile(f,hG:JSONEncode(t))
+X.Soon(f,function()return hG:JSONEncode(t)end)
 end)
 end
 local mT={}
@@ -30703,7 +30860,7 @@ _k(function()
 if X.makefolder and X.isfolder and not X.isfolder(_1)then
 X.makefolder(_1)
 end
-X.writefile(L.file,hG:JSONEncode(D))
+X.Soon(L.file,function()return hG:JSONEncode(D) end)
 end)
 end
 end
@@ -32424,7 +32581,7 @@ R.D=D
 function R.Save()
 if X.writefile then
 _k(function()
-X.writefile(R.file,b9:JSONEncode(D))
+X.Soon(R.file,function()return b9:JSONEncode(D) end)
 end)
 end
 end
@@ -32903,7 +33060,7 @@ end)
 function P.Save()
 if X.writefile then
 _k(function()
-X.writefile(P.file,b9:JSONEncode(D))
+X.Soon(P.file,function()return b9:JSONEncode(D) end)
 end)
 end
 end
@@ -33375,7 +33532,7 @@ end
 function B.Save()
 if X.writefile then
 _k(function()
-X.writefile(B.file,b9:JSONEncode(D))
+X.Soon(B.file,function()return b9:JSONEncode(D) end)
 end)
 end
 end
@@ -34940,7 +35097,7 @@ function I.Save()
 I.stale=true
 if X.writefile then
 _k(function()
-X.writefile(I.file,hG:JSONEncode(D))
+X.Soon(I.file,function()return hG:JSONEncode(D) end)
 end)
 end
 end
@@ -42025,7 +42182,7 @@ end)
 function J.Save()
 if X.writefile then
 _k(function()
-X.writefile(J.file,hG:JSONEncode(J.D))
+X.Soon(J.file,function()return hG:JSONEncode(J.D) end)
 end)
 end
 end
@@ -42262,7 +42419,7 @@ _k(function()
 if X.makefolder and X.isfolder and not X.isfolder(_1)then
 X.makefolder(_1)
 end
-X.writefile(F.file,hG:JSONEncode(D))
+X.Soon(F.file,function()return hG:JSONEncode(D) end)
 end)
 end
 local function iF(p)
@@ -43733,7 +43890,7 @@ if X.writefile then
 if X.makefolder and X.isfolder and not X.isfolder(_1)then
 X.makefolder(_1)
 end
-X.writefile(self.file,game:GetService("HttpService"):JSONEncode({st=self.st,log=self.log,solo=self.solo,clue=self.clue,more=self.more}))
+X.Soon(self.file,function()return game:GetService("HttpService"):JSONEncode({st=self.st,log=self.log,solo=self.solo,clue=self.clue,more=self.more})end)
 end
 end)
 end
@@ -47292,7 +47449,7 @@ end)
 local function save()
 if X.writefile then
 _k(function()
-X.writefile(S.file,hG:JSONEncode(D))
+X.Soon(S.file,function()return hG:JSONEncode(D) end)
 end)
 end
 end
@@ -49303,15 +49460,32 @@ warn("[Find the Anomaly Hub] "..ah.." error: ".._d(L1))
 end
 end
 end
-if ab.Enabled and bI.engine>=.06 and#aa.wakes>0 and aa.Woken()then
+local Z=aa.Ease
+if ab.Enabled and not Z.busy and bI.engine>=.06 and#aa.wakes>0 and aa.Woken()then
 bI.engine,bI.vision,bI.woken=_e(bI.engine,oH),1,bI.engine
 end
-if ab.Enabled and bI.engine>=(aa.Rush.On and aa.Rush.Late()and.14 or oH)then
-local uW=bI.woken or bI.engine
+local go=ab.Enabled and not Z.busy and bI.engine>=(aa.Rush.On and aa.Rush.Late()and.14 or oH)
+if go then
+Z.uW,Z.now=bI.woken or bI.engine,bI.woken~=nil
 bI.woken=nil
 bI.engine=0
-local ok,gC=_k(ab.Tick,ab,uW)
+elseif Z.busy and not ab.Enabled then
+Z.Stop()
+end
+-- in a frame with a piece of the big step, or another job, the other jobs wait for the next one
+Z.load=go or Z.busy
+local function due(k,every)
+if bI[k]<every or Z.load and bI[k]<every*1.6 then
+return false
+end
+bI[k],Z.load=0,true
+return true
+end
+if Z.load then
+local uW=Z.uW
+local fin,ok,gC=Z.Go(ab.Tick,ab,uW)
 aa.BusyAt=_f()
+if fin then
 if ok then
 if gC or bI.ui>=.5 then
 bI.ui=0
@@ -49327,16 +49501,18 @@ local Nb,LW=_k(bT.Step,bT,uW)
 if not Nb then
 warn("[Find the Anomaly Hub] Hunt error: ".._d(LW))
 end
+end
 elseif not ab.Enabled and bI.ui>=.5 then
 bI.ui=0
 jI(nil)
 end
-if bI.vision>=.25 then
-bI.vision=0
+if not Z.load or _f()-X.soonAt>.5 then
+_k(X.Beat)
+end
+if due("vision",.25)then
 cP:Update()
 end
-if bI.game>=.5 then
-bI.game=0
+if due("game",.5)then
 _k(aa.Poll,aa)
 _k(aa.AutoStep,aa)
 if bT.refresh then
@@ -49353,31 +49529,26 @@ if aa.event~="Off"then
 _k(aa.EventFast,aa)
 end
 end
-if bI.deep>=1 then
-bI.deep=0
+if due("deep",1)then
 _k(aa.ShowAutos)
 local Ls,LY=_k(aa.Deep,aa)
 if not Ls then
 warn("[Find the Anomaly Hub] watch error: ".._d(LY))
 end
 end
-if bI.esp>=.25 then
-bI.esp=0
+if due("esp",.25)then
 _k(aa.ESP.Update,aa.ESP)
 end
-if bI.flush>=10 then
-bI.flush=0
+if due("flush",10)then
 _k(bh.Flush,bh)
 end
-if bI.hud>=.5 then
-bI.hud=0
+if due("hud",.5)then
 local ok,hz=_k(c9.Update,c9)
 if not ok then
 warn("[Find the Anomaly Hub] HUD error: ".._d(hz))
 end
 end
-if bI.model>=1 then
-bI.model=0
+if due("model",1)then
 b8()
 e4()
 i2()
@@ -49397,6 +49568,7 @@ end
 end)
 _a(aj.OnDestroy,function()
 Ck:Disconnect()
+_k(X.FlushAll)
 if aa.LowGfx and aa.LowGfx.on then
 _k(aa.LowGfx.set,false)
 end
