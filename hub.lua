@@ -71,7 +71,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
-{"v5.95",{"I made Hunt use the same ranking as Auto shot, so its best guess is right a lot more often. It also names people by what they hold and where they sit, like newspaper, ahead on the left.","Hunt tells me about an orange one right away. Before, it waited 4 seconds, and then the wagon was often over.","While nobody is marked, Hunt already says who it most likely is, so I know where to look."},{"On a short clock Hunt gives its last guess in time, not 3 seconds before the end no matter what.","Rush no longer takes a passenger who just looks around for the real one. Two clues that fooled it need the neck itself now."}},
+{"v5.96",{"I added a checker that looks over the colours once more. Only one passenger can be the real one, so next to a red one, or to one that three engines name, the others go down a step: orange to yellow, yellow to white.","I tried to let the checker move oranges up to red too, and left it out: on new wagons it would have made a wrong red, and my real ones turn red without it."},{"The checker counts itself. A rule that takes down the real one more than once in 20 times switches itself off, and the short report shows the numbers.","The checker never touches the pose clue, and in an event it does one thing only: an orange that one engine alone sees goes down to yellow. In my games those were wrong 11 of 11 times. At a birthday, clapping is no longer a strange sound.","I threw out the clue that a head goes with a view turn after turn. In my films it was wrong all 7 times, and my last guess believed it once, in wagon 141. The neck clue finds a Copycat better.","The film button now starts with wagons I never copied before: first mistakes and unclear ones, then a Copycat, The Watcher or a Sudden Stare, then events, then the rest."}},{"v5.95",{"I made Hunt use the same ranking as Auto shot, so its best guess is right a lot more often. It also names people by what they hold and where they sit, like newspaper, ahead on the left.","Hunt tells me about an orange one right away. Before, it waited 4 seconds, and then the wagon was often over.","While nobody is marked, Hunt already says who it most likely is, so I know where to look."},{"On a short clock Hunt gives its last guess in time, not 3 seconds before the end no matter what.","Rush no longer takes a passenger who just looks around for the real one. Two clues that fooled it need the neck itself now."}},
 {"v5.94",{"I found a new sign for heads. A normal passenger looks to one side for about 2 seconds and then to the other. A neck that stays turned for more than 3 seconds, or that also turns with my view, is orange: Copycat, The Watcher or Sudden Stare.","Copycats get found more often and sooner, even without the trick, because I only need my own view to turn a little.","I measured every normal look in my films and it is always the same move: 31 degrees to one side, 17 to the other, then back. A neck that goes further, or stops anywhere else, is orange at once instead of after 3 seconds."},{"My first try marked every neck that turned past 17 degrees. My older films show normal passengers look up to 31 degrees to the side, so I fixed that the same day.","A head that jumps back to rest in a blink counts too. In one of my newest films that was a sign of the real one.","Checking a watch, a phone call, a Lucky Shot bubble and the fright after a shot don't count as a turned neck, and neither do two people who turn at the same moment.","A cookie eater whose head bobs in step with my view is no Copycat. The neck itself has to move with me."}},
 {"v5.93",{"I made Auto shot always fire before the clock runs out, even on 3 seconds: red first, then the strongest orange, then my best guess. A wrong shot beats no shot.","I made short clocks fair. Explore goes to the middle of the wagon, stands still and looks out of a window where nobody sits, so The Watcher moves, a Copycat follows, and everybody is close enough for a shot.","I catch heads in a blink. One head turn that no normal passenger is fast enough for is orange at once, I no longer wait until the head turns back.","The Watcher trick, the Copycat trick and Auto turn share one long, smooth look away when the clock is short, and they stop as soon as somebody is marked."},{"With 9 seconds or less, an orange turns red when two different kinds of engines name the same thing and that clue was never wrong.","I fixed two wrong reds: somebody checking a watch while my view swings is no Copycat, and a normal pen twirl is no turned item. Clues about heads alone need more now before they may turn red, and a Copycat stays orange.","A newspaper sits a bit differently after every page. I no longer call that floating.","I read the real end of the clock. The seconds on the screen run a little slow, so a late shot could come too late.","Auto walk ends when the next wagon begins, and the walk to a clear line ends as soon as the line is clear.","Two signs are still open: does it move more when I look at it, and do its neck turns stop when I look away? My films now write down what the next ones need to settle that."}},
 {"v5.92",{"I made events turn red. Night Shift, Parasite, Ticket Check, 67, Birthday, Clones, Frozen, Mannequins, Doppelganger, Cold Snap and Candlelight now show me the real one in red once the event itself proves it, so auto shot on events can fire. Krampus Night stays out of it.","I made the hub ready for clocks under 5 seconds. Checks need less time there, and the last guess waits longer.","My original engine now helps with Copycats: when it saw a passenger look at me twice, a yellow Copycat turns orange."},{"I fixed Ticket Check. The game calls a part of it TicketScream, and the hub took that for an unknown event and checked nothing.","I fixed Brake wagons. Three seconds after the brake, passengers are checked like on any other wagon, so they can turn red too.","I fixed Copycats that stayed yellow although two checks had seen them copy me."}},
@@ -10792,6 +10792,16 @@ end
 end,
 })
 ar:CreateToggle({
+Name="Checker: take a colour down when somebody else is clearly the one",CurrentValue=X.saved.checker~=false,
+Callback=function(on)
+X.saved.checker=on
+if aa.Check then
+aa.Check.On=on
+end
+_k(aa.SaveSettings)
+end,
+})
+ar:CreateToggle({
 Name="Show tag above the lead suspect",CurrentValue=true,
 Callback=function(on)
 ab.ShowTag=on
@@ -19361,7 +19371,7 @@ tips=jE.On,autoLook=jE.AutoLook,tipsNotify=jE.Notify,
 codes=aa.Codes and aa.Codes.done or nil,
 lobby={Claim=cJ.Claim,Spin=cJ.Spin,Chest=cJ.Chest,Gifts=cJ.Gifts,Group=cJ.Group,Keep=cJ.Keep},
 ui={win=aj.GetLayout and aj:GetLayout()or nil,hud=aj.udim and aj.udim(c9.Frame.Position)or nil},
-gameSignalsOnly=ab.GameSignalsOnly,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,rushOne=X.saved.rushOne,rushGuess=X.saved.rushGuess,scoutOn=X.saved.scoutOn,autoProof=X.saved.autoProof,coinBonus=X.saved.coinBonus,groupChest=X.saved.groupChest,watchTrick=X.saved.watchTrick,pay=X.saved.pay,when=X.saved.when,evMet=X.saved.evMet,rush=X.saved.rush,rushShot=X.saved.rushShot,clk=X.saved.clk,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
+gameSignalsOnly=ab.GameSignalsOnly,checker=X.saved.checker,chk=X.saved.chk,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,rushOne=X.saved.rushOne,rushGuess=X.saved.rushGuess,scoutOn=X.saved.scoutOn,autoProof=X.saved.autoProof,coinBonus=X.saved.coinBonus,groupChest=X.saved.groupChest,watchTrick=X.saved.watchTrick,pay=X.saved.pay,when=X.saved.when,evMet=X.saved.evMet,rush=X.saved.rush,rushShot=X.saved.rushShot,clk=X.saved.clk,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
 tokOn=aa.Tok.On,tokResearch=aa.Tok.Research,recOn=ai.Rec.On,
 autoload=AL.on,alV=2,loaderUrl=(AL.url~=""and AL.url~=q9)and AL.url or nil,afk=X.afkOn==true,reconnect=aa.Reconnect and aa.Reconnect.on==true,
 }
@@ -19487,7 +19497,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.94","e14a9ef44710be8779ea25a1eac868fface7f9a3"},{"v5.93","9908fbbd3b3e8c4ba1aeea733d834b840edd1921"},{"v5.92","52994af245e259c3f41e6e63e76538819351af9d"},{"v5.91","77623c7a67559670417305b3e8bb8a80f908e9b5"},{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.95","b6a72c64dcaec038e81632d32225b1575b64962f"},{"v5.94","e14a9ef44710be8779ea25a1eac868fface7f9a3"},{"v5.93","9908fbbd3b3e8c4ba1aeea733d834b840edd1921"},{"v5.92","52994af245e259c3f41e6e63e76538819351af9d"},{"v5.91","77623c7a67559670417305b3e8bb8a80f908e9b5"},{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -34531,7 +34541,7 @@ if pl>0 then
 b6(s,"PenSpin",pl==2 and 3.6 or 2.6,pw,ad)
 end
 local JX=aa.Copy.on[s.m]
-if JX then
+if JX and JX.key~="sum"then
 b6(s,"Mirror",JX.sure and 4.2 or 3.0,JX.key~="sum"and"Its head follows yours"or JX.me and"Turn after turn, its head goes with yours"or"Turn after turn, its head goes with a teammate's",ad)
 end
 local Lu,Ff=_k(uS,s.m)
@@ -36353,7 +36363,7 @@ elseif s.ev.HeadFollow and cE>=2 and s.snaps<=aM+1 then
 s.ev.HeadFollow=nil
 end
 local cs=aa.Copy.on[s.m]
-if cs then
+if cs and cs.key~="sum"then
 bW(s,cs.key=="sum"and"MirrorSum"or"Mirror",.95,.8,cs.key~="sum"and"Its head copies yours"or cs.me and"Turn after turn, its head goes with yours"or"Turn after turn, its head goes with a teammate's",ad)
 end
 local l=bi.CFrame.LookVector
@@ -39936,6 +39946,135 @@ W.st[m]=nil
 end
 return W
 end)()
+-- looks over the colours once more. Exactly one passenger of a quiet wagon is the real one: next to a sure one the others go down a step
+aa.Check=(function()
+local K={On=X.saved.checker~=false,now=_q({},{__mode="k"}),of=_q({},{__mode="k"})}
+local D=_z(X.saved.chk)==_V and X.saved.chk or{}
+X.saved.chk=D
+local SAY={red="somebody else is red",strong="three engines name somebody else",copy="its neck doesn't follow you",event="only one engine says so, and in an event that is not enough"}
+-- how much stands behind a colour: the engines that say orange, a bit for yellow ones
+local function power(ao)
+local z,n=ao.e.fz or{},(ao.v.final or 0)==3 and 3 or 0
+for _,k in U({"t","x","b","s","i"})do
+local v=z[k]or 0
+if not(z.dr and z.dr[k])then
+n=n+(v>=2 and 1 or(v==1 and .3 or 0))
+end
+end
+return n
+end
+-- a rule that took down the real one more than once in 20 times stops by itself
+local function may(k)
+local d=D[k]
+return not(_z(d)==_V and(d[2]or 0)>0 and(d[1]or 0)<20*d[2])
+end
+K.May=may
+local OWN={Birthday=true,Mannequins=true,Parasite=true,NightShift=true,Frozen=true,Clones=true,Doppelganger=true,Ticket=true,SixSeven=true,ColdSnap=true,Candlelight=true}
+local function note(m,w,f)
+local r=ab.Ledger.of[m]
+if r then
+K.of[r]=K.of[r]or{}
+if not K.of[r][m]then
+K.of[r][m]=w
+bh:Add("tell",_c("%s goes down to %s: %s",bh:Name(m),f==2 and"yellow"or"white",SAY[w]))
+end
+end
+end
+-- in an event the normal ones do strange things too. One engine alone, with nothing the event itself shows, is yellow at most
+local function party(aQ)
+for _,ao in U(aQ)do
+local v,m,z=ao.v,ao.e.key,ao.e.fz or{}
+local n=0
+for _,k in U({"t","x","b","s"})do
+n=n+((z[k]or 0)>=2 and not(z.dr and z.dr[k])and 1 or 0)
+end
+local y=v.why or""
+if v.final==2 and n==1 and(z.i or 0)<2 and not ao.sure and(ao.ev or 0)<.3 and _r(y,1,5)~="Event"and not _b(y,"pose as the wagon loaded",1,true)and(OWN[aa.event]or _b(y,"(Owl Neck)",1,true)or _b(y,"ead is turned far round",1,true))and not aa.EvWatch.Fact(m)and may("event")then
+v.final=1
+z.f=1
+note(m,"event",2)
+end
+end
+end
+function K.Look(aQ)
+local red,P=nil,{}
+if not K.On then
+return
+end
+if aa.event~="Off"then
+party(aQ)
+return
+end
+if _f()-(aa.eventAt or-99)<2.5 then
+return
+end
+local pick=aa.Closer.pick
+for _,ao in U(aQ)do
+P[ao]=power(ao)
+if(ao.v.final or 0)==3 and ao.e.key~=pick and not ao.clean then
+red=red or ao
+end
+end
+for _,ao in U(aQ)do
+local v,m=ao.v,ao.e.key
+local f=v.final or 0
+if(f==1 or f==2)and not ao.sure and m~=pick and not _b(v.why or"","pose as the wagon loaded",1,true)then
+local top=0
+for o,n in _g(P)do
+if o~=ao and not o.clean then
+top=_e(top,n)
+end
+end
+local w
+if red and P[ao]<3 and may("red")then
+w="red"
+elseif top>=3 and top-P[ao]>=2 and may("strong")then
+w="strong"
+elseif _b(v.why or"","Turn after turn",1,true)and aa.Neck.Stiff(m)and may("copy")then
+w="copy"
+end
+if w then
+v.final=f-1
+if ao.e.fz then
+ao.e.fz.f=f-1
+end
+note(m,w,f)
+end
+end
+end
+end
+-- the game showed who it was: was anybody taken down the real one?
+function K.Judge(r,x)
+local l=r and K.of[r]
+if not x or not l then
+return
+end
+K.of[r]=nil
+for m,w in _g(l)do
+local d=_z(D[w])==_V and D[w]or{0,0}
+D[w]=d
+local i=m==x and 2 or 1
+d[i]=(d[i]or 0)+1
+end
+if aa.SaveSettings then
+_H(1,function()
+_k(aa.SaveSettings)
+end)
+end
+end
+function K.Report()
+local o={}
+for k in _g(SAY)do
+local d=D[k]
+if _z(d)==_V then
+o[#o+1]=_c("%s: %d normal ones, %d real ones%s",SAY[k],d[1]or 0,d[2]or 0,may(k)and""or" (switched itself off)")
+end
+end
+_t(o)
+return"CHECKER, taken down a step because "..(#o>0 and _h(o," · ")or"... nobody yet")
+end
+return K
+end)()
 aa.Neck=(function()
 local K={st=_q({},{__mode="k"}),src={},k=0,acc=0,QN=24,QQ=.95,QR=18,QH=2,LIM=17,STAY=2.9,TOP=35,HELD=.12,REST=.5,LOW=20.5,HIGH=27}
 local FAST,WIN,FAR=17,.135,62
@@ -42268,7 +42407,7 @@ end
 if ev=="ColdSnap"and _b(aJ,"(Cold Breath)",1,true)or ev=="Candlelight"and _b(aJ,"Its Candle is much",1,true)then
 return true
 end
-if ev=="Birthday"and _b(aJ,"EvClap",1,true)or aa.left[m]and not(aa.parasite and aa.parasite.to==m)and _b(aJ,"ace changes",1,true)then
+if ev=="Birthday"and(_b(aJ,"EvClap",1,true)or _b(aJ,"strange sound comes from its head",1,true)or _b(aJ,"someone in another pose",1,true))or aa.left[m]and not(aa.parasite and aa.parasite.to==m)and _b(aJ,"ace changes",1,true)then
 return true
 end
 local ok,Ma=_k(aa.Ready.Came,m,aJ)
@@ -43192,6 +43331,11 @@ e.fz={i=iv and iv.tier or 0,f=t,t=dr.t or ao.own,x=dr.x or ao.x,b=dr.b or ao.bv 
 end
 if not Jj then
 _k(aa.Closer.Step,aQ)
+local ok,e=_k(aa.Check.Look,aQ)
+if not ok and not aa.Check.err then
+aa.Check.err=_d(e)
+bh:Add("error","Checker: "..aa.Check.err)
+end
 end
 end
 local function Bz(v)
@@ -43276,6 +43420,7 @@ sB(p,y,t,2,true)
 F.Save()
 end
 function F.Judge(r,x,t)
+_k(aa.Check.Judge,r,x)
 local L=ab.Ledger
 local w={}
 for m,p in _g(r.ms)do
@@ -45437,7 +45582,7 @@ local er={}
 for i,s in U(bh.errs or{})do
 er[i]=i<=8 and _c("%s x%d",s,bh.errs[s])or nil
 end
-local aw={d4.Now().." short report","ERRORS: "..(#er>0 and _h(er," ; ")or"none"),"FILMS: "..ab.Film.Status(),"AUTOS\n"..aa.View.Report(),"NEW CLUES\n".._r(aa.Scout.Report(),1,1500),aa.Pay.Report(),aa.When.Report(),aa.Prior.Report(),_r(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._r(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._r(_o(aa.Photo.Report(),"\n"," "),1,260)}
+local aw={d4.Now().." short report","ERRORS: "..(#er>0 and _h(er," ; ")or"none"),"FILMS: "..ab.Film.Status(),"AUTOS\n"..aa.View.Report(),"NEW CLUES\n".._r(aa.Scout.Report(),1,1500),aa.Pay.Report(),aa.When.Report(),aa.Check.Report(),aa.Prior.Report(),_r(ab.Score:Report(),1,3400),ab.Score:Extra(),ab.Score:Full(),"INDEX: ".._r(_o(aa.Index.Report(),"\n"," "),1,1800),aa.Index.Notes(),ab.System.Short(),aa.EvEngine.Tested(),_c("template: %s, own props %d, blueprint errors %d %s",_d(BP.tplFrom or"none"),BP.ownProps or 0,BP.fail or 0,aA(BP.lastFail or"",90)),"exp error: "..aA(aa.Exp.err or"none",90),"photo: ".._r(_o(aa.Photo.Report(),"\n"," "),1,260)}
 local bq=#_h(aw,"\n")
 for Ln=1,2 do
 for i=#B.brief,1,-1 do
@@ -46613,7 +46758,40 @@ had[ev]=true
 return true
 end
 K.LINES,K.WIDE=1400,100
+-- remembers which wagons were already copied whole, so the next copy starts with new ones
+K.DONE="FindTheAnomalyHub/copied.json"
+local function sig(hI)
+return _r(_i(hI,"^[^\n]*")or"",1,140).."#"..#hI
+end
+local function done()
+if not K.had then
+local ok,t=_k(function()
+return hG:JSONDecode(X.readfile(K.DONE))
+end)
+K.had,K.hadL={},ok and _z(t)==_V and t or{}
+for _,s in U(K.hadL)do
+K.had[s]=true
+end
+end
+return K.had
+end
+-- new ones first: mistakes and unclear ones, then a real Copycat, Watcher, Sudden Stare or Owl Neck, then events, then the rest. Then the same again for what I copied before
+function K.Rank(hI,evs)
+local hd=_i(hI,"^[^\n]*")or""
+local ir=_i(hd,"^#W|[^|]*|[^|]*|[^|]*|[^|]*|([^|]*)")or""
+local q=4
+if _b(hd,"|bad|",1,true)or ir=="unclear"then
+q=1
+else
+local ok,nk=_k(K.Neck,hI)
+q=ok and nk and 2 or K.Event(hI,evs)and 3 or 4
+end
+return q+(done()[sig(hI)]and 4 or 0)
+end
 function K.Short(dI,sJ)
+if not sJ and K.last and K.last.saved==K.saved then
+return unpack(K.last,1,4)
+end
 local ax,n=K.Collect(4000000)
 if n==0 then
 return nil,0
@@ -46641,23 +46819,21 @@ cu={E.n+8,hj,cX}
 return true
 end
 b4(K.Info())
-local cH,FF,nks,evs,nev={},{},0,{},0
+local cH,FF,evs={},{},{}
 for hI in _F(ax,"(#W|.-\n#E)\n")do
-local ir=_i(hI,"^#W|[^|]*|[^|]*|[^|]*|[^|]*|([^|]*)")or""
-local GD=_b(ir,"missed",1,true)or _b(ir,"wrong",1,true)
-local ok,nk=_k(K.Neck,hI)
-if ok and nk and nks<4 and not sJ then
-nks=nks+1
-_a(cH,nks,hI)
-elseif nev<2 and not sJ and K.Event(hI,evs)then
-nev=nev+1
-_a(cH,nks+nev,hI)
-else
-_a(GD and cH or FF,hI)
+FF[#FF+1]={sJ and 1 or K.Rank(hI,evs),#FF,hI}
+if dI and#FF%4==0 then
+dI()
 end
 end
-for _,hI in U(FF)do
-cH[#cH+1]=hI
+_t(FF,function(a,b)
+if a[1]~=b[1]then
+return a[1]<b[1]
+end
+return a[2]<b[2]
+end)
+for i,q in U(FF)do
+cH[i]=q[3]
 end
 if sJ then
 local sR={}
@@ -46692,7 +46868,19 @@ if not b4(t)then
 break
 end
 aS,kR=aS+1,kR+(dW and 1 or 0)
+if dW and not sJ and not done()[sig(hI)]then
+K.had[sig(hI)]=true
+_a(K.hadL,sig(hI))
 end
+end
+end
+if not sJ then
+while#K.hadL>600 do
+K.had[_u(K.hadL,1)]=nil
+end
+_k(function()
+X.writefile(K.DONE,hG:JSONEncode(K.hadL))
+end)
 end
 E.close()
 for i=cu[1]+1,#E.out do
@@ -46701,6 +46889,9 @@ end
 local aG=ab.Zip.Text(E.out,K.WIDE)
 _a(aG,1,_c("FTAFILM2 %d %d %d %d",aS,cu[2],cu[3],#aG))
 aG[#aG+1]="FTAEND"
+if not sJ then
+K.last={_h(aG,"\n"),aS,#aG,n,saved=K.saved}
+end
 return _h(aG,"\n"),aS,#aG,n
 end
 function K.Collect(K6)
