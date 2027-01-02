@@ -71,7 +71,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
-{"v5.94",{"I found a start sign for heads. In every film I have, the game never turned a normal passenger's neck more than 12 degrees. The moment one goes further, I mark it orange: Copycat, The Watcher or Sudden Stare. Slow turns count too, I no longer need a fast one.","Copycats get found more often and sooner, even without the trick, because I only need my own view to turn a little."},{"Checking a watch, a phone call, a Lucky Shot bubble and the fright after a shot don't count as a turned neck, and neither do two people who turn at the same moment."}},
+{"v5.94",{"I found a new sign for heads. A normal passenger looks to one side for about 2 seconds and then to the other. A neck that stays turned for more than 3 seconds, or that also turns with my view, is orange: Copycat, The Watcher or Sudden Stare.","Copycats get found more often and sooner, even without the trick, because I only need my own view to turn a little."},{"My first try marked every neck that turned past 17 degrees. My older films show normal passengers look up to 31 degrees to the side, so I fixed that the same day.","A head that jumps back to rest in a blink counts too. In one of my newest films that was a sign of the real one.","Checking a watch, a phone call, a Lucky Shot bubble and the fright after a shot don't count as a turned neck, and neither do two people who turn at the same moment."}},
 {"v5.93",{"I made Auto shot always fire before the clock runs out, even on 3 seconds: red first, then the strongest orange, then my best guess. A wrong shot beats no shot.","I made short clocks fair. Explore goes to the middle of the wagon, stands still and looks out of a window where nobody sits, so The Watcher moves, a Copycat follows, and everybody is close enough for a shot.","I catch heads in a blink. One head turn that no normal passenger is fast enough for is orange at once, I no longer wait until the head turns back.","The Watcher trick, the Copycat trick and Auto turn share one long, smooth look away when the clock is short, and they stop as soon as somebody is marked."},{"With 9 seconds or less, an orange turns red when two different kinds of engines name the same thing and that clue was never wrong.","I fixed two wrong reds: somebody checking a watch while my view swings is no Copycat, and a normal pen twirl is no turned item. Clues about heads alone need more now before they may turn red, and a Copycat stays orange.","A newspaper sits a bit differently after every page. I no longer call that floating.","I read the real end of the clock. The seconds on the screen run a little slow, so a late shot could come too late.","Auto walk ends when the next wagon begins, and the walk to a clear line ends as soon as the line is clear.","Two signs are still open: does it move more when I look at it, and do its neck turns stop when I look away? My films now write down what the next ones need to settle that."}},
 {"v5.92",{"I made events turn red. Night Shift, Parasite, Ticket Check, 67, Birthday, Clones, Frozen, Mannequins, Doppelganger, Cold Snap and Candlelight now show me the real one in red once the event itself proves it, so auto shot on events can fire. Krampus Night stays out of it.","I made the hub ready for clocks under 5 seconds. Checks need less time there, and the last guess waits longer.","My original engine now helps with Copycats: when it saw a passenger look at me twice, a yellow Copycat turns orange."},{"I fixed Ticket Check. The game calls a part of it TicketScream, and the hub took that for an unknown event and checked nothing.","I fixed Brake wagons. Three seconds after the brake, passengers are checked like on any other wagon, so they can turn red too.","I fixed Copycats that stayed yellow although two checks had seen them copy me."}},
 {"v5.91",{"I made Explore fit very short clocks. When a wagon has only 10 to 15 seconds left, it runs past everybody and back at full speed and swings my head left and right. In the last seconds it stops and faces the orange one."},{"I fixed a memory leak. The hub kept every passenger of every old wagon, so it got heavier with each wagon. Now it lets them go after 2 minutes, for very long runs.","I made Rush and the last seconds follow the clock. On a 10 to 15 second clock they no longer start right at the beginning, so a lone yellow turns orange later."}},
@@ -39885,7 +39885,7 @@ end
 return W
 end)()
 aa.Neck=(function()
-local K={st=_q({},{__mode="k"}),src={},k=0,acc=0,QN=24,QQ=.95,QR=18,QH=2,LIM=17}
+local K={st=_q({},{__mode="k"}),src={},k=0,acc=0,QN=24,QQ=.95,QR=18,QH=2,LIM=17,STAY=3.2}
 local FAST,WIN,FAR=17,.135,62
 local function hJ(a)
 return(a+180)%360-180
@@ -39943,7 +39943,7 @@ return{_B(_K(-r.LookVector.X,-r.LookVector.Z)),_B(math.asin(_C(r.RightVector.Y,-
 end
 -- in every film no normal head turned 20 degrees this fast, apart from people who check their watch and those who swing their whole body after a shot
 function K.Jump(g)
-if g.all or g.soft or not g.own or _j(g.to)<=5 and _j(g.from)<=34 then
+if g.all or g.soft or not g.own or g.ges and _j(g.to)<=5 and _j(g.from)<=34 then
 return false
 end
 local w=waist(g.m)
@@ -39960,6 +39960,9 @@ if ad-(s.ges or-99)<.8 or u and u.lucky then
 s.lo,s.wd=nil,nil
 elseif a<=13.5 then
 s.wd=nil
+if s.wide and not s.wide.long then
+s.wide.over=s.wide.over or ad
+end
 local lo=s.lo
 if not lo then
 lo={t=-99}
@@ -39968,12 +39971,19 @@ end
 if ad-lo.t>=.1 then
 lo.t,lo.off,lo.cam=ad,away(s),K.src.cam and K.src.cam.w or 0
 end
-elseif a>=K.LIM and s.lo and not s.wide then
+elseif a>=K.LIM and s.lo and not(s.wide and s.wide.long)then
 local w=s.wd
 if not w then
 w={t=ad,off=s.lo.off,cam=s.lo.cam}
 s.wd=w
+elseif w.on then
+-- a normal passenger looks to one side for 2.2 to 2.5 s and then to the other. Nobody normal stayed turned for longer without a gesture
+if ad-w.t>=K.STAY and not w.long then
+w.long=ad
+aa.Wake(.1)
+end
 elseif ad-w.t>=.12 then
+w.on=true
 w.turn=_j((K.src.cam and K.src.cam.w or 0)-w.cam)
 for o,q in _g(K.st)do
 local z=q~=s and o.Parent and(q.wide or q.wd)
@@ -40416,7 +40426,7 @@ return 2,"Its neck snapped round and back, no normal neck is that fast (Sudden S
 end
 local wd=s.wide
 wd=wd and not wd.all and fine(wd.t)and ad-wd.t>=.22 and wd or nil
-if cp and wd then
+if cp and wd and not wd.over then
 return 2,"Its neck turns with you, further than the game turns a normal neck (Copycat)","Mirror","Copycat"
 elseif cp then
 return 1,"Its neck moves with your camera (Copycat)","Mirror","Copycat"
@@ -40434,13 +40444,11 @@ return 2,"Its head jumped round while you looked away (The Watcher)","Watcher","
 end
 return 2,"Its head snapped round, no normal head is that fast (Sudden Stare)","HeadFollow","Sudden Stare"
 end
-if wd then
+if wd and wd.long then
 if wd.off>50 then
-return 2,"Its neck turned further than the game turns a normal neck while you looked away (The Watcher)","Watcher","The Watcher"
-elseif wd.turn>=6 then
-return 2,"Its neck turns with you, further than the game turns a normal neck (Copycat)","Mirror","Copycat"
+return 2,"Its neck turned while you looked away and stays turned, normal ones look back after 2 s (The Watcher)","Watcher","The Watcher"
 end
-return 2,"Its neck turned further than the game turns a normal neck (Sudden Stare)","HeadFollow","Sudden Stare"
+return 2,"Its neck stays turned, normal ones look back after 2 s (Sudden Stare)","HeadFollow","Sudden Stare"
 end
 if aw and ad-aw.t>=.35 then
 if aw.face and not aw.all then
