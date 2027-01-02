@@ -71,7 +71,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
-{"v5.97",{"I gave the anomalies that react to me their own engine: Sudden Stare, The Watcher, Copycat, Bad Playlist, Breathing Luggage. A new line, You, says who reacts to me, or what I still have to try in this wagon: look away, turn, walk past.","Bad Playlist and Breathing Luggage are orange as soon as the wagon loads. Their sound already hangs in the headphones or the bag, long before I can hear it. In my films every one had it, and no normal passenger."},{"The You engine never votes a second time for what another engine saw. A hanging sound stays orange until it was right 5 times in my own games.","Explore already tries all of it: on clocks of 20 seconds and more it looks away from everybody, turns both ways and walks past everybody."}},{"v5.96",{"I added a checker that looks over the colours once more. Only one passenger can be the real one, so next to a red one, or to one that three engines name, the others go down a step: orange to yellow, yellow to white.","I tried to let the checker move oranges up to red too, and left it out: on new wagons it would have made a wrong red, and my real ones turn red without it."},{"The checker counts itself. A rule that takes down the real one more than once in 20 times switches itself off, and the short report shows the numbers.","The checker never touches the pose clue, and in an event it does one thing only: an orange that one engine alone sees goes down to yellow. In my games those were wrong 11 of 11 times. At a birthday, clapping is no longer a strange sound.","I threw out the clue that a head goes with a view turn after turn. In my films it was wrong all 7 times, and my last guess believed it once, in wagon 141. The neck clue finds a Copycat better.","The film button now starts with wagons I never copied before: first mistakes and unclear ones, then a Copycat, The Watcher or a Sudden Stare, then events, then the rest."}},{"v5.95",{"I made Hunt use the same ranking as Auto shot, so its best guess is right a lot more often. It also names people by what they hold and where they sit, like newspaper, ahead on the left.","Hunt tells me about an orange one right away. Before, it waited 4 seconds, and then the wagon was often over.","While nobody is marked, Hunt already says who it most likely is, so I know where to look."},{"On a short clock Hunt gives its last guess in time, not 3 seconds before the end no matter what.","Rush no longer takes a passenger who just looks around for the real one. Two clues that fooled it need the neck itself now."}},
+{"v5.98",{"Auto shot fires while I walk. A red one, or one I know from the pose clue, gets the shot as soon as the clock starts and nobody stands in the way, and I walk on to the next wagon without a stop.","My view no longer jerks to the red one and back. It swings there softly, the shot goes, and it swings on to where the game looks. With nobody red and the time running out there is no swing, the shot goes at once."},{"If somebody stands in front of the red one, I keep walking until the way is clear. Only when it is already behind me and still hidden do I go back.","A finger on the screen always wins over the swing, and the soft swing has its own switch under Auto shot."}},{"v5.97",{"I gave the anomalies that react to me their own engine: Sudden Stare, The Watcher, Copycat, Bad Playlist, Breathing Luggage. A new line, You, says who reacts to me, or what I still have to try in this wagon: look away, turn, walk past.","Bad Playlist and Breathing Luggage are orange as soon as the wagon loads. Their sound already hangs in the headphones or the bag, long before I can hear it. In my films every one had it, and no normal passenger."},{"The You engine never votes a second time for what another engine saw. A hanging sound stays orange until it was right 5 times in my own games.","Explore already tries all of it: on clocks of 20 seconds and more it looks away from everybody, turns both ways and walks past everybody."}},{"v5.96",{"I added a checker that looks over the colours once more. Only one passenger can be the real one, so next to a red one, or to one that three engines name, the others go down a step: orange to yellow, yellow to white.","I tried to let the checker move oranges up to red too, and left it out: on new wagons it would have made a wrong red, and my real ones turn red without it."},{"The checker counts itself. A rule that takes down the real one more than once in 20 times switches itself off, and the short report shows the numbers.","The checker never touches the pose clue, and in an event it does one thing only: an orange that one engine alone sees goes down to yellow. In my games those were wrong 11 of 11 times. At a birthday, clapping is no longer a strange sound.","I threw out the clue that a head goes with a view turn after turn. In my films it was wrong all 7 times, and my last guess believed it once, in wagon 141. The neck clue finds a Copycat better.","The film button now starts with wagons I never copied before: first mistakes and unclear ones, then a Copycat, The Watcher or a Sudden Stare, then events, then the rest."}},{"v5.95",{"I made Hunt use the same ranking as Auto shot, so its best guess is right a lot more often. It also names people by what they hold and where they sit, like newspaper, ahead on the left.","Hunt tells me about an orange one right away. Before, it waited 4 seconds, and then the wagon was often over.","While nobody is marked, Hunt already says who it most likely is, so I know where to look."},{"On a short clock Hunt gives its last guess in time, not 3 seconds before the end no matter what.","Rush no longer takes a passenger who just looks around for the real one. Two clues that fooled it need the neck itself now."}},
 {"v5.94",{"I found a new sign for heads. A normal passenger looks to one side for about 2 seconds and then to the other. A neck that stays turned for more than 3 seconds, or that also turns with my view, is orange: Copycat, The Watcher or Sudden Stare.","Copycats get found more often and sooner, even without the trick, because I only need my own view to turn a little.","I measured every normal look in my films and it is always the same move: 31 degrees to one side, 17 to the other, then back. A neck that goes further, or stops anywhere else, is orange at once instead of after 3 seconds."},{"My first try marked every neck that turned past 17 degrees. My older films show normal passengers look up to 31 degrees to the side, so I fixed that the same day.","A head that jumps back to rest in a blink counts too. In one of my newest films that was a sign of the real one.","Checking a watch, a phone call, a Lucky Shot bubble and the fright after a shot don't count as a turned neck, and neither do two people who turn at the same moment.","A cookie eater whose head bobs in step with my view is no Copycat. The neck itself has to move with me."}},
 {"v5.93",{"I made Auto shot always fire before the clock runs out, even on 3 seconds: red first, then the strongest orange, then my best guess. A wrong shot beats no shot.","I made short clocks fair. Explore goes to the middle of the wagon, stands still and looks out of a window where nobody sits, so The Watcher moves, a Copycat follows, and everybody is close enough for a shot.","I catch heads in a blink. One head turn that no normal passenger is fast enough for is orange at once, I no longer wait until the head turns back.","The Watcher trick, the Copycat trick and Auto turn share one long, smooth look away when the clock is short, and they stop as soon as somebody is marked."},{"With 9 seconds or less, an orange turns red when two different kinds of engines name the same thing and that clue was never wrong.","I fixed two wrong reds: somebody checking a watch while my view swings is no Copycat, and a normal pen twirl is no turned item. Clues about heads alone need more now before they may turn red, and a Copycat stays orange.","A newspaper sits a bit differently after every page. I no longer call that floating.","I read the real end of the clock. The seconds on the screen run a little slow, so a late shot could come too late.","Auto walk ends when the next wagon begins, and the walk to a clear line ends as soon as the line is clear.","Two signs are still open: does it move more when I look at it, and do its neck turns stop when I look away? My films now write down what the next ones need to settle that."}},
 {"v5.92",{"I made events turn red. Night Shift, Parasite, Ticket Check, 67, Birthday, Clones, Frozen, Mannequins, Doppelganger, Cold Snap and Candlelight now show me the real one in red once the event itself proves it, so auto shot on events can fire. Krampus Night stays out of it.","I made the hub ready for clocks under 5 seconds. Checks need less time there, and the last guess waits longer.","My original engine now helps with Copycats: when it saw a passenger look at me twice, a yellow Copycat turns orange."},{"I fixed Ticket Check. The game calls a part of it TicketScream, and the hub took that for an unknown event and checked nothing.","I fixed Brake wagons. Three seconds after the brake, passengers are checked like on any other wagon, so they can turn red too.","I fixed Copycats that stayed yellow although two checks had seen them copy me."}},
@@ -17264,6 +17264,26 @@ end
 end
 end
 end
+function aa.NextWalk()
+if aa.on("NextWagon")and aa.inRun()and aa.attr("Phase")~="Watching"and not aa.attr("Down")then
+local em=_v:FindFirstChild("Runs")
+local Lw
+for _,rr in U(em and em:GetChildren()or{})do
+for _,w in U(rr:GetChildren())do
+if w:FindFirstChild("Passengers")and w:GetAttribute("DoorStartOpen")==true and w:GetAttribute("DoorLastOpen")~=true then
+Lw=w
+end
+end
+end
+local r=aa.root()
+if Lw and r then
+local p=Lw:GetPivot().Position
+aa.walk(_x(p.X,0,aa.attr("LaneZ",p.Z)),true)
+return true
+end
+end
+return false
+end
 function aa:AutoStep()
 if not self.remotes or self.paused then
 return
@@ -17298,22 +17318,7 @@ end
 if not aa.watching()then
 self.itemUsed=nil
 end
-if aa.on("NextWagon")and aa.inRun()and aa.attr("Phase")~="Watching"and not aa.attr("Down")then
-local em=_v:FindFirstChild("Runs")
-local Lw
-for _,rr in U(em and em:GetChildren()or{})do
-for _,w in U(rr:GetChildren())do
-if w:FindFirstChild("Passengers")and w:GetAttribute("DoorStartOpen")==true and w:GetAttribute("DoorLastOpen")~=true then
-Lw=w
-end
-end
-end
-local r=aa.root()
-if Lw and r then
-local p=Lw:GetPivot().Position
-aa.walk(_x(p.X,0,aa.attr("LaneZ",p.Z)),true)
-end
-end
+aa.NextWalk()
 if pg then
 local sr=pg:FindFirstChild("StationReady")
 local lY=sr and sr:FindFirstChild("Ready")
@@ -17999,6 +18004,11 @@ return aa.ShotEv
 end)
 AD("Auto shot: instantly on red, or a best guess in the last second","autoShotEarly",false,function()
 return aa.ShotEarly
+end)
+AD("Auto shot: swing my view softly to a red one, and back","aimOn",true,function()
+return aa.Aim
+end,function(e)
+_k(e.Stop)
 end)
 co:CreateSlider({Name="Auto shot: seconds left",Range={1,6},Increment=1,Suffix="s",CurrentValue=_s(X.saved.autoShotSec)or 2,Callback=function(v)
 X.saved.autoShotSec=v
@@ -19385,7 +19395,7 @@ tips=jE.On,autoLook=jE.AutoLook,tipsNotify=jE.Notify,
 codes=aa.Codes and aa.Codes.done or nil,
 lobby={Claim=cJ.Claim,Spin=cJ.Spin,Chest=cJ.Chest,Gifts=cJ.Gifts,Group=cJ.Group,Keep=cJ.Keep},
 ui={win=aj.GetLayout and aj:GetLayout()or nil,hud=aj.udim and aj.udim(c9.Frame.Position)or nil},
-gameSignalsOnly=ab.GameSignalsOnly,youEngine=X.saved.youEngine,checker=X.saved.checker,chk=X.saved.chk,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,rushOne=X.saved.rushOne,rushGuess=X.saved.rushGuess,scoutOn=X.saved.scoutOn,autoProof=X.saved.autoProof,coinBonus=X.saved.coinBonus,groupChest=X.saved.groupChest,watchTrick=X.saved.watchTrick,pay=X.saved.pay,when=X.saved.when,evMet=X.saved.evMet,rush=X.saved.rush,rushShot=X.saved.rushShot,clk=X.saved.clk,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
+gameSignalsOnly=ab.GameSignalsOnly,youEngine=X.saved.youEngine,aimOn=X.saved.aimOn,checker=X.saved.checker,chk=X.saved.chk,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,rushOne=X.saved.rushOne,rushGuess=X.saved.rushGuess,scoutOn=X.saved.scoutOn,autoProof=X.saved.autoProof,coinBonus=X.saved.coinBonus,groupChest=X.saved.groupChest,watchTrick=X.saved.watchTrick,pay=X.saved.pay,when=X.saved.when,evMet=X.saved.evMet,rush=X.saved.rush,rushShot=X.saved.rushShot,clk=X.saved.clk,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
 tokOn=aa.Tok.On,tokResearch=aa.Tok.Research,recOn=ai.Rec.On,
 autoload=AL.on,alV=2,loaderUrl=(AL.url~=""and AL.url~=q9)and AL.url or nil,afk=X.afkOn==true,reconnect=aa.Reconnect and aa.Reconnect.on==true,
 }
@@ -19511,7 +19521,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.96","8864e9d51e898ae709926d38055fbaa3bbfbe527"},{"v5.95","b6a72c64dcaec038e81632d32225b1575b64962f"},{"v5.94","e14a9ef44710be8779ea25a1eac868fface7f9a3"},{"v5.93","9908fbbd3b3e8c4ba1aeea733d834b840edd1921"},{"v5.92","52994af245e259c3f41e6e63e76538819351af9d"},{"v5.91","77623c7a67559670417305b3e8bb8a80f908e9b5"},{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v5.97","1c5d8685a727b26e723c0447103530cb68c192d7"},{"v5.96","8864e9d51e898ae709926d38055fbaa3bbfbe527"},{"v5.95","b6a72c64dcaec038e81632d32225b1575b64962f"},{"v5.94","e14a9ef44710be8779ea25a1eac868fface7f9a3"},{"v5.93","9908fbbd3b3e8c4ba1aeea733d834b840edd1921"},{"v5.92","52994af245e259c3f41e6e63e76538819351af9d"},{"v5.91","77623c7a67559670417305b3e8bb8a80f908e9b5"},{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -42879,7 +42889,9 @@ local ok5=_q({},{__mode="k"})
 function F.Posed(ao,ad,aQ)
 local m=ao.e.key
 local ph=aa.attr and aa.attr("Phase")
-local yes=_I(m)==_X and(ph==nil or ph=="Watching")and aa.event=="Off"and not X.saved.who and not(ab.Core and ab.Core.pure)and not ao.vague and aa.Pose2.Firm(m)and ad-(ao.s0.born or ad)>=1 and not aa.Closer.Settling(m,ad)
+-- on the way in it is only weighed, so that it is ready the moment the clock starts
+local live=ph==nil or ph=="Watching"
+local yes=_I(m)==_X and aa.event=="Off"and not X.saved.who and not(ab.Core and ab.Core.pure)and not ao.vague and aa.Pose2.Firm(m)and ad-(ao.s0.born or ad)>=1 and not aa.Closer.Settling(m,ad)
 if yes then
 local r,w=ab.Score:Rec("s",F.POSE)
 yes=w<=0 and r>=F.LONG
@@ -42895,10 +42907,17 @@ end
 end
 if not clear then
 ok5[m]=nil
-return yes and 2 or 0
+return yes and live and 2 or 0
 end
 ok5[m]=ok5[m]or ad
+if not live then
+return 0
+end
 return ad-ok5[m]>=F.HOLD and 3 or 2
+end
+-- it will be red when the clock starts
+function F.Soon(m)
+return ok5[m]~=nil and _f()-ok5[m]>=F.HOLD
 end
 -- the mix failed: each engine colours by itself, orange at most, and the film notes why
 function F.Alone(cp,f9,hz)
@@ -44857,7 +44876,7 @@ local rs=aa.Rush.CanShoot()
 local i1=Iq[aa.event]and aa.inRun()and not aa.attr("Down")
 local d6,ad=S.Left(),_f()
 local must,brief=Must(d6),aa.event=="Off"and S.Brief()
-if not i1 and(not d6 or d6<=0 or ad-(aa.watchAt or-99)<((aa.ShotEarly.On or rs or must or brief)and .3 or 2))then
+if not i1 and(not d6 or d6<=0 or ad-(aa.watchAt or-99)<((aa.ShotEarly.On or rs or must or brief)and .05 or 2))then
 return
 end
 local near=zn()or rs or aa.ShotEarly.On and aa.event=="Off"
@@ -44920,6 +44939,10 @@ aa.walkAt=aa.walkGoal and-99 or aa.walkAt
 end
 -- red at once, orange in the last seconds, a yellow one and a guess at the last moment: until then something better may show
 if not cz and not must and(aM.t<2 or d6>(brief and _l(S.sec,S.Edge()+.55)or S.sec))then
+return
+end
+-- a clear target: first the swing. In the last seconds, or with nobody red, the shot goes at once
+if aM.red and not must and aa.event=="Off"and aa.Aim.Hold(aM.m,d6)then
 return
 end
 if S.triedM~=aM.m then
@@ -47735,7 +47758,13 @@ local rot,yaw,upd=nil,nil,0
 local function put()
 local bi,r=_v.CurrentCamera,aa.root()
 if rot and bi then
+-- something else turned it since my last turn: that is where the game itself looks
+local l=bi.CFrame.LookVector
+if W.mine and l:Dot(W.mine)<.999999 then
+W.own,W.ownAt=l,_f()
+end
 bi.CFrame=CFrame.new(bi.CFrame.Position)*rot
+W.mine=rot.LookVector
 end
 if yaw and r then
 local l=r.CFrame.LookVector
@@ -47745,8 +47774,15 @@ end
 end
 end
 function W.Set(c,k)
+if k~="home"then
+W.home=nil
+end
 rot,upd,W.by=c,_f(),k or"turn"
 put()
+end
+-- the view as the hub holds it, or as it is
+function W.Now()
+return rot or _v.CurrentCamera.CFrame
 end
 function W.Body(a,k)
 yaw,upd,W.by=a,_f(),k or W.by or"turn"
@@ -47873,9 +47909,44 @@ _u(W.won,1)
 end
 bh:Add("game","Autos, "..s)
 end
-function W.Drop()
-rot,yaw=nil,nil
+function W.Let()
+rot,yaw,W.mine,W.home=nil,nil,nil,nil
 W.Loose()
+end
+-- gives the view back. The game's own camera still looks where I looked last: to there it glides, it doesn't jump. y: where to look when the game has no camera of its own
+function W.Drop(y)
+if not rot or not W.Ok()then
+W.Let()
+elseif not W.home then
+local ok=W.own and _f()-W.ownAt<.5
+if not ok and not y then
+W.Let()
+return
+end
+W.home={g=W.gl and _f()-W.glAt<.1 and W.gl or aa.Swing.Glide(rot),t=0,y=y,own=ok}
+end
+end
+function W.Back(dt)
+local h=W.home
+if not h then
+return
+end
+dt=_C(dt or 0,0,.1)
+h.t=h.t+dt
+local y,p=h.y or 0,-.05
+if h.own then
+local l=W.own
+y,p=_K(-l.X,-l.Z),math.asin(_C(l.Y,-1,1))
+end
+-- a finger on the screen wants the view now
+local hand=aa.Explore and aa.Explore.Hand and aa.Explore.Hand(.3)
+local c,off=h.g.To(y,p,dt,hand and 7 or 3.3,hand and 14 or 6)
+if off<.03 or h.t>1.6 then
+W.Let()
+return
+end
+W.Set(c,"home")
+W.Follow(h.g.y,dt,"home")
 end
 -- nothing else has the view: no cutscene (the camera is at my own head) and no text box
 function W.Ok()
@@ -47935,10 +48006,12 @@ o[i]=_c("%s %.0f s",t[i][1],t[i][2])
 end
 return#o>0 and _h(o,", ")or"nothing yet"
 end
-W.NAMES={{"shot","Auto shot"},{"explore","Explore"},{"trick","Copycat trick"},{"lure","Watcher trick"},{"probe","Copycat check"},{"turn","Auto turn"}}
+W.NAMES={{"shot","Auto shot"},{"aim","Auto shot's view"},{"explore","Explore"},{"trick","Copycat trick"},{"lure","Watcher trick"},{"probe","Copycat check"},{"turn","Auto turn"}}
 function W.IsOn(k)
 if k=="shot"then
 return aa.Shooter.On or aa.ShotEv.On or aa.ShotEarly.On or aa.RushShot.On
+elseif k=="aim"then
+return false
 end
 local e=k=="explore"and aa.Explore or k=="lure"and aa.Lure or k=="trick"and aa.Silent or k=="probe"and aa.Probe or k=="turn"and aa.Turn or nil
 return e~=nil and e.On==true
@@ -47974,7 +48047,13 @@ end)
 return _c("camera %s, the view stayed as the hub turned it in %s, the body in %s",ty,n>0 and _c("%.0f%% of %d frames",100*W.kept/n,n)or"no frame yet",b>0 and _c("%.0f%% of %d",100*W.body/b,b)or"no frame yet")
 end
 _k(aC.UnbindFromRenderStep,aC,"FTAHubView")
-aC:BindToRenderStep("FTAHubView",2001,function()
+aC:BindToRenderStep("FTAHubView",2001,function(dt)
+if W.home then
+local ok=_k(W.Back,dt)
+if not ok then
+_k(W.Let)
+end
+end
 if rot or yaw then
 _k(put)
 end
@@ -48020,10 +48099,185 @@ end
 end
 end)
 if _f()-upd>.25 then
-W.Drop()
+W.Let()
 end
 end))
 return W
+end)()
+-- a red one is a clear target: my view swings to it softly, Auto shot fires, and the view swings back, all while I walk on. Without a red one there is no swing, the shot goes at once
+aa.Aim=(function()
+local A={On=X.saved.aimOn~=false,MAX=1.1,NEAR=math.rad(18),TOP=math.rad(190),PULL=6.5,FAR=48,dir=-1}
+local function free()
+if not A.On or aa.paused or not aa.inRun()or aa.event~="Off"or aa.attr("Down")or not aa.View.Ok()then
+return false
+end
+for _,a in U({"ScannerOut","CardPickOpen","BrakeDown","BrakeCam","FightCam"})do
+if aa.attr(a)then
+return false
+end
+end
+return not aa.Explore.Hand(.8)
+end
+-- Auto shot takes a red one as soon as it can
+function A.Will()
+if aa.event~="Off"or aa.paused then
+return false
+end
+return aa.ShotEarly.On or aa.RushShot.On and aa.Rush.CanShoot()or aa.Shooter.On and aa.Shooter.Brief()
+end
+function A.Red()
+local r=aa.root()
+local w,ag,bd=aa.watching(),nil,1e9
+if not r then
+return nil
+end
+for m,e in _g(ab.Entries)do
+local h=_I(m)==_X and e.kind=="npc"and m.Parent and not aa.dead(m)and m:FindFirstChild(_Y)
+if h and aa.Closer.pick~=m then
+local yes=false
+if w then
+yes=e.coreView~=nil and e.coreView.final==3 and(ab.Ledger.of[m]==nil or ab.Ledger.of[m]==ab.Ledger.cur)
+end
+yes=yes or ab.Fuse.Soon(m)
+local d=yes and(h.Position-r.Position).Magnitude or 1e9
+if d<bd and d<(w and 90 or A.FAR)then
+ag,bd=m,d
+end
+end
+end
+return ag
+end
+-- should the shot wait for the swing?
+function A.Hold(m,left)
+if not A.On or left and left<=aa.Shooter.sec+.4 or aa.Explore.Hand(.8)or not aa.View.Ok()then
+return false
+end
+if A.m~=m then
+A.want=A.want==m and A.want or m
+A.wantAt=A.wantM==m and A.wantAt or _f()
+A.wantM=m
+return _f()-A.wantAt<.12
+end
+return not A.there and A.t<A.MAX
+end
+local function stop()
+if A.m then
+A.m,A.look=nil,nil
+-- a red one that is still there, or the way ahead
+aa.View.Drop(_K(-A.dir,0))
+end
+end
+A.Stop=stop
+function A.Step(dt)
+local ok=free()and A.Will()
+local m=ok and A.Red()or nil
+local L=aa.Shooter.last
+-- it was shot: a blink longer, then back
+if A.m and L and L.m==A.m and L.t>=A.t0 and _f()-L.t>.1 then
+A.did=A.m
+end
+if m and A.did==m then
+m=nil
+end
+if not m then
+if A.m then
+if ok then
+stop()
+else
+A.m,A.look=nil,nil
+aa.View.Drop()
+end
+end
+return
+end
+if A.m~=m then
+if not A.look then
+local g=aa.View.home and aa.View.home.g or aa.Explore.active and aa.Explore.look or nil
+A.look=g or aa.Swing.Glide(aa.View.Now())
+end
+A.m,A.t,A.t0,A.there=m,0,_f(),false
+end
+A.t=A.t+dt
+local h=m:FindFirstChild(_Y)
+local d=h.Position-_v.CurrentCamera.CFrame.Position
+local c,off=A.look.To(_K(-d.X,-d.Z),_K(d.Y,_e(_x(d.X,0,d.Z).Magnitude,.1)),dt,A.TOP,A.PULL)
+-- once it is there, walking past doesn't count against it
+A.there=A.there or off<A.NEAR
+aa.View.gl,aa.View.glAt=A.look,_f()
+aa.View.Set(c,"aim")
+aa.View.Follow(A.look.y,dt,"aim")
+end
+-- the walk goes on past a red one and out at the other end. Nothing to wait for
+local function carOf()
+for m in _g(ab.Entries)do
+local p=_I(m)==_X and m.Parent
+if p and p.Name=="Passengers"and ab.Ledger.of[m]==ab.Ledger.cur then
+return aa.Explore.Car(p.Parent)
+end
+end
+end
+function A.Walk()
+local r=aa.root()
+if not r or aa.paused or not aa.inRun()or aa.attr("Down")or aa.event~="Off"then
+A.on=nil
+return
+end
+local auto=aa.on("NextWagon")
+if aa.watching()then
+local c=carOf()
+if c and c.x and A.car~=c then
+A.car=c
+if _j(c.x-r.Position.X)>5 then
+A.dir=c.x>r.Position.X and 1 or-1
+end
+end
+local m=(auto or aa.Explore.On)and A.Will()and not aa.Explore.Hand(.8)and(A.Red()or A.did and not aa.dead(A.did)and A.did)or nil
+if not m or not c or not c.x then
+A.on=nil
+return
+end
+-- it is behind me and hidden: back to it, that is Auto shot's own walk
+local h=m:FindFirstChild(_Y)
+if not A.see or A.see.m~=m or _f()-A.see.t>.15 then
+A.see={m=m,t=_f(),ok=aa.Shooter.Clear(m)~=nil}
+end
+if not h or not A.see.ok and(h.Position.X-r.Position.X)*A.dir<-3 then
+A.on=nil
+return
+end
+A.on=_f()
+if(c.x+A.dir*(c.h+1)-r.Position.X)*A.dir>1.5 then
+aa.walk(_x(c.x+A.dir*(c.h+1),0,_s(aa.attr("LaneZ"))or r.Position.Z),true)
+end
+elseif A.on and auto and A.car and _f()-A.on<2.5 then
+-- the door opens: straight on, until the next wagon is the goal
+if not aa.NextWalk()then
+aa.walk(_x(A.car.x+A.dir*60,0,_s(aa.attr("LaneZ"))or r.Position.Z),true)
+end
+end
+end
+_k(aC.UnbindFromRenderStep,aC,"FTAHubAim")
+aC:BindToRenderStep("FTAHubAim",(Enum.RenderPriority.Character.Value or 300)+3,function(dt)
+dt=_C(_z(dt)=="number"and dt or 1/60,0,.1)
+local ok,e=_k(A.Step,dt)
+if not ok then
+A.m,A.look=nil,nil
+_k(aa.View.Let)
+if not A.err then
+A.err=_d(e)
+bh:Add("error","Auto shot's view: "..A.err)
+end
+end
+end)
+_k(aC.UnbindFromRenderStep,aC,"FTAHubOnward")
+aC:BindToRenderStep("FTAHubOnward",Enum.RenderPriority.Character.Value or 300,function()
+local ok,e=_k(A.Walk)
+if not ok and not A.err then
+A.err=_d(e)
+bh:Add("error","Walking on: "..A.err)
+end
+end)
+return A
 end)()
 aa.Turn=(function()
 local V={On=X.saved.turnUse==true,at=-99,touch=-99,n=0,faced=_q({},{__mode="k"})}
@@ -48568,10 +48822,24 @@ held[i]=_f()
 end
 end
 end))
+-- I steer myself: touched the screen or a key within s seconds, or a finger rests on it
+function E.Hand(s)
+if _f()-E.touch<s or#a8:GetKeysPressed()>0 then
+return true
+end
+for i,t in _g(held)do
+if not idle[i]and _f()-t<20 then
+return true
+end
+end
+return false
+end
 local function Wait()
 local w=aa.View.Wait()
 if w then
 return w
+elseif aa.Aim.m then
+return"Auto shot takes the red one"
 elseif aa.walkGoal then
 return"another helper walks"
 elseif aa.scanning then
@@ -48611,6 +48879,7 @@ end
 end)
 return c
 end
+E.Car=Car
 local function Seats(r)
 local lo,hi,red,rd,w=nil,nil,nil,1e9,nil
 E.who,E.odd,E.hot={},false,nil
@@ -48686,8 +48955,9 @@ aa.View.Move(im,E.go)
 return q.n
 end
 local function Look(y,p,dt,top,w)
-E.look=E.look or aa.Swing.Glide(_v.CurrentCamera.CFrame)
+E.look=E.look or aa.View.home and aa.View.home.g or aa.Swing.Glide(aa.View.Now())
 local c,off=E.look.To(y,p,dt,top,w)
+aa.View.gl,aa.View.glAt=E.look,_f()
 aa.View.Set(c,"explore")
 aa.View.Follow(E.look.y,dt,"explore")
 return off
@@ -49222,7 +49492,9 @@ _k(aa.Light.Restore,aa.Light)
 _k(aC.UnbindFromRenderStep,aC,"FTAHubPingFlick")
 _k(aC.UnbindFromRenderStep,aC,"FTAHubWalk")
 _k(aC.UnbindFromRenderStep,aC,"FTAHubExplore")
-_k(function()if aa.Explore then aa.Explore.On=false aa.Explore.Free() end aa.View.Drop() end)
+_k(aC.UnbindFromRenderStep,aC,"FTAHubAim")
+_k(aC.UnbindFromRenderStep,aC,"FTAHubOnward")
+_k(function()if aa.Explore then aa.Explore.On=false aa.Explore.Free() end aa.View.Let() end)
 _k(function()aa.Turn.Stop()end)
 if aa.walkGoal then
 aa.walkGoal=nil
