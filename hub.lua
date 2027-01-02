@@ -71,6 +71,7 @@ end
 end
 local KL,q6=xpcall(function()
 local d4={
+{"v6.1",{"One Auto shot instead of four switches. It shoots a red one right away, an orange one in the last seconds, and it always fires before the clock runs out, in normal wagons, in Rush and in events.","I get reds in events now, so Auto shot works there too. The pose clue also counts in the dark, upside down and after a brake, and at a birthday the one whose hands don't move while everybody claps turns red at once."},{"Nobody gets a red or a shot in Don't Shoot Anyone and on Krampus Night.","If I had one of the old switches on, the new one starts switched on.","In the dark a head that snaps round counts now, so a Sudden Stare turns orange there too.","A missing watch counts only after 5 seconds without one, in case it loads late.","Two choices and the two sliders for orange stay, because they really change something: the guess in the last second when nobody is marked, and the soft swing of my view."}},
 {"v6.0",{"I made the hub lighter on my phone. Three things made it stutter: one heavy frame four times a second, a search through the whole game world every 5 seconds, and 13 save files written at once right after a shot. Now the heavy work is spread over several frames, the search is gone and the files go out one by one.","Lag saver switches itself on when the game stays below 25 frames a second for 10 seconds. It turns off shadows, lens effects and train particles, and the colours on passengers stay. I can switch that off, and my choice is remembered."},{"Nothing about the colours changed: in all my films every passenger gets the same colour as before, and what the hub learned stays the same.","The \"fps=9\" in my films is only how often the film writes a line, not how fast my phone runs."}},
 {"v5.99",{"Explore is new: one straight walk from end to end, as fast as I can walk, and my head swings far to both sides. It has passed everybody in about 3 seconds, before it needed 14.","It looks away only at the two ends, with my back to the whole wagon. The Watcher gives itself away sooner that way: on long clocks I see it about 1 second after it can move, before it took almost 3."},{"I also tried a look away half way through the wagon. It was no better, so the walk stays in one piece.","For the last 6 seconds it goes to the middle and looks out of a window, at nobody. That is when The Watcher moves, and everybody is close enough for the shot.","When somebody is marked, my view turns to them softer than before."}},{"v5.98",{"Auto shot fires while I walk. A red one, or one I know from the pose clue, gets the shot as soon as the clock starts and nobody stands in the way, and I walk on to the next wagon without a stop.","My view no longer jerks to the red one and back. It swings there softly, the shot goes, and it swings on to where the game looks. With nobody red and the time running out there is no swing, the shot goes at once."},{"If somebody stands in front of the red one, I keep walking until the way is clear. Only when it is already behind me and still hidden do I go back.","A finger on the screen always wins over the swing, and the soft swing has its own switch under Auto shot."}},{"v5.97",{"I gave the anomalies that react to me their own engine: Sudden Stare, The Watcher, Copycat, Bad Playlist, Breathing Luggage. A new line, You, says who reacts to me, or what I still have to try in this wagon: look away, turn, walk past.","Bad Playlist and Breathing Luggage are orange as soon as the wagon loads. Their sound already hangs in the headphones or the bag, long before I can hear it. In my films every one had it, and no normal passenger."},{"The You engine never votes a second time for what another engine saw. A hanging sound stays orange until it was right 5 times in my own games.","Explore already tries all of it: on clocks of 20 seconds and more it looks away from everybody, turns both ways and walks past everybody."}},{"v5.96",{"I added a checker that looks over the colours once more. Only one passenger can be the real one, so next to a red one, or to one that three engines name, the others go down a step: orange to yellow, yellow to white.","I tried to let the checker move oranges up to red too, and left it out: on new wagons it would have made a wrong red, and my real ones turn red without it."},{"The checker counts itself. A rule that takes down the real one more than once in 20 times switches itself off, and the short report shows the numbers.","The checker never touches the pose clue, and in an event it does one thing only: an orange that one engine alone sees goes down to yellow. In my games those were wrong 11 of 11 times. At a birthday, clapping is no longer a strange sound.","I threw out the clue that a head goes with a view turn after turn. In my films it was wrong all 7 times, and my last guess believed it once, in wagon 141. The neck clue finds a Copycat better.","The film button now starts with wagons I never copied before: first mistakes and unclear ones, then a Copycat, The Watcher or a Sudden Stare, then events, then the rest."}},{"v5.95",{"I made Hunt use the same ranking as Auto shot, so its best guess is right a lot more often. It also names people by what they hold and where they sit, like newspaper, ahead on the left.","Hunt tells me about an orange one right away. Before, it waited 4 seconds, and then the wagon was often over.","While nobody is marked, Hunt already says who it most likely is, so I know where to look."},{"On a short clock Hunt gives its last guess in time, not 3 seconds before the end no matter what.","Rush no longer takes a passenger who just looks around for the real one. Two clues that fooled it need the neck itself now."}},
 {"v5.94",{"I found a new sign for heads. A normal passenger looks to one side for about 2 seconds and then to the other. A neck that stays turned for more than 3 seconds, or that also turns with my view, is orange: Copycat, The Watcher or Sudden Stare.","Copycats get found more often and sooner, even without the trick, because I only need my own view to turn a little.","I measured every normal look in my films and it is always the same move: 31 degrees to one side, 17 to the other, then back. A neck that goes further, or stops anywhere else, is orange at once instead of after 3 seconds."},{"My first try marked every neck that turned past 17 degrees. My older films show normal passengers look up to 31 degrees to the side, so I fixed that the same day.","A head that jumps back to rest in a blink counts too. In one of my newest films that was a sign of the real one.","Checking a watch, a phone call, a Lucky Shot bubble and the fright after a shot don't count as a turned neck, and neither do two people who turn at the same moment.","A cookie eater whose head bobs in step with my view is no Copycat. The neck itself has to move with me."}},
@@ -14501,6 +14502,10 @@ if self.event=="Off"or self.event=="Red"or self.event=="Run"then
 self:SetEvent("Brake")
 end
 end
+-- in the dark people sit and look as always, so the clues for heads and looks count there too
+function aa.Quiet()
+return aa.event=="Off"or aa.darkEvent()
+end
 function aa.darkEvent()
 local e=aa.event
 return e=="Flashlight"or e=="Lights"or e=="LightsOut"or e=="Blackout"or aa.curses.Blackout==true
@@ -14532,6 +14537,11 @@ end
 return c.v
 end
 -- events in which the passengers behave like on any other day
+-- events in which everybody has a seat and one of them is the real one. Not in here: a runner or a monster, which are red by themselves, and the two where nobody must be shot, Don't Shoot Anyone and Krampus Night
+local SEAT={Birthday=true,SixSeven=true,Frozen=true,Mannequins=true,NightShift=true,Parasite=true,Clones=true,Flashlight=true,Doppelganger=true,Blackout=true,LightsOut=true,Lights=true,Ticket=true,TicketCheck=true,ColdSnap=true,Candlelight=true,UpsideDown=true}
+function aa.SeatEv()
+return SEAT[aa.event]==true and not aa.EvBook.Hold()or aa.event=="Brake"and aa.Plain()==true
+end
 function aa.Plain()
 local ad=_f()
 return aa.darkEvent()or aa.event=="UpsideDown"and ad-(aa.eventAt or-99)>2
@@ -15482,7 +15492,7 @@ elseif i0~=av and self.event=="Off"then
 self:Mark(m,"Switched from ".._d(i0).." to ".._d(av),"Idle Swap",3.2)
 end
 end
-if av=="Watch"and not m:FindFirstChild("Watch",true)then
+if av=="Watch"and aa.NoWatch(m)then
 if self.watchProp and l3>0 and l3<k1 then
 self:Mark(m,"Checks a watch that isn't there","Phantom Watch",3.2)
 elseif self.watchProp then
@@ -15572,6 +15582,15 @@ aa.DEFAULT_FACE="93120045283158"
 aa.KNOWN_CAR={Windows=true,Seats=true,Lights=true,tekerlek=true,SeatSpots=true,SideDoors=true,LightsPlot=true,DoorLight=true,
 Gangway=true,Floors=true,BaseSubway=true,LightNeon=true,DoorsForPlayer=true,Numbers=true,Tutunma=true,EndCaps=true,Passengers=true}
 aa.KNOWN_CAM={AudioListener=true,Reflections=true,FlashlightFill=true,TunnelLights=true}
+local since=_q({},{__mode="k"})
+function aa.NoWatch(m)
+if m:GetAttribute(_3)~="Watch"or m:FindFirstChild("Watch",true)then
+since[m]=nil
+return false
+end
+since[m]=since[m]or _f()
+return _f()-since[m]>=5
+end
 function aa.calm()
 return aa.event=="Off"and _f()-(aa.eventAt or-99)>3
 end
@@ -18108,32 +18127,27 @@ end
 _k(aa.SaveSettings)
 end})
 end
-AD("Auto shot in Rush: the most suspicious one, from 15 seconds left","rushShot",false,function()
-return aa.RushShot
-end)
-co:CreateSlider({Name="Rush: with only one engine sure, wait until",Range={1,15},Increment=1,Suffix="s left",CurrentValue=_s(X.saved.rushOne)or 6,Callback=function(v)
-X.saved.rushOne=v
-aa.Rush.P.one=v
-_k(aa.SaveSettings)
-end})
-AD("Rush: guess in the last second when nobody is marked","rushGuess",true,function()
-return aa.RushGuess
-end)
-AD("Auto shot: normal wagons, always fires before time runs out","autoShot",false,function()
+-- there were four switches for one thing. Whoever had one of them on has the one Auto shot on
+if X.saved.shotOne==nil then
+X.saved.shotOne=X.saved.autoShot==true or X.saved.autoShotEarly==true or X.saved.autoShotEv==true or X.saved.rushShot==true
+end
+AD("Auto shot: a red one at once, an orange one in the last seconds","shotOne",false,function()
 return aa.Shooter
 end)
-AD("Auto shot: shooting events","autoShotEv",false,function()
-return aa.ShotEv
-end)
-AD("Auto shot: instantly on red, or a best guess in the last second","autoShotEarly",false,function()
-return aa.ShotEarly
+AD("Auto shot: guess in the last second when nobody is marked","rushGuess",true,function()
+return aa.RushGuess
 end)
 AD("Auto shot: swing my view softly to a red one, and back","aimOn",true,function()
 return aa.Aim
 end,function(e)
 _k(e.Stop)
 end)
-co:CreateSlider({Name="Auto shot: seconds left",Range={1,6},Increment=1,Suffix="s",CurrentValue=_s(X.saved.autoShotSec)or 2,Callback=function(v)
+co:CreateSlider({Name="Auto shot: an orange that one engine sees waits until",Range={1,15},Increment=1,Suffix="s left",CurrentValue=_s(X.saved.rushOne)or 6,Callback=function(v)
+X.saved.rushOne=v
+aa.Rush.P.one=v
+_k(aa.SaveSettings)
+end})
+co:CreateSlider({Name="Auto shot: a doubtful orange waits until",Range={1,6},Increment=1,Suffix="s left",CurrentValue=_s(X.saved.autoShotSec)or 2,Callback=function(v)
 X.saved.autoShotSec=v
 if aa.Shooter then
 aa.Shooter.sec=v
@@ -19552,7 +19566,7 @@ tips=jE.On,autoLook=jE.AutoLook,tipsNotify=jE.Notify,
 codes=aa.Codes and aa.Codes.done or nil,
 lobby={Claim=cJ.Claim,Spin=cJ.Spin,Chest=cJ.Chest,Gifts=cJ.Gifts,Group=cJ.Group,Keep=cJ.Keep},
 ui={win=aj.GetLayout and aj:GetLayout()or nil,hud=aj.udim and aj.udim(c9.Frame.Position)or nil},
-gameSignalsOnly=ab.GameSignalsOnly,lagSave=X.saved.lagSave,lagAuto=X.saved.lagAuto,youEngine=X.saved.youEngine,aimOn=X.saved.aimOn,checker=X.saved.checker,chk=X.saved.chk,gameCode=X.saved.gameCode,autoShot=X.saved.autoShot,autoShotEv=X.saved.autoShotEv,autoShotEarly=X.saved.autoShotEarly,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,rushOne=X.saved.rushOne,rushGuess=X.saved.rushGuess,scoutOn=X.saved.scoutOn,autoProof=X.saved.autoProof,coinBonus=X.saved.coinBonus,groupChest=X.saved.groupChest,watchTrick=X.saved.watchTrick,pay=X.saved.pay,when=X.saved.when,evMet=X.saved.evMet,rush=X.saved.rush,rushShot=X.saved.rushShot,clk=X.saved.clk,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
+gameSignalsOnly=ab.GameSignalsOnly,lagSave=X.saved.lagSave,lagAuto=X.saved.lagAuto,youEngine=X.saved.youEngine,aimOn=X.saved.aimOn,checker=X.saved.checker,chk=X.saved.chk,gameCode=X.saved.gameCode,shotOne=X.saved.shotOne,autoShot=X.saved.shotOne,autoShotEv=X.saved.shotOne,autoShotEarly=X.saved.shotOne,autoShotSec=X.saved.autoShotSec,autoPing=X.saved.autoPing,autoTap=X.saved.autoTap,pingForm=X.saved.pingForm,filmOn=X.saved.filmOn,turnUse=X.saved.turnUse,explore=X.saved.explore,copyProbe=X.saved.copyProbe,copySilent=X.saved.copySilent,rushOne=X.saved.rushOne,rushGuess=X.saved.rushGuess,scoutOn=X.saved.scoutOn,autoProof=X.saved.autoProof,coinBonus=X.saved.coinBonus,groupChest=X.saved.groupChest,watchTrick=X.saved.watchTrick,pay=X.saved.pay,when=X.saved.when,evMet=X.saved.evMet,rush=X.saved.rush,rushShot=X.saved.shotOne,clk=X.saved.clk,bpOn=X.saved.bpOn,expOn=X.saved.expOn,sigOn=X.saved.sigOn,phOn=X.saved.phOn,ixOn=X.saved.ixOn,ghOn=X.saved.ghOn,twOn=X.saved.twOn,jgOn=X.saved.jgOn,lastSec=X.saved.lastSec,eeOn=X.saved.eeOn,corePure=X.saved.corePure,who=X.saved.who,wagonRec=X.saved.wagonRec,
 tokOn=aa.Tok.On,tokResearch=aa.Tok.Research,recOn=ai.Rec.On,
 autoload=AL.on,alV=2,loaderUrl=(AL.url~=""and AL.url~=q9)and AL.url or nil,afk=X.afkOn==true,reconnect=aa.Reconnect and aa.Reconnect.on==true,
 }
@@ -19678,7 +19692,7 @@ end
 end})
 Ex:CreateLabel("Your settings (auto queue, auto farm, card switches, lobby helpers, auto-load...) are saved by themselves and come back in the next server.")
 Ex:CreateSection("Older versions")
-local V={LIST={{"v5.99","bbae87408065e8c0222dc1d73cb9ac46227b946b"},{"v5.98","cddc8ed0a7c86e660cc74d397178381a4b670a25"},{"v5.97","1c5d8685a727b26e723c0447103530cb68c192d7"},{"v5.96","8864e9d51e898ae709926d38055fbaa3bbfbe527"},{"v5.95","b6a72c64dcaec038e81632d32225b1575b64962f"},{"v5.94","e14a9ef44710be8779ea25a1eac868fface7f9a3"},{"v5.93","9908fbbd3b3e8c4ba1aeea733d834b840edd1921"},{"v5.92","52994af245e259c3f41e6e63e76538819351af9d"},{"v5.91","77623c7a67559670417305b3e8bb8a80f908e9b5"},{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
+local V={LIST={{"v6.0","be37da04794432ad9eeab30ab166126b1c95c1ee"},{"v5.99","bbae87408065e8c0222dc1d73cb9ac46227b946b"},{"v5.98","cddc8ed0a7c86e660cc74d397178381a4b670a25"},{"v5.97","1c5d8685a727b26e723c0447103530cb68c192d7"},{"v5.96","8864e9d51e898ae709926d38055fbaa3bbfbe527"},{"v5.95","b6a72c64dcaec038e81632d32225b1575b64962f"},{"v5.94","e14a9ef44710be8779ea25a1eac868fface7f9a3"},{"v5.93","9908fbbd3b3e8c4ba1aeea733d834b840edd1921"},{"v5.92","52994af245e259c3f41e6e63e76538819351af9d"},{"v5.91","77623c7a67559670417305b3e8bb8a80f908e9b5"},{"v5.90","09ef4f5f8912fbddbf8bc9f5cf3f009e36729142"},{"v5.89","fe400fb5638651e75ed133e060738e4dd962ff29"},{"v5.88","5a17555d849b6424b3fd37ea553a6b1b6478f974"},{"v5.87","e0e8cbef49efe3d06ba5595fe845eab5b8dd3954"},{"v5.86","1fa5db07fde36cfb29dadd0c74187deebba64c03"},{"v5.85","444d0881370965ac1decb7f488a8115f935ec741"},{"v5.84","aa88bda5d1b4111f0b8cebd8b059d9c7d3682465"},{"v5.83","5c0e7e0350b48ea9145535861a7ce0f8c599eb5c"},{"v5.82","7365f473ec268ea45e92acb4285728ae68ea17cf"},{"v5.81","48b299ec9204256feed21994e5cdcd0ea8a9763f"},{"v5.80","52da9411edc3b9007abc8100368347c544422e59"},{"v5.79","1634c8ab48cf5064e2da1aacdaef7ce4b3d230c4"},{"v5.78","28920e1f82507b884bd680c13c5a3862999d6795"},{"v5.76","304d025bca783ac05f11e6bd01d463909dd8b674"},{"v5.75","2dd9a176d7d351ad72b4ffd65e067462fc449d2b"},{"v5.74","c75c4d23966d48440c9b0b802625c2021c2131b9"},{"v5.73","a8bbb0836a0781802e0702902038aa7f74935b65"},{"v5.72","cca8fb27d52b70aab0c096f63d14006eca467215"},{"v5.71","470abc7d4c27ce21e4dbb70569b734ef9db7c002"},{"v5.70","5fde8edc769f298db3779d4369a65659391b9f5b"},{"v5.68","7a32c6093e6089c0ec3dc1b2a97401ec2919b27d"},{"v5.67","35489c56c515ebf6bf50df18fd72e80e44d294f7"},{"v5.65","41020037e43477e8ab94223be031525aec588484"},{"v5.64","cf3aac26abc39eabba2002f8ce0eb08a774bd919"},{"v5.63","a1c3b48dfe1064e1cd4694f3e1c7f7f9a026a869"},{"v5.62","6386adfe5c8286ec7f4f9a1237e2d5ac16583c51"},{"v5.59","b262c3c23a86176eac280fe919c1fcc487ece48c"},{"v5.57","ef933acc497154a47c995c955a4540bac6150f1c"},{"v5.54","2d2c088f8c0cad23f459926553d48e5b236a5537"},{"v5.53","aa984d702e7d088c842769d36d80ff4948d34fa6"},{"v5.51","86f7d6fb4a921266528555c1fbdf6cf2b8fafa4d"},{"v5.49","0b7ef634e91e21d2b1baecf19ce4308d5cafdb54"},{"v5.46","c6218e190fc6fc8da47e902b9e19ce536e0e2e83"},{"v5.42","71def04751bb0cd5e88c4f97b1347fc6b7c42d99"}},pick=nil}
 V.LOADER=[==[
 local G = getgenv and getgenv() or _G
 local PIN, ME = "@PIN@", "@LOAD@"
@@ -21105,7 +21119,7 @@ end
 end
 end
 local function fE()
-if m:GetAttribute(_3)=="Watch"and not m:FindFirstChild("Watch")and not s.dead then
+if aa.NoWatch(m)and not s.dead then
 s.sure="Checks a watch that isn't there (Phantom Watch)"
 aL(m,"nowatch",5,s.sure)
 end
@@ -25181,7 +25195,7 @@ end
 end
 local function MM()
 local k=W.k
-if k%2~=0 or aa.event~="Off"or _f()-(aa.eventAt or-99)<2 then
+if k%2~=0 or not aa.Quiet()or _f()-(aa.eventAt or-99)<2 then
 return
 end
 for m,s in _g(W.st)do
@@ -25251,7 +25265,7 @@ end
 end
 local function ib()
 local q,k=W.src.cam,W.k
-if not q or aa.event~="Off"or _f()-(aa.eventAt or-99)<2 then
+if not q or not aa.Quiet()or _f()-(aa.eventAt or-99)<2 then
 return
 end
 for m,s in _g(W.st)do
@@ -28518,7 +28532,7 @@ local a=_d(s.m:GetAttribute("IdleAnim")or"Idle_Watch")
 if aa.watchProp and not D.watch then
 D.watch,G.dirty=true,true
 end
-return(a=="Idle_Watch"or(a=="Idle_Still"and D.watch==true))and aa.Ready.Old(s.m,s.t0,4)and not s.m:FindFirstChild("Watch",true)
+return(a=="Idle_Watch"or(a=="Idle_Still"and D.watch==true))and aa.NoWatch(s.m)
 end
 function G.Counts(k)
 if G.Noise(k)then
@@ -29530,7 +29544,7 @@ end
 end
 end
 local function fE()
-if m:GetAttribute(_3)=="Watch"and not m:FindFirstChild("Watch")and not s.dead then s.sure="Checks a watch that isn't there (Phantom Watch)"aL(m,"nowatch",5,s.sure)end
+if aa.NoWatch(m)and not s.dead then s.sure="Checks a watch that isn't there (Phantom Watch)"aL(m,"nowatch",5,s.sure)end
 end
 _H(1.5,fE)c(m.AttributeChanged,function(k)if k==_3 then _H(1,fE)end end)
 cz()c(m.AttributeChanged,function(k)if Dz[k]then _H(.4,cz)end end)
@@ -32136,6 +32150,16 @@ end
 end
 lS.Mannequins=lS.Frozen
 function lS.Birthday(ac,bW,ad,bK)
+-- everybody starts to clap at once, and this one's hands don't move at all: no need to wait
+if bK>1.4 and#ac>=4 then
+local r,lv,dI=qb(ac,function(r)
+return r.handT>.4 and r.hand/r.handT or nil
+end,2,.04)
+if r and not aa.left[r.m]and eB(r,"none",ad,.4)then
+bW(r,3.5,"It isn't clapping","Uninvited",true)
+return
+end
+end
 if bK<2 or#ac<3 then
 return
 end
@@ -36164,7 +36188,7 @@ end
 end
 end
 if _b(s.pose,"Idle_Watch",1,true)or s.idle=="Watch"then
-if not s.props.watch and aa.Ready.Old(s.m,s.t0,3)then
+if not s.props.watch and aa.Ready.Old(s.m,s.t0,3)and aa.NoWatch(s.m)then
 bW(s,"NoWatch",1,1,"Checks the time without a watch",ad)
 end
 end
@@ -40272,7 +40296,7 @@ end
 return t
 end
 local function calm(ad)
-return aa.event=="Off"and ad-(aa.eventAt or-99)>2.5 and aa.watching()and not(aa.lostAt and ad-aa.lostAt<12)and not(aa.elimAt and ad-aa.elimAt<4)
+return aa.Quiet()and ad-(aa.eventAt or-99)>2.5 and aa.watching()and not(aa.lostAt and ad-aa.lostAt<12)and not(aa.elimAt and ad-aa.elimAt<4)
 end
 local function joint(m,s)
 local n=s.nk
@@ -40810,7 +40834,8 @@ aw=aw or g
 end
 end
 end
-local cp=s.copy and s.copy.lv>0 and fine(s.copy.t)and s.copy
+local quiet=aa.event=="Off"
+local cp=quiet and s.copy and s.copy.lv>0 and fine(s.copy.t)and s.copy
 if cp and cp.lv>=2 then
 return 2,cp.late and"Its neck copies your turns a moment later (Copycat)"or"Its neck copies every turn you make (Copycat)","Mirror","Copycat"
 end
@@ -40828,9 +40853,9 @@ end
 return 2,"Its neck snapped round and back, no normal neck is that fast (Sudden Stare)","HeadFollow","Sudden Stare"
 end
 local wd=s.wide
-wd=wd and not wd.all and fine(wd.t)and ad-wd.t>=.22 and wd or nil
+wd=quiet and wd and not wd.all and fine(wd.t)and ad-wd.t>=.22 and wd or nil
 local hi=s.top
-hi=hi and not hi.all and fine(hi.t)and hi or nil
+hi=quiet and hi and not hi.all and fine(hi.t)and hi or nil
 if cp and wd and not wd.over then
 return 2,"Its neck turns with you, further than the game turns a normal neck (Copycat)","Mirror","Copycat"
 elseif cp then
@@ -43042,13 +43067,15 @@ end
 -- 3 red, 2 orange at least, 0 no say. The pose clue is the one clue that may turn red by itself. Only when the whole wagon was heard loading, no event has touched it,
 -- the clue was right 20 times or more and never wrong in this player's own games, and no other passenger has two engines against it
 F.POSE="The game changed its pose as the wagon loaded, nobody else's"
-local ok5=_q({},{__mode="k"})
+local ok5,kept=_q({},{__mode="k"}),_q({},{__mode="k"})
 function F.Posed(ao,ad,aQ)
 local m=ao.e.key
 local ph=aa.attr and aa.attr("Phase")
 -- on the way in it is only weighed, so that it is ready the moment the clock starts
 local live=ph==nil or ph=="Watching"
-local yes=_I(m)==_X and aa.event=="Off"and not X.saved.who and not(ab.Core and ab.Core.pure)and not ao.vague and aa.Pose2.Firm(m)and ad-(ao.s0.born or ad)>=1 and not aa.Closer.Settling(m,ad)
+-- it shows while the wagon loads, before any event. In the dark, upside down, or once a brake is over, it still stands: in 126 filmed passengers of events it named 2 real ones and nobody else
+local off=aa.event=="Off"
+local yes=_I(m)==_X and(off and aa.Pose2.Firm(m)or not off and kept[m]==true and aa.Plain()==true)and not X.saved.who and not(ab.Core and ab.Core.pure)and not ao.vague and ad-(ao.s0.born or ad)>=1 and not aa.Closer.Settling(m,ad)
 if yes then
 local r,w=ab.Score:Rec("s",F.POSE)
 yes=w<=0 and r>=F.LONG
@@ -43067,6 +43094,7 @@ ok5[m]=nil
 return yes and live and 2 or 0
 end
 ok5[m]=ok5[m]or ad
+kept[m]=kept[m]or off and ad-ok5[m]>=F.HOLD or nil
 if not live then
 return 0
 end
@@ -44296,7 +44324,6 @@ return S
 end)()
 -- Rush: in Endless Nightmare the hardest tells come once, late and at about the same second.
 -- It learns that second per stretch of wagons and tells the Hunt when to look.
-aa.RushShot={On=X.saved.rushShot==true}
 aa.When=(function()
 local W={len={}}
 local function data(mode)
@@ -44784,7 +44811,7 @@ local t=aa.timeLeft()
 return t and t>0 and t<=R.From()and t or nil
 end
 function R.CanShoot()
-return aa.RushShot.On and aa.event=="Off"and(R.Short()or R.Late()~=nil)
+return aa.Shooter.On and aa.event=="Off"and(R.Short()or R.Late()~=nil)
 end
 -- good enough to shoot with this much time left: it must lead the others clearly and stay for a moment at 15 seconds, hardly at all in the last ones
 function R.Ready(ao)
@@ -44875,9 +44902,7 @@ end))
 return R
 end)()
 aa.Shooter=(function()
-local S={On=X.saved.autoShot==true,sec=_s(X.saved.autoShotSec)or 2,at=-99}
-aa.ShotEv={On=X.saved.autoShotEv==true}
-aa.ShotEarly={On=X.saved.autoShotEarly==true}
+local S={On=X.saved.shotOne==true,sec=_s(X.saved.autoShotSec)or 2,at=-99}
 local Iq={Run=true,Red=true,Chase=true,Brake=true}
 local rp=RaycastParams.new()
 rp.FilterType=Enum.RaycastFilterType.Exclude
@@ -44917,12 +44942,6 @@ end
 end
 return nil
 end
-local function zn()
-if aa.event=="Off"then
-return S.On
-end
-return aa.ShotEv.On
-end
 -- the last moment a shot still arrives in time: the way to the game and back, and a little to spare
 function S.Edge()
 if not S.edge or _f()-S.edgeAt>5 then
@@ -44935,16 +44954,16 @@ function S.Brief()
 local full=aa.Lure and aa.Lure.Full and aa.Lure.Full()
 return full~=nil and full<=9
 end
--- in a quiet wagon a wrong shot beats no shot, whichever Auto shot is on
+-- a wrong shot beats no shot, in every wagon where somebody in a seat is the real one
 local function Must(d6)
-return aa.event=="Off"and(S.On or aa.ShotEarly.On or aa.RushShot.On and aa.RushGuess.On)and d6~=nil and d6>0 and d6<=S.Edge()
+return S.On and(aa.event=="Off"or aa.SeatEv())and d6~=nil and d6>0 and d6<=S.Edge()
 end
 local function fA()
 local au=ab.ctx and ab.ctx.key
 if aa.EvBook.Hold()or au=="trust"or au=="krampus"or bT:TrustEvent()then
 return"never"
 end
-if not aa.ShotEarly.On and not zn()and not aa.Rush.CanShoot()and not Must(S.Left())then
+if not S.On then
 return"never"
 end
 return(aa.event=="Empty"or au=="empty"or aa.ctxEv.empty or aa.EvBook.Careful())and"sure"or nil
@@ -44960,7 +44979,7 @@ local pk=aa.Closer.pick==m
 local jN=t==3 and not pk
 local st=not pk and(jN or ao.v.was==3)
 local i=aa.Index.View(m)
-ac[#ac+1]={m=m,t=t,red=jN,sharp=aa.RushShot.On and(aa.Rush.Strong(ao)or aa.Rush.Ready(ao)),strong=st,why=ao.v.why,v=((st or pk)and 3 or t)*10+(st and 20 or 0)+(pk and 3 or 0)+_C(aa.Closer.Score(ao),-6,6)+(t==0 and aa.Rush.Pose(m)or 0)+(i and i.tier*.5 or 0)+(t==0 and 1.2*math.log(aa.Prior.Of(m))+aa.Rush.Ping(m)or 0)}
+ac[#ac+1]={m=m,t=t,red=jN,sharp=aa.Rush.Strong(ao)or aa.Rush.Ready(ao),strong=st,why=ao.v.why,v=((st or pk)and 3 or t)*10+(st and 20 or 0)+(pk and 3 or 0)+_C(aa.Closer.Score(ao),-6,6)+(t==0 and aa.Rush.Pose(m)or 0)+(i and i.tier*.5 or 0)+(t==0 and 1.2*math.log(aa.Prior.Of(m))+aa.Rush.Ping(m)or 0)}
 hb=hb or jN
 end
 end
@@ -44992,7 +45011,7 @@ return"you are down"
 elseif aa.attr("Phase")~="Watching"and not Iq[aa.event]then
 return"between wagons"
 elseif fA()=="never"then
-return aa.EvBook.Hold()and"nobody should be shot in this event"or aa.event~="Off"and"off in this event"or"this wagon is not covered by the switches that are on"
+return aa.EvBook.Hold()and"nobody should be shot in this event"or"it is switched off"
 end
 for _,a in U({"Reloading","ScannerOut","BrakeDown","BrakeCam","FightCam"})do
 if aa.attr(a)then
@@ -45002,7 +45021,7 @@ end
 local ac=S.List()
 local a=ac[1]
 if a and a.red then
-return not(aa.ShotEarly.On or zn()or aa.Rush.CanShoot())and"someone is red, but instantly on red is off"or S.Clear(a.m)==nil and"someone is red, but something is in the way"or not aa.ShotEarly.On and not S.Brief()and"someone is red, waiting for the last seconds"or"someone is red, firing"
+return S.Clear(a.m)==nil and"someone is red, but something is in the way"or"someone is red, firing"
 end
 return a and a.t==2 and"only orange so far"or"nobody is suspicious yet"
 end
@@ -45014,7 +45033,7 @@ return
 end
 local d=tA
 tA=0
-if S.On or aa.ShotEv.On or aa.ShotEarly.On or aa.RushShot.On then
+if S.On then
 aa.View.Tell("shot",S.state or why(),d)
 end
 S.state=nil
@@ -45022,26 +45041,22 @@ end
 function S.Step(dt)
 S.Tell(dt)
 cK=cK+(dt or 0)
-if cK<.05 and not aa.ShotEarly.On then
+if cK<.03 then
 return
 end
 cK=0
-if not(S.On or aa.ShotEv.On or aa.ShotEarly.On or aa.RushShot.On)or aa.paused then
+if not S.On or aa.paused then
 return
 end
 local rs=aa.Rush.CanShoot()
 local i1=Iq[aa.event]and aa.inRun()and not aa.attr("Down")
 local d6,ad=S.Left(),_f()
 local must,brief=Must(d6),aa.event=="Off"and S.Brief()
-if not i1 and(not d6 or d6<=0 or ad-(aa.watchAt or-99)<((aa.ShotEarly.On or rs or must or brief)and .05 or 2))then
+if not i1 and(not d6 or d6<=0 or ad-(aa.watchAt or-99)<.05)then
 return
 end
-local near=zn()or rs or aa.ShotEarly.On and aa.event=="Off"
-local nC=near and d6~=nil and d6>0 and d6<=S.sec+1
-local nW=near and d6~=nil and d6>0 and d6<=S.sec+4
-if not nW and not aa.ShotEarly.On and not rs then
-return
-end
+local nC=d6~=nil and d6>0 and d6<=S.sec+1
+local nW=d6~=nil and d6>0 and d6<=S.sec+4
 if aa.attr("Reloading")or aa.attr("ScannerOut")or aa.attr("BrakeDown")or aa.attr("BrakeCam")or aa.attr("FightCam")or aa.attr("Down")or ad-S.at<1.5 then
 return
 end
@@ -45050,7 +45065,10 @@ if(aN and ad-aN.t<1)or(Bg and ad-Bg.t<1)then
 return
 end
 local aM,ac=S.Pick()
-local cz=aM~=nil and(aM.red and(aa.ShotEarly.On or brief and zn())or rs and aM.sharp)
+local cz=aM~=nil and(aM.red or rs and aM.sharp)
+if must and aM and aM.t==0 and not aa.RushGuess.On then
+return
+end
 if not aM or not(nW or cz)then
 return
 end
@@ -45099,7 +45117,7 @@ if not cz and not must and(aM.t<2 or d6>(brief and _l(S.sec,S.Edge()+.55)or S.se
 return
 end
 -- a clear target: first the swing. In the last seconds, or with nobody red, the shot goes at once
-if aM.red and not must and aa.event=="Off"and aa.Aim.Hold(aM.m,d6)then
+if aM.red and not must and(aa.event=="Off"or aa.SeatEv())and aa.Aim.Hold(aM.m,d6)then
 return
 end
 if S.triedM~=aM.m then
@@ -48166,7 +48184,7 @@ end
 W.NAMES={{"shot","Auto shot"},{"aim","Auto shot's view"},{"explore","Explore"},{"trick","Copycat trick"},{"lure","Watcher trick"},{"probe","Copycat check"},{"turn","Auto turn"}}
 function W.IsOn(k)
 if k=="shot"then
-return aa.Shooter.On or aa.ShotEv.On or aa.ShotEarly.On or aa.RushShot.On
+return aa.Shooter.On
 elseif k=="aim"then
 return false
 end
@@ -48265,7 +48283,7 @@ end)()
 aa.Aim=(function()
 local A={On=X.saved.aimOn~=false,MAX=.9,NEAR=math.rad(32),TOP=math.rad(190),PULL=6.5,FAR=48,dir=-1}
 local function free()
-if not A.On or aa.paused or not aa.inRun()or aa.event~="Off"or aa.attr("Down")or not aa.View.Ok()then
+if not A.On or aa.paused or not aa.inRun()or aa.event~="Off"and not aa.SeatEv()or aa.attr("Down")or not aa.View.Ok()then
 return false
 end
 for _,a in U({"ScannerOut","CardPickOpen","BrakeDown","BrakeCam","FightCam"})do
@@ -48277,10 +48295,7 @@ return not aa.Explore.Hand(.8)
 end
 -- Auto shot takes a red one as soon as it can
 function A.Will()
-if aa.event~="Off"or aa.paused then
-return false
-end
-return aa.ShotEarly.On or aa.RushShot.On and aa.Rush.CanShoot()or aa.Shooter.On and aa.Shooter.Brief()
+return aa.Shooter.On and not aa.paused and(aa.event=="Off"or aa.SeatEv())
 end
 function A.Red()
 local r=aa.root()
@@ -48379,7 +48394,7 @@ end
 end
 function A.Walk()
 local r=aa.root()
-if not r or aa.paused or not aa.inRun()or aa.attr("Down")or aa.event~="Off"then
+if not r or aa.paused or not aa.inRun()or aa.attr("Down")or aa.event~="Off"and not aa.SeatEv()then
 A.on=nil
 return
 end
